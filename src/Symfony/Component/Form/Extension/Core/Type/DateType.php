@@ -119,9 +119,11 @@ class DateType extends AbstractType
                 if (isset($emptyData['year'])) {
                     $yearOptions['empty_data'] = $emptyData['year'];
                 }
+
                 if (isset($emptyData['month'])) {
                     $monthOptions['empty_data'] = $emptyData['month'];
                 }
+
                 if (isset($emptyData['day'])) {
                     $dayOptions['empty_data'] = $emptyData['day'];
                 }
@@ -187,6 +189,7 @@ class DateType extends AbstractType
             if (!class_exists(DatePoint::class)) {
                 throw new LogicException(\sprintf('The "symfony/clock" component is required to use "%s" with option "input=date_point". Try running "composer require symfony/clock".', self::class));
             }
+
             $builder->addModelTransformer(new DatePointToDateTimeTransformer());
         } elseif ('datetime_immutable' === $options['input']) {
             $builder->addModelTransformer(new DateTimeImmutableToDateTimeTransformer());

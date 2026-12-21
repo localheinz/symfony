@@ -93,6 +93,7 @@ class MessengerBundle extends AbstractBundle
                                 if (isset($v['senders'])) {
                                     trigger_deprecation('symfony/framework-bundle', '8.1', 'Using the "senders" nesting level for messenger routing configuration is deprecated and will be removed in version 9.0. Use a flat list of senders instead.');
                                 }
+
                                 $newConfig[$k] = $v['senders'] ?? (\is_array($v) ? array_values($v) : [$v]);
                             }
 
@@ -336,6 +337,7 @@ class MessengerBundle extends AbstractBundle
                                             if (isset($middleware['id'])) {
                                                 return $middleware;
                                             }
+
                                             if (1 < \count($middleware)) {
                                                 throw new \InvalidArgumentException('Invalid middleware at path "messenger": a map with a single factory id as key and its arguments as value was expected, '.json_encode($middleware).' given.');
                                             }
@@ -390,8 +392,10 @@ class MessengerBundle extends AbstractBundle
                 if (isset($tagAttributes['method'])) {
                     throw new LogicException(\sprintf('AsMessageHandler attribute cannot declare a method on "%s::%s()".', $reflector->class, $reflector->name));
                 }
+
                 $tagAttributes['method'] = $reflector->getName();
             }
+
             $definition->addTag('messenger.message_handler', $tagAttributes);
         });
         $container->registerAttributeForAutoconfiguration(AsMessageMiddleware::class, static function (ChildDefinition $definition, AsMessageMiddleware $attribute): void {
@@ -716,6 +720,7 @@ class MessengerBundle extends AbstractBundle
             } elseif (!$transport['consumable']) {
                 $tags['is_consumable'] = false;
             }
+
             $transportDefinition = (new Definition(TransportInterface::class))
                 ->setFactory([new Reference('messenger.transport_factory'), 'createTransport'])
                 ->setArguments([$transport['dsn'], $transport['options'] + ['transport_name' => $name], new Reference($transportSerializerId)])
@@ -787,6 +792,7 @@ class MessengerBundle extends AbstractBundle
         foreach ($senderAliases as $alias => $transportId) {
             $senderReferences[$alias] = new Reference($transportId);
         }
+
         foreach ($senderAliases as $transportId) {
             $senderReferences[$transportId] = new Reference($transportId);
         }

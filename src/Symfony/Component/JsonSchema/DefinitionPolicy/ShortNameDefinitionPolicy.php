@@ -131,6 +131,7 @@ final class ShortNameDefinitionPolicy implements DefinitionPolicyInterface
                 $labels[] = $label;
             }
         }
+
         $digest = hash('sha256', serialize($keys));
         $label = implode(self::GLUE, $labels);
         if (\count($labels) !== \count($keys) || \strlen($label) > 128) {
@@ -146,6 +147,7 @@ final class ShortNameDefinitionPolicy implements DefinitionPolicyInterface
                 $name = $candidate.'.'.$identity;
             }
         }
+
         $owners[$name] = $identity;
         $names[$context] = $name;
         $this->genericOwners[$document] = $owners;
@@ -171,6 +173,7 @@ final class ShortNameDefinitionPolicy implements DefinitionPolicyInterface
             if (null === $label = $this->argumentLabel($type->getWrappedType(), $document)) {
                 return null;
             }
+
             $arguments = $type->getVariableTypes();
         } else {
             return null;
@@ -180,6 +183,7 @@ final class ShortNameDefinitionPolicy implements DefinitionPolicyInterface
             if (null === $argumentLabel = $this->argumentLabel($argument, $document)) {
                 return null;
             }
+
             $label .= '_'.$argumentLabel;
             if (\strlen($label) > 128) {
                 return null;

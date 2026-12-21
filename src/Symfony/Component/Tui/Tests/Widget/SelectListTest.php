@@ -575,6 +575,7 @@ class SelectListTest extends TestCase
         for ($i = 1; $i <= 5; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => \sprintf('Item %d ', $i).str_repeat('x', 40)];
         }
+
         $list = new SelectListWidget($items, 5);
 
         $lines = $list->render(new RenderContext(30, 4));
@@ -591,6 +592,7 @@ class SelectListTest extends TestCase
         for ($i = 1; $i <= 5; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => \sprintf('Item %d ', $i).str_repeat('word ', 17)];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->setSelectedIndex(2);
 
@@ -742,6 +744,7 @@ class SelectListTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => 'Item'.$i.' '.str_repeat('word ', 20)];
         }
+
         $list = new SelectListWidget($items, 5);
 
         $before = array_map(AnsiUtils::stripAnsiCodes(...), $list->render(new RenderContext(40, 8)));
@@ -764,6 +767,7 @@ class SelectListTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => 'Item'.$i.' '.str_repeat('word ', 20)];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->setSelectedIndex(5);
 
@@ -786,6 +790,7 @@ class SelectListTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => 'Item'.$i];
         }
+
         $list = new SelectListWidget($items, 5);
 
         $list->render(new RenderContext(40, 24));
@@ -933,6 +938,7 @@ class SelectListTest extends TestCase
                 'label' => 10 === $i ? str_repeat('word ', 40) : 'Item'.$i,
             ];
         }
+
         $list = new SelectListWidget($items, 5);
         $seen = [];
 
@@ -943,9 +949,11 @@ class SelectListTest extends TestCase
                     $seen[(int) $match[1]] = true;
                 }
             }
+
             if ('v10' === $list->getSelectedItem()['value']) {
                 $seen[10] = true;
             }
+
             $list->handleInput("\x1b[6~");
         }
 
@@ -962,6 +970,7 @@ class SelectListTest extends TestCase
                 'label' => 10 === $i ? str_repeat('word ', 40) : 'Item'.$i,
             ];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->setSelectedIndex(12);
         $seen = [];
@@ -973,9 +982,11 @@ class SelectListTest extends TestCase
                     $seen[(int) $match[1]] = true;
                 }
             }
+
             if ('v10' === $list->getSelectedItem()['value']) {
                 $seen[10] = true;
             }
+
             $list->handleInput("\x1b[5~");
         }
 
@@ -1001,11 +1012,13 @@ class SelectListTest extends TestCase
             if (!str_contains($plain, 'RIGHT')) {
                 continue;
             }
+
             ++$checkedRows;
             $activeAtSibling = $this->activeCodesAtColumn($line, 20);
             $this->assertStringNotContainsString('31', $activeAtSibling);
             $this->assertStringNotContainsString('42', $activeAtSibling);
         }
+
         $this->assertGreaterThan(0, $checkedRows, 'Horizontal sibling pane must be present in the rendered frame.');
     }
 
@@ -1066,6 +1079,7 @@ class SelectListTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => 'Item'.$i];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->setSelectedIndex(15);
         $list->render(new RenderContext(40, 8));
@@ -1086,6 +1100,7 @@ class SelectListTest extends TestCase
                 'label' => 'Item'.$i,
             ];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->setSelectedIndex(15);
         $list->render(new RenderContext(40, 8));
@@ -1103,6 +1118,7 @@ class SelectListTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $items[] = ['value' => 'v'.$i, 'label' => 'Item'.$i];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->render(new RenderContext(40, 8));
 
@@ -1122,6 +1138,7 @@ class SelectListTest extends TestCase
                 'label' => 10 === $i ? str_repeat('word ', 40) : 'Item'.$i,
             ];
         }
+
         $list = new SelectListWidget($items, 5);
         $list->render(new RenderContext(40, 8));
 
@@ -1164,6 +1181,7 @@ class SelectListTest extends TestCase
                 $tracker->process($token['text']);
                 continue;
             }
+
             if ($token['col'] === $column) {
                 return $tracker->getActiveCodes();
             }

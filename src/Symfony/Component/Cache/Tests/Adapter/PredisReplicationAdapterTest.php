@@ -34,6 +34,7 @@ class PredisReplicationAdapterTest extends AbstractRedisAdapterTestCase
             if ($lastArrayKey === $key) {
                 $hostInformation['role'] = 'master';
             }
+
             $hostTable[] = $hostInformation;
         }
 

@@ -67,6 +67,7 @@ class TraceableAdapterTest extends AdapterTestCase
         $items = $pool->getItems($arg);
         foreach ($items as $item) {
         }
+
         $calls = $pool->getCalls();
         $this->assertCount(1, $calls);
 

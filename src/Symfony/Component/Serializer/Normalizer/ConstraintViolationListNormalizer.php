@@ -100,9 +100,11 @@ final class ConstraintViolationListNormalizer implements NormalizerInterface
         if (null !== $status = ($context[self::STATUS] ?? $this->defaultContext[self::STATUS] ?? null)) {
             $result['status'] = $status;
         }
+
         if ($messages) {
             $result['detail'] = implode("\n", $messages);
         }
+
         if (null !== $instance = ($context[self::INSTANCE] ?? $this->defaultContext[self::INSTANCE] ?? null)) {
             $result['instance'] = $instance;
         }

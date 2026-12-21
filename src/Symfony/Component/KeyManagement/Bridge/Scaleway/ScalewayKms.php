@@ -121,6 +121,7 @@ final class ScalewayKms implements DecrypterInterface, EncrypterInterface, DataK
             } catch (DecodingExceptionInterface|TransportExceptionInterface $e) {
                 throw new RuntimeException(\sprintf('Scaleway Key Manager request failed (HTTP %d) for "%s".', $status, $response->getInfo('url')), 0, $e);
             }
+
             // the message is generic for a precondition failure, the help message tells which one
             $message = implode(': ', array_filter([$error['message'] ?? null, $error['help_message'] ?? null], static fn ($part): bool => \is_string($part) && '' !== $part));
 

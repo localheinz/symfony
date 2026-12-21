@@ -2287,6 +2287,7 @@ class HttpCacheTest extends HttpCacheTestCase
                 'headers' => ['Surrogate-Control' => 'content="ESI/1.0"'],
             ];
         }
+
         $responses[] = ['status' => 200, 'body' => '17', 'headers' => []];
 
         $this->setNextResponses($responses);
@@ -2421,6 +2422,7 @@ class HttpCacheTest extends HttpCacheTestCase
             Request::setTrustedProxies($server, -1);
             $server['HTTP_FORWARDED'] = $forwarded;
         }
+
         $this->request('GET', '/', $server);
 
         $this->kernel->assert(function ($backendRequest) use ($expected) {

@@ -116,10 +116,12 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableI
                         $cursor = $keys[0];
                         $keys = $keys[1];
                     }
+
                     foreach ($keys ?: [] as $key) {
                         if ($prefixLen) {
                             $key = substr($key, $prefixLen);
                         }
+
                         $ok = $this->pruneTagSet($key) && $ok;
                     }
                 } while ($cursor);
@@ -149,6 +151,7 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableI
                 $prefix = \defined('Redis::SCAN_PREFIX') && (\Redis::SCAN_PREFIX & $host->getOption(\Redis::OPT_SCAN)) ? '' : $host->getOption(\Redis::OPT_PREFIX);
                 $prefixLen = \strlen($host->getOption(\Redis::OPT_PREFIX) ?? '');
             }
+
             $pattern = $prefix.$rootNamespace.'*'.static::TAGS_PREFIX.'*';
 
             $cursor = null;
@@ -158,10 +161,12 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableI
                     $cursor = $keys[0];
                     $keys = $keys[1];
                 }
+
                 foreach ($keys ?: [] as $key) {
                     if ($prefixLen) {
                         $key = substr($key, $prefixLen);
                     }
+
                     $ok = $this->pruneTagSet($key) && $ok;
                 }
             } while ($cursor);
@@ -212,6 +217,7 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableI
             if (is_numeric($result)) {
                 continue;
             }
+
             // setEx results
             if (true !== $result && (!$result instanceof Status || Status::get('OK') !== $result)) {
                 $failed[] = $id;
@@ -453,6 +459,7 @@ class RedisTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableI
 
                     return false;
                 }
+
                 if (\is_array($result)) {
                     [$cursor, $ids] = $result;
                 }

@@ -171,6 +171,7 @@ abstract class AbstractTransport implements TransportInterface
                 usleep((int) ($sleep * 1000000));
             }
         }
+
         $this->lastSent = self::now($clock);
     }
 

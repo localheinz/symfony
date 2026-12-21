@@ -199,6 +199,7 @@ final class LockAttributeListener implements EventSubscriberInterface, ResetInte
         foreach ($this->locks as $requestLocks) {
             array_push($locks, ...array_column($requestLocks, 'lock'));
         }
+
         $this->locks = new \WeakMap();
         $this->readLocks = new \WeakMap();
         $this->streamedRequests = new \WeakMap();

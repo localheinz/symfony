@@ -48,6 +48,7 @@ class Envelope
         if (!preg_match('/^[^@\x80-\xFF]++@/', $sender->getAddress())) {
             throw new InvalidArgumentException(\sprintf('Invalid sender "%s": non-ASCII characters not supported in local-part of email.', $sender->getAddress()));
         }
+
         $this->sender = $sender;
     }
 
@@ -74,6 +75,7 @@ class Envelope
             if (!$recipient instanceof Address) {
                 throw new InvalidArgumentException(\sprintf('A recipient must be an instance of "%s" (got "%s").', Address::class, get_debug_type($recipient)));
             }
+
             $this->recipients[] = new Address($recipient->getAddress());
         }
     }
@@ -106,6 +108,7 @@ class Envelope
         if ($this->getSender()->hasUnicodeLocalpart()) {
             return true;
         }
+
         foreach ($this->getRecipients() as $r) {
             if ($r->hasUnicodeLocalpart()) {
                 return true;

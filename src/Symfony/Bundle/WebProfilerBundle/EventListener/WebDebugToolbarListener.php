@@ -156,6 +156,7 @@ class WebDebugToolbarListener implements EventSubscriberInterface
             } else {
                 $response->setContent($content);
             }
+
             $response->setStatusCode(200);
             $response->headers->remove('Location');
         }

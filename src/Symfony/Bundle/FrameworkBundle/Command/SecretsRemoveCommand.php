@@ -88,6 +88,7 @@ final class SecretsRemoveCommand extends Command
             if (null === $this->localVault) {
                 return;
             }
+
             $vaultKeys = array_intersect($vaultKeys, array_keys($this->localVault->list(false)));
         }
 

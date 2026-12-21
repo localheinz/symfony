@@ -68,6 +68,7 @@ class ServiceReferenceGraph
         foreach ($this->nodes as $node) {
             $node->clear();
         }
+
         $this->nodes = [];
     }
 

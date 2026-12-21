@@ -40,6 +40,7 @@ class ValidatorExtension extends AbstractExtension
             trigger_deprecation('symfony/form', '8.1', \sprintf('Passing a boolean as a second argument of "%s"\'s constructor is deprecated; pass a "%s" instead.', self::class, ViolationMapperInterface::class));
             $violationMapper = null;
         }
+
         $this->violationMapper = $violationMapper;
 
         /** @var ClassMetadata $metadata */

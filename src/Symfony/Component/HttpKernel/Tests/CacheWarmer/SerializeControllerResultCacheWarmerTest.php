@@ -58,6 +58,7 @@ class SerializeControllerResultCacheWarmerTest extends TestCase
         foreach (['mapped', 'serialized', 'untyped', 'notAnnotated'] as $method) {
             $this->assertFalse($pool->getItem(rawurlencode(StreamingController::class.'::'.$method))->isHit(), $method);
         }
+
         $this->assertFalse($pool->getItem(rawurlencode(ClassLevelStreamingController::class.'::serialized'))->isHit());
     }
 

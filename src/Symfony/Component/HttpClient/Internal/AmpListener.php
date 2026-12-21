@@ -134,6 +134,7 @@ class AmpListener implements EventListener
                 }
             }
         }
+
         ($this->onProgress)();
 
         $uri = $request->getUri();
@@ -152,6 +153,7 @@ class AmpListener implements EventListener
         foreach ($request->getHeaderPairs() as [$name, $value]) {
             $this->info['debug'] .= $name.': '.$value."\r\n";
         }
+
         $this->info['debug'] .= "\r\n";
     }
 

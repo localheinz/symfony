@@ -76,9 +76,11 @@ class PostmarkSmtpTransport extends EsmtpTransport
             if (null !== $tracking->getOpens() && !$headers->has('X-PM-TrackOpens')) {
                 $headers->addTextHeader('X-PM-TrackOpens', $tracking->getOpens() ? 'true' : 'false');
             }
+
             if (null !== $tracking->getClicks() && !$headers->has('X-PM-TrackLinks')) {
                 $headers->addTextHeader('X-PM-TrackLinks', $tracking->getClicks() ? 'HtmlAndText' : 'None');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
 

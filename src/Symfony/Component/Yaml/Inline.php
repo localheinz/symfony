@@ -164,6 +164,7 @@ class Inline
                 if (false !== $locale) {
                     setlocale(\LC_NUMERIC, 'C');
                 }
+
                 if (\is_float($value)) {
                     $repr = var_export($value, true);
                     if (is_infinite($value)) {
@@ -172,6 +173,7 @@ class Inline
                 } else {
                     $repr = \is_string($value) ? "'$value'" : (string) $value;
                 }
+
                 if (false !== $locale) {
                     setlocale(\LC_NUMERIC, $locale);
                 }
@@ -189,6 +191,7 @@ class Inline
                 if (!str_contains($value, "'")) {
                     return $singleQuoted;
                 }
+
                 // Attempt double-quoting the string instead to see if it's more efficient.
                 $doubleQuoted = Escaper::escapeWithDoubleQuotes($value);
 
@@ -297,6 +300,7 @@ class Inline
                 if (!isset($scalar[$j])) {
                     throw new ParseException(\sprintf('Unexpected end of line, expected one of "%s".', implode('', $delimiters)), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                 }
+
                 if (!\in_array($scalar[$j], $delimiters)) {
                     throw new ParseException(\sprintf('Unexpected characters (%s).', substr($scalar, $i)), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                 }
@@ -401,6 +405,7 @@ class Inline
 
                     return $output;
                 }
+
                 if (',' === $sequence[$i] || ' ' === $sequence[$i]) {
                     if (',' === $sequence[$i] && (null === $lastToken || 'separator' === $lastToken)) {
                         $output[] = null;
@@ -426,6 +431,7 @@ class Inline
                     if (null !== $tag && '' !== $tag) {
                         $value = new TaggedValue($tag, $value);
                     }
+
                     $output[] = $value;
                     $lastToken = 'value';
                     continue;
@@ -524,6 +530,7 @@ class Inline
                     if (!$closingTags) {
                         return $i;
                     }
+
                     $start = ++$i;
                     break;
                 case ']':
@@ -531,6 +538,7 @@ class Inline
                     if ($sequence[$i] !== array_pop($closingTags)) {
                         return $i;
                     }
+
                     $start = ++$i;
                     break;
                 case '"':
@@ -559,6 +567,7 @@ class Inline
                                         ++$i;
                                     }
                                 }
+
                                 ++$i;
                                 break;
                             case '&':
@@ -569,6 +578,7 @@ class Inline
                                 $i += strcspn($sequence, ',:[]{}', $i);
                         }
                     }
+
                     break;
                 default:
                     // spaces, colons and plain scalars
@@ -707,6 +717,7 @@ class Inline
                                 throw new ParseException(\sprintf('Duplicate key "%s" detected.', $key), self::$parsedLineNumber + 1, $mapping);
                             }
                         }
+
                         continue 2;
                     }
 
@@ -724,6 +735,7 @@ class Inline
                                 $references[$anchorRef] = $value;
                                 $state->anchorNodeCounts[$anchorRef] = $state->nodeCount - $nodeCount;
                             }
+
                             // Spec: Keys MUST be unique; first one wins.
                             // Parser cannot abort this mapping earlier, since lines
                             // are processed sequentially.
@@ -749,6 +761,7 @@ class Inline
                             } elseif (isset($output[$key])) {
                                 throw new ParseException(\sprintf('Duplicate key "%s" detected.', $key), self::$parsedLineNumber + 1, $mapping);
                             }
+
                             break;
                         case '{':
                             // nested mapping
@@ -757,6 +770,7 @@ class Inline
                                 $references[$anchorRef] = $value;
                                 $state->anchorNodeCounts[$anchorRef] = $state->nodeCount - $nodeCount;
                             }
+
                             // Spec: Keys MUST be unique; first one wins.
                             // Parser cannot abort this mapping earlier, since lines
                             // are processed sequentially.
@@ -772,6 +786,7 @@ class Inline
                             } elseif (isset($output[$key])) {
                                 throw new ParseException(\sprintf('Duplicate key "%s" detected.', $key), self::$parsedLineNumber + 1, $mapping);
                             }
+
                             break;
                         default:
                             $value = self::parseScalar($mapping, $flags, [',', '}', "\n"], $i, null === $tag, $references, $isValueQuoted, $state);
@@ -779,6 +794,7 @@ class Inline
                                 $references[$anchorRef] = $value;
                                 $state->anchorNodeCounts[$anchorRef] = $state->nodeCount - $nodeCount;
                             }
+
                             // Spec: Keys MUST be unique; first one wins.
                             // Parser cannot abort this mapping earlier, since lines
                             // are processed sequentially.
@@ -802,8 +818,10 @@ class Inline
                             } elseif (isset($output[$key])) {
                                 throw new ParseException(\sprintf('Duplicate key "%s" detected.', $key), self::$parsedLineNumber + 1, $mapping);
                             }
+
                             --$i;
                     }
+
                     ++$i;
 
                     continue 2;
@@ -929,6 +947,7 @@ class Inline
 
                             throw new ParseException(\sprintf('The constant "%s" is not defined.', $const), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                         }
+
                         if (self::$exceptionOnInvalidType) {
                             throw new ParseException(\sprintf('The string "%s" could not be parsed as a constant. Did you forget to pass the "Yaml::PARSE_CONSTANT" flag to the parser?', $scalar), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                         }
@@ -958,9 +977,11 @@ class Inline
                             if (!enum_exists($enum)) {
                                 throw new ParseException(\sprintf('The enum "%s" is not defined.', $enum), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                             }
+
                             if (!$useName) {
                                 return $enum::cases();
                             }
+
                             if ($useValue = str_ends_with($enumName, '->value')) {
                                 $enumName = substr($enumName, 0, -7);
                             }
@@ -974,12 +995,14 @@ class Inline
                             if (!$useValue) {
                                 return $value;
                             }
+
                             if (!$value instanceof \BackedEnum) {
                                 throw new ParseException(\sprintf('The enum "%s" defines no value next to its name.', $enumName), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                             }
 
                             return $value->value;
                         }
+
                         if (self::$exceptionOnInvalidType) {
                             throw new ParseException(\sprintf('The string "%s" could not be parsed as an enum. Did you forget to pass the "Yaml::PARSE_CONSTANT" flag to the parser?', $scalar), self::$parsedLineNumber + 1, $scalar, self::$parsedFilename);
                         }

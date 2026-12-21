@@ -509,6 +509,7 @@ class Worker
             if ($deferredMessage->acked) {
                 continue;
             }
+
             $transportName = $deferredMessage->context;
             $envelope = $deferredMessage->envelope;
             $heldAcks = \count($this->acks);
@@ -535,12 +536,14 @@ class Worker
                         $this->acks[] = [$transportName, $envelope, $e, null, $receipt];
                     }
                 }
+
                 continue;
             }
 
             if ($deferredMessage->acked) {
                 continue;
             }
+
             $noAutoAckStamp = $envelope->last(NoAutoAckStamp::class);
 
             if (!$noAutoAckStamp) {

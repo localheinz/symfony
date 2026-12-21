@@ -63,6 +63,7 @@ final class AmazonSnsTransport extends AbstractTransport
         } else {
             $options = [];
         }
+
         $options['Message'] = $message->getSubject();
 
         if ($message instanceof SmsMessage) {

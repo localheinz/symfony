@@ -67,13 +67,16 @@ abstract class Compound extends Composite
             if (!$constraint instanceof Constraint) {
                 continue;
             }
+
             if ($constraint instanceof Composite) {
                 // skip Composites with explicit groups: their subset check is the user's contract
                 if ([Constraint::DEFAULT_GROUP] !== $constraint->groups) {
                     continue;
                 }
+
                 self::resetNestedConstraintsGroups($constraint->getNestedConstraints());
             }
+
             unset($constraint->groups);
         }
     }
@@ -84,12 +87,15 @@ abstract class Compound extends Composite
             if (!$constraint instanceof Constraint) {
                 continue;
             }
+
             if ($preserveUngroupedValid && $constraint instanceof Valid && null === $constraint->groups) {
                 continue;
             }
+
             if ($constraint instanceof Composite && $groups !== $constraint->groups) {
                 continue;
             }
+
             $constraint->groups = $groups;
             if ($constraint instanceof Composite) {
                 self::propagateGroupsToNestedConstraints($constraint->getNestedConstraints(), $groups, $constraint instanceof Sequentially);

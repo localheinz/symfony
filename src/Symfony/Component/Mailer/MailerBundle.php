@@ -339,6 +339,7 @@ class MailerBundle extends AbstractBundle
         if (!$config['transports'] && null === $config['dsn']) {
             $config['dsn'] = 'smtp://null';
         }
+
         $transports = $config['dsn'] ? ['main' => $config['dsn']] : $config['transports'];
         $transports = array_map(static function (array|string $transport): array {
             if (\is_array($transport)) {
@@ -423,9 +424,11 @@ class MailerBundle extends AbstractBundle
             if ($hasTracking && !isset(array_change_key_case($config['headers'])['x-track'])) {
                 $headers->addMethodCall('add', [new Definition(TrackingHeader::class, [$tracking['opens'], $tracking['clicks']])]);
             }
+
             foreach ($config['headers'] as $name => $data) {
                 $headers->addMethodCall('addHeader', [$name, $data['value']]);
             }
+
             $messageListener = $container->getDefinition('mailer.message_listener');
             $messageListener->setArgument(0, $headers);
         } else {
@@ -462,6 +465,7 @@ class MailerBundle extends AbstractBundle
             } else {
                 $container->setAlias('mailer.smime_encrypter.repository', $config['smime_encrypter']['repository']);
             }
+
             $container->setParameter('mailer.smime_encrypter.cipher', $config['smime_encrypter']['cipher']);
             $container->getDefinition('mailer.smime_encrypter.listener')
                 ->setArgument(2, $config['smime_encrypter']['on_missing_certificate'])
@@ -474,6 +478,7 @@ class MailerBundle extends AbstractBundle
             if (!class_exists(Process::class)) {
                 throw new LogicException('PGP/MIME signed messages support cannot be enabled as the Process component is not installed. Try running "composer require symfony/process".');
             }
+
             $pgpSigner = $container->getDefinition('mailer.pgp_signer');
             $pgpSigner->setArgument(0, $config['pgp_signer']['secret_key']);
             $pgpSigner->setArgument(1, $config['pgp_signer']['public_key']);
@@ -491,11 +496,13 @@ class MailerBundle extends AbstractBundle
             if (!class_exists(Process::class)) {
                 throw new LogicException('PGP/MIME encrypted messages support cannot be enabled as the Process component is not installed. Try running "composer require symfony/process".');
             }
+
             if ($config['pgp_encrypter']['keys']) {
                 $container->setDefinition('mailer.pgp_encrypter.repository', new Definition(InMemoryPgpPublicKeyRepository::class, [$config['pgp_encrypter']['keys']]));
             } else {
                 $container->setAlias('mailer.pgp_encrypter.repository', $config['pgp_encrypter']['repository']);
             }
+
             $pgpEncrypter = $container->getDefinition('mailer.pgp_encrypter');
             $pgpEncrypter->setArgument(0, [
                 'binary' => $config['pgp_encrypter']['binary'],

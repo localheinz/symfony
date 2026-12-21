@@ -99,11 +99,13 @@ final class MailtrapApiTransport extends AbstractApiTransport implements RemoteT
             if (null !== $email->getSubject()) {
                 throw new InvalidArgumentException('Mailtrap does not support overriding the subject of a template; define the subject in the template itself.');
             }
+
             $payload['template_uuid'] = $template->getReference();
             if ($template->getVariables()) {
                 $payload['template_variables'] = $template->getVariables();
             }
         }
+
         $payload['attachments'] = $this->getAttachments($email);
 
         foreach ($email->getHeaders()->all() as $name => $header) {
@@ -115,6 +117,7 @@ final class MailtrapApiTransport extends AbstractApiTransport implements RemoteT
                 if (null !== $template) {
                     throw new InvalidArgumentException('Mailtrap does not allow a category when using a template; define the category in the template itself.');
                 }
+
                 if (isset($payload['category'])) {
                     throw new TransportException('Mailtrap only allows a single category per email.');
                 }

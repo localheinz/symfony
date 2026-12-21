@@ -33,6 +33,7 @@ final class ReverseMappingPass implements CompilerPassInterface
                 if (!isset($tag['source'], $tag['target'])) {
                     continue;
                 }
+
                 if (!\in_array($tag['target'], $classes[$tag['source']] ?? [], true)) {
                     $classes[$tag['source']][] = $tag['target'];
                 }

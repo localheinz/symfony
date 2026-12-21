@@ -211,6 +211,7 @@ class WorkflowBundle extends AbstractBundle
                                         if (!\is_array($v) || !$v) {
                                             return false;
                                         }
+
                                         $hasAllowList = false;
                                         $hasBlockList = false;
                                         foreach ($v as $value) {
@@ -241,10 +242,12 @@ class WorkflowBundle extends AbstractBundle
                                         if (2 !== \count($places = explode('::', $places, 2))) {
                                             throw new InvalidConfigurationException('The "places" option must be a "FQCN::glob" pattern in workflow configuration.');
                                         }
+
                                         [$class, $pattern] = $places;
                                         if (!class_exists($class) && !interface_exists($class, false)) {
                                             throw new InvalidConfigurationException(\sprintf('The "places" option must be a "FQCN::glob" pattern in workflow configuration, but class "%s" is not found.', $class));
                                         }
+
                                         if (!class_exists(Glob::class)) {
                                             throw new InvalidConfigurationException('Using a "FQCN::glob" pattern for the "places" option requires the Finder component. Try running "composer require symfony/finder".');
                                         }
@@ -271,6 +274,7 @@ class WorkflowBundle extends AbstractBundle
                                             } elseif (!\is_array($value)) {
                                                 $value = ['name' => $value];
                                             }
+
                                             $value['name'] ??= $key;
                                             $normalizedPlaces[] = $value;
                                         }
@@ -309,11 +313,14 @@ class WorkflowBundle extends AbstractBundle
                                                 if (\is_string($key = $transition['key'] ?? $key)) {
                                                     $transition['name'] ??= $key;
                                                 }
+
                                                 if (!($transition['name'] ?? false)) {
                                                     throw new InvalidConfigurationException('The "name" option is required for each transition in workflow configuration.');
                                                 }
+
                                                 unset($transition['key']);
                                             }
+
                                             $normalizedTransitions[$key] = $transition;
                                         }
 

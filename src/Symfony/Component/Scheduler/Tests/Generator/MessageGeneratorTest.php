@@ -43,6 +43,7 @@ class MessageGeneratorTest extends TestCase
                 $schedule[$i] = $this->createMessage(...$s);
             }
         }
+
         $schedule = (new Schedule())->add(...$schedule);
         $schedule->stateful(new ArrayAdapter());
 
@@ -385,6 +386,7 @@ class MessageGeneratorTest extends TestCase
             $yielded[] = $message;
             break;
         }
+
         $this->assertSame([$first], $yielded);
 
         // Next messenger:consume process: same checkpoint cache, fresh in-memory state.
@@ -437,10 +439,12 @@ class MessageGeneratorTest extends TestCase
                 foreach ($generator->getMessages() as $dispatchedMessage) {
                     $dispatched[] = $dispatchedMessage;
                 }
+
                 $this->fail('The generator must fail while the state cannot be saved.');
             } catch (RuntimeException) {
                 $this->assertSame([], $dispatched);
             }
+
             $generator = $createGenerator();
         }
 
@@ -471,6 +475,7 @@ class MessageGeneratorTest extends TestCase
                 foreach ($generator->getMessages() as $dispatchedMessage) {
                     $dispatched[] = $dispatchedMessage;
                 }
+
                 $this->fail('The generator must fail when the state cannot be saved.');
             } catch (RuntimeException) {
             }

@@ -69,6 +69,7 @@ final class MessageConverter
         if ('text' === $part->getMediaType() && 'plain' === $part->getMediaSubtype()) {
             return (new Email(clone $message->getHeaders()))->text($part->getBody(), $part->getPreparedHeaders()->getHeaderParameter('Content-Type', 'charset') ?: 'utf-8');
         }
+
         if ('text' === $part->getMediaType() && 'html' === $part->getMediaSubtype()) {
             return (new Email(clone $message->getHeaders()))->html($part->getBody(), $part->getPreparedHeaders()->getHeaderParameter('Content-Type', 'charset') ?: 'utf-8');
         }

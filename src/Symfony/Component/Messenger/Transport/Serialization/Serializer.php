@@ -250,6 +250,7 @@ class Serializer implements SerializerInterface, MessageTypeAwareSerializerInter
                 $failure ??= $e;
             }
         }
+
         if ($stamps) {
             $stamps = array_merge(...$stamps);
         }

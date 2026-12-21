@@ -76,19 +76,23 @@ class GraphvizDumper implements DumperInterface
             if (\in_array($place, $definition->getInitialPlaces(), true)) {
                 $attributes['style'] = 'filled';
             }
+
             if ($marking?->has($place)) {
                 $attributes['color'] = '#FF0000';
                 $attributes['shape'] = 'doublecircle';
             }
+
             $backgroundColor = $workflowMetadata->getMetadata('bg_color', $place);
             if (null !== $backgroundColor) {
                 $attributes['style'] = 'filled';
                 $attributes['fillcolor'] = $backgroundColor;
             }
+
             $attributes['metadata'] = [];
             if ($withMetadata) {
                 $attributes['metadata'] = $workflowMetadata->getPlaceMetadata($place);
             }
+
             $label = $workflowMetadata->getMetadata('label', $place);
             if (null !== $label) {
                 $attributes['name'] = $label;
@@ -97,6 +101,7 @@ class GraphvizDumper implements DumperInterface
                     unset($attributes['metadata']['label']);
                 }
             }
+
             $places[$place] = [
                 'attributes' => $attributes,
             ];
@@ -122,6 +127,7 @@ class GraphvizDumper implements DumperInterface
                 $attributes['style'] = 'filled';
                 $attributes['fillcolor'] = $backgroundColor;
             }
+
             $name = $workflowMetadata->getMetadata('label', $transition) ?? $transition->getName();
 
             $metadata = [];
@@ -129,6 +135,7 @@ class GraphvizDumper implements DumperInterface
                 $metadata = $workflowMetadata->getTransitionMetadata($transition);
                 unset($metadata['label'], $metadata['bg_color']);
             }
+
             $transitionListeners = $listeners['transition__'.$k] ?? [];
 
             $i = 0;
@@ -138,6 +145,7 @@ class GraphvizDumper implements DumperInterface
                     if (isset($details['guardExpressions'])) {
                         $title = 'Guard: '.implode(' && ', $details['guardExpressions']);
                     }
+
                     $metadata['Listener #'.$i++] = $title;
                 }
             }
@@ -221,6 +229,7 @@ class GraphvizDumper implements DumperInterface
                     'weight' => $arc->weight,
                 ];
             }
+
             foreach ($transition->getTos(true) as $arc) {
                 $dotEdges[] = [
                     'from' => $transitionName,
@@ -306,9 +315,11 @@ class GraphvizDumper implements DumperInterface
         if (\is_bool($value)) {
             return $value ? '1' : '0';
         }
+
         if (null === $value) {
             return '';
         }
+
         if (\is_array($value) || (\is_object($value) && !$value instanceof \Stringable)) {
             $value = json_encode($value, \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE);
         }
@@ -347,6 +358,7 @@ class GraphvizDumper implements DumperInterface
             // Only currentLabel to handle. If null, will be translated to empty string
             return \sprintf('"%s"', $this->escape($currentLabel));
         }
+
         $workflowMetadata = $definition->getMetadataStore()->getWorkflowMetadata();
         unset($workflowMetadata['bg_color']);
         $description = $workflowMetadata['description'] ?? null;

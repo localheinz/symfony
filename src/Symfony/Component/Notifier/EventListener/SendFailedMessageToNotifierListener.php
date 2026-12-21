@@ -41,6 +41,7 @@ class SendFailedMessageToNotifierListener implements EventSubscriberInterface
             $exceptions = $throwable->getWrappedExceptions();
             $throwable = $exceptions[array_key_first($exceptions)];
         }
+
         $envelope = $event->getEnvelope();
         $notification = Notification::fromThrowable($throwable)->importance(Notification::IMPORTANCE_HIGH);
         $notification->subject(\sprintf('A "%s" message has just failed: %s.', $envelope->getMessage()::class, $notification->getSubject()));

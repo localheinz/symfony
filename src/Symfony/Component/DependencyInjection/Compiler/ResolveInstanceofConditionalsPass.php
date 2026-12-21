@@ -147,6 +147,7 @@ class ResolveInstanceofConditionalsPass implements CompilerPassInterface
                 foreach ($instanceofTags as [$interface]) {
                     $depths[$interface] ??= \count(class_parents($interface) ?: []) + \count(class_implements($interface) ?: []);
                 }
+
                 uasort($instanceofTags, static fn ($a, $b) => $depths[$a[0]] <=> $depths[$b[0]]);
                 $instanceofTags = array_values($instanceofTags);
             }
@@ -162,19 +163,23 @@ class ResolveInstanceofConditionalsPass implements CompilerPassInterface
                                 if (!($r = $container->getReflectionClass($class, false)) || !self::canComputeTagAttributes($r, $v)) {
                                     continue;
                                 }
+
                                 try {
                                     $v = self::resolveTagAttributes($v, $class, $k, $interface);
                                 } catch (\Error $e) {
                                     if (!$r->isAbstract()) {
                                         throw $e;
                                     }
+
                                     $container->log($this, \sprintf('Skipping tag "%s" on service "%s" because its attributes cannot be computed on abstract class "%s": %s', $k, $id, $class, $e->getMessage()));
                                     continue;
                                 }
                             }
+
                             if ($definition->hasTag($k) && \in_array($v, $definition->getTag($k), true)) {
                                 continue;
                             }
+
                             $definition->addTag($k, $v);
                         }
                     }
@@ -251,6 +256,7 @@ class ResolveInstanceofConditionalsPass implements CompilerPassInterface
                     $candidates[$ruleKey] = true;
                 }
             }
+
             foreach (class_parents($class) ?: [] as $type) {
                 foreach ($this->loadedRuleTypes[strtolower($type)] ?? [] as $ruleKey) {
                     $candidates[$ruleKey] = true;

@@ -52,6 +52,7 @@ final class AttributeReader
             if (!is_subclass_of($placesEnum, \BackedEnum::class)) {
                 throw new LogicException(\sprintf('The "places" argument of "#[%s]" on "%s" must be the name of a string-backed enum, "%s" given.', AsWorkflow::class, $className, $placesEnum));
             }
+
             foreach ($placesEnum::cases() as $case) {
                 $places[$this->getPlaceName($case, $className, $enums)] = null;
             }
@@ -64,6 +65,7 @@ final class AttributeReader
                 if (!\is_string($transitionName = $constant->getValue())) {
                     throw new LogicException(\sprintf('The value of "%s::%s" must be a string to be used as the name of a transition, "%s" given.', $constant->class, $constant->name, get_debug_type($transitionName)));
                 }
+
                 $transition = $reflectionAttribute->newInstance();
                 $transitionConfig = [
                     'name' => $transitionName,
@@ -74,9 +76,11 @@ final class AttributeReader
                 if (WorkflowType::StateMachine === $attribute->type && (1 < \count($transitionConfig['from']) || 1 < \count($transitionConfig['to']))) {
                     throw new LogicException(\sprintf('The "%s" transition of the state machine defined by "%s" must have exactly one input and one output place; repeat the "#[%s]" attribute to define several transitions with the same name.', $transitionName, $className, Transition::class));
                 }
+
                 if (null !== $transition->guard) {
                     $transitionConfig['guard'] = $transition->guard;
                 }
+
                 $transitions[] = $transitionConfig;
             }
 
@@ -84,10 +88,12 @@ final class AttributeReader
                 if (!\is_string($placeName = $constant->getValue()) && !$placeName instanceof \BackedEnum) {
                     throw new LogicException(\sprintf('The value of "%s::%s" must be a string or a string-backed enum case to be used as the name of a place, "%s" given.', $constant->class, $constant->name, get_debug_type($placeName)));
                 }
+
                 $placeName = $this->getPlaceName($placeName, $className, $enums);
                 if (isset($placeConstants[$placeName])) {
                     throw new LogicException(\sprintf('The place "%s" of the workflow defined by "%s" is defined by both "%s" and "%s::%s".', $placeName, $className, $placeConstants[$placeName][0], $constant->class, $constant->name));
                 }
+
                 $placeConstants[$placeName] = [$constant->class.'::'.$constant->name, $placeAttribute->newInstance()];
             }
         }
@@ -98,6 +104,7 @@ final class AttributeReader
                 $places[$arc['place']] ??= null;
             }
         }
+
         foreach ($placeConstants as $placeName => [, $placeAttribute]) {
             $places[$placeName] ??= $placeAttribute;
         }
@@ -109,6 +116,7 @@ final class AttributeReader
             if (null !== $placesEnum && null === $placesEnum::tryFrom($placeName)) {
                 throw new LogicException(\sprintf('The place "%s" of the workflow defined by "%s" is not a case of "%s".', $placeName, $className, $placesEnum));
             }
+
             $caseAttribute = $this->readEnumCaseAttribute($placeName, $enums);
             $placesConfig[] = ['name' => $placeName, 'metadata' => $constantAttribute?->metadata ?: $caseAttribute->metadata ?? []];
             if ($constantAttribute?->initial || $caseAttribute?->initial) {
@@ -134,11 +142,13 @@ final class AttributeReader
         if (null !== $attribute->supportStrategy) {
             $config['support_strategy'] = $attribute->supportStrategy;
         }
+
         if (null !== $attribute->markingProperty) {
             $config['marking_store'] = ['property' => $attribute->markingProperty];
         } elseif (null !== $attribute->markingStore) {
             $config['marking_store'] = ['service' => $attribute->markingStore];
         }
+
         if (null !== $attribute->eventsToDispatch) {
             $config['events_to_dispatch'] = $attribute->eventsToDispatch;
         }
@@ -186,9 +196,11 @@ final class AttributeReader
         if (\is_string($place)) {
             return $place;
         }
+
         if (!\is_string($place->value)) {
             throw new LogicException(\sprintf('Only string-backed enums can be used as places of the workflow defined by "%s", "%s" is not.', $class, $place::class));
         }
+
         $enums[$place::class] = $place::class;
 
         return $place->value;

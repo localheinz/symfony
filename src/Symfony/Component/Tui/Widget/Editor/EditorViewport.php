@@ -122,6 +122,7 @@ final class EditorViewport
             if ($displayRows + $lineDisplayRows > $maxDisplayRows) {
                 break;
             }
+
             $displayRows += $lineDisplayRows;
             ++$count;
         }
@@ -145,6 +146,7 @@ final class EditorViewport
             if ($displayRows + $lineDisplayRows > $maxDisplayRows) {
                 break;
             }
+
             $displayRows += $lineDisplayRows;
             $offset = $i;
         }

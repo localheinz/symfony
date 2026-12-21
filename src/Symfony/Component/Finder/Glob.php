@@ -49,6 +49,7 @@ class Glob
         if ($unanchored = str_starts_with($glob, '**/')) {
             $glob = '/'.$glob;
         }
+
         $sizeGlob = \strlen($glob);
         for ($i = 0; $i < $sizeGlob; ++$i) {
             $car = $glob[$i];
@@ -91,6 +92,7 @@ class Glob
                 if (!$escaping) {
                     $curlies[] = [\strlen($regex)];
                 }
+
                 $regex .= $escaping ? '\\{' : '(';
             } elseif ('}' === $car && $curlies) {
                 $regex .= $escaping ? '}' : ')';
@@ -101,6 +103,7 @@ class Glob
                 if (!$escaping) {
                     $curlies[\count($curlies) - 1][] = \strlen($regex);
                 }
+
                 $regex .= $escaping ? ',' : '|';
             } elseif ('\\' === $car) {
                 if ($escaping) {
@@ -116,6 +119,7 @@ class Glob
             } else {
                 $regex .= $car;
             }
+
             $escaping = false;
         }
 
@@ -126,6 +130,7 @@ class Glob
             $prefix .= substr($regex, $start, $offset - $start).('(' === $regex[$offset] ? '\\{' : ',');
             $start = $offset + 1;
         }
+
         $regex = $prefix.substr($regex, $start);
 
         if ($unanchored) {
@@ -178,6 +183,7 @@ class Glob
                 if (!isset($glob[++$j])) {
                     break;
                 }
+
                 $class .= preg_quote($glob[$j], $delimiter);
             } elseif ($delimiter === $car || str_contains('.()|+^$:', $car)) {
                 // ":" is escaped so that a class such as "[:alpha:]" is not read as a POSIX one
@@ -186,6 +192,7 @@ class Glob
                 $class .= $car;
             }
         }
+
         $scanEnd = $j;
 
         return '\\[';

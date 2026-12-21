@@ -68,6 +68,7 @@ class PrototypeConfigurator extends AbstractServiceConfigurator
         if (isset($this->loader)) {
             $this->loader->registerClasses($this->definition, $this->id, $this->resource, $this->excludes, $this->path);
         }
+
         unset($this->loader);
     }
 

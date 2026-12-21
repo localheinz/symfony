@@ -74,6 +74,7 @@ final class AmpSqlEventLoopIntegrationTest extends TestCase
             if (isset($transaction) && $transaction->isActive()) {
                 $transaction->rollback();
             }
+
             $transport->close();
             $lockerPool->close();
         }

@@ -37,6 +37,7 @@ final class FormEncodedBodyExtractor implements AccessTokenExtractorInterface
         if ('POST' !== $request->getMethod() || !str_starts_with($request->headers->get('CONTENT_TYPE', ''), 'application/x-www-form-urlencoded')) {
             return null;
         }
+
         $parameter = $request->request->get($this->parameter);
 
         return \is_string($parameter) ? $parameter : null;

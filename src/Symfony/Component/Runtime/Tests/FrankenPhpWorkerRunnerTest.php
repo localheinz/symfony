@@ -220,6 +220,7 @@ class FrankenPhpWorkerRunnerTest extends TestCase
         if ($resetKernel) {
             $_SERVER['FRANKENPHP_RESET_KERNEL'] = '1';
         }
+
         self::$requests = 1;
         $server = $_SERVER;
 
@@ -339,6 +340,7 @@ class FrankenPhpWorkerRunnerTest extends TestCase
                 $allocation = str_repeat('x', 10 * 1024 * 1024);
                 unset($allocation);
             }
+
             $peaks[] = memory_get_peak_usage();
 
             return new Response();

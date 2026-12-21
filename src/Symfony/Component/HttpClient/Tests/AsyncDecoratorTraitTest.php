@@ -92,6 +92,7 @@ class AsyncDecoratorTraitTest extends NativeHttpClientTest
 
         foreach ($client->stream($response) as $chunk) {
         }
+
         $this->assertTrue($chunk->isLast());
         $this->assertSame(200, $response->getStatusCode());
     }
@@ -208,12 +209,14 @@ class AsyncDecoratorTraitTest extends NativeHttpClientTest
 
         foreach ($client->stream($response) as $chunk) {
         }
+
         $this->assertTrue($chunk->isLast());
         $this->assertSame(1, $lastChunks);
 
         $chunk = null;
         foreach ($client->stream($response) as $chunk) {
         }
+
         $this->assertTrue($chunk->isLast());
         $this->assertSame(1, $lastChunks);
     }
@@ -339,6 +342,7 @@ class AsyncDecoratorTraitTest extends NativeHttpClientTest
 
                 return;
             }
+
             $context->passthru();
             yield $first;
             yield $context->createChunk('injectedFoo');

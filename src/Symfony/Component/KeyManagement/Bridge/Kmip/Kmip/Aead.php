@@ -66,6 +66,7 @@ final class Aead
         if (null !== $mode && !preg_match('/^0x8[0-9A-Fa-f]{7}$/D', $mode)) {
             throw new InvalidArgumentException('The KMIP AES-GCM-SIV mode must be a hexadecimal value between 0x80000000 and 0x8FFFFFFF.');
         }
+
         $this->vendorMode = null === $mode ? null : pack('H*', substr($mode, 2));
         [$this->algorithm, $this->mode] = match ($cipher) {
             'aes-gcm' => [self::AES_ALGORITHM, self::GCM_BLOCK_CIPHER_MODE],

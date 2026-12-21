@@ -67,6 +67,7 @@ final class ControllerEvent extends KernelEvent
                     }
                 }
             }
+
             $this->getRequest()->attributes->set('_controller_attributes', $flattenAttributes);
         }
 

@@ -105,6 +105,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         if ($this->eventDispatcher !== $this->terminal->getEventDispatcher()) {
             throw new InvalidArgumentException('The terminal must use the TUI event dispatcher.');
         }
+
         $this->keybindings = $keybindings ?? new Keybindings();
         $this->root = new ContainerWidget();
         $this->root->expandVertically(true);
@@ -290,6 +291,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
             if (!$this->stopped) {
                 $this->tickScheduler->runDue();
             }
+
             $this->processRender();
             $this->lastTickBusyHint = $this->invokeTickCallback($deltaTime);
 
@@ -316,6 +318,7 @@ class Tui implements RenderRequestorInterface, TickRuntimeInterface
         if ($this->stopped) {
             return;
         }
+
         $this->stopped = true;
 
         // Move cursor to end of content

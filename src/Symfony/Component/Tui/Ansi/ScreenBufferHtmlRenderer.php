@@ -48,6 +48,7 @@ final class ScreenBufferHtmlRenderer
             if ($row > 0) {
                 $result .= "\n";
             }
+
             $result .= $this->convertLine($cells[$row] ?? []);
             if ('' !== rtrim($this->getLineText($cells[$row] ?? []))) {
                 $lastNonEmptyEnd = \strlen($result);
@@ -90,10 +91,12 @@ final class ScreenBufferHtmlRenderer
                     $html .= '</span>';
                     $inSpan = false;
                 }
+
                 if ('' !== $style && '' !== $css = $this->ansiToCss($style)) {
                     $html .= '<span style="'.$css.'">';
                     $inSpan = true;
                 }
+
                 $lastStyle = $style;
             }
 
@@ -127,6 +130,7 @@ final class ScreenBufferHtmlRenderer
             if ('' === $char) {
                 continue;
             }
+
             $line .= $char;
         }
 
@@ -151,10 +155,13 @@ final class ScreenBufferHtmlRenderer
                 if (str_starts_with($param, '4:') && '4:0' !== $param) {
                     $params[] = 4;
                 }
+
                 continue;
             }
+
             $params[] = (int) $param;
         }
+
         $css = [];
 
         $i = -1;
@@ -198,11 +205,13 @@ final class ScreenBufferHtmlRenderer
                     if (self::isColorComponent($params[$i + 2])) {
                         $css[$cssProp] = Color::palette($params[$i + 2])->toHex();
                     }
+
                     $i += 2;
                 } elseif (isset($params[$i + 1]) && 2 === $params[$i + 1] && isset($params[$i + 4])) {
                     if (self::isColorComponent($params[$i + 2]) && self::isColorComponent($params[$i + 3]) && self::isColorComponent($params[$i + 4])) {
                         $css[$cssProp] = Color::rgb($params[$i + 2], $params[$i + 3], $params[$i + 4])->toHex();
                     }
+
                     $i += 4;
                 }
             } elseif (59 === $code) {
@@ -216,10 +225,12 @@ final class ScreenBufferHtmlRenderer
             $decorations[] = 'underline';
             unset($css['--underline']);
         }
+
         if (isset($css['--strikethrough'])) {
             $decorations[] = 'line-through';
             unset($css['--strikethrough']);
         }
+
         if ($decorations) {
             $css['text-decoration'] = implode(' ', $decorations);
         }

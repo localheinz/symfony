@@ -296,6 +296,7 @@ class ConfigDataCollector extends DataCollector implements LateDataCollectorInte
             if (!$class = $frame['class'] ?? null) {
                 continue;
             }
+
             if (is_a($class, RunnerInterface::class, true)) {
                 return $class;
             }

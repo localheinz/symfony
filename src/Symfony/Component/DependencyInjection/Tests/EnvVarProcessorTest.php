@@ -732,6 +732,7 @@ class EnvVarProcessorTest extends TestCase
         if ($hasParameter) {
             $container->setParameter('env(DEFAULT_UNDEFINED)', 'foo');
         }
+
         $processor = new EnvVarProcessor($container, new \ArrayIterator($loaders));
         $stringProcessor = $otherProcessor ? new EnvVarProcessor($container) : $processor;
         $container->set('container.env_var_processors_locator', new ServiceLocator(['string' => static fn () => $stringProcessor, 'default' => static fn () => $processor]));
@@ -1045,6 +1046,7 @@ class EnvVarProcessorTest extends TestCase
         if (null !== $processValue) {
             putenv('HTTP_SF_TEST_FOO='.$processValue);
         }
+
         if (null !== $dotenvValue) {
             $_SERVER['SYMFONY_DOTENV_VARS'] = $_ENV['SYMFONY_DOTENV_VARS'] = 'APP_ENV,HTTP_SF_TEST_FOO';
             (new Dotenv())->populate(['HTTP_SF_TEST_FOO' => $dotenvValue]);
@@ -1071,6 +1073,7 @@ class EnvVarProcessorTest extends TestCase
             if (null !== $dotenvVars[0]) {
                 $_SERVER['SYMFONY_DOTENV_VARS'] = $dotenvVars[0];
             }
+
             if (null !== $dotenvVars[1]) {
                 $_ENV['SYMFONY_DOTENV_VARS'] = $dotenvVars[1];
             }
@@ -1108,6 +1111,7 @@ class EnvVarProcessorTest extends TestCase
             if (null !== $dotenvVars[0]) {
                 $_SERVER['SYMFONY_DOTENV_VARS'] = $dotenvVars[0];
             }
+
             if (null !== $dotenvVars[1]) {
                 $_ENV['SYMFONY_DOTENV_VARS'] = $dotenvVars[1];
             }

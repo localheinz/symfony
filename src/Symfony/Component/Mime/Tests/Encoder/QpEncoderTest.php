@@ -143,8 +143,10 @@ class QpEncoderTest extends TestCase
             if (18 * 4 /* 72 */ == $i) {
                 $output .= "=\r\n";
             }
+
             $output .= 'a';
         }
+
         $this->assertEquals($output, $encoder->encodeString($input));
     }
 
@@ -158,8 +160,10 @@ class QpEncoderTest extends TestCase
             if (13 * 4 /* 52 */ == $i) {
                 $output .= "=\r\n";
             }
+
             $output .= 'a';
         }
+
         $this->assertEquals($output, $encoder->encodeString($input, 'utf-8', 0, 54));
     }
 
@@ -199,8 +203,10 @@ class QpEncoderTest extends TestCase
             if (13 * 4 == $i || 13 * 4 + 18 * 4 == $i) {
                 $output .= "=\r\n";
             }
+
             $output .= 'a';
         }
+
         $this->assertEquals($output, $encoder->encodeString($input, 'utf-8', 22), 'First line should start at offset 22 so can only have max length 54');
     }
 

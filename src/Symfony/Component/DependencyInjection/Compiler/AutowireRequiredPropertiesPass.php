@@ -37,6 +37,7 @@ class AutowireRequiredPropertiesPass extends AbstractRecursivePass
         if (!$value instanceof Definition || !$value->isAutowired() || $value->isAbstract() || !$value->getClass()) {
             return $value;
         }
+
         if (!$reflectionClass = $this->container->getReflectionClass($value->getClass(), false)) {
             return $value;
         }
@@ -46,12 +47,15 @@ class AutowireRequiredPropertiesPass extends AbstractRecursivePass
             if (!($type = $reflectionProperty->getType()) instanceof \ReflectionNamedType) {
                 continue;
             }
+
             if (!$reflectionProperty->getAttributes(Required::class)) {
                 continue;
             }
+
             if (\array_key_exists($name = $reflectionProperty->getName(), $properties)) {
                 continue;
             }
+
             if (
                 $reflectionProperty->isPrivateSet()
                 || $reflectionProperty->isProtectedSet()

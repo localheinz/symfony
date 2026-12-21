@@ -162,9 +162,11 @@ final class CellBuffer
                         ++$i;
                         continue;
                     }
+
                     if ($this->hasWideChars) {
                         $this->blankWideCharAt($rowOffset, $col);
                     }
+
                     $idx = $rowOffset + $col;
                     $this->chars[$idx] = $line[$i];
                     $this->widths[$idx] = 1;
@@ -187,19 +189,23 @@ final class CellBuffer
                         while ($j < $len && \ord($line[$j]) >= 0x30 && \ord($line[$j]) <= 0x3F) {
                             ++$j;
                         }
+
                         while ($j < $len && \ord($line[$j]) >= 0x20 && \ord($line[$j]) <= 0x2F) {
                             ++$j;
                         }
+
                         if ($j >= $len || \ord($line[$j]) < 0x40 || \ord($line[$j]) > 0x7E) {
                             // Malformed CSI, skip ESC and [ entirely
                             $i = $j;
                             continue;
                         }
+
                         $seqEnd = $j + 1;
                         // Only parse SGR (ends with 'm')
                         if ('m' === $line[$j]) {
                             $this->parseSgrInline($line, $i + 2, $j, $fgState, $bgState, $attrState);
                         }
+
                         $i = $seqEnd;
                         continue;
                     }
@@ -213,21 +219,26 @@ final class CellBuffer
                                 $apcEnd = $j + 1;
                                 break;
                             }
+
                             if ("\x1b" === $line[$j] && isset($line[$j + 1]) && '\\' === $line[$j + 1]) {
                                 $apcEnd = $j + 2;
                                 break;
                             }
+
                             ++$j;
                         }
+
                         if (null === $apcEnd) {
                             ++$i;
                             continue;
                         }
+
                         // Check for cursor marker: ESC _ p i : c
                         if ($i + 5 < $len && 'p' === $line[$i + 2] && 'i' === $line[$i + 3] && ':' === $line[$i + 4] && 'c' === $line[$i + 5]) {
                             $this->cursorRow = $row;
                             $this->cursorCol = $col;
                         }
+
                         $i = $apcEnd;
                         continue;
                     }
@@ -240,15 +251,19 @@ final class CellBuffer
                                 $i = $j + 1;
                                 break;
                             }
+
                             if ("\x1b" === $line[$j] && isset($line[$j + 1]) && '\\' === $line[$j + 1]) {
                                 $i = $j + 2;
                                 break;
                             }
+
                             ++$j;
                         }
+
                         if ($j >= $len) {
                             ++$i;
                         }
+
                         continue;
                     }
 
@@ -265,11 +280,13 @@ final class CellBuffer
                         while ($j < $len && \ord($line[$j]) >= 0x20 && \ord($line[$j]) <= 0x2F) {
                             ++$j;
                         }
+
                         if ($j < $len && \ord($line[$j]) >= 0x30 && \ord($line[$j]) <= 0x7E) {
                             $i = $j + 1;
                         } else {
                             ++$i;
                         }
+
                         continue;
                     }
 
@@ -291,9 +308,11 @@ final class CellBuffer
                             ++$col;
                             continue;
                         }
+
                         if ($this->hasWideChars) {
                             $this->blankWideCharAt($rowOffset, $col);
                         }
+
                         $idx = $rowOffset + $col;
                         $this->chars[$idx] = ' ';
                         $this->widths[$idx] = 1;
@@ -302,6 +321,7 @@ final class CellBuffer
                         $this->attrs[$idx] = $attrState;
                         ++$col;
                     }
+
                     ++$i;
                     continue;
                 }
@@ -336,8 +356,10 @@ final class CellBuffer
                         while ($lead > $rowOffset && 0 === $this->widths[$lead]) {
                             --$lead;
                         }
+
                         $this->chars[$lead] .= $grapheme;
                     }
+
                     $i = $nextPos;
                     continue;
                 }
@@ -348,6 +370,7 @@ final class CellBuffer
                         if ($this->hasWideChars) {
                             $this->blankWideCharAt($rowOffset, $col);
                         }
+
                         $idx = $rowOffset + $col;
                         $this->chars[$idx] = ' ';
                         $this->widths[$idx] = 1;
@@ -356,6 +379,7 @@ final class CellBuffer
                         $this->attrs[$idx] = $attrState;
                         ++$col;
                     }
+
                     $i = $nextPos;
                     continue;
                 }
@@ -366,6 +390,7 @@ final class CellBuffer
                         $this->blankWideCharAt($rowOffset, $col + $w);
                     }
                 }
+
                 $this->hasWideChars = $this->hasWideChars || $charWidth > 1;
                 $idx = $rowOffset + $col;
                 $this->chars[$idx] = $grapheme;
@@ -517,27 +542,35 @@ final class CellBuffer
         if ($attrs & self::ATTR_BOLD) {
             $sgr .= ';1';
         }
+
         if ($attrs & self::ATTR_DIM) {
             $sgr .= ';2';
         }
+
         if ($attrs & self::ATTR_ITALIC) {
             $sgr .= ';3';
         }
+
         if ($attrs & self::ATTR_UNDERLINE) {
             $sgr .= ';4';
         }
+
         if ($attrs & self::ATTR_BLINK) {
             $sgr .= ';5';
         }
+
         if ($attrs & self::ATTR_REVERSE) {
             $sgr .= ';7';
         }
+
         if ($attrs & self::ATTR_STRIKETHROUGH) {
             $sgr .= ';9';
         }
+
         if ('' !== $fg) {
             $sgr .= ';'.$fg;
         }
+
         if ('' !== $bg) {
             $sgr .= ';'.$bg;
         }

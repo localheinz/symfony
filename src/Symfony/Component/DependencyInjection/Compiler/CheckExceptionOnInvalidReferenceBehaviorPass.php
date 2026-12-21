@@ -47,6 +47,7 @@ class CheckExceptionOnInvalidReferenceBehaviorPass extends AbstractRecursivePass
         if (!$value instanceof Reference) {
             return parent::processValue($value, $isRoot);
         }
+
         if (ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE < $value->getInvalidBehavior() || $this->container->has((string) $value)) {
             return $value;
         }
@@ -65,6 +66,7 @@ class CheckExceptionOnInvalidReferenceBehaviorPass extends AbstractRecursivePass
                 if (!$edge->getValue() instanceof Reference || ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE < $edge->getValue()->getInvalidBehavior()) {
                     continue;
                 }
+
                 $sourceId = $edge->getSourceNode()->getId();
 
                 if ('.' !== $sourceId[0]) {
@@ -109,6 +111,7 @@ class CheckExceptionOnInvalidReferenceBehaviorPass extends AbstractRecursivePass
                 if ($this->ref !== $value) {
                     return parent::processValue($value, $isRoot);
                 }
+
                 $sourceId = $this->sourceId;
                 if (null !== $this->currentId && $this->currentId !== (string) $value) {
                     $sourceId = $this->currentId.'" in the container provided to "'.$sourceId;

@@ -405,6 +405,7 @@ class UrlGeneratorTest extends TestCase
         foreach (['en' => '/{_locale}/about', 'fr' => '/{_locale}/a-propos'] as $routeLocale => $path) {
             $routes->add('about.'.$routeLocale, new Route($path, ['_locale' => $routeLocale, '_canonical_route' => 'about'], ['_locale' => $routeLocale], [], '{_locale}.example.com'));
         }
+
         $routes->add('plain', new Route('/{_locale}/plain', ['_locale' => 'en'], [], [], '{_locale}.example.com'));
 
         $generator = $this->getGenerator($routes, [], null, 'en');

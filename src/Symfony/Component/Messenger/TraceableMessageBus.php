@@ -114,6 +114,7 @@ class TraceableMessageBus implements MessageBusInterface
                         break;
                     }
                 }
+
                 break;
             }
         }

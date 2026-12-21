@@ -334,6 +334,7 @@ final class ScreenWriter
             if (!$first) {
                 $buffer .= "\r\n";
             }
+
             $buffer .= $this->prepareLine($line);
             $first = false;
         }
@@ -349,6 +350,7 @@ final class ScreenWriter
         } else {
             $this->maxLinesRendered = max($this->maxLinesRendered, \count($newLines));
         }
+
         $this->scrollbackLineCount = max(0, \count($newLines) - $this->terminal->getRows());
 
         $this->positionHardwareCursor($cursorPos, \count($newLines));
@@ -470,6 +472,7 @@ final class ScreenWriter
             if ($i > $firstChanged) {
                 $buffer .= "\r\n";
             }
+
             $buffer .= "\x1b[2K";
 
             $line = $this->prepareLine($newLines->getLine($i));
@@ -488,6 +491,7 @@ final class ScreenWriter
                 if ($this->showHardwareCursor) {
                     $buffer .= "\x1b[?25h";
                 }
+
                 $buffer .= "\x1b[?2026l";
                 $this->terminal->write($buffer);
 

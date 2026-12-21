@@ -195,6 +195,7 @@ error',
 
             return;
         }
+
         $this->assertSame($expected, $violation['payload']);
     }
 

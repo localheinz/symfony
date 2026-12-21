@@ -1333,10 +1333,12 @@ class FormTest extends TestCase
         for ($i = 0; $i < 4000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '><form>';
         for ($i = 0; $i < 50; ++$i) {
             $xml .= '<label>Text '.$i.'<input name="text'.$i.'"/></label><select name="choice'.$i.'"><option>a</option><option>b</option></select>';
         }
+
         $xml .= '</form></html>';
 
         $start = microtime(true);
@@ -1353,6 +1355,7 @@ class FormTest extends TestCase
                 $options[$name] = $field->availableOptionValues();
             }
         }
+
         $filteringTime = microtime(true) - $start;
 
         $this->assertCount(100, $labels);

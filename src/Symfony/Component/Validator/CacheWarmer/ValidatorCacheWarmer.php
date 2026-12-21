@@ -54,6 +54,7 @@ final class ValidatorCacheWarmer extends AbstractPhpFileCacheWarmer
         foreach ($this->extractSupportedLoaders($loaders) as $loader) {
             array_push($classes, ...$loader->getMappedClasses());
         }
+
         foreach ($this->classProviders as $provider) {
             if (!is_iterable($provider)) {
                 throw new \LogicException(\sprintf('Validator warmup class providers must be iterable, "%s" given.', get_debug_type($provider)));
@@ -63,6 +64,7 @@ final class ValidatorCacheWarmer extends AbstractPhpFileCacheWarmer
                 $classes[] = $class;
             }
         }
+
         $classes = array_unique($classes);
         sort($classes);
 

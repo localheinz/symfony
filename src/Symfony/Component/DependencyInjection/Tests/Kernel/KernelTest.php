@@ -72,6 +72,7 @@ class KernelTest extends TestCase
         foreach ([$shared, $first, $second, $custom, $disabled, $tagged] as $service) {
             $this->assertSame([false], $service->calls);
         }
+
         $this->assertSame([], $manual->calls);
         $this->assertSame([], $shutdownOnly->calls);
         $this->assertSame([false], $nestedService->calls);
@@ -83,6 +84,7 @@ class KernelTest extends TestCase
         foreach ([$shared, $first, $second, $custom] as $service) {
             $this->assertSame([false, true], $service->calls);
         }
+
         $this->assertSame([false], $shutdownOnly->calls);
         $this->assertSame([false, false], $disabled->calls);
         $this->assertSame([false, false], $tagged->calls);
@@ -214,6 +216,7 @@ class KernelTest extends TestCase
         foreach (glob($containerDir.'/*') as $file) {
             touch($file, $mtime);
         }
+
         unlink($buildDir.'/'.$class.'.php');
 
         (new TestKernel($this->projectDir))->boot();
@@ -353,6 +356,7 @@ class ShutdownFlagKernel extends TestKernel
                 ->setShared('non_shared' !== $id)
                 ->setLazy('lazy' === $id);
         }
+
         $container->register('manual', ShutdownAwareService::class)->setPublic(true);
         $container->register('nested', Container::class)->setPublic(true)->setAutoconfigured(true);
         $container->register('tagged', ShutdownAwareService::class)

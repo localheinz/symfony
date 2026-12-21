@@ -171,6 +171,7 @@ class HtmlDumper extends CliDumper
         if (null !== $scriptNonce) {
             $replacements['<script>'] = '<script nonce="'.esc($scriptNonce).'">';
         }
+
         if (null !== $styleNonce) {
             $replacements['<style>'] = '<style nonce="'.esc($styleNonce).'">';
         }
@@ -901,6 +902,7 @@ class HtmlDumper extends CliDumper
         foreach ($this->styles as $class => $style) {
             $line .= 'pre.sf-dump'.('default' === $class ? ', pre.sf-dump' : '').' .sf-dump-'.$class.'{'.$style.'}';
         }
+
         $line .= 'pre.sf-dump .sf-dump-ellipsis-note{'.$this->styles['note'].'}';
 
         $this->dumpHeader = preg_replace('/\s+/', ' ', $line).'</style>'.$this->dumpHeader;
@@ -928,6 +930,7 @@ class HtmlDumper extends CliDumper
         if (Cursor::HASH_OBJECT === $type) {
             $cursor->attr['depth'] = $cursor->depth;
         }
+
         parent::enterHash($cursor, $type, $class, false);
 
         if ($cursor->skipChildren || $cursor->depth >= $this->displayOptions['maxDepth']) {
@@ -946,6 +949,7 @@ class HtmlDumper extends CliDumper
 
                 $this->line .= \sprintf(' id=%s-ref%s', $this->dumpId, $r);
             }
+
             $this->line .= $eol;
             $this->dumpLine($cursor->depth);
         }
@@ -957,6 +961,7 @@ class HtmlDumper extends CliDumper
         if ($hasChild) {
             $this->line .= '</samp>';
         }
+
         parent::leaveHash($cursor, $type, $class, $hasChild, 0);
     }
 
@@ -972,6 +977,7 @@ class HtmlDumper extends CliDumper
             if (empty($attr['count'])) {
                 return \sprintf('<a class=sf-dump-ref>%s</a>', $v);
             }
+
             $r = ('#' !== $v[0] ? 1 - ('@' !== $v[0]) : 2).substr($value, 1);
 
             return \sprintf('<a class=sf-dump-ref href=#%s-ref%s title="%d occurrences">%s</a>', $this->dumpId, $r, 1 + $attr['count'], $v);
@@ -1006,6 +1012,7 @@ class HtmlDumper extends CliDumper
             if (isset($attr['ellipsis-type'])) {
                 $ellipsisClass .= ' sf-dump-ellipsis-'.esc($attr['ellipsis-type']);
             }
+
             $label = esc(substr($value, -$attr['ellipsis']));
             $dumpTitle = $v."\n".$dumpTitle;
             $v = \sprintf('<span class="%s">%s</span>', $ellipsisClass, substr($v, 0, -\strlen($label)));
@@ -1030,6 +1037,7 @@ class HtmlDumper extends CliDumper
                 if ($ns = "\r" === $c[$i] || "\n" === $c[$i]) {
                     $s .= ' sf-dump-ns';
                 }
+
                 $s .= '">';
                 do {
                     if (("\r" === $c[$i] || "\n" === $c[$i]) !== $ns) {
@@ -1037,6 +1045,7 @@ class HtmlDumper extends CliDumper
                         if ($ns = !$ns) {
                             $s .= ' sf-dump-ns';
                         }
+
                         $s .= '">';
                     }
 
@@ -1054,19 +1063,24 @@ class HtmlDumper extends CliDumper
         if (isset($attr['file']) && $href = $this->getSourceLink($attr['file'], $attr['line'] ?? 0)) {
             $attr['href'] = $href;
         }
+
         if (isset($attr['href'])) {
             if ('label' === $style) {
                 $v .= '^';
             }
+
             $target = isset($attr['file']) ? '' : ' target="_blank"';
             $v = \sprintf('<a href="%s"%s rel="noopener noreferrer">%s</a>', esc($this->utf8Encode($attr['href'])), $target, $v);
         }
+
         if (isset($attr['lang'])) {
             $v = \sprintf('<code class="%s">%s</code>', esc($attr['lang']), $v);
         }
+
         if ('label' === $style) {
             $v .= ' ';
         }
+
         if ($attr['virtual'] ?? false) {
             $v = '<span class=sf-dump-virtual>'.$v.'</span>';
         }
@@ -1079,6 +1093,7 @@ class HtmlDumper extends CliDumper
         if (-1 === $this->lastDepth) {
             $this->line = \sprintf($this->dumpPrefix, $this->dumpId, $this->indentPad).$this->line;
         }
+
         if ($this->headerIsDumped !== ($this->outputStream ?? $this->lineDumper)) {
             $this->line = $this->getDumpHeader().$this->line;
         }
@@ -1088,10 +1103,12 @@ class HtmlDumper extends CliDumper
             if ($this->extraDisplayOptions) {
                 $args[] = json_encode($this->extraDisplayOptions, \JSON_FORCE_OBJECT);
             }
+
             // Replace is for BC
             $suffix = $this->applyNonce($this->dumpSuffix);
             $this->line .= \sprintf(str_replace('"%s"', '%s', $suffix), implode(', ', $args));
         }
+
         $this->lastDepth = $depth;
 
         if (preg_match('/[\x80-\xFF]/', $this->line)) {
@@ -1101,6 +1118,7 @@ class HtmlDumper extends CliDumper
         if (-1 === $depth) {
             AbstractDumper::dumpLine(0);
         }
+
         AbstractDumper::dumpLine($depth);
     }
 

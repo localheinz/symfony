@@ -170,6 +170,7 @@ final class OidcTokenHandler implements AccessTokenHandlerInterface, ResetInterf
             // the keys are kept aligned with $discoveryClients, which computeDiscoveryKeys() indexes back into
             $discoveries[$i] = new OidcDiscovery($discoveryClient, $cache, cacheKey: $oidcConfigurationCacheKey.'.document.'.$i, checkedEndpoints: ['jwks_uri']);
         }
+
         $this->discoveries = $discoveries;
     }
 
@@ -235,6 +236,7 @@ final class OidcTokenHandler implements AccessTokenHandlerInterface, ResetInterf
         if (!$this->discoveries) {
             throw new \LogicException('No OIDC discovery client configured.');
         }
+
         $logger = $this->logger;
         try {
             $discoveredKeys = [];
@@ -326,6 +328,7 @@ final class OidcTokenHandler implements AccessTokenHandlerInterface, ResetInterf
         } else {
             $verified = $jwsVerifier->verifyWithKeySet($jws, $jwkset, 0);
         }
+
         if (!$verified) {
             throw new InvalidSignatureException();
         }
@@ -409,6 +412,7 @@ final class OidcTokenHandler implements AccessTokenHandlerInterface, ResetInterf
             } else {
                 $result = $jweDecrypter->decryptUsingKeySet($jwe, $this->decryptionKeyset, 0);
             }
+
             if (!$result) {
                 throw new \RuntimeException('The JWE could not be decrypted.');
             }
@@ -427,6 +431,7 @@ final class OidcTokenHandler implements AccessTokenHandlerInterface, ResetInterf
                 ]);
                 throw new BadCredentialsException('Encrypted token is required.', 0, $e);
             }
+
             $this->logger?->debug('The token decryption failed. Skipping as not mandatory.');
 
             return $accessToken;

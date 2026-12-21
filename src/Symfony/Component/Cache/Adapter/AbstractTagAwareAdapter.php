@@ -59,18 +59,22 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                 if (str_contains($namespace, static::NS_SEPARATOR.static::NS_SEPARATOR)) {
                     throw new InvalidArgumentException(\sprintf('Cache namespace "%s" contains empty sub-namespace.', $namespace));
                 }
+
                 CacheItem::validateKey(str_replace(static::NS_SEPARATOR, '', $namespace));
             } else {
                 CacheItem::validateKey($namespace);
             }
+
             $this->namespace = $namespace.static::NS_SEPARATOR;
         }
+
         $this->rootNamespace = $this->namespace;
 
         $this->defaultLifetime = $defaultLifetime;
         if (null !== $this->maxIdLength && \strlen($namespace) > $this->maxIdLength - 24) {
             throw new InvalidArgumentException(\sprintf('Namespace must be %d chars max, %d given ("%s").', $this->maxIdLength - 24, \strlen($namespace), $namespace));
         }
+
         self::$createCacheItem ??= \Closure::bind(
             static function ($key, $value, $isHit) {
                 $item = new CacheItem();
@@ -80,6 +84,7 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                 if (!\is_array($value) || !\array_key_exists('value', $value)) {
                     return $item;
                 }
+
                 $item->isHit = $isHit;
                 // Extract value, tags and meta data from the cache value
                 $item->value = $value['value'];
@@ -112,6 +117,7 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                         $expiredIds[] = $getId($key);
                         continue;
                     }
+
                     // Store Value and Tags on the cache value
                     if (isset(($metadata = $item->newMetadata)[CacheItem::METADATA_TAGS])) {
                         $value = ['value' => $item->value, 'tags' => $metadata[CacheItem::METADATA_TAGS]];
@@ -132,9 +138,11 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                     foreach ($value['tags'] as $tag) {
                         $value['tag-operations']['add'][] = $getId($tagPrefix.$tag, $rootNamespace);
                     }
+
                     foreach (array_diff_key($oldTags, $value['tags']) as $removedTag) {
                         $value['tag-operations']['remove'][] = $getId($tagPrefix.$removedTag, $rootNamespace);
                     }
+
                     $value['tags'] = array_keys($value['tags']);
 
                     $byLifetime[$ttl][$getId($key)] = $value;
@@ -206,6 +214,7 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                 $ok = false;
             }
         }
+
         $byLifetime = (self::$mergeByLifetime)($this->deferred, $expiredIds, $this->doGetId(...), static::TAGS_PREFIX, $this->defaultLifetime, $this->rootNamespace);
         $retry = $this->deferred = [];
 
@@ -218,15 +227,18 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                 CacheItem::log($this->logger, 'Failed to delete expired items: '.$e->getMessage(), ['exception' => $e, 'cache-adapter' => get_debug_type($this)]);
             }
         }
+
         foreach ($byLifetime as $lifetime => $values) {
             try {
                 $values = $this->extractTagData($values, $addTagData, $removeTagData);
                 $e = $this->doSave($values, $lifetime, $addTagData, $removeTagData);
             } catch (\Exception $e) {
             }
+
             if ([] === $e) {
                 continue;
             }
+
             if (\is_array($e) || 1 === \count($values)) {
                 foreach (\is_array($e) ? $e : array_keys($values) as $id) {
                     $ok = false;
@@ -250,9 +262,11 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                     $e = $this->doSave($values, $lifetime, $addTagData, $removeTagData);
                 } catch (\Exception $e) {
                 }
+
                 if ([] === $e) {
                     continue;
                 }
+
                 $ok = false;
                 $type = get_debug_type($v);
                 $message = \sprintf('Failed to save key "{key}" of type %s%s', $type, $e instanceof \Exception ? ': '.$e->getMessage() : '.');
@@ -307,6 +321,7 @@ abstract class AbstractTagAwareAdapter implements TagAwareAdapterInterface, TagA
                 }
             } catch (\Exception $e) {
             }
+
             $message = 'Failed to delete key "{key}"'.($e instanceof \Exception ? ': '.$e->getMessage() : '.');
             CacheItem::log($this->logger, $message, ['key' => $key, 'exception' => $e, 'cache-adapter' => get_debug_type($this)]);
             $ok = false;

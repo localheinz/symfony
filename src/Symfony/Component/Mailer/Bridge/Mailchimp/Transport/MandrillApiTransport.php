@@ -99,6 +99,7 @@ class MandrillApiTransport extends AbstractApiTransport implements RemoteTemplat
         if (null === $template || null !== $email->getSubject()) {
             $payload['message']['subject'] = $email->getSubject();
         }
+
         $payload['message']['from_email'] = $envelope->getSender()->getAddress();
         $payload['message']['to'] = $this->getRecipientsPayload($email, $envelope);
 
@@ -139,6 +140,7 @@ class MandrillApiTransport extends AbstractApiTransport implements RemoteTemplat
                 if ($attachment->hasContentId()) {
                     $att['name'] = $attachment->getContentId();
                 }
+
                 $payload['message']['images'][] = $att;
             } else {
                 $payload['message']['attachments'][] = $att;
@@ -149,6 +151,7 @@ class MandrillApiTransport extends AbstractApiTransport implements RemoteTemplat
             if (null !== $tracking->getOpens()) {
                 $payload['message']['track_opens'] = $tracking->getOpens();
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['message']['track_clicks'] = $tracking->getClicks();
             }

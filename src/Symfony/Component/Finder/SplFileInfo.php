@@ -71,6 +71,7 @@ class SplFileInfo extends \SplFileInfo
         } finally {
             restore_error_handler();
         }
+
         if (false === $content) {
             throw new \RuntimeException($error);
         }

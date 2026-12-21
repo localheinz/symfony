@@ -168,6 +168,7 @@ final class StdinBuffer
                         break;
                     }
                 }
+
                 continue;
             }
 
@@ -182,6 +183,7 @@ final class StdinBuffer
                 if (\strlen($this->buffer) > self::MAX_PENDING_BYTES) {
                     $this->buffer = '';
                 }
+
                 break;
             }
 
@@ -237,6 +239,7 @@ final class StdinBuffer
         if (null !== $content && null !== $this->onPaste) {
             ($this->onPaste)($content);
         }
+
         $this->eventDispatcher?->dispatch(new PasteCompletedEvent());
     }
 

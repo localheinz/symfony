@@ -30,10 +30,12 @@ class LinkStub extends ConstStub
         if (!\is_string($href ??= $label)) {
             return;
         }
+
         if (str_starts_with($href, 'file://')) {
             if ($href === $label) {
                 $label = substr($label, 7);
             }
+
             $href = substr($href, 7);
         } elseif (str_contains($href, '://')) {
             if (preg_match('{^https?://}i', $href)) {
@@ -42,15 +44,19 @@ class LinkStub extends ConstStub
 
             return;
         }
+
         if (!is_file($href)) {
             return;
         }
+
         if ($line) {
             $this->attr['line'] = $line;
         }
+
         if ($label !== $this->attr['file'] = realpath($href) ?: $href) {
             return;
         }
+
         if ($composerRoot = $this->getComposerRoot($href, $this->inVendor)) {
             $this->attr['ellipsis'] = \strlen($href) - \strlen($composerRoot) + 1;
             $this->attr['ellipsis-type'] = 'path';
@@ -77,6 +83,7 @@ class LinkStub extends ConstStub
                 }
             }
         }
+
         $inVendor = false;
 
         if (isset(self::$composerRoots[$dir = \dirname($file)])) {
@@ -95,6 +102,7 @@ class LinkStub extends ConstStub
                 // open_basedir restriction in effect
                 break;
             }
+
             if ($parent === \dirname($parent)) {
                 return self::$composerRoots[$dir] = false;
             }

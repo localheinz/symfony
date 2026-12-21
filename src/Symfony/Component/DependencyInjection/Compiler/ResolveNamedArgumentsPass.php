@@ -122,6 +122,7 @@ class ResolveNamedArgumentsPass extends AbstractRecursivePass
         if ($arguments !== $value->getArguments()) {
             $value->setArguments($arguments);
         }
+
         if ($calls !== $value->getMethodCalls()) {
             $value->setMethodCalls($calls);
         }

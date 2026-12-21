@@ -381,6 +381,7 @@ class RouterListenerTest extends TestCase
         do {
             $requests[] = $request = Request::create('http://example.org/');
         } while ($subRequestId !== spl_object_id($request) && \count($requests) < 100);
+
         $this->assertSame($subRequestId, spl_object_id($request));
 
         $request->attributes->set('_controller', 'foo');

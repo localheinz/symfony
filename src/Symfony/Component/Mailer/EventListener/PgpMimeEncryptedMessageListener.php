@@ -63,10 +63,12 @@ final class PgpMimeEncryptedMessageListener implements EventSubscriberInterface
         if (!$message instanceof Message) {
             return;
         }
+
         $headers = $message->getHeaders();
         if (!$headers->has('X-Pgp-Encrypt')) {
             return;
         }
+
         $onMissingKey = $this->resolveOnMissingKey($headers->get('X-Pgp-Encrypt')?->getBodyAsString());
 
         $envelope = $event->getEnvelope();
@@ -79,6 +81,7 @@ final class PgpMimeEncryptedMessageListener implements EventSubscriberInterface
 
                 continue;
             }
+
             $publicKeys[$recipient->getAddress()] = $publicKeyPath;
         }
 
@@ -97,6 +100,7 @@ final class PgpMimeEncryptedMessageListener implements EventSubscriberInterface
                 if (!$keptRecipients) {
                     throw new KeyNotFoundException('No PGP public key found for any recipient.');
                 }
+
                 $envelope->setRecipients($keptRecipients);
             }
         }

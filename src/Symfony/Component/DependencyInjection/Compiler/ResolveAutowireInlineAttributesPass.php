@@ -90,6 +90,7 @@ class ResolveAutowireInlineAttributesPass extends AbstractRecursivePass
         if ($method->isVariadic()) {
             array_pop($parameters);
         }
+
         $paramResolverContainer = new ContainerBuilder($this->container->getParameterBag());
 
         foreach ($parameters as $index => $parameter) {

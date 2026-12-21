@@ -183,6 +183,7 @@ final class DomVisitor
                     if (null === $sanitizedValue = $sanitizer->sanitizeAttribute($domNodeName, $name, $value, $this->config)) {
                         continue 2;
                     }
+
                     $value = $sanitizedValue;
                 }
 

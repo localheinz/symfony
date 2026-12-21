@@ -168,10 +168,12 @@ class DebugCommand extends Command
                     AutoMappingStrategy::NONE => 'None',
                 };
             }
+
             $traversalStrategy = 'None';
             if (TraversalStrategy::TRAVERSE === $metadata->getTraversalStrategy()) {
                 $traversalStrategy = 'Traverse';
             }
+
             if (TraversalStrategy::IMPLICIT === $metadata->getTraversalStrategy()) {
                 $traversalStrategy = 'Implicit';
             }

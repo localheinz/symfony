@@ -57,6 +57,7 @@ class AsyncResponse implements ResponseInterface, StreamableInterface
                 $onProgress($dlNow, $dlSize, $thisInfo + $info);
             };
         }
+
         $this->response = $client->request($method, $url, ['buffer' => false] + $options);
         $this->passthru = $passthru;
         $this->initializer = static function (self $response, ?float $timeout = null) {
@@ -88,6 +89,7 @@ class AsyncResponse implements ResponseInterface, StreamableInterface
         if (\array_key_exists('user_data', $options)) {
             $this->info['user_data'] = $options['user_data'];
         }
+
         if (\array_key_exists('max_duration', $options)) {
             $this->info['max_duration'] = $options['max_duration'];
         }
@@ -324,9 +326,11 @@ class AsyncResponse implements ResponseInterface, StreamableInterface
                 // No chunk is yielded for responses canceled while streaming, e.g. from the "on_progress" callback
                 return;
             }
+
             if (null === $chunk->getError() && $chunk->isLast()) {
                 $r->yieldedState = self::LAST_CHUNK_YIELDED;
             }
+
             if (null === $chunk->getError() && self::LAST_CHUNK_YIELDED !== $r->yieldedState && $r->response === $response && null !== $r->client) {
                 throw new \LogicException('A chunk passthru must yield an "isLast()" chunk before ending a stream.');
             }
@@ -361,6 +365,7 @@ class AsyncResponse implements ResponseInterface, StreamableInterface
         if (!$stream instanceof \Iterator) {
             throw new \LogicException(\sprintf('A chunk passthru must return an "Iterator", "%s" returned.', get_debug_type($stream)));
         }
+
         $r->stream = $stream;
 
         yield from self::passthruStream($response, $r, $asyncMap);

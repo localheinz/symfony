@@ -92,6 +92,7 @@ class LockTest extends TestCase
                 if (1 === random_int(0, 1)) {
                     return;
                 }
+
                 throw new LockConflictedException('boom');
             });
         $store
@@ -477,6 +478,7 @@ class LockTest extends TestCase
                 $key->reduceLifetime($ttl);
             }
         }
+
         $this->assertSame($expected, $lock->isExpired());
     }
 
@@ -494,6 +496,7 @@ class LockTest extends TestCase
                 $key->reduceLifetime($ttl);
             }
         }
+
         $this->assertSame($expected, $lock->isExpired());
     }
 
@@ -636,6 +639,7 @@ class LockTest extends TestCase
                 if (1 === random_int(0, 1)) {
                     return;
                 }
+
                 throw new LockConflictedException('boom');
             });
         $store
@@ -673,6 +677,7 @@ class LockTest extends TestCase
                 if (1 === random_int(0, 1)) {
                     return;
                 }
+
                 throw new LockConflictedException('boom');
             });
         $store

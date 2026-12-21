@@ -21,6 +21,7 @@ class SyntaxError extends \LogicException implements ExceptionInterface
         if ($expression) {
             $message = \sprintf('%s for expression `%s`', $message, $expression);
         }
+
         $message .= '.';
 
         if (null !== $subject && null !== $proposals) {

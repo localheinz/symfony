@@ -61,6 +61,7 @@ class ImportMapVersionCheckerTest extends TestCase
                 return new MockResponse(json_encode($expectedRequest['response']));
             };
         }
+
         $httpClient = new MockHttpClient($responses);
 
         $versionChecker = new ImportMapVersionChecker($configReader, $remoteDownloader, $httpClient);

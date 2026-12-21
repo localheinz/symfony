@@ -118,6 +118,7 @@ class TraceableHttpClientTest extends TestCase
         foreach ($sut->stream($response) as $r => $chunk) {
             $chunks[] = $chunk->getContent();
         }
+
         $this->assertSame($response, $r);
         $this->assertGreaterThan(1, \count($chunks));
         $this->assertSame('Symfony is awesome!', implode('', $chunks));
@@ -236,6 +237,7 @@ class TraceableHttpClientTest extends TestCase
             foreach ($sut->stream([$response]) as $chunk) {
                 ++$chunkCount;
             }
+
             $this->fail('Response should have thrown an exception');
         } catch (ClientException $e) {
             // no-op

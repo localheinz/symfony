@@ -185,6 +185,7 @@ class RateLimitValueResolverTest extends TestCase
         foreach (['api' => 5, 'other' => 2] as $name => $limit) {
             $factories[$name] = new RateLimiterFactory(['id' => $name, 'policy' => 'fixed_window', 'limit' => $limit, 'interval' => '1 minute'], new InMemoryStorage());
         }
+
         $locator = new ServiceLocator(array_map(static fn ($factory) => static fn () => $factory, $factories));
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new ControllerAttributesListener([

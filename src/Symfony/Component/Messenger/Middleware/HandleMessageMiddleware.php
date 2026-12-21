@@ -129,6 +129,7 @@ class HandleMessageMiddleware implements MiddlewareInterface
                 if (!$ackPending) {
                     $handledStamps[] = $handledStamp;
                 }
+
                 $this->logger?->info('Message {class} handled by {handler}', $context + ['handler' => $handledStamp->getHandlerName()]);
             } catch (\Throwable $e) {
                 $exceptions[$handlerDescriptor->getName()] = $e;
@@ -188,13 +189,16 @@ class HandleMessageMiddleware implements MiddlewareInterface
         if (null !== $ack) {
             $arguments[] = $ack;
         }
+
         if (null !== $handlerArgumentsStamp = $envelope->last(HandlerArgumentsStamp::class)) {
             $arguments = [...$arguments, ...$handlerArgumentsStamp->getAdditionalArguments()];
         }
+
         foreach ($handlerDescriptor->getStampParameters() as $name => [$class, $allowsNull, $hasDefault, $position]) {
             if (\array_key_exists($position, $arguments) || \array_key_exists($name, $arguments)) {
                 continue;
             }
+
             if (Envelope::class === $class) {
                 $arguments[$name] = $envelope;
             } elseif (null !== $stamp = $envelope->last($class)) {
@@ -203,9 +207,11 @@ class HandleMessageMiddleware implements MiddlewareInterface
                 if (!$allowsNull) {
                     throw new LogicException(\sprintf('Handler "%s" requires a "%s" stamp for argument "$%s", but the envelope carries none.', $handlerDescriptor->getName(), $class, $name));
                 }
+
                 $arguments[$name] = null;
             }
         }
+
         $handler = $handlerDescriptor->getHandler();
 
         return $handler(...$arguments);

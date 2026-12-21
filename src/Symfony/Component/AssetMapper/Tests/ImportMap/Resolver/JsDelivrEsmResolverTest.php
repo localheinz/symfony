@@ -351,6 +351,7 @@ class JsDelivrEsmResolverTest extends TestCase
         foreach ($actualReturn as $key => $data) {
             $actualReturn[$key]['content'] = trim($data['content']);
         }
+
         $this->assertCount(\count($expectedReturn), $actualReturn);
 
         $this->assertSame($expectedReturn, $actualReturn);
@@ -1047,6 +1048,7 @@ class JsDelivrEsmResolverTest extends TestCase
             $expectedNames[] = $packageData[0];
             $expectedVersions[] = $packageData[1];
         }
+
         $actualNames = [];
         foreach ($matches[2] as $i => $name) {
             $actualNames[] = $name.$matches[4][$i];

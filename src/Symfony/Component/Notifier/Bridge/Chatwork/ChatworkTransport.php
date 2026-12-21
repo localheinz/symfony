@@ -59,6 +59,7 @@ class ChatworkTransport extends AbstractTransport
         if (\array_key_exists('to', $options)) {
             $bodyBuilder->to($options['to']);
         }
+
         if (\array_key_exists('selfUnread', $options)) {
             $bodyBuilder->selfUnread($options['selfUnread']);
         }

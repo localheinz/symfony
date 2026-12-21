@@ -85,6 +85,7 @@ final class TermiiTransport extends AbstractTransport
             } catch (JsonException) {
                 $error['message'] = $response->getContent(false);
             }
+
             throw new TransportException(\sprintf('Unable to send the SMS - status code: "%s": "%s".', $statusCode, $error['message'] ?? 'unknown error'), $response);
         }
 

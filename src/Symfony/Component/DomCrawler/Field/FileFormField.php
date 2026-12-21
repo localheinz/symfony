@@ -61,9 +61,11 @@ class FileFormField extends FormField
                 unlink($tmp);
                 $tmp .= '.'.$info['extension'];
             }
+
             if (is_file($tmp)) {
                 unlink($tmp);
             }
+
             copy($value, $tmp);
             if (!self::$temporaryFiles) {
                 // Browser history and copied field values can outlive this field.
@@ -77,6 +79,7 @@ class FileFormField extends FormField
                     }
                 });
             }
+
             self::$temporaryFiles[$tmp] = getmypid();
             $value = $tmp;
         } else {

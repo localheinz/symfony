@@ -152,6 +152,7 @@ class QuestionHelper extends Helper
                 if (false === $ret) {
                     throw new MissingInputException('Aborted.');
                 }
+
                 if ($question->isTrimmable()) {
                     $ret = trim($ret);
                 }
@@ -476,6 +477,7 @@ class QuestionHelper extends Helper
         if ($trimmable) {
             $value = trim($value);
         }
+
         $output->writeln('');
 
         return $value;

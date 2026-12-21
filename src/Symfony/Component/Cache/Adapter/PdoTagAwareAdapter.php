@@ -231,6 +231,7 @@ class PdoTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableInt
             foreach ($idList as $index => $value) {
                 $stmt->bindValue($index + 2, $value, \PDO::PARAM_STR);
             }
+
             $this->executeInSavepoint($stmt->execute(...));
         }
 
@@ -247,6 +248,7 @@ class PdoTagAwareAdapter extends AbstractTagAwareAdapter implements PruneableInt
             foreach ($tagIds as $index => $value) {
                 $stmt->bindValue($index + 1, $value, \PDO::PARAM_STR);
             }
+
             $this->executeInSavepoint($stmt->execute(...));
         } catch (\PDOException $e) {
             if (!$this->isTableMissing($e)) {

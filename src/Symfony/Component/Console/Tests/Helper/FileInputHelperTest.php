@@ -41,6 +41,7 @@ class FileInputHelperTest extends TestCase
         if (false === @file_put_contents($path, 'x')) {
             $this->markTestSkipped('Filesystem does not allow "<" / ">" in filenames.');
         }
+
         $this->tempFiles[] = $path;
 
         $file = new InputFile($path);

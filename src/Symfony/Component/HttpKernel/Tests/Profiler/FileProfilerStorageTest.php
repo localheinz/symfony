@@ -28,6 +28,7 @@ class FileProfilerStorageTest extends TestCase
         if (is_dir($this->tmpDir)) {
             self::cleanDir();
         }
+
         $this->storage = new FileProfilerStorage('file:'.$this->tmpDir);
         $this->storage->purge();
     }
@@ -46,6 +47,7 @@ class FileProfilerStorageTest extends TestCase
             $profile->setMethod('GET');
             $this->storage->write($profile);
         }
+
         $this->assertCount(10, $this->storage->find('127.0.0.1', 'http://foo.bar', 20, 'GET'), '->write() stores data in the storage');
     }
 
@@ -347,6 +349,7 @@ class FileProfilerStorageTest extends TestCase
             $profile->setMethod('GET');
             $this->storage->write($profile);
         }
+
         $this->assertCount(5, $this->storage->find('', '', 10, 'GET'), '->find() returns all previously added records');
         $this->storage->purge();
     }
@@ -407,6 +410,7 @@ class FileProfilerStorageTest extends TestCase
             $this->storage->write($profile);
             $this->storage->write($profile);
         }
+
         $this->assertCount(3, $this->storage->find('127.0.0.1', 'http://example.net/', 3, 'GET'), '->find() method returns incorrect number of entries');
     }
 
@@ -524,6 +528,7 @@ class FileProfilerStorageTest extends TestCase
             $this->assertEquals('127.0.0.'.$i, $row[1]);
             $this->assertEquals('http://foo.bar/'.$i, $row[3]);
         }
+
         $this->assertFalse(fgetcsv($handle, null, ',', '"', '\\'));
     }
 

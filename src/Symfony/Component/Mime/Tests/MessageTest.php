@@ -379,6 +379,7 @@ class MessageTest extends TestCase
         foreach ($headers as $headerName => $headerValue) {
             $m->getHeaders()->addMailboxListHeader($headerName, $headerValue);
         }
+
         $m->ensureValidity();
     }
 

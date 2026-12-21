@@ -200,6 +200,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
                 }
             }
         }
+
         $tagVersions = null;
 
         $items = (self::$setCacheItemTags)($bufferedItems, $itemTags);
@@ -225,6 +226,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
 
             return $this->pool->clear($prefix);
         }
+
         $this->deferred = [];
 
         return $this->pool->clear();
@@ -262,6 +264,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         self::validateItemKey($item->getKey());
         $this->deferred[$item->getKey()] = $item;
 
@@ -273,6 +276,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         self::validateItemKey($item->getKey());
         $this->deferred[$item->getKey()] = $item;
 
@@ -296,6 +300,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
                 $ok = false;
             }
         }
+
         $ok = $this->pool->commit() && $ok;
 
         $tagVersions = array_keys($tagVersions);
@@ -379,6 +384,7 @@ class TagAwareAdapter implements TagAwareAdapterInterface, TagAwareCacheInterfac
             if ($fetchTagVersions) {
                 continue;
             }
+
             foreach ($tags as $tag => $version) {
                 if ($tagVersions[$tag] !== $version) {
                     $fetchTagVersions = true;

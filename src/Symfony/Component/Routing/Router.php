@@ -149,6 +149,7 @@ class Router implements RouterInterface, RequestMatcherInterface
         if (isset($this->matcher)) {
             $this->getMatcher()->setContext($context);
         }
+
         if (isset($this->generator)) {
             $this->getGenerator()->setContext($context);
         }
@@ -203,6 +204,7 @@ class Router implements RouterInterface, RequestMatcherInterface
             if ($compiled) {
                 $routes = (new CompiledUrlMatcherDumper($routes))->getCompiledRoutes();
             }
+
             $this->matcher = new $this->options['matcher_class']($routes, $this->context);
             if (method_exists($this->matcher, 'addExpressionLanguageProvider')) {
                 foreach ($this->expressionLanguageProviders as $provider) {
@@ -246,6 +248,7 @@ class Router implements RouterInterface, RequestMatcherInterface
                 $generatorDumper = new CompiledUrlGeneratorDumper($routes);
                 $routes = array_merge($generatorDumper->getCompiledRoutes(), $generatorDumper->getCompiledAliases());
             }
+
             $this->generator = new $this->options['generator_class']($routes, $this->context, $this->logger, $this->defaultLocale);
         } else {
             $cache = $this->getConfigCacheFactory()->cache($this->options['cache_dir'].'/url_generating_routes.php',

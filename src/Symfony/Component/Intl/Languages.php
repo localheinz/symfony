@@ -166,6 +166,7 @@ final class Languages extends ResourceBundle
                 $alpha3Names[$alpha2Code] = $name;
                 continue;
             }
+
             try {
                 $alpha3Names[self::getAlpha3Code($alpha2Code)] = $name;
             } catch (MissingResourceException) {

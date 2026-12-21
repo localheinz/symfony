@@ -57,6 +57,7 @@ final class PropertyInfoCacheWarmer extends AbstractPhpFileCacheWarmer
                 $classes[] = $class;
             }
         }
+
         $classes = array_unique($classes);
         sort($classes);
 

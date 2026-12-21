@@ -337,6 +337,7 @@ class ParameterBag implements \IteratorAggregate, \Countable
             if (null !== $id && isset($references[$id])) {
                 continue;
             }
+
             if (null !== $id) {
                 $references[$id] = true;
             }

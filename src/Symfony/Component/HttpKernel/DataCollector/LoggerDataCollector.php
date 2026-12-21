@@ -56,6 +56,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
             $this->data['logs'] = $this->sanitizeLogs(array_merge($this->logger->getLogs($this->currentRequest), $containerDeprecationLogs));
             $this->data = $this->cloneVar($this->data);
         }
+
         $this->currentRequest = null;
         $this->processedLogs = null;
     }
@@ -140,6 +141,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
 
             $allChannels[] = $log['channel'];
         }
+
         $channels = array_unique($allChannels);
         sort($channels);
         $filters['channel'] = $channels;
@@ -264,6 +266,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
                 if (isset($silencedLogs[$id = spl_object_id($exception)])) {
                     continue;
                 }
+
                 $silencedLogs[$id] = true;
 
                 if (!isset($sanitizedLogs[$message])) {
@@ -272,6 +275,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
                         'scream' => true,
                     ];
                 }
+
                 $sanitizedLogs[$message]['errorCount'] += $exception->count;
 
                 continue;
@@ -333,6 +337,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
                     'name' => $log['priorityName'],
                 ];
             }
+
             if ('WARNING' === $log['priorityName'] || 'warning' === $log['priorityName']) {
                 ++$count['warning_count'];
             }
@@ -343,6 +348,7 @@ class LoggerDataCollector extends DataCollector implements LateDataCollectorInte
                     if (isset($silencedLogs[$id = spl_object_id($exception)])) {
                         continue;
                     }
+
                     $silencedLogs[$id] = true;
                     $count['scream_count'] += $exception->count;
                 } else {

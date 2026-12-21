@@ -194,6 +194,7 @@ final class TtlvTest extends TestCase
             yield 'signed below minimum' => [-2147483649, Ttlv::INTEGER];
             yield 'unsigned above maximum' => [4294967296, Ttlv::ENUMERATION];
         }
+
         yield 'negative enumeration' => [-1, Ttlv::ENUMERATION];
         yield 'negative interval' => [-1, Ttlv::INTERVAL];
         yield 'unsigned hex above maximum' => ['0x100000000', Ttlv::ENUMERATION];

@@ -48,6 +48,7 @@ class ReflectionCaster
             $stub->class = isset($a[$prefix.'class']) ? $a[$prefix.'class']->value.'::'.$c->name : $c->name;
             unset($a[$prefix.'class']);
         }
+
         unset($a[$prefix.'extra']);
 
         $stub->class .= self::getSignature($a);
@@ -134,6 +135,7 @@ class ReflectionCaster
         if ($c->getThis()) {
             $a[$prefix.'this'] = new CutStub($c->getThis());
         }
+
         $function = $c->getFunction();
         $frame = [
             'class' => $function->class ?? null,
@@ -209,9 +211,11 @@ class ReflectionCaster
             $v = $v instanceof \ReflectionNamedType ? $v->getName() : (string) $v;
             $a[$prefix.'returnType'] = new ClassStub($a[$prefix.'returnType'] instanceof \ReflectionNamedType && $a[$prefix.'returnType']->allowsNull() && !\in_array($v, ['mixed', 'null'], true) ? '?'.$v : $v, [class_exists($v, false) || interface_exists($v, false) || trait_exists($v, false) ? $v : '', '']);
         }
+
         if (isset($a[$prefix.'class'])) {
             $a[$prefix.'class'] = new ClassStub($a[$prefix.'class']);
         }
+
         if (isset($a[$prefix.'this'])) {
             $a[$prefix.'this'] = new CutStub($a[$prefix.'this']);
         }
@@ -221,11 +225,14 @@ class ReflectionCaster
             if ($v->isVariadic()) {
                 $k = '...'.$k;
             }
+
             if ($v->isPassedByReference()) {
                 $k = '&'.$k;
             }
+
             $a[$prefix.'parameters'][$k] = $v;
         }
+
         if (isset($a[$prefix.'parameters'])) {
             $a[$prefix.'parameters'] = new EnumStub($a[$prefix.'parameters']);
         }
@@ -240,6 +247,7 @@ class ReflectionCaster
                     $a[$prefix.'use']['$'.$k] = &$v;
                 }
             }
+
             unset($v);
             $a[$prefix.'use'] = new EnumStub($a[$prefix.'use']);
         }
@@ -298,6 +306,7 @@ class ReflectionCaster
                 if ($c->isDefaultValueConstant() && !\is_object($v)) {
                     $a[$prefix.'default'] = new ConstStub($c->getDefaultValueConstantName(), $v);
                 }
+
                 if (null === $v) {
                     unset($a[$prefix.'allowsNull']);
                 }
@@ -368,14 +377,17 @@ class ReflectionCaster
                         if ($param->allowsNull() && !\in_array($type->getName(), ['mixed', 'null'], true)) {
                             $signature .= '?';
                         }
+
                         $signature .= substr(strrchr('\\'.$type->getName(), '\\'), 1).' ';
                     }
                 }
+
                 $signature .= $k;
 
                 if (!$param->isDefaultValueAvailable()) {
                     continue;
                 }
+
                 $v = $param->getDefaultValue();
                 $signature .= ' = ';
 
@@ -396,6 +408,7 @@ class ReflectionCaster
                 }
             }
         }
+
         $signature = (empty($a[$prefix.'returnsReference']) ? '' : '&').'('.substr($signature, 2).')';
 
         if (isset($a[$prefix.'returnType'])) {

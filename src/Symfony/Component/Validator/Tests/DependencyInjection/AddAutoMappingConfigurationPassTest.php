@@ -56,6 +56,7 @@ class AddAutoMappingConfigurationPassTest extends TestCase
         foreach ($services as $service) {
             $this->assertSame($expectedRegexp, $container->getDefinition($service)->getArgument('$classValidatorRegexp'));
         }
+
         $this->assertCount(\count($services), $container->getDefinition('validator.builder')->getMethodCalls());
     }
 

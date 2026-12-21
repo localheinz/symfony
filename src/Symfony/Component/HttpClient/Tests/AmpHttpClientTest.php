@@ -287,6 +287,7 @@ class AmpHttpClientTest extends HttpClientTestCase
                 // noop - connection completed
             }
         }
+
         $duration = microtime(true) - $start;
 
         $this->assertLessThan(2, $duration, 'Requests should be processed concurrently');
@@ -412,6 +413,7 @@ class AmpHttpClientTest extends HttpClientTestCase
                             delay(0.001);
                             $socket->write('-');
                         }
+
                         $busyIsDone->complete();
                     } else {
                         $busyIsDone->getFuture()->await();
@@ -461,6 +463,7 @@ class AmpHttpClientTest extends HttpClientTestCase
             $handlePush->invoke($state, $request, $response(), $options, 'https://example.com:8443');
             $this->assertCount(1, $state->pushedResponses['example.com:8443']);
         }
+
         $state->pushedResponses = [];
 
         foreach (['https://example.com/pushed', 'http://example.com:8443/pushed', 'https://example.com:8444/pushed'] as $url) {

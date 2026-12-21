@@ -73,6 +73,7 @@ class NodeBuilder implements NodeParentInterface
             if (!$this->parent instanceof ArrayNodeDefinition) {
                 throw new \LogicException('The parent node must be an ArrayNodeDefinition when setting the singular name.');
             }
+
             $this->parent->fixXmlConfig($singular, $name);
         }
 

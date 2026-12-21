@@ -47,18 +47,23 @@ class Xml extends Constraint
         if (!\extension_loaded('simplexml')) {
             throw new LogicException('The "simplexml" extension is required to use the Xml constraint.');
         }
+
         if ($this->schemaPath && !\extension_loaded('dom')) {
             throw new LogicException('The "dom" extension is required to use the Xml constraint with schema validation.');
         }
+
         if ($schemaFlags & \LIBXML_NOENT) {
             throw new ConstraintDefinitionException('The "schemaFlags" option must not include LIBXML_NOENT as it enables XML external entity substitution.');
         }
+
         if ($schemaFlags & \LIBXML_DTDLOAD) {
             throw new ConstraintDefinitionException('The "schemaFlags" option must not include LIBXML_DTDLOAD as it enables loading of external DTDs.');
         }
+
         if ($maxSize < 1) {
             throw new ConstraintDefinitionException('The "maxSize" option must be a positive integer.');
         }
+
         $this->schemaFlags |= \LIBXML_NONET;
 
         parent::__construct(null, $groups, $payload);

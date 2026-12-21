@@ -33,6 +33,7 @@ final class SlidingWindow implements LimiterStateInterface
         if ($intervalInSeconds < 1) {
             throw new InvalidIntervalException(\sprintf('The interval must be positive integer, "%d" given.', $intervalInSeconds));
         }
+
         $this->windowEndAt = microtime(true) + $intervalInSeconds;
     }
 
@@ -172,6 +173,7 @@ final class SlidingWindow implements LimiterStateInterface
             if ($data[0] instanceof \Stringable) {
                 throw new \BadMethodCallException('Cannot unserialize '.self::class);
             }
+
             $this->id = $data[0];
             $this->hitCount = $data[1];
             $this->intervalInSeconds = $data[2];

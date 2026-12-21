@@ -323,6 +323,7 @@ class JsonStreamWriterTest extends TestCase
         foreach (JsonStreamWriter::create([], $this->streamWritersDir)->write([], Type::dict(Type::int())) as $chunk) {
             fwrite($resource, $chunk);
         }
+
         rewind($resource);
 
         $reader = JsonStreamReader::create([], sys_get_temp_dir().'/sf_json-streamer_'.hash('xxh32', __FILE__).'/stream_reader');

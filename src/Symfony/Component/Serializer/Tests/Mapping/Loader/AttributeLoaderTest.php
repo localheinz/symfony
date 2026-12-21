@@ -223,6 +223,7 @@ class AttributeLoaderTest extends TestCase
 
                         throw new MappingException('Transient failure.');
                     }
+
                     $metadata->setClassDiscriminatorMapping(new ClassDiscriminatorMapping('type', []));
 
                     return true;

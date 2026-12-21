@@ -81,6 +81,7 @@ final class ArgumentMetadataFactory implements ArgumentMetadataFactoryInterface
         if (!$type = $parameter->getType()) {
             return null;
         }
+
         $name = $type instanceof \ReflectionNamedType ? $type->getName() : (string) $type;
 
         return match (strtolower($name)) {

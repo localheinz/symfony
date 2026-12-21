@@ -306,6 +306,7 @@ class FormDataCollector extends DataCollector implements FormDataCollectorInterf
             // corresponding FormInterface instance for its view in a different way
             $formHash = $this->formsByView[$viewHash];
         }
+
         if (null !== $formHash) {
             $output = &$outputByHash[$formHash];
         }

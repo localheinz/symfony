@@ -157,6 +157,7 @@ class PdoStoreTest extends AbstractStoreTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS lock_keys');
         }
     }
@@ -290,6 +291,7 @@ class PdoStoreTest extends AbstractStoreTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS lock_keys');
         }
     }
@@ -321,6 +323,7 @@ class PdoStoreTest extends AbstractStoreTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS lock_keys');
         }
     }

@@ -96,6 +96,7 @@ class Workflow implements WorkflowInterface
                     $hasAllowList = true;
                 }
             }
+
             if ($hasAllowList && $hasBlockList) {
                 throw new InvalidArgumentException(\sprintf('Cannot mix allow-list and block-list entries in $eventsToDispatch for workflow "%s": every entry must start with "!" (block-list mode) or none of them must (allow-list mode).', $name));
             }
@@ -107,8 +108,10 @@ class Workflow implements WorkflowInterface
                     if (WorkflowEvents::GUARD === $eventName) {
                         throw new InvalidArgumentException(\sprintf('The "%s" event cannot be disabled in $eventsToDispatch for workflow "%s": it is always dispatched.', WorkflowEvents::GUARD, $name));
                     }
+
                     $blockedEvents[] = $eventName;
                 }
+
                 $this->eventsToDispatch = array_values(array_diff(self::DISPATCHABLE_EVENTS, $blockedEvents));
             }
         }
@@ -123,6 +126,7 @@ class Workflow implements WorkflowInterface
             if (!$this->definition->getInitialPlaces()) {
                 throw new LogicException(\sprintf('The Marking is empty and there is no initial place for workflow "%s".', $this->name));
             }
+
             foreach ($this->definition->getInitialPlaces() as $place) {
                 $marking->mark($place);
             }
@@ -291,6 +295,7 @@ class Workflow implements WorkflowInterface
             if ($transition->getName() !== $name) {
                 continue;
             }
+
             if (!$this->isTransitionEnabled($subject, $marking, $transition)) {
                 continue;
             }
@@ -453,6 +458,7 @@ class Workflow implements WorkflowInterface
         } elseif ($this->definition->getInitialPlaces()) {
             $placeNames = $this->definition->getInitialPlaces();
         }
+
         foreach ($placeNames as $placeName) {
             $this->dispatcher->dispatch($event, \sprintf('workflow.%s.entered.%s', $this->name, $placeName));
         }

@@ -82,6 +82,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
         if (class_exists(DefaultSchemaManagerFactory::class)) {
             $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
         }
+
         $conn = DriverManager::getConnection(['driver' => 'pdo_mysql'] + $params, $config);
 
         return [new DoctrineDbalStore($conn, [], 0.0), $conn->executeStatement(...)];
@@ -150,6 +151,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
         if (class_exists(DefaultSchemaManagerFactory::class)) {
             $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
         }
+
         $conn = DriverManager::getConnection([
             'driver' => 'pdo_pgsql',
             'host' => $host,
@@ -182,6 +184,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS lock_keys');
         }
     }
@@ -198,6 +201,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
         if (class_exists(DefaultSchemaManagerFactory::class)) {
             $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
         }
+
         $conn = DriverManager::getConnection([
             'driver' => 'pdo_pgsql',
             'host' => $host,
@@ -220,6 +224,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS lock_keys');
         }
     }
@@ -236,6 +241,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
         if (class_exists(DefaultSchemaManagerFactory::class)) {
             $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
         }
+
         $conn = DriverManager::getConnection([
             'driver' => 'pdo_pgsql',
             'host' => $host,
@@ -259,6 +265,7 @@ class DoctrineDbalStoreTest extends AbstractStoreTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS lock_keys');
         }
     }

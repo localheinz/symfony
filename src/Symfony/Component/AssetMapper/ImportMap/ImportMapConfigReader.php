@@ -60,6 +60,7 @@ class ImportMapConfigReader
                 if (isset($data['version'])) {
                     throw new RuntimeException(\sprintf('The importmap entry "%s" cannot have both a "path" and "version" option.', $importName));
                 }
+
                 if (isset($data['package_specifier'])) {
                     throw new RuntimeException(\sprintf('The importmap entry "%s" cannot have both a "path" and "package_specifier" option.', $importName));
                 }
@@ -94,15 +95,18 @@ class ImportMapConfigReader
                 if ($entry->packageModuleSpecifier !== $entry->importName) {
                     $config['package_specifier'] = $entry->packageModuleSpecifier;
                 }
+
                 if (!$entry->useEsm) {
                     $config['esm'] = false;
                 }
             } else {
                 $config['path'] = $entry->path;
             }
+
             if (ImportMapType::JS !== $entry->type) {
                 $config['type'] = $entry->type->value;
             }
+
             if ($entry->isEntrypoint) {
                 $config['entrypoint'] = true;
             }

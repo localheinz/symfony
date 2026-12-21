@@ -104,9 +104,11 @@ class TimezoneDataGenerator extends AbstractDataGenerator
         if (isset($fallback['Names'])) {
             $data['Names'] = array_diff($data['Names'], $fallback['Names']);
         }
+
         if (isset($fallback['Meta'])) {
             $data['Meta'] = array_diff($data['Meta'], $fallback['Meta']);
         }
+
         if (!$data['Names'] && !$data['Meta']) {
             return null;
         }
@@ -174,6 +176,7 @@ class TimezoneDataGenerator extends AbstractDataGenerator
 
                 return null === $city ? $name : str_replace(['{0}', '{1}'], [$city, $name], $fallbackFormat);
             }
+
             if (null !== $city) {
                 return str_replace('{0}', $city, $regionFormat);
             }
@@ -210,10 +213,12 @@ class TimezoneDataGenerator extends AbstractDataGenerator
             if (null === $city && 0 !== strrpos($zone, 'Etc:') && false !== $i = strrpos($zone, ':')) {
                 $city = str_replace('_', ' ', substr($zone, $i + 1));
             }
+
             if (null === $name) {
                 $name = $resolveName($id, $city);
                 $city = null;
             }
+
             if (null === $name) {
                 continue;
             }
@@ -239,6 +244,7 @@ class TimezoneDataGenerator extends AbstractDataGenerator
         if (isset($localeBundle['zoneStrings']['gmtFormat'])) {
             $metadata['GmtFormat'] = str_replace('{0}', '%s', $localeBundle['zoneStrings']['gmtFormat']);
         }
+
         if (isset($localeBundle['zoneStrings']['hourFormat'])) {
             $hourFormat = explode(';', str_replace(['HH', 'mm', 'H', 'm'], ['%02d', '%02d', '%d', '%d'], $localeBundle['zoneStrings']['hourFormat']), 2);
             $metadata['HourFormatPos'] = $hourFormat[0];

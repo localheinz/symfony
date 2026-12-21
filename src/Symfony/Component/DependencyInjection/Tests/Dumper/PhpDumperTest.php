@@ -281,6 +281,7 @@ class PhpDumperTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $dump = str_replace("'.\\DIRECTORY_SEPARATOR.'", '/', $dump);
         }
+
         $this->assertStringMatchesFormatFile(self::$fixturesPath.'/php/services9_as_files.txt', $dump);
     }
 
@@ -326,6 +327,7 @@ class PhpDumperTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $dump = str_replace("'.\\DIRECTORY_SEPARATOR.'", '/', $dump);
         }
+
         $this->assertStringMatchesFormatFile(self::$fixturesPath.'/php/services9_inlined_factories.txt', $dump);
     }
 
@@ -430,6 +432,7 @@ class PhpDumperTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $dump = str_replace("'.\\DIRECTORY_SEPARATOR.'", '/', $dump);
         }
+
         $this->assertStringMatchesFormatFile(self::$fixturesPath.'/php/services9_lazy_inlined_factories.txt', $dump);
     }
 
@@ -2693,6 +2696,7 @@ class PhpDumperTest extends TestCase
             $this->assertNotSame($service->factoredFromService, $service->factoredFromServiceWithParam);
             $this->assertNotSame($service->factoredFromServiceWithParam, $service->inlined);
         }
+
         $this->assertNotSame($fooService->inlined, $barService->inlined);
         $this->assertNotSame($fooService->inlinedWithParams, $barService->inlinedWithParams);
         $this->assertNotSame($fooService->factoredFromClass, $barService->factoredFromClass);
@@ -2910,6 +2914,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when a method call fails');
 
         $this->assertFalse($dumpedContainer->initialized('foo'));
@@ -2919,6 +2924,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, PhpDumperTest_FailingSetup::$attempts);
@@ -2940,6 +2946,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\TypeError $first) {
         }
+
         $this->assertNotNull($first, '->get() should throw when injecting a property fails');
 
         $second = null;
@@ -2947,6 +2954,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\TypeError $second) {
         }
+
         $this->assertNotNull($second, '->get() should throw again instead of returning a partially-configured service');
     }
 
@@ -2967,6 +2975,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Configuration failed.', $first?->getMessage(), '->get() should throw when the configurator fails');
 
         $second = null;
@@ -2974,6 +2983,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('foo');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Configuration failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, PhpDumperTest_FailingSetup::$attempts);
@@ -2998,6 +3008,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('consumer1');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when building a private dependency fails');
 
         $second = null;
@@ -3005,6 +3016,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('consumer1');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, PhpDumperTest_FailingSetup::$attempts);
@@ -3029,6 +3041,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('a');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('First attempt fails.', $first?->getMessage(), '->get() should throw when configuring a service of the circular graph fails');
 
         $this->assertFalse($dumpedContainer->initialized('a'));
@@ -3059,6 +3072,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('wither');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when a method call fails after the last wither');
 
         $this->assertFalse($dumpedContainer->initialized('wither'));
@@ -3068,6 +3082,7 @@ class PhpDumperTest extends TestCase
             $dumpedContainer->get('wither');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
     }
 
@@ -3136,6 +3151,7 @@ class PhpDumperTest extends TestCase
                 $this->expectException(RuntimeException::class);
                 $this->expectExceptionMessage($expectedExceptionMessage);
             }
+
             $this->assertSame($expected, $dumped->getParameter('param'));
         } finally {
             foreach ($previous as $name => $value) {

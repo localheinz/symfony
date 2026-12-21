@@ -241,6 +241,7 @@ class MockHttpClientTest extends HttpClientTestCase
             foreach ($mockHttpClient->stream($mockHttpClient->request('GET', 'https://symfony.com', [])) as $chunk) {
                 $chunks[] = $chunk;
             }
+
             $this->fail();
         } catch (TransportException $e) {
             $this->assertEquals(new \RuntimeException('bar ccc'), $e->getPrevious());
@@ -313,6 +314,7 @@ class MockHttpClientTest extends HttpClientTestCase
             foreach ($mockHttpClient->stream($mockHttpClient->request('GET', 'https://symfony.com', [])) as $chunk) {
                 $chunks[] = $chunk;
             }
+
             $this->fail();
         } catch (TransportException $e) {
             $this->assertEquals(new TransportException('bar ccc'), $e->getPrevious());
@@ -365,6 +367,7 @@ class MockHttpClientTest extends HttpClientTestCase
                         if (str_starts_with($testCase, 'testNoPrivateNetwork')) {
                             throw $e;
                         }
+
                         $this->fail($e->getMessage());
                     }
                 });

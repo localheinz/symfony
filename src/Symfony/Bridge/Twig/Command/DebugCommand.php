@@ -130,6 +130,7 @@ class DebugCommand extends Command
             } else {
                 $io->success($file->current());
             }
+
             $file->next();
 
             if ($file->valid()) {
@@ -140,6 +141,7 @@ class DebugCommand extends Command
                     } else {
                         $io->text(\sprintf('* %s', OutputFormatter::escape($file->current())));
                     }
+
                     $file->next();
                 } while ($file->valid());
             }
@@ -152,6 +154,7 @@ class DebugCommand extends Command
                 foreach (current($paths) as $path) {
                     $dirs[] = $this->isAbsolutePath($path) ? $path : $this->projectDir.'/'.$path;
                 }
+
                 foreach (Finder::create()->files()->followLinks()->in($dirs) as $file) {
                     $shortnames[] = str_replace('\\', '/', $file->getRelativePathname());
                 }
@@ -206,6 +209,7 @@ class DebugCommand extends Command
         } else {
             $data['matched_file'] = \sprintf('Template name "%s" not found', $name);
         }
+
         $data['loader_paths'] = $paths;
 
         $io->writeln(json_encode($data, \JSON_INVALID_UTF8_SUBSTITUTE), OutputInterface::OUTPUT_RAW);
@@ -255,6 +259,7 @@ class DebugCommand extends Command
                 }
             }
         }
+
         if (isset($data['tests'])) {
             $data['tests'] = array_keys($data['tests']);
         }
@@ -301,18 +306,22 @@ class DebugCommand extends Command
         if ('globals' === $type) {
             return $entity;
         }
+
         if ('tests' === $type) {
             return null;
         }
+
         if ('functions' === $type || 'filters' === $type) {
             $cb = $entity->getCallable();
             if (null === $cb) {
                 return null;
             }
+
             if (\is_array($cb)) {
                 if (!method_exists($cb[0], $cb[1])) {
                     return null;
                 }
+
                 $refl = new \ReflectionMethod($cb[0], $cb[1]);
             } elseif (\is_object($cb) && method_exists($cb, '__invoke')) {
                 $refl = new \ReflectionMethod($cb, '__invoke');
@@ -330,6 +339,7 @@ class DebugCommand extends Command
             if ($entity->needsEnvironment()) {
                 array_shift($args);
             }
+
             if ($entity->needsContext()) {
                 array_shift($args);
             }
@@ -431,6 +441,7 @@ class DebugCommand extends Command
                     }
                 }
             }
+
             $messages[] = trim($message);
         }
 
@@ -445,6 +456,7 @@ class DebugCommand extends Command
             } else {
                 $message .= "\n\nDid you mean one of these?\n    ";
             }
+
             $message .= implode("\n    ", $alternatives);
         }
 
@@ -461,6 +473,7 @@ class DebugCommand extends Command
                 if (!$this->isAbsolutePath($path)) {
                     $path = $this->projectDir.'/'.$path;
                 }
+
                 $filename = $path.'/'.$shortname;
 
                 if (is_file($filename)) {
@@ -502,11 +515,13 @@ class DebugCommand extends Command
             if (!$firstNamespace && !$prevHasSeparator && \count($paths) > 1) {
                 $rows[] = ['', ''];
             }
+
             $firstNamespace = false;
             foreach ($paths as $path) {
                 $rows[] = [OutputFormatter::escape($namespace), OutputFormatter::escape($path.\DIRECTORY_SEPARATOR)];
                 $namespace = '';
             }
+
             if (\count($paths) > 1) {
                 $rows[] = ['', ''];
                 $prevHasSeparator = true;
@@ -514,6 +529,7 @@ class DebugCommand extends Command
                 $prevHasSeparator = false;
             }
         }
+
         if ($prevHasSeparator) {
             array_pop($rows);
         }
@@ -560,6 +576,7 @@ class DebugCommand extends Command
         if (isset($this->filesystemLoaders)) {
             return $this->filesystemLoaders;
         }
+
         $this->filesystemLoaders = [];
 
         foreach ($this->loaders ?? [$this->twig->getLoader()] as $loader) {

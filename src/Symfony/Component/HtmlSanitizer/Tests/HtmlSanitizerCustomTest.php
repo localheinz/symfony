@@ -325,6 +325,7 @@ class HtmlSanitizerCustomTest extends TestCase
         for ($i = 0; $i < 400; ++$i) {
             $input .= '<b id='.$i.'>';
         }
+
         $input .= str_repeat('<p>x', 1000);
 
         $this->assertLessThan(2 * \strlen($input), \strlen($this->sanitize($config, $input)));

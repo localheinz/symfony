@@ -99,6 +99,7 @@ class ArrayNodeTest extends TestCase
             $this->expectException($expected::class);
             $this->expectExceptionMessage($expected->getMessage());
         }
+
         $node = new ArrayNode('root');
         $node->setIgnoreExtraKeys($ignore, $remove);
         $result = $node->normalize(['foo' => 'bar']);
@@ -275,6 +276,7 @@ class ArrayNodeTest extends TestCase
         } finally {
             restore_error_handler();
         }
+
         $this->assertFalse($deprecationTriggered, '->finalize() should not trigger if the deprecated node is not set');
 
         $prevErrorHandler = set_error_handler($deprecationHandler);
@@ -283,6 +285,7 @@ class ArrayNodeTest extends TestCase
         } finally {
             restore_error_handler();
         }
+
         $this->assertTrue($deprecationTriggered, '->finalize() should trigger if the deprecated node is set');
     }
 

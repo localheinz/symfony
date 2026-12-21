@@ -47,6 +47,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', 'someSeries', 'tokenValue', new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
 
         $this->assertEquals($provider->loadTokenBySeries('someSeries'), $token);
@@ -86,6 +87,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', 'someSeries', 'tokenValue', new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
         $provider->deleteTokenBySeries('someSeries');
 
@@ -107,6 +109,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, $oldValue, new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
 
         // new request comes in requiring remember-me auth, which updates the token
@@ -136,6 +139,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, $oldValue, new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
 
         // new request comes in requiring remember-me auth, which updates the token
@@ -165,6 +169,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, $oldValue, new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
 
         $provider->updateExistingToken($token, $newValue, new \DateTimeImmutable('-5 seconds'));
@@ -185,6 +190,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, 'oldValue', new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
         $provider->updateExistingToken($token, 'newValue', new \DateTimeImmutable('-5 seconds'));
         $provider->updateToken($series, 'newValue', new \DateTime('-5 seconds'));
@@ -204,6 +210,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, 'oldValue', new \DateTimeImmutable('2013-01-26T18:23:51'));
         }
+
         $provider->createNewToken($token);
         $provider->updateExistingToken($token, 'newValue', new \DateTimeImmutable('-5 seconds'));
         $provider->updateToken($series, 'newValue', new \DateTime('-5 seconds'));
@@ -233,6 +240,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, 'tokenValue', new \DateTimeImmutable());
         }
+
         $provider->createNewToken($token);
 
         $this->assertTrue($provider->verifyToken($provider->loadTokenBySeries($series), 'tokenValue'));
@@ -255,6 +263,7 @@ class DoctrineTokenProviderTest extends TestCase
         } else {
             $token = new PersistentToken('someUser', $series, 'tokenValue', new \DateTimeImmutable());
         }
+
         $provider->createNewToken($token);
 
         $this->assertFalse($provider->verifyToken($provider->loadTokenBySeries($series), 'tokenValue'));

@@ -124,11 +124,13 @@ class PostmarkApiTransport extends AbstractApiTransport implements RemoteTemplat
             if (null !== $email->getSubject()) {
                 throw new InvalidArgumentException('Postmark does not support overriding the subject of a template; define the subject in the template itself.');
             }
+
             if (ctype_digit($template->getReference())) {
                 $payload['TemplateId'] = (int) $template->getReference();
             } else {
                 $payload['TemplateAlias'] = $template->getReference();
             }
+
             $payload['TemplateModel'] = $template->getVariables() ?: new \stdClass();
         }
 
@@ -138,6 +140,7 @@ class PostmarkApiTransport extends AbstractApiTransport implements RemoteTemplat
             if (null !== $tracking->getOpens()) {
                 $payload['TrackOpens'] = $tracking->getOpens();
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['TrackLinks'] = $tracking->getClicks() ? 'HtmlAndText' : 'None';
             }

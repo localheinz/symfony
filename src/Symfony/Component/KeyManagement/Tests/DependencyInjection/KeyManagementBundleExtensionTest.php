@@ -1107,6 +1107,7 @@ class KeyManagementBundleExtensionTest extends TestCase
         foreach ($loaders as $loader) {
             spl_autoload_unregister($loader);
         }
+
         foreach ($loaders as $loader) {
             spl_autoload_register(static function (string $class) use ($loader, $namespace): void {
                 if (!str_starts_with($class, $namespace)) {
@@ -1232,6 +1233,7 @@ class KeyManagementBundleExtensionTest extends TestCase
         foreach ($loaders as $loader) {
             spl_autoload_unregister($loader);
         }
+
         foreach ($loaders as $loader) {
             spl_autoload_register(static function (string $class) use ($loader): void {
                 if (!str_starts_with($class, 'Symfony\\Component\\KeyManagement\\Bridge\\Kmip\\')) {
@@ -1298,6 +1300,7 @@ class KeyManagementBundleExtensionTest extends TestCase
             $container->getCompilerPassConfig()->setRemovingPasses([]);
             $container->getCompilerPassConfig()->setAfterRemovingPasses([]);
         }
+
         $container->compile();
 
         return $container;

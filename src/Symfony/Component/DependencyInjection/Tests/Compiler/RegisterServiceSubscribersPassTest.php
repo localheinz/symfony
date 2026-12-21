@@ -212,6 +212,7 @@ class RegisterServiceSubscribersPassTest extends TestCase
             foreach ($services as $id => $class) {
                 $container->register($id, $class);
             }
+
             $container->register('subscriber', ServiceSubscriberWithMissingType::class)
                 ->setAutowired(true)
                 ->setPublic(true)
@@ -267,6 +268,7 @@ class RegisterServiceSubscribersPassTest extends TestCase
                 break;
             }
         }
+
         $container->getCompilerPassConfig()->setOptimizationPasses($passes);
 
         $container->compile();

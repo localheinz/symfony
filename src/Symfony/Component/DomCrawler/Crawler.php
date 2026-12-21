@@ -626,9 +626,11 @@ class Crawler implements \Countable, \IteratorAggregate
             if (\XML_TEXT_NODE !== $childNode->nodeType && \XML_CDATA_SECTION_NODE !== $childNode->nodeType) {
                 continue;
             }
+
             if (!$normalizeWhitespace) {
                 return $childNode->nodeValue;
             }
+
             if ('' !== trim($childNode->nodeValue)) {
                 return $this->normalizeWhitespace($childNode->nodeValue);
             }
@@ -1019,6 +1021,7 @@ class Crawler implements \Countable, \IteratorAggregate
                         if (false === $i = strpos($xpath, $xpath[$i], $i + 1)) {
                             return $xpath; // The XPath expression is invalid
                         }
+
                         continue 2;
                     case '[':
                         ++$openedBrackets;
@@ -1028,6 +1031,7 @@ class Crawler implements \Countable, \IteratorAggregate
                         continue 2;
                 }
             }
+
             if ($openedBrackets) {
                 continue;
             }
@@ -1041,6 +1045,7 @@ class Crawler implements \Countable, \IteratorAggregate
             } else {
                 $parenthesis = '';
             }
+
             $expression = rtrim(substr($xpath, $startPosition, $i - $startPosition));
 
             if (str_starts_with($expression, 'self::*/')) {
@@ -1068,6 +1073,7 @@ class Crawler implements \Countable, \IteratorAggregate
             } elseif (!str_starts_with($expression, 'descendant-or-self::')) {
                 $expression = 'self::'.$expression;
             }
+
             $expressions[] = $parenthesis.$expression;
 
             if ($i === $xpathLen) {
@@ -1301,6 +1307,7 @@ class Crawler implements \Countable, \IteratorAggregate
             while (null === $namespace && !$next && $node instanceof \DOMElement) {
                 for ($next = $node->previousSibling; $next && !$next instanceof \DOMElement; $next = $next->previousSibling) {
                 }
+
                 $node = $node->parentNode;
             }
 
@@ -1472,6 +1479,7 @@ class Crawler implements \Countable, \IteratorAggregate
                     } catch (\DOMException) {
                         // ignore invalid attribute name
                     }
+
                     if ('id' === $attr->name) {
                         $element->setIdAttribute('id', true);
                     }
@@ -1532,6 +1540,7 @@ class Crawler implements \Countable, \IteratorAggregate
                 if (null === ($text = self::decode($content, $name)) || !str_starts_with($text, $declaration[0])) {
                     return true;
                 }
+
                 $texts[] = $text;
             }
         }

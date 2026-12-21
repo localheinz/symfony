@@ -138,6 +138,7 @@ class AsciiSlugger implements SluggerInterface, LocaleAwareInterface
                     $map = $this->symbolsMap[$parent];
                 }
             }
+
             if ($map) {
                 foreach ($map as $char => $replace) {
                     $unicodeString = $unicodeString->replace($char, ' '.$replace.' ');
@@ -201,6 +202,7 @@ class AsciiSlugger implements SluggerInterface, LocaleAwareInterface
         if (!$locale) {
             return null;
         }
+
         if (false === $i = strrpos(str_replace('-', '_', $locale), '_')) {
             // no parent locale
             return null;

@@ -64,6 +64,7 @@ class SettingsListWidget extends AbstractWidget implements FocusableInterface, P
                     $item->setCurrentValue($value);
                     $this->invalidate();
                 }
+
                 break;
             }
         }
@@ -387,6 +388,7 @@ class SettingsListWidget extends AbstractWidget implements FocusableInterface, P
                 if (null !== $this->activeSubmenu) {
                     $this->getContext()?->detachChild($this->activeSubmenu);
                 }
+
                 $this->activeSubmenu = null;
 
                 if (null !== $selectedValue) {
@@ -428,6 +430,7 @@ class SettingsListWidget extends AbstractWidget implements FocusableInterface, P
                     [CancelEvent::class, $cancelListener],
                 ];
             }
+
             $this->invalidate();
         }
     }
@@ -445,6 +448,7 @@ class SettingsListWidget extends AbstractWidget implements FocusableInterface, P
                 $dispatcher->removeListener($eventClass, $listener);
             }
         }
+
         $this->submenuListeners = [];
     }
 }

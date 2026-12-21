@@ -239,6 +239,7 @@ class Filesystem
             if (!self::box('chmod', $file, $mode & ~$umask)) {
                 throw new IOException(\sprintf('Failed to chmod file "%s": ', $file).self::$lastError, 0, null, $file);
             }
+
             if ($recursive && is_dir($file) && !is_link($file)) {
                 $this->chmod(new \FilesystemIterator($file), $mode, $umask, true);
             }
@@ -263,6 +264,7 @@ class Filesystem
             if ($recursive && is_dir($file) && !is_link($file)) {
                 $this->chown(new \FilesystemIterator($file), $user, true);
             }
+
             if (is_link($file) && \function_exists('lchown')) {
                 if (!self::box('lchown', $file, $user)) {
                     throw new IOException(\sprintf('Failed to chown file "%s": ', $file).self::$lastError, 0, null, $file);
@@ -293,6 +295,7 @@ class Filesystem
             if ($recursive && is_dir($file) && !is_link($file)) {
                 $this->chgrp(new \FilesystemIterator($file), $group, true);
             }
+
             if (is_link($file) && \function_exists('lchgrp')) {
                 if (!self::box('lchgrp', $file, $group)) {
                     throw new IOException(\sprintf('Failed to chgrp file "%s": ', $file).self::$lastError, 0, null, $file);
@@ -326,6 +329,7 @@ class Filesystem
 
                 return;
             }
+
             throw new IOException(\sprintf('Cannot rename "%s" to "%s": ', $origin, $target).self::$lastError, 0, null, $target);
         }
     }
@@ -372,6 +376,7 @@ class Filesystem
             if (readlink($targetDir) === $originDir) {
                 return;
             }
+
             $this->remove($targetDir);
         }
 
@@ -405,6 +410,7 @@ class Filesystem
                 if (fileinode($originFile) === fileinode($targetFile)) {
                     continue;
                 }
+
                 $this->remove($targetFile);
             }
 
@@ -424,6 +430,7 @@ class Filesystem
                 throw new IOException(\sprintf('Unable to create "%s" link due to error code 1314: \'A required privilege is not held by the client\'. Do you have the required Administrator-rights?', $linkType), 0, null, $target);
             }
         }
+
         throw new IOException(\sprintf('Failed to create "%s" link from "%s" to "%s": ', $linkType, $origin, $target).self::$lastError, 0, null, $target);
     }
 

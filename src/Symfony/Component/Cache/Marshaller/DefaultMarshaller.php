@@ -28,6 +28,7 @@ class DefaultMarshaller implements MarshallerInterface
         if ($useIgbinarySerialize && (!\extension_loaded('igbinary') || version_compare('3.1.6', phpversion('igbinary'), '>'))) {
             throw new CacheException(\extension_loaded('igbinary') ? 'Please upgrade the "igbinary" PHP extension to v3.1.6 or higher.' : 'The "igbinary" PHP extension is not loaded.');
         }
+
         $this->useIgbinarySerialize = true === $useIgbinarySerialize;
         $this->throwOnSerializationFailure = $throwOnSerializationFailure;
     }
@@ -47,6 +48,7 @@ class DefaultMarshaller implements MarshallerInterface
                 if ($this->throwOnSerializationFailure) {
                     throw new \ValueError($e->getMessage(), 0, $e);
                 }
+
                 $failed[] = $id;
             }
         }
@@ -59,16 +61,20 @@ class DefaultMarshaller implements MarshallerInterface
         if ('b:0;' === $value) {
             return false;
         }
+
         if ('N;' === $value) {
             return null;
         }
+
         if ('b:1;' === $value) {
             return true;
         }
+
         static $igbinaryNull;
         if ($value === $igbinaryNull ??= \extension_loaded('igbinary') ? igbinary_serialize(null) : false) {
             return null;
         }
+
         $unserializeCallbackHandler = ini_set('unserialize_callback_func', __CLASS__.'::handleUnserializeCallback');
         try {
             if (':' === ($value[1] ?? ':')) {

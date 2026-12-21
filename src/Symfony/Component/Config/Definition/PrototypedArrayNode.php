@@ -120,6 +120,7 @@ class PrototypedArrayNode extends ArrayNode
         } else {
             $this->defaultChildren = \is_int($children) && $children > 0 ? range(1, $children) : (array) $children;
         }
+
         $this->defaultToNull = false;
     }
 
@@ -324,6 +325,7 @@ class PrototypedArrayNode extends ArrayNode
                 } else {
                     $leftSide[$k] = $v;
                 }
+
                 continue;
             }
 

@@ -49,6 +49,7 @@ final class LineBufferDiffer
         if (0 === $limit) {
             return 0;
         }
+
         if ($current === $previous) {
             return min($limit, \count($current));
         }
@@ -100,6 +101,7 @@ final class LineBufferDiffer
         if (0 === $limit) {
             return 0;
         }
+
         if ($current === $previous) {
             return min($limit, \count($current));
         }

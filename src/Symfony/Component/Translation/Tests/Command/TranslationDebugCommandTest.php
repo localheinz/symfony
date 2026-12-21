@@ -192,6 +192,7 @@ class TranslationDebugCommandTest extends TestCase
         } else {
             $kernel->method('getBundle')->willReturn($this->getBundle($bundlePath));
         }
+
         $kernel->method('getProjectDir')->willReturn($this->translationDir);
         $command = $this->createCommand([], ['bundle.used' => 'Used message'], $kernel, [], [
             $bundlePath.'/src/Service.php',

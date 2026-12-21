@@ -34,6 +34,7 @@ final class Listener implements EventSubscriberInterface
         if (HttpKernelInterface::MAIN_REQUEST !== $event->getRequestType()) {
             return;
         }
+
         $timestamp = time();
 
         // iterate over a copy: removing the current key would make the iterator skip the next one

@@ -52,6 +52,7 @@ final class CommandInvocation
         if ($command instanceof Command) {
             $command = $command->getApplication()?->isSingleCommand() ? null : $command->getName();
         }
+
         if (null !== $command) {
             $invocation[] = $command;
         }
@@ -72,12 +73,15 @@ final class CommandInvocation
         if ('' === $argument) {
             return '""';
         }
+
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             return preg_match('{\A[a-zA-Z0-9_./:@+-]+\z}', $argument) ? $argument : "'".str_replace("'", "'\\''", $argument)."'";
         }
+
         if (!preg_match('/[()%!^"<>&|\s[\]=;*?\'$]/', $argument)) {
             return $argument;
         }
+
         $argument = preg_replace_callback('/(\\\\*)"/', static fn (array $match) => $match[1].$match[1].'\\"', $argument);
         $argument = preg_replace('/(\\\\+)$/', '$1$1', $argument);
 

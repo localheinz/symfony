@@ -130,6 +130,7 @@ class RemoteTemplateEmailTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         RemoteTemplateEmailTestToStringGadget::$fired = false;
 

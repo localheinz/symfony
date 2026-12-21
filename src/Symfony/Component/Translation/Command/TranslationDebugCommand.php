@@ -142,6 +142,7 @@ class TranslationDebugCommand extends Command
                 if ($this->defaultTransPath) {
                     $transPaths[] = $this->defaultTransPath;
                 }
+
                 if ($this->defaultViewsPath) {
                     $codePaths[] = $this->defaultViewsPath;
                 }
@@ -198,6 +199,7 @@ class TranslationDebugCommand extends Command
         foreach ($fallbackCatalogues as $fallbackCatalogue) {
             $headers[] = \sprintf('Fallback Message Preview (%s)', OutputFormatter::escape($fallbackCatalogue->getLocale()));
         }
+
         $rows = [];
         // Iterate all message ids and determine their state
         foreach ($allMessages as $domain => $messages) {
@@ -378,6 +380,7 @@ class TranslationDebugCommand extends Command
                         $this->reader->read($path, $fallbackCatalogue);
                     }
                 }
+
                 $fallbackCatalogues[] = $fallbackCatalogue;
             }
         }

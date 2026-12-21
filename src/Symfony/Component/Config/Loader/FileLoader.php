@@ -92,6 +92,7 @@ abstract class FileLoader extends Loader
                     if (null !== $res = $this->doImport($path, 'glob' === $type ? null : $type, $ignoreErrors, $sourceResource)) {
                         $ret[] = $res;
                     }
+
                     $isSubpath = true;
                 }
 
@@ -136,6 +137,7 @@ abstract class FileLoader extends Loader
 
             return;
         }
+
         $resource = new GlobResource($prefix, $pattern, $recursive, $forExclusion, $excluded);
 
         yield from $resource;
@@ -169,6 +171,7 @@ abstract class FileLoader extends Loader
                     break;
                 }
             }
+
             self::$loading[$resource] = true;
 
             try {

@@ -55,6 +55,7 @@ class ApiAttributesTest extends AbstractWebTestCase
         } else {
             self::assertSame('', $response->getContent());
         }
+
         self::assertSame($expectedStatusCode, $response->getStatusCode());
     }
 

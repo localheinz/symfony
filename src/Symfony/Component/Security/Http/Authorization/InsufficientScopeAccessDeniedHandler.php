@@ -136,6 +136,7 @@ class InsufficientScopeAccessDeniedHandler implements AccessDeniedHandlerInterfa
             if (null === $v || '' === $v) {
                 continue;
             }
+
             $values[] = \sprintf('%s="%s"', $k, $v);
         }
 

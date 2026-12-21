@@ -86,6 +86,7 @@ final class Psr18Client implements ClientInterface, RequestFactoryInterface, Str
             $clone->autoUpgradeHttpVersion = $options['auto_upgrade_http_version'];
             unset($options['auto_upgrade_http_version']);
         }
+
         $clone->client = $clone->client->withOptions($options);
 
         return $clone;

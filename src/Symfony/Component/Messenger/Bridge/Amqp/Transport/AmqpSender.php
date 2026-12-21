@@ -126,6 +126,7 @@ class AmqpSender implements BatchSenderInterface
                 if (!$hasExpiration) {
                     unset($attributes['expiration']);
                 }
+
                 $amqpStamp = new AmqpStamp($routingKey, $amqpStamp->getFlags(), $attributes);
             }
         }

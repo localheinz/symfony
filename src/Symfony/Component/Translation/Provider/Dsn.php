@@ -40,11 +40,13 @@ final class Dsn
         if (!isset($params['scheme'])) {
             throw new InvalidArgumentException('The translation provider DSN must contain a scheme.');
         }
+
         $this->scheme = $params['scheme'];
 
         if (!isset($params['host'])) {
             throw new InvalidArgumentException('The translation provider DSN must contain a host (use "default" by default).');
         }
+
         $this->host = $params['host'];
 
         $this->user = '' !== ($params['user'] ?? '') ? rawurldecode($params['user']) : null;

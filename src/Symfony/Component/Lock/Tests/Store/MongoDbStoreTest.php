@@ -79,6 +79,7 @@ class MongoDbStoreTest extends AbstractStoreTestCase
         foreach ($result as $index) {
             $indexes[] = $index->name;
         }
+
         $this->assertContains('expires_at_1', $indexes);
     }
 

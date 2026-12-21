@@ -102,6 +102,7 @@ class IsGrantedAttributeListener implements EventSubscriberInterface
                 $subject = $this->getIsGrantedSubject($subjectRef, $event);
             }
         }
+
         $accessDecision = new AccessDecision();
 
         if (!$accessDecision->isGranted = $this->authChecker->isGranted($attribute->attribute, $subject, $accessDecision)) {

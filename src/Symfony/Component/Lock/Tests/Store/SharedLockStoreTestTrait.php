@@ -135,6 +135,7 @@ trait SharedLockStoreTestTrait
             $this->fail('The store shouldn\'t save the second key');
         } catch (LockConflictedException $e) {
         }
+
         $this->assertTrue($store->exists($key1));
         $this->assertFalse($store->exists($key2));
 
@@ -180,6 +181,7 @@ trait SharedLockStoreTestTrait
             $this->fail('The store shouldn\'t save the second key');
         } catch (LockConflictedException $e) {
         }
+
         $this->assertTrue($store->exists($key1));
         $this->assertFalse($store->exists($key2));
 

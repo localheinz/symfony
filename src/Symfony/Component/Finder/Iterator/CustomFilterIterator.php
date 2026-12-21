@@ -38,6 +38,7 @@ class CustomFilterIterator extends \FilterIterator
                 throw new \InvalidArgumentException('Invalid PHP callback.');
             }
         }
+
         $this->filters = $filters;
 
         parent::__construct($iterator);

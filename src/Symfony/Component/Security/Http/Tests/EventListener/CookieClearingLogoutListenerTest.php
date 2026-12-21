@@ -48,6 +48,7 @@ class CookieClearingLogoutListenerTest extends TestCase
         if (self::doesResponseHeaderBagClearChipsCookies()) {
             $this->assertTrue($cookie->isPartitioned());
         }
+
         $this->assertTrue($cookie->isCleared());
 
         $cookie = $cookies['']['/']['foo2'];
@@ -59,6 +60,7 @@ class CookieClearingLogoutListenerTest extends TestCase
         if (self::doesResponseHeaderBagClearChipsCookies()) {
             $this->assertFalse($cookie->isPartitioned());
         }
+
         $this->assertTrue($cookie->isCleared());
     }
 

@@ -62,6 +62,7 @@ class BlindIndexListenerTest extends TestCase
         if (method_exists($config, 'setUseSchemaEditorApi') && method_exists(Schema::class, 'edit')) {
             $config->setUseSchemaEditorApi(true);
         }
+
         $config->enableNativeLazyObjects(true);
 
         $eventManager = new EventManager();

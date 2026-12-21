@@ -108,6 +108,7 @@ final class AzureKeyVault implements DecrypterInterface, EncrypterInterface, Dat
             if (!isset($data['iv'], $data['tag']) || !\is_string($data['iv']) || '' === $data['iv'] || !\is_string($data['tag']) || '' === $data['tag']) {
                 throw new RuntimeException('Azure Key Vault returned a malformed AEAD response (missing "iv"/"tag").');
             }
+
             $blob = $this->encryptAlgorithm.'.'.$data['iv'].'.'.$data['tag'].'.'.$data['value'];
         } elseif ('' === $data['value']) {
             throw new RuntimeException('Azure Key Vault returned an empty ciphertext.');
@@ -174,6 +175,7 @@ final class AzureKeyVault implements DecrypterInterface, EncrypterInterface, Dat
             if (!isset($data['iv'], $data['tag']) || !\is_string($data['iv']) || '' === $data['iv'] || !\is_string($data['tag']) || '' === $data['tag']) {
                 throw new RuntimeException('Azure Key Vault returned a malformed AEAD wrap response (missing "iv"/"tag").');
             }
+
             $blob = $this->wrapAlgorithm.'.'.$data['iv'].'.'.$data['tag'].'.'.$data['value'];
         } elseif ('' === $data['value']) {
             throw new RuntimeException('Azure Key Vault returned an empty wrapped data key.');
@@ -219,6 +221,7 @@ final class AzureKeyVault implements DecrypterInterface, EncrypterInterface, Dat
         if (!self::isKeyId($keyId)) {
             throw new InvalidArgumentException(\sprintf('Azure Key Vault key id "%s" must be either "<name>" or "<name>/<version>".', $keyId));
         }
+
         $segments = explode('/', $keyId);
         $name = rawurlencode($segments[0]);
         $version = isset($segments[1]) ? '/'.rawurlencode($segments[1]) : '';
@@ -352,6 +355,7 @@ final class AzureKeyVault implements DecrypterInterface, EncrypterInterface, Dat
             } catch (DecodingExceptionInterface|TransportExceptionInterface $e) {
                 throw new RuntimeException(\sprintf('Azure Key Vault request failed (HTTP %d) for "%s".', $status, $response->getInfo('url')), 0, $e);
             }
+
             $message = $payload['error']['message'] ?? $payload['error']['code'] ?? null;
             $message = \is_string($message) ? $message : 'unknown error';
 

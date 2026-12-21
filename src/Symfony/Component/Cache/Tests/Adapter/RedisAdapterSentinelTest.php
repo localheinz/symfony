@@ -24,9 +24,11 @@ class RedisAdapterSentinelTest extends AbstractRedisAdapterTestCase
         if (!class_exists(\RedisSentinel::class)) {
             self::markTestSkipped('The RedisSentinel class is required.');
         }
+
         if (!$hosts = getenv('REDIS_SENTINEL_HOSTS')) {
             self::markTestSkipped('REDIS_SENTINEL_HOSTS env var is not defined.');
         }
+
         if (!$service = getenv('REDIS_SENTINEL_SERVICE')) {
             self::markTestSkipped('REDIS_SENTINEL_SERVICE env var is not defined.');
         }

@@ -154,6 +154,7 @@ final class TranslationPullCommand extends Command
                 if ($intlIcu) {
                     $operation->moveMessagesToIntlDomainsIfPossible();
                 }
+
                 $this->writer->write($operation->getResult(), $format, $writeOptions);
             }
 

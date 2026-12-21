@@ -124,6 +124,7 @@ class Ask implements InteractiveAttributeInterface
             } else {
                 $question = new Question($self->question, $self->default);
             }
+
             $question->setHidden($self->hidden);
             $question->setMultiline($self->multiline);
             $question->setTrimmable($self->trimmable);
@@ -173,9 +174,11 @@ class Ask implements InteractiveAttributeInterface
                     if ($question->isTrimmable()) {
                         $v = trim($v);
                     }
+
                     if ("\x4" === $v || \PHP_EOL === $v || '' === $v) {
                         break;
                     }
+
                     $value[] = $v;
                 }
             } else {

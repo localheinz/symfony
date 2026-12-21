@@ -238,6 +238,7 @@ class ArgvInput extends Input
             if (null !== $value) {
                 throw new RuntimeException(\sprintf('The "--%s" option does not accept a value.', $name));
             }
+
             $this->options[$optionName] = false;
 
             return;
@@ -324,6 +325,7 @@ class ArgvInput extends Input
             if ($onlyParams && '--' === $token) {
                 return false;
             }
+
             foreach ($values as $value) {
                 // Options with values:
                 //   For long options, test for '--option=' at beginning
@@ -358,6 +360,7 @@ class ArgvInput extends Input
 
                     break;
                 }
+
                 // Options with values:
                 //   For long options, test for '--option=' at beginning
                 //   For short options, test for '-o' at beginning

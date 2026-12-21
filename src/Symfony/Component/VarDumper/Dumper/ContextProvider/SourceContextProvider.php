@@ -76,9 +76,11 @@ final class SourceContextProvider implements ContextProviderInterface
                                 $fileExcerpt = '<ol start="'.max($line - 3, 1).'">'.implode("\n", $fileExcerpt).'</ol>';
                             }
                         }
+
                         break;
                     }
                 }
+
                 break;
             }
         }

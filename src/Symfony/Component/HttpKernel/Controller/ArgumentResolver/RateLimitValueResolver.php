@@ -67,6 +67,7 @@ final class RateLimitValueResolver implements ValueResolverInterface, EventSubsc
                 $arguments[$i] = $this->getRateLimit($request, $argument);
             }
         }
+
         $event->setArguments($arguments);
     }
 

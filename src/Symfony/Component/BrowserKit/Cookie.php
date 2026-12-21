@@ -72,6 +72,7 @@ class Cookie
             $this->value = $value ?? '';
             $this->rawValue = rawurlencode($this->value);
         }
+
         $this->path = $path ?: '/';
 
         if (null !== $expires) {

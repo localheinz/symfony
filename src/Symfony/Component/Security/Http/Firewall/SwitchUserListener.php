@@ -213,6 +213,7 @@ class SwitchUserListener extends AbstractListener
 
             throw $e;
         }
+
         $accessDecision = new AccessDecision();
 
         if (!$accessDecision->isGranted = $this->accessDecisionManager->decide($token, [$this->role], $user, $accessDecision)) {

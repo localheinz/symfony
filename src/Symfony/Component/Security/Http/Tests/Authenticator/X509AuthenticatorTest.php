@@ -37,6 +37,7 @@ class X509AuthenticatorTest extends TestCase
         if ('' !== $username) {
             $serverVars['SSL_CLIENT_S_DN_Email'] = $username;
         }
+
         if ('' !== $credentials) {
             $serverVars['SSL_CLIENT_S_DN'] = $credentials;
         }

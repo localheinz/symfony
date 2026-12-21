@@ -131,6 +131,7 @@ class UrlMatcher implements UrlMatcherInterface, RequestMatcherInterface
         if ('HEAD' === $method = $requestMethod = $this->context->getMethod()) {
             $method = 'GET';
         }
+
         $supportsTrailingSlash = 'GET' === $method && $this instanceof RedirectableUrlMatcherInterface;
         $trimmedPathinfo = '' === ($trimmedPathinfo = rtrim($pathinfo, '/')) ? '/' : $trimmedPathinfo;
 
@@ -143,6 +144,7 @@ class UrlMatcher implements UrlMatcherInterface, RequestMatcherInterface
             if ('' !== $staticPrefix && !str_starts_with($trimmedPathinfo, $staticPrefix)) {
                 continue;
             }
+
             $regex = $compiledRoute->getRegex();
 
             $pos = strrpos($regex, '$');
@@ -183,6 +185,7 @@ class UrlMatcher implements UrlMatcherInterface, RequestMatcherInterface
 
                     return $this->allow = $this->allowSchemes = [];
                 }
+
                 continue;
             }
 
@@ -216,6 +219,7 @@ class UrlMatcher implements UrlMatcherInterface, RequestMatcherInterface
             $name = $defaults['_canonical_route'];
             unset($defaults['_canonical_route']);
         }
+
         $attributes['_route'] = $name;
 
         if ($mapping = $route->getOption('mapping')) {
@@ -264,6 +268,7 @@ class UrlMatcher implements UrlMatcherInterface, RequestMatcherInterface
             if (!class_exists(ExpressionLanguage::class)) {
                 throw new \LogicException('Unable to use expressions as the Symfony ExpressionLanguage component is not installed. Try running "composer require symfony/expression-language".');
             }
+
             $this->expressionLanguage = new ExpressionLanguage(null, class_exists(ConstantFunctionProvider::class) ? [new ConstantFunctionProvider(['*', '*::*']), ...$this->expressionLanguageProviders] : $this->expressionLanguageProviders);
         }
 

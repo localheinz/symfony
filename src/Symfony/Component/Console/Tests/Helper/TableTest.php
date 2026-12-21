@@ -79,6 +79,7 @@ class TableTest extends TestCase
         foreach ($rows as $row) {
             $table->addRow($row);
         }
+
         $table->render();
 
         $this->assertEquals($expected, $this->getOutputContent($output));
@@ -3149,6 +3150,7 @@ class TableTest extends TestCase
         if ('' !== $headerTitle) {
             $table->setHeaderTitle($headerTitle);
         }
+
         if ('' !== $footerTitle) {
             $table->setFooterTitle($footerTitle);
         }
@@ -3172,6 +3174,7 @@ class TableTest extends TestCase
         } elseif ('horizontal' === $layout) {
             $table->setHorizontal();
         }
+
         if ($maxWidth) {
             $table->setColumnMaxWidth(0, $maxWidth);
         }

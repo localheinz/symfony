@@ -636,6 +636,7 @@ abstract class BaseNode implements NodeInterface
             if ($hint = $this->getInfo()) {
                 $e->addHint($hint);
             }
+
             $e->setPath($this->getPath());
 
             throw $e;

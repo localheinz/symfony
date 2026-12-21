@@ -59,6 +59,7 @@ final class EmojiTransliterator extends \Transliterator
 
                 throw new \IntlException(intl_get_error_message(), intl_get_error_code());
             }
+
             $id = self::REVERSEABLE_IDS[$id];
         }
 
@@ -145,6 +146,7 @@ final class EmojiTransliterator extends \Transliterator
             if (0 < $start && isset($units[2 * $start]) && "\xDC" <= $units[2 * $start] && "\xDF" >= $units[2 * $start]) {
                 --$start;
             }
+
             if (-1 !== $end && isset($units[2 * $end]) && "\xDC" <= $units[2 * $end] && "\xDF" >= $units[2 * $end]) {
                 ++$end;
             }

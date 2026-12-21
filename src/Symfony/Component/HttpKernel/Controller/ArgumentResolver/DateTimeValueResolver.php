@@ -44,9 +44,11 @@ final class DateTimeValueResolver implements ValueResolverInterface
             if ($argument->isNullable()) {
                 return [null];
             }
+
             if (!$this->clock) {
                 return [new $class()];
             }
+
             $value = $this->clock->now();
         }
 
@@ -75,6 +77,7 @@ final class DateTimeValueResolver implements ValueResolverInterface
             if (false !== filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])) {
                 $value = '@'.$value;
             }
+
             try {
                 $date = new $class($value, $this->clock?->now()->getTimeZone());
             } catch (\Exception) {

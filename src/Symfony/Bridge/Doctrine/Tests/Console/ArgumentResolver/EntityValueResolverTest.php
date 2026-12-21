@@ -774,6 +774,7 @@ class EntityValueResolverTest extends TestCase
             $inputAttribute = $withArgument ? '#[\\Symfony\\Component\\Console\\Attribute\\Argument]' : '';
             $defaultSuffix = '';
         }
+
         $mapEntityAttribute = $entity ? \sprintf('#[\\Symfony\\Bridge\\Doctrine\\Attribute\\MapEntity(%s)]', $this->mapEntityToString($entity)) : '';
 
         $command = eval(\sprintf('return new class {
@@ -801,15 +802,19 @@ class EntityValueResolverTest extends TestCase
         if (null !== $entity->class) {
             $parts[] = \sprintf('class: %s', var_export($entity->class, true));
         }
+
         if (null !== $entity->id) {
             $parts[] = \sprintf('id: %s', var_export($entity->id, true));
         }
+
         if (null !== $entity->mapping) {
             $parts[] = \sprintf('mapping: %s', var_export($entity->mapping, true));
         }
+
         if (false !== $entity->stripNull) {
             $parts[] = 'stripNull: true';
         }
+
         if (null !== $entity->expr) {
             $parts[] = \sprintf('expr: %s', var_export($entity->expr, true));
         }

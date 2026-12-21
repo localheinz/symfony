@@ -63,6 +63,7 @@ class ServiceConfigurator extends AbstractServiceConfigurator
         if ($this->destructed) {
             return;
         }
+
         $this->destructed = true;
 
         parent::__destruct();

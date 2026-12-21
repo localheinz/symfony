@@ -59,6 +59,7 @@ class EditorWidget extends AbstractWidget implements FocusableInterface, Vertica
         if (null !== $keybindings) {
             $this->setKeybindings($keybindings);
         }
+
         $this->document = new EditorDocument($killRing);
         $this->viewport = new EditorViewport();
         $this->editorRenderer = new EditorRenderer();
@@ -293,6 +294,7 @@ class EditorWidget extends AbstractWidget implements FocusableInterface, Vertica
             if (!$this->document->moveCursorUp($this->lastColumns)) {
                 $this->document->moveToLineStart();
             }
+
             $this->invalidate();
 
             return;
@@ -302,6 +304,7 @@ class EditorWidget extends AbstractWidget implements FocusableInterface, Vertica
             if (!$this->document->moveCursorDown($this->lastColumns)) {
                 $this->document->moveToLineEnd();
             }
+
             $this->invalidate();
 
             return;

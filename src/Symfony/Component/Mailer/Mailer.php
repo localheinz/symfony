@@ -66,6 +66,7 @@ final class Mailer implements MailerInterface
                     throw $nested;
                 }
             }
+
             throw $e;
         }
     }

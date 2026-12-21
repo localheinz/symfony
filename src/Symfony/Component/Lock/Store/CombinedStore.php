@@ -93,6 +93,7 @@ class CombinedStore implements SharedLockStoreInterface, LoggerAwareInterface
                 } else {
                     $store->save($key);
                 }
+
                 ++$successCount;
             } catch (\Exception $e) {
                 $this->logger?->debug('One store failed to save the "{resource}" lock.', ['resource' => $key, 'store' => $store, 'exception' => $e]);
@@ -196,6 +197,7 @@ class CombinedStore implements SharedLockStoreInterface, LoggerAwareInterface
             if ($this->strategy->isMet($successCount, $storesCount)) {
                 return true;
             }
+
             if (!$this->strategy->canBeMet($failureCount, $storesCount)) {
                 return false;
             }

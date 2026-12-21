@@ -84,9 +84,11 @@ trait PriorityTaggedServiceTrait
                     $defaultAttributePriority = $attribute->priority;
                     $defaultAttributeIndex = $attribute->index;
                 }
+
                 $attributeConstraints['before'] ??= $attribute->before;
                 $attributeConstraints['after'] ??= $attribute->after;
             }
+
             if (1 >= \count($phpAttributes)) {
                 $phpAttributes = [];
             }
@@ -98,9 +100,11 @@ trait PriorityTaggedServiceTrait
                 if (!$container->has($innerId)) {
                     break;
                 }
+
                 $innerDef = $container->findDefinition($innerId);
                 $innerClass = $container->getParameterBag()->resolveValue($innerDef->getClass()) ?: null;
             }
+
             $innerReflector = null !== $innerClass ? $container->getReflectionClass($innerClass) : null;
 
             $attributes = array_values($attributes);
@@ -120,6 +124,7 @@ trait PriorityTaggedServiceTrait
                         $defaultPriority = PriorityTaggedServiceUtil::getDefault($serviceId, $innerReflector, $defaultPriorityMethod, $tagName, 'priority');
                     }
                 }
+
                 // null stays null: a service that declared no priority is placed by its "before"/"after" constraints
                 $declaredPriority = $priority ?? $defaultPriority;
                 $priority = $declaredPriority ?? 0;
@@ -142,6 +147,7 @@ trait PriorityTaggedServiceTrait
                 if (null !== $indexAttribute && isset($attribute[$indexAttribute])) {
                     $index = $parameterBag->resolveValue($attribute[$indexAttribute]);
                 }
+
                 if (null === $index && null === $defaultIndex && $defaultPriorityMethod && $reflector) {
                     $defaultIndex = PriorityTaggedServiceUtil::getDefault($serviceId, $reflector, $defaultIndexMethod ?? 'getDefaultName', $tagName, $indexAttribute) ?? $defaultAttributeIndex;
                     if (null === $defaultIndex && null !== $innerReflector) {
@@ -154,11 +160,13 @@ trait PriorityTaggedServiceTrait
                         }
                     }
                 }
+
                 $index ??= $defaultIndex ??= $definition->getTag('container.decorator')[0]['id'] ?? $serviceId;
 
                 if (isset($indexes[$index])) {
                     continue;
                 }
+
                 $indexes[$index] = true;
 
                 $services[] = [$priority, $i, $index, $serviceId, $class, $entryConstraints, $declaredPriority];

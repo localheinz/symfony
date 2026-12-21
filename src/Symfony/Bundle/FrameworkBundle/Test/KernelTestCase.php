@@ -177,6 +177,7 @@ abstract class KernelTestCase extends TestCase
                 } catch (\ReflectionException) {
                     // ignore if the property doesn't exist
                 }
+
                 try {
                     (new \ReflectionProperty(SelfCheckingResourceChecker::class, 'cache'))->setValue(null, []);
                 } catch (\ReflectionException) {

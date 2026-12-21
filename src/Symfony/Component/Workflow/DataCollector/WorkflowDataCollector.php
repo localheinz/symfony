@@ -142,8 +142,10 @@ final class WorkflowDataCollector extends DataCollector implements LateDataColle
             if (\array_key_exists('place__'.$k, $listeners)) {
                 $normalizedListeners["place{$placeId}"] = $listeners['place__'.$k];
             }
+
             ++$placeId;
         }
+
         foreach ($workflow->getDefinition()->getTransitions() as $k => $_) {
             if (\array_key_exists('transition__'.$k, $listeners)) {
                 $normalizedListeners["transition$k"] = $listeners['transition__'.$k];
@@ -163,8 +165,10 @@ final class WorkflowDataCollector extends DataCollector implements LateDataColle
             if (\is_string($description = $metadataStore->getMetadata('description', $place)) && '' !== $description) {
                 $descriptions["place{$placeId}"] = $description;
             }
+
             ++$placeId;
         }
+
         foreach ($definition->getTransitions() as $k => $transition) {
             if (\is_string($description = $metadataStore->getMetadata('description', $transition)) && '' !== $description) {
                 $descriptions["transition$k"] = $description;

@@ -319,6 +319,7 @@ class DoctrineDataCollectorTest extends TestCase
             if (isset($queryData['executionMS'])) {
                 usleep($queryData['executionMS'] * 1000000);
             }
+
             $query->stop();
         }
 

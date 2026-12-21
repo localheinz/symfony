@@ -69,9 +69,11 @@ final class ResolveTaggedClassMapArgumentPass extends AbstractRecursivePass
                     $defaultPriority = $attribute->priority;
                     $defaultIndex = $attribute->index;
                 }
+
                 $defaultConstraints['before'] ??= $attribute->before;
                 $defaultConstraints['after'] ??= $attribute->after;
             }
+
             if (1 >= \count($phpAttributes)) {
                 $phpAttributes = [];
             }

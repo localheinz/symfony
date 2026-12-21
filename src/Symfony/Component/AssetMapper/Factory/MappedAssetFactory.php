@@ -41,6 +41,7 @@ class MappedAssetFactory implements MappedAssetFactoryInterface
         if (isset($this->assetsBeingCreated[$logicalPath])) {
             throw new CircularAssetsException($this->assetsCache[$logicalPath], \sprintf('Circular reference detected while creating asset for "%s": "%s".', $logicalPath, implode(' -> ', $this->assetsBeingCreated).' -> '.$logicalPath));
         }
+
         $this->assetsBeingCreated[$logicalPath] = $logicalPath;
 
         try {
@@ -129,6 +130,7 @@ class MappedAssetFactory implements MappedAssetFactoryInterface
         if ($isPredigested) {
             return $this->assetsPathResolver->resolvePublicPath($asset->logicalPath);
         }
+
         $digest = base64_encode(hex2bin($digest));
         $digest = substr($digest, 0, self::PUBLIC_DIGEST_LENGTH);
         $digest = strtr($digest, '+/', '-_');

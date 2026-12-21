@@ -20,6 +20,7 @@ foreach ($data as $mimeType => $mimeTypeInformation) {
     if (!array_key_exists('extensions', $mimeTypeInformation)) {
         continue;
     }
+
     $new[$mimeType] = $mimeTypeInformation['extensions'];
 }
 
@@ -59,8 +60,10 @@ foreach (explode("\n", $data) as $line) {
         } else {
             $post .= $line."\n";
         }
+
         continue;
     }
+
     $current[$matches[1]] = explode("', '", $matches[2]);
 }
 
@@ -129,6 +132,7 @@ foreach ($exts as $ext => $types) {
         }
     }
 }
+
 ksort($map);
 
 foreach ($map as $mimeType => $extensions) {
@@ -137,8 +141,10 @@ foreach ($map as $mimeType => $extensions) {
             array_unshift($extensions, $ext);
         }
     }
+
     $data .= sprintf("        '%s' => ['%s'],\n", $mimeType, implode("', '", array_unique($extensions)));
 }
+
 $data .= $post;
 
 foreach ($map as $mimeType => $extensions) {
@@ -150,6 +156,7 @@ foreach ($map as $mimeType => $extensions) {
         $exts[$extension][] = $mimeType;
     }
 }
+
 ksort($exts);
 
 $updated = '';
@@ -162,9 +169,11 @@ foreach (explode("\n", $data) as $line) {
                 $updated .= sprintf("        '%s' => ['%s'],\n", $ext, implode("', '", array_unique($mimeTypes)));
             }
         }
+
         $updated .= $line."\n";
         continue;
     }
+
     $state = 1;
 }
 

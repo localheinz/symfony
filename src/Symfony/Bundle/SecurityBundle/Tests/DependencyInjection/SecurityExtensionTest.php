@@ -1887,6 +1887,7 @@ class SecurityExtensionTest extends TestCase
         if ($testMode) {
             $container->register('test.client', \stdClass::class);
         }
+
         $container->register('token_handler', \stdClass::class);
         $container->loadFromExtension('security', [
             'providers' => [
@@ -2859,6 +2860,7 @@ class SecurityExtensionTest extends TestCase
                 $_ENV['SYMFONY_TEST_OIDC_DISCOVERY_URI'] = $previous;
             }
         }
+
         $discovery = new OidcDiscovery($httpClient, new ArrayAdapter(), $resolvedUri, $definition->getArgument(3), 3600, null, $definition->getArgument(6), $definition->getArgument(7));
 
         if (null === $expectedUrl) {

@@ -895,6 +895,7 @@ class AttributeClassLoaderTest extends TestCase
         if (null !== $prefix) {
             (new ImportConfigurator(new RouteCollection(), $routes))->prefix($prefix);
         }
+
         $request = Request::create($uri);
         $context = (new RequestContext())->fromRequest($request);
         $parameters = (new UrlMatcher($routes, $context))->matchRequest($request);

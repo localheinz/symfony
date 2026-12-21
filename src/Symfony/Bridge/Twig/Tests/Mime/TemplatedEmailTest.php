@@ -153,6 +153,7 @@ class TemplatedEmailTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         TemplatedEmailToStringGadget::$fired = false;
 

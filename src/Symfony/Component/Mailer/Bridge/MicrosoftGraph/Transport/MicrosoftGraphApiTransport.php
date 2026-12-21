@@ -180,6 +180,7 @@ class MicrosoftGraphApiTransport extends AbstractApiTransport
             if (!str_starts_with($name, 'x-') || \in_array($name, $headersToBypass, true)) {
                 continue;
             }
+
             $headers[] = [
                 'name' => $header->getName(),
                 'value' => $header->getBodyAsString(),

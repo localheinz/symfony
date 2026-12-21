@@ -72,6 +72,7 @@ class CrawlerTest extends TestCase
         foreach ($this->createNodeList() as $node) {
             $list[] = $node;
         }
+
         $crawler = $this->createCrawler();
         $crawler->add($list);
         $this->assertEquals('foo', $crawler->filterXPath('//div')->attr('class'), '->add() adds nodes from an array of nodes');
@@ -144,6 +145,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 400; ++$i) {
             $html .= '<b id='.$i.'>';
         }
+
         $html .= str_repeat('<p>x', 1000);
 
         $crawler = $this->createCrawler();
@@ -834,6 +836,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 1000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '><a:entry xmlns:a="urn:a"/>'.str_repeat('<entry/>', 1000).'</feed>';
 
         $start = microtime(true);
@@ -857,6 +860,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 2000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '><a:entry xmlns:a="urn:a"/>'.str_repeat('<entry/>', 1000).'</feed>';
 
         $start = microtime(true);
@@ -881,6 +885,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 10000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         // the default namespace of the entries keeps parsing them in linear time with older versions of libxml
         $xml .= ' xmlns:a="urn:a"><entries xmlns="urn:entries"><a:entry/><b:entry xmlns:b="urn:b"/>'.str_repeat('<entry/>', 30000).'</entries></feed>';
 
@@ -1586,6 +1591,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 3000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '>'.str_repeat('<entry class="a"/>', 200).'</feed>';
 
         $start = microtime(true);
@@ -1757,6 +1763,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 3000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '>'.str_repeat('<entry class="a"/>', 200).'</feed>';
 
         $start = microtime(true);
@@ -1809,6 +1816,7 @@ class CrawlerTest extends TestCase
         for ($i = 0; $i < 4000; ++$i) {
             $xml .= ' xmlns:n'.$i.'="urn:n'.$i.'"';
         }
+
         $xml .= '>'.str_repeat('<p/>', 100).'</c></r>';
 
         $start = microtime(true);

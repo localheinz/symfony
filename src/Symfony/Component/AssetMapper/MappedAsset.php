@@ -56,17 +56,21 @@ final class MappedAsset
         if (null !== $sourcePath) {
             $this->sourcePath = $sourcePath;
         }
+
         if (null !== $publicPath) {
             $this->publicPath = $publicPath;
         }
+
         if (null !== $publicPathWithoutDigest) {
             $this->publicPathWithoutDigest = $publicPathWithoutDigest;
             $this->publicExtension = pathinfo($publicPathWithoutDigest, \PATHINFO_EXTENSION);
         }
+
         $this->content = $content;
         if (null !== $digest) {
             $this->digest = $digest;
         }
+
         if (null !== $isPredigested) {
             $this->isPredigested = $isPredigested;
         }

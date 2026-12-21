@@ -269,6 +269,7 @@ class DataKeyStoreTest extends TestCase
         for ($i = 0; $i < 17; ++$i) {
             $envelopes[] = $encrypter->encrypt('user', \sprintf('value %d', $i));
         }
+
         $store->forget();
 
         $queries = [];
@@ -611,6 +612,7 @@ class DataKeyStoreTest extends TestCase
             $plaintext = $aws->decrypt($row->wrapped);
             $store->rewrap($row, new DataKey($plaintext, $azure->encrypt('app', $plaintext)), 'azure');
         }
+
         $store->forget();
 
         $this->assertSame('survives the migration', $encrypter->decrypt($envelope));

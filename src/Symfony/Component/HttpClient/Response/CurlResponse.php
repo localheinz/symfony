@@ -119,6 +119,7 @@ final class CurlResponse implements ResponseInterface, StreamableInterface
                 if (false !== $lastExpiry && $lastExpiry > $duration) {
                     asort($multi->pauseExpiries);
                 }
+
                 curl_pause($ch, \CURLPAUSE_ALL);
             } else {
                 $pauseExpiry = min($pauseExpiry, hrtime(true) / 1E9);
@@ -145,6 +146,7 @@ final class CurlResponse implements ResponseInterface, StreamableInterface
                             ftruncate($debugBuffer, 0);
                         }
                     }
+
                     $onProgress($dlNow, $dlSize, $url + curl_getinfo($ch) + $info);
                 } catch (\Throwable $e) {
                     $multi->handlesActivity[(int) $ch][] = null;
@@ -233,6 +235,7 @@ final class CurlResponse implements ResponseInterface, StreamableInterface
                     ftruncate($this->debugBuffer, 0);
                 }
             }
+
             $this->info = array_merge($this->info, $info);
             $waitFor = curl_getinfo($this->handle, \CURLINFO_PRIVATE);
 
@@ -347,6 +350,7 @@ final class CurlResponse implements ResponseInterface, StreamableInterface
                 if (\CURLMSG_DONE !== $info['msg']) {
                     continue;
                 }
+
                 $result = $info['result'];
                 $id = (int) $ch = $info['handle'];
                 $waitFor = @curl_getinfo($ch, \CURLINFO_PRIVATE) ?: '_0';

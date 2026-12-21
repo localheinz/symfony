@@ -70,6 +70,7 @@ final class FirebaseTransportTest extends TransportTestCase
                     $this->assertArrayNotHasKey($otherTargetType->value, $message);
                 }
             }
+
             $this->assertSame('Hello!', $message['notification']['body']);
 
             return new MockResponse(json_encode(['name' => 'projects/test_project_id/messages/0:1500415314455276%31bd1c9631bd1c96']), ['response_headers' => ['content-type' => ['application/json']], 'http_code' => 200]);

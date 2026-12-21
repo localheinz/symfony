@@ -65,6 +65,7 @@ final class PersistentRememberMeHandler extends AbstractRememberMeHandler
         if (!$tokenVerifier && $tokenProvider instanceof TokenVerifierInterface) {
             $this->tokenVerifier = $tokenProvider;
         }
+
         $this->propertyAccessor = $propertyAccessor ?? PropertyAccess::createPropertyAccessor();
     }
 
@@ -76,6 +77,7 @@ final class PersistentRememberMeHandler extends AbstractRememberMeHandler
         if (null !== $digest = $this->hashTokenSignature($this->hashSignatureProperties($user))) {
             $tokenValue .= self::DIGEST_SEPARATOR.$digest;
         }
+
         $lastUsed = \DateTimeImmutable::createFromTimestamp(microtime(true))->setTimezone(new \DateTimeZone(date_default_timezone_get()));
         if (method_exists(PersistentToken::class, 'getClass')) {
             $token = new PersistentToken($user::class, $user->getUserIdentifier(), $series, $tokenValue, $lastUsed, false);
@@ -108,6 +110,7 @@ final class PersistentRememberMeHandler extends AbstractRememberMeHandler
         } else {
             $isTokenValid = hash_equals($token->getTokenValue(), $tokenValue);
         }
+
         if (!$isTokenValid) {
             throw new CookieTheftException('This token was already used. The account is possibly compromised.');
         }
@@ -160,6 +163,7 @@ final class PersistentRememberMeHandler extends AbstractRememberMeHandler
         if (null !== $digest) {
             $tokenValue .= self::DIGEST_SEPARATOR.$digest;
         }
+
         $tokenLastUsed = \DateTime::createFromTimestamp(microtime(true))->setTimezone(new \DateTimeZone(date_default_timezone_get()));
         $this->tokenVerifier?->updateExistingToken($token, $tokenValue, $tokenLastUsed);
         $this->tokenProvider->updateToken($series, $tokenValue, $tokenLastUsed);
@@ -182,6 +186,7 @@ final class PersistentRememberMeHandler extends AbstractRememberMeHandler
             // malformed cookie should not fail the response and can be simply ignored
             return;
         }
+
         [$series] = explode(':', $rememberMeDetails->getValue());
         $this->tokenProvider->deleteTokenBySeries($series);
     }

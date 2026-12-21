@@ -200,6 +200,7 @@ final class InputBag extends ParameterBag
             if (null !== $id && isset($references[$id])) {
                 continue;
             }
+
             if (null !== $id) {
                 $references[$id] = true;
             }

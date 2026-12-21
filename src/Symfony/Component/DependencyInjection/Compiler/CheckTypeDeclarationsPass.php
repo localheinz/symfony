@@ -92,6 +92,7 @@ final class CheckTypeDeclarationsPass extends AbstractRecursivePass
             if (!$class = $value->getClass()) {
                 return parent::processValue($value, $isRoot);
             }
+
             if (!class_exists($class, false) && !interface_exists($class, false)) {
                 return parent::processValue($value, $isRoot);
             }
@@ -141,6 +142,7 @@ final class CheckTypeDeclarationsPass extends AbstractRecursivePass
             if (!$p->hasType() || $p->isVariadic()) {
                 continue;
             }
+
             $key = $i;
             if (\array_key_exists($p->name, $values)) {
                 $key = $p->name;
@@ -179,6 +181,7 @@ final class CheckTypeDeclarationsPass extends AbstractRecursivePass
 
             throw new InvalidParameterTypeException($this->currentId, $e->getCode(), $parameter);
         }
+
         if ($reflectionType instanceof \ReflectionIntersectionType) {
             foreach ($reflectionType->getTypes() as $t) {
                 $this->checkType($checkedDefinition, $value, $parameter, $t);
@@ -186,6 +189,7 @@ final class CheckTypeDeclarationsPass extends AbstractRecursivePass
 
             return;
         }
+
         if (!$reflectionType instanceof \ReflectionNamedType) {
             return;
         }

@@ -38,6 +38,7 @@ final class BrowserChannel implements ChannelInterface
         if ($notification->getEmoji()) {
             $message = $notification->getEmoji().' '.$message;
         }
+
         $request->getSession()->getFlashBag()->add($this->mapper->flashMessageTypeFromImportance($notification->getImportance()), $message);
     }
 

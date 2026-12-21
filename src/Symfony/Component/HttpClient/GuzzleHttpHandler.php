@@ -263,6 +263,7 @@ final class GuzzleHttpHandler
                     } else {
                         $psrResponse = new GuzzleResponse($response->getStatusCode(), $response->getHeaders(false), $body);
                     }
+
                     $this->psr7Responses[$response] = $psrResponse;
 
                     if (isset($guzzleOpts['on_headers'])) {
@@ -289,13 +290,16 @@ final class GuzzleHttpHandler
                     if (true === $breakAfter) {
                         break;
                     }
+
                     continue;
                 }
+
                 if (!isset($this->pending[$response])) {
                     unset($this->psr7Responses[$response]);
                 } else {
                     $this->resolveResponse($response);
                 }
+
                 if (\in_array($breakAfter, [true, $response], true)) {
                     break;
                 }
@@ -305,6 +309,7 @@ final class GuzzleHttpHandler
                 } else {
                     unset($this->psr7Responses[$response]);
                 }
+
                 if (\in_array($breakAfter, [true, $response], true)) {
                     break;
                 }
@@ -533,6 +538,7 @@ final class GuzzleHttpHandler
                     // ignore
                 }
             }
+
             $options['body'] = $body->getContents();
         }
 
@@ -832,10 +838,12 @@ final class GuzzleHttpHandler
                 if (null === $value) {
                     continue;
                 }
+
                 // curl also accepts the path to a public key file, which peer_fingerprint cannot express
                 if (!str_starts_with($value, 'sha256//')) {
                     throw new InvalidArgumentException(__CLASS__.' supports only "sha256//" hashes for CURLOPT_PINNEDPUBLICKEY.');
                 }
+
                 $options['peer_fingerprint'] = ['pin-sha256' => explode(';sha256//', substr($value, 8))];
                 continue;
             }

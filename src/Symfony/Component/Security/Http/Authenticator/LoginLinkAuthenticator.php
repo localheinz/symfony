@@ -69,6 +69,7 @@ final class LoginLinkAuthenticator extends AbstractAuthenticator implements Inte
         if ('' === ($username ?? '')) {
             throw new InvalidLoginLinkAuthenticationException('Missing user from link.');
         }
+
         if (!\is_string($username)) {
             throw new InvalidLoginLinkAuthenticationException('Invalid user from link.');
         }

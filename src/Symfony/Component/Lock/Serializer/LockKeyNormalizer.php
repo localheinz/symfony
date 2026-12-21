@@ -46,6 +46,7 @@ final class LockKeyNormalizer implements NormalizerInterface, DenormalizerInterf
         if ('' === ($data['expiringTime'] ?? null)) {
             $data['expiringTime'] = null;
         }
+
         if ('' === ($data['state'] ?? null)) {
             $data['state'] = [];
         }

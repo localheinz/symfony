@@ -54,6 +54,7 @@ final class MimeTypes implements MimeTypesInterface
                 $this->mimeTypes[$extension][] = $mimeType;
             }
         }
+
         $this->registerGuesser(new FileBinaryMimeTypeGuesser());
         $this->registerGuesser(new FileinfoMimeTypeGuesser());
     }

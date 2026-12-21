@@ -32,6 +32,7 @@ class CheckReferenceValidityPass extends AbstractRecursivePass
         if ($isRoot && $value instanceof Definition && ($value->isSynthetic() || $value->isAbstract())) {
             return $value;
         }
+
         if ($value instanceof Reference && $this->container->hasDefinition((string) $value)) {
             $targetDefinition = $this->container->getDefinition((string) $value);
 

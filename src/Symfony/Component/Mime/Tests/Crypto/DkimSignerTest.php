@@ -325,6 +325,7 @@ class DkimSignerTest extends TestCase
                 break;
             }
         }
+
         preg_match('/ bh=([^;]+);.* h=([^;]+);.* b=(.+)$/', $signature, $tags);
 
         $lines = array_map(static function (string $line): string {
@@ -346,6 +347,7 @@ class DkimSignerTest extends TestCase
                 }
             }
         }
+
         $data .= substr($signature, 0, -\strlen($tags[3]));
         $publicKey = openssl_pkey_get_details(openssl_pkey_get_private(self::$pk))['key'];
 

@@ -139,6 +139,7 @@ class ContentSecurityPolicyHandler
                 if ($this->authorizesInline($directives, $type)) {
                     continue;
                 }
+
                 if (!isset($headers[$header][$type])) {
                     if (null === $fallback = $this->getDirectiveFallback($directives, $type)) {
                         continue;
@@ -152,10 +153,12 @@ class ContentSecurityPolicyHandler
 
                     $headers[$header][$type] = $fallback;
                 }
+
                 $ruleIsSet = true;
                 if (!\in_array('\'unsafe-inline\'', $headers[$header][$type], true)) {
                     $headers[$header][$type][] = '\'unsafe-inline\'';
                 }
+
                 $headers[$header][$type][] = \sprintf('\'nonce-%s\'', $nonces[$tokenName]);
             }
         }
@@ -198,6 +201,7 @@ class ContentSecurityPolicyHandler
             if (!$parts = preg_split('/[\t\n\f\r ]++/', $directive, -1, \PREG_SPLIT_NO_EMPTY)) {
                 continue;
             }
+
             $name = strtolower(array_shift($parts));
             $directives[$name] ??= $parts;
         }
@@ -225,9 +229,11 @@ class ContentSecurityPolicyHandler
             if (!str_ends_with($directive, '\'')) {
                 continue;
             }
+
             if (str_starts_with($directive, '\'nonce-')) {
                 return true;
             }
+
             if (\in_array(substr($directive, 0, 8), ['\'sha256-', '\'sha384-', '\'sha512-'], true)) {
                 return true;
             }

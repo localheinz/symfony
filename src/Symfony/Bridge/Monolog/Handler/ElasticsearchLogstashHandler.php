@@ -160,9 +160,11 @@ final class ElasticsearchLogstashHandler extends AbstractHandler
                 if ($chunk->isTimeout() && !$blocking) {
                     continue;
                 }
+
                 if (!$chunk->isFirst() && !$chunk->isLast()) {
                     continue;
                 }
+
                 if ($chunk->isLast()) {
                     unset($this->responses[$response]);
                 }

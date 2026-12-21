@@ -494,6 +494,7 @@ final class OidcLoginAuthenticator extends AbstractAuthenticator implements Auth
         if (!\is_string($tokenData['id_token'] ?? null) || '' === $tokenData['id_token']) {
             throw new AuthenticationException('The token endpoint response does not contain a valid "id_token".');
         }
+
         if (!\is_string($tokenData['access_token'] ?? null) || '' === $tokenData['access_token']) {
             throw new AuthenticationException('The token endpoint response does not contain a valid "access_token".');
         }

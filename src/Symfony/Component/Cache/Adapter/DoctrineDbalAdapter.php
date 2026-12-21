@@ -93,6 +93,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
             if (!class_exists(DriverManager::class)) {
                 throw new InvalidArgumentException('Failed to parse DSN. Try running "composer require doctrine/dbal".');
             }
+
             $params = (new DsnParser([
                 'db2' => 'ibm_db2',
                 'mssql' => 'pdo_sqlsrv',
@@ -110,6 +111,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
                 if (!\is_string($value) || '' === $value) {
                     throw new InvalidArgumentException('Invalid SQLite DSN: parameter "wal" must be a boolean.');
                 }
+
                 $this->useWal = filter_var($value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? throw new InvalidArgumentException('Invalid SQLite DSN: parameter "wal" must be a boolean.');
                 unset($params['wal']);
             }
@@ -254,6 +256,7 @@ class DoctrineDbalAdapter extends AbstractAdapter implements PruneableInterface
             } else {
                 $sql = $this->getConnection()->getDatabasePlatform()->getTruncateTableSQL($this->table);
             }
+
             $params = [];
         } else {
             // SQL Server also treats [ as a wildcard, while Oracle rejects an escape character followed by it

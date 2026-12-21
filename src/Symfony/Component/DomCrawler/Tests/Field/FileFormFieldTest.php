@@ -169,6 +169,7 @@ class FileFormFieldTest extends FormFieldTestCase
             if (null !== $child) {
                 @unlink($child);
             }
+
             @unlink($first);
             @unlink($second);
             @unlink($third);

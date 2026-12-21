@@ -128,6 +128,7 @@ final class ImportMapOutdatedCommand extends Command
 
                 $table->addRow($row);
             }
+
             $table->render();
 
             if ($withheldColumn) {

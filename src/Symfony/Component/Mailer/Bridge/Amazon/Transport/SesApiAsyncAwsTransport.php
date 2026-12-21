@@ -82,6 +82,7 @@ class SesApiAsyncAwsTransport extends SesHttpAsyncAwsTransport implements Remote
             if (null !== $email->getSubject()) {
                 throw new InvalidArgumentException('Amazon SES does not support overriding the subject of a template; define the subject in the template itself.');
             }
+
             $request['Content'] = [
                 'Template' => [
                     'TemplateName' => $template->getReference(),
@@ -103,35 +104,43 @@ class SesApiAsyncAwsTransport extends SesHttpAsyncAwsTransport implements Remote
         if ($emails = $email->getCc()) {
             $request['Destination']['CcAddresses'] = $this->stringifyAddresses($emails);
         }
+
         if ($emails = $email->getBcc()) {
             $request['Destination']['BccAddresses'] = $this->stringifyAddresses($emails);
         }
+
         if ($email->getTextBody()) {
             $request['Content']['Simple']['Body']['Text'] = new Content([
                 'Data' => $email->getTextBody(),
                 'Charset' => $email->getTextCharset(),
             ]);
         }
+
         if ($email->getHtmlBody()) {
             $request['Content']['Simple']['Body']['Html'] = new Content([
                 'Data' => $email->getHtmlBody(),
                 'Charset' => $email->getHtmlCharset(),
             ]);
         }
+
         if ($emails = $email->getReplyTo()) {
             $request['ReplyToAddresses'] = $this->stringifyAddresses($emails);
         }
+
         if ($header = $email->getHeaders()->get('X-SES-CONFIGURATION-SET')) {
             $request['ConfigurationSetName'] = $header->getBodyAsString();
         }
+
         if ($header = $email->getHeaders()->get('X-SES-SOURCE-ARN')) {
             $request['FromEmailAddressIdentityArn'] = $header->getBodyAsString();
         }
+
         if ($header = $email->getHeaders()->get('X-SES-LIST-MANAGEMENT-OPTIONS')) {
             if (preg_match('/^(contactListName=)*(?<ContactListName>[^;]+)(;\s?topicName=(?<TopicName>.+))?$/ix', $header->getBodyAsString(), $listManagementOptions)) {
                 $request['ListManagementOptions'] = array_filter($listManagementOptions, static fn ($e) => \in_array($e, ['ContactListName', 'TopicName'], true), \ARRAY_FILTER_USE_KEY);
             }
         }
+
         if ($email->getReturnPath()) {
             $request['FeedbackForwardingEmailAddress'] = $email->getReturnPath()->toString();
         }
@@ -222,9 +231,11 @@ class SesApiAsyncAwsTransport extends SesHttpAsyncAwsTransport implements Remote
         if ($sender = $headers->get('Sender')) {
             return $sender->getAddress();
         }
+
         if ($from = $headers->get('From')) {
             return $from->getAddresses()[0];
         }
+
         if ($return = $headers->get('Return-Path')) {
             return $return->getAddress();
         }

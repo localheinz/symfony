@@ -93,10 +93,12 @@ final class AhaSendApiTransport extends AbstractApiTransport
             if (null === $messageId && $header) {
                 $messageId = self::withoutAngleBrackets($header);
             }
+
             if (null !== $this->dispatcher && !empty($message['error'])) {
                 $this->dispatcher->dispatch(new AhaSendDeliveryEvent($message['error']));
             }
         }
+
         if (null !== $messageId) {
             $sentMessage->setMessageId($messageId);
         }
@@ -159,9 +161,11 @@ final class AhaSendApiTransport extends AbstractApiTransport
         if ($text = $email->getTextBody()) {
             $payload['text_content'] = $text;
         }
+
         if ($html = $email->getHtmlBody()) {
             $payload['html_content'] = $html;
         }
+
         if ($replyTo = $email->getReplyTo()) {
             $payload['reply_to'] = $this->formatAddress(array_pop($replyTo));
         }
@@ -171,12 +175,15 @@ final class AhaSendApiTransport extends AbstractApiTransport
         if ($headers) {
             $payload['headers'] = $headers;
         }
+
         if ($tags) {
             $payload['tags'] = $tags;
         }
+
         if (null !== $tracking?->getOpens()) {
             $payload['tracking']['open'] = $tracking->getOpens();
         }
+
         if (null !== $tracking?->getClicks()) {
             $payload['tracking']['click'] = $tracking->getClicks();
         }
@@ -202,9 +209,11 @@ final class AhaSendApiTransport extends AbstractApiTransport
         if ($text = $email->getTextBody()) {
             $payload['content']['text_body'] = $text;
         }
+
         if ($html = $email->getHtmlBody()) {
             $payload['content']['html_body'] = $html;
         }
+
         if ($replyTo = $email->getReplyTo()) {
             $payload['content']['reply_to'] = $this->formatAddress(array_pop($replyTo));
         }
@@ -216,13 +225,16 @@ final class AhaSendApiTransport extends AbstractApiTransport
             $email->getHeaders()->addTextHeader('AhaSend-Tags', $tagsStr);
             $headers['AhaSend-Tags'] = $tagsStr;
         }
+
         // the v1 API reads tracking settings from the message headers, not from a payload field
         if (null !== $tracking?->getOpens() && !$email->getHeaders()->has('AhaSend-Track-Opens')) {
             $headers['AhaSend-Track-Opens'] = $tracking->getOpens() ? 'true' : 'false';
         }
+
         if (null !== $tracking?->getClicks() && !$email->getHeaders()->has('AhaSend-Track-Clicks')) {
             $headers['AhaSend-Track-Clicks'] = $tracking->getClicks() ? 'true' : 'false';
         }
+
         if ($headers) {
             $payload['content']['headers'] = $headers;
         }

@@ -31,6 +31,7 @@ class ResponseFunctionalTest extends TestCase
         if (!self::$server = @proc_open('exec '.\PHP_BINARY.' -S localhost:8054', $spec, $pipes, __DIR__.'/Fixtures/response-functional')) {
             self::markTestSkipped('PHP server unable to start.');
         }
+
         sleep(1);
     }
 
@@ -69,6 +70,7 @@ class ResponseFunctionalTest extends TestCase
         if (!($fp = @fsockopen('localhost', 80, $errorCode, $errorMessage, 2))) {
             $this->markTestSkipped('FrankenPHP is not running');
         }
+
         fclose($fp);
 
         $p = new Process(['curl', '-v', 'http://localhost/early_hints.php']);

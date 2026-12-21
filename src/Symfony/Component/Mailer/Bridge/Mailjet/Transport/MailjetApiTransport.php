@@ -113,8 +113,10 @@ class MailjetApiTransport extends AbstractApiTransport implements RemoteTemplate
             if (stream_get_meta_data($html)['seekable'] ?? false) {
                 rewind($html);
             }
+
             $html = stream_get_contents($html);
         }
+
         [$attachments, $inlines, $html] = $this->prepareAttachments($email, $html);
         $template = $email instanceof RemoteTemplateEmail ? $email->getRemoteTemplate() : null;
 
@@ -125,23 +127,29 @@ class MailjetApiTransport extends AbstractApiTransport implements RemoteTemplate
         if (null === $template || null !== $email->getSubject()) {
             $message['Subject'] = $email->getSubject();
         }
+
         $message['Attachments'] = $attachments;
         $message['InlinedAttachments'] = $inlines;
         if ($emails = $email->getCc()) {
             $message['Cc'] = $this->formatAddresses($emails);
         }
+
         if ($emails = $email->getBcc()) {
             $message['Bcc'] = $this->formatAddresses($emails);
         }
+
         if ($emails = $email->getReplyTo()) {
             if (1 < $length = \count($emails)) {
                 throw new TransportException(\sprintf('Mailjet\'s API only supports one Reply-To email, %d given.', $length));
             }
+
             $message['ReplyTo'] = $this->formatAddress($emails[0]);
         }
+
         if ($email->getTextBody()) {
             $message['TextPart'] = $email->getTextBody();
         }
+
         if ($html) {
             $message['HTMLPart'] = $html;
         }
@@ -151,6 +159,7 @@ class MailjetApiTransport extends AbstractApiTransport implements RemoteTemplate
             if (null !== $tracking->getOpens()) {
                 $message['TrackOpens'] = $tracking->getOpens() ? 'enabled' : 'disabled';
             }
+
             if (null !== $tracking->getClicks()) {
                 $message['TrackClicks'] = $tracking->getClicks() ? 'enabled' : 'disabled';
             }
@@ -161,6 +170,7 @@ class MailjetApiTransport extends AbstractApiTransport implements RemoteTemplate
                 if ('x-mj-templateid' === $headerName) {
                     trigger_deprecation('symfony/mailjet-mailer', '8.2', 'Using the "X-MJ-TemplateID" email header to select a Mailjet template is deprecated, use a "%s" instead.', RemoteTemplateEmail::class);
                 }
+
                 $message[$convertConf[0]] = $this->castCustomHeader($header->getBodyAsString(), $convertConf[1]);
                 continue;
             }
@@ -180,6 +190,7 @@ class MailjetApiTransport extends AbstractApiTransport implements RemoteTemplate
             if (!ctype_digit($template->getReference())) {
                 throw new InvalidArgumentException(\sprintf('The Mailjet API expects a numeric template id, "%s" given.', $template->getReference()));
             }
+
             $message['TemplateID'] = (int) $template->getReference();
             $message['TemplateLanguage'] = true;
             if ($template->getVariables()) {

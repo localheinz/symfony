@@ -758,6 +758,7 @@ class CurlHttpClientTest extends HttpClientTestCase
         foreach ($client->stream($awaited, 0.1) as $chunk) {
             $this->assertTrue($chunk->isTimeout());
         }
+
         $awaited->cancel();
 
         $this->assertSame(401, $response->getStatusCode());
@@ -819,6 +820,7 @@ class CurlHttpClientTest extends HttpClientTestCase
             if (!($fp = @fsockopen('localhost', $port, $errorCode, $errorMessage, 2))) {
                 self::markTestSkipped('FrankenPHP is not running');
             }
+
             fclose($fp);
         }
 

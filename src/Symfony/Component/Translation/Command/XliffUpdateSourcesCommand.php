@@ -200,6 +200,7 @@ class XliffUpdateSourcesCommand extends Command
             foreach ($translatorBag->getCatalogues() as $catalogue) {
                 array_push($suggestedDomains, ...$catalogue->getDomains());
             }
+
             if ($suggestedDomains) {
                 $suggestions->suggestValues(array_unique($suggestedDomains));
             }

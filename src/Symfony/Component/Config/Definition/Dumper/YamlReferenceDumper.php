@@ -248,6 +248,7 @@ class YamlReferenceDumper
         if (null !== $prototype->getInfo()) {
             $info .= ': '.$prototype->getInfo();
         }
+
         $keyNode->setInfo($info);
 
         return [$key ?? '' => $keyNode];

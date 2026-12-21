@@ -203,6 +203,7 @@ final class ConsoleFormatter implements FormatterInterface
         } elseif (!$data instanceof Data) {
             $data = $this->cloner->cloneVar($data);
         }
+
         $data = $data->withRefHandles(false);
         $this->dumper->dump($data);
 

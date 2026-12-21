@@ -44,6 +44,7 @@ final class WebhookController
         if (!isset($this->parsers[$type])) {
             return new Response('No webhook parser found for the type given in the URL.', 404, ['Content-Type' => 'text/plain']);
         }
+
         /** @var RequestParserInterface $parser */
         $parser = $this->parsers[$type]['parser'];
         $deliveryId = bin2hex(random_bytes(16));

@@ -1117,6 +1117,7 @@ class RegisterListenersPassTest extends TestCase
             if ($reflector instanceof \ReflectionMethod) {
                 $tagAttributes['method'] = $reflector->getName();
             }
+
             $definition->addTag('kernel.event_listener', $tagAttributes);
         });
 

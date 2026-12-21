@@ -39,17 +39,21 @@ class PoFileDumper extends FileDumper
             } else {
                 $newLine = true;
             }
+
             $metadata = $messages->getMetadata($source, $domain);
 
             if (isset($metadata['comments'])) {
                 $output .= $this->formatComments($metadata['comments']);
             }
+
             if (isset($metadata['flags'])) {
                 $output .= $this->formatComments(implode(',', (array) $metadata['flags']), ',');
             }
+
             if (isset($metadata['sources'])) {
                 $output .= $this->formatComments(implode(' ', (array) $metadata['sources']), ':');
             }
+
             if (isset($metadata['context'])) {
                 $output .= \sprintf('msgctxt "%s"'."\n", $this->escape($metadata['context']));
             }

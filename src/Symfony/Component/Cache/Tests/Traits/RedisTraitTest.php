@@ -38,6 +38,7 @@ class RedisTraitTest extends TestCase
         if (!class_exists($expectedClass)) {
             self::markTestSkipped(\sprintf('The "%s" class is required.', $expectedClass));
         }
+
         if (!getenv('REDIS_CLUSTER_HOSTS')) {
             self::markTestSkipped('REDIS_CLUSTER_HOSTS env var is not defined.');
         }
@@ -207,6 +208,7 @@ class RedisTraitTest extends TestCase
         if (!getenv('REDIS_AUTHENTICATED_HOST')) {
             self::markTestSkipped('REDIS_AUTHENTICATED_HOST env var is not defined.');
         }
+
         $this->expectException(InvalidArgumentException::class);
 
         $mock = new class {

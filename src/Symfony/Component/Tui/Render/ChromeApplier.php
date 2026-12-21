@@ -97,6 +97,7 @@ final class ChromeApplier
                 $line = AnsiUtils::truncateToWidth($line, $contentWidth);
                 $lineWidth = AnsiUtils::visibleWidth($line);
             }
+
             $processedLines[] = $line;
             $processedWidths[] = $lineWidth;
         }

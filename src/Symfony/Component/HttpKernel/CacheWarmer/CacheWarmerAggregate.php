@@ -88,6 +88,7 @@ class CacheWarmerAggregate implements CacheWarmerInterface
                 if (!$this->optionalsEnabled && $warmer->isOptional()) {
                     continue;
                 }
+
                 if ($this->onlyOptionalsEnabled && !$warmer->isOptional()) {
                     continue;
                 }
@@ -97,6 +98,7 @@ class CacheWarmerAggregate implements CacheWarmerInterface
                     if (is_dir($item) || (str_starts_with($item, \dirname($cacheDir)) && !is_file($item)) || ($buildDir && str_starts_with($item, \dirname($buildDir)) && !is_file($item))) {
                         throw new \LogicException(\sprintf('"%s::warmUp()" should return a list of files or classes but "%s" is none of them.', $warmer::class, $item));
                     }
+
                     $preload[] = $item;
                 }
 
@@ -117,6 +119,7 @@ class CacheWarmerAggregate implements CacheWarmerInterface
                     } finally {
                         restore_error_handler();
                     }
+
                     if (\is_array($previousLogs)) {
                         $collectedLogs = array_merge($previousLogs, $collectedLogs);
                     }

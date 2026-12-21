@@ -145,6 +145,7 @@ trait PdoTrait
         foreach ($ids as $id) {
             $stmt->bindValue(++$i, $id);
         }
+
         $result = $this->executeInSavepoint(static function () use ($stmt) {
             $stmt->execute();
 
@@ -167,6 +168,7 @@ trait PdoTrait
             foreach ($expired as $id) {
                 $stmt->bindValue(++$i, $id);
             }
+
             $this->executeInSavepoint($stmt->execute(...));
         }
     }
@@ -251,6 +253,7 @@ trait PdoTrait
             $stmt->bindValue(':lifetime', $lifetime, \PDO::PARAM_INT);
             $stmt->bindValue(':time', $now, \PDO::PARAM_INT);
         }
+
         if (null === $driver) {
             $insertStmt = $conn->prepare($insertSql);
 
@@ -263,6 +266,7 @@ trait PdoTrait
         if ('sqlsrv' === $driver) {
             $dataStream = fopen('php://memory', 'r+');
         }
+
         foreach ($values as $id => $data) {
             if ('sqlsrv' === $driver) {
                 rewind($dataStream);
@@ -271,6 +275,7 @@ trait PdoTrait
                 rewind($dataStream);
                 $data = $dataStream;
             }
+
             $this->executeStatementWithFallback($stmt, function () {
                 $this->createItemsTable();
             });
@@ -298,6 +303,7 @@ trait PdoTrait
             } else {
                 $sql = "TRUNCATE TABLE $this->table";
             }
+
             $params = [];
         } else {
             // SQL Server also treats [ as a wildcard, while Oracle rejects an escape character followed by it
@@ -355,6 +361,7 @@ trait PdoTrait
             if ($this->useWal) {
                 self::enableWal($conn);
             }
+
             $this->conn = $conn;
         }
 
@@ -413,11 +420,13 @@ trait PdoTrait
         } catch (\PDOException) {
             return true;
         }
+
         $delete->bindValue(':time', time(), \PDO::PARAM_INT);
 
         if ('' !== $this->namespace) {
             $delete->bindValue(':namespace', \sprintf('%s%%', $this->namespace), \PDO::PARAM_STR);
         }
+
         try {
             return $this->executeInSavepoint($delete->execute(...));
         } catch (\PDOException) {
@@ -498,6 +507,7 @@ trait PdoTrait
             if ('wal' !== $part && !str_starts_with($part, 'wal=')) {
                 continue;
             }
+
             if (null !== $wal) {
                 throw new InvalidArgumentException('Invalid SQLite DSN: parameter "wal" must be specified only once.');
             }
@@ -507,6 +517,7 @@ trait PdoTrait
             if (null === $wal) {
                 throw new InvalidArgumentException('Invalid SQLite DSN: parameter "wal" must be a boolean.');
             }
+
             unset($parts[$i]);
         }
 

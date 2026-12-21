@@ -37,6 +37,7 @@ class AppKernel extends Kernel implements ExtensionInterface, ConfigurationInter
         if (!is_dir(__DIR__.'/'.$testCase)) {
             throw new \InvalidArgumentException(\sprintf('The test case "%s" does not exist.', $testCase));
         }
+
         $this->varDir = $varDir;
         $this->testCase = $testCase;
 
@@ -44,6 +45,7 @@ class AppKernel extends Kernel implements ExtensionInterface, ConfigurationInter
         if (!$fs->isAbsolutePath($rootConfig) && !file_exists($rootConfig = __DIR__.'/'.$testCase.'/'.$rootConfig)) {
             throw new \InvalidArgumentException(\sprintf('The root config "%s" does not exist.', $rootConfig));
         }
+
         $this->rootConfig = $rootConfig;
 
         parent::__construct($environment, $debug);

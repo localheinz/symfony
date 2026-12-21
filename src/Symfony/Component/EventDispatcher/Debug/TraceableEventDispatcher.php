@@ -90,6 +90,7 @@ class TraceableEventDispatcher implements EventDispatcherInterface, ResetInterfa
         if ($this->disabled?->__invoke()) {
             return $this->dispatcher->dispatch($event, $eventName);
         }
+
         $eventName ??= $event::class;
 
         $this->callStack ??= new \SplObjectStorage();
@@ -144,6 +145,7 @@ class TraceableEventDispatcher implements EventDispatcherInterface, ResetInterfa
             if (null !== $hash && $hash !== $requestHash) {
                 continue;
             }
+
             foreach ($eventInfos as $infos) {
                 foreach ($infos as ['info' => $info, 'count' => $count]) {
                     while ($count--) {
@@ -186,6 +188,7 @@ class TraceableEventDispatcher implements EventDispatcherInterface, ResetInterfa
                     if (!$listener instanceof WrappedListener) {
                         $listener = new WrappedListener($listener, null, $this->stopwatch, $this, $priority);
                     }
+
                     $notCalled[] = $listener->getInfo($eventName);
                 }
             }
@@ -315,10 +318,12 @@ class TraceableEventDispatcher implements EventDispatcherInterface, ResetInterfa
                 $stale[] = $listener;
             }
         }
+
         foreach ($stale as $listener) {
             if ($listener->wasCalled()) {
                 $this->collectCalledListener($listener, $eventName);
             }
+
             unset($this->callStack[$listener]);
         }
     }

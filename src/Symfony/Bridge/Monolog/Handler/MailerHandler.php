@@ -60,6 +60,7 @@ final class MailerHandler extends AbstractProcessingHandler
             if ($record->level->isLowerThan($this->level)) {
                 continue;
             }
+
             $messages[] = $this->processRecord($record);
         }
 

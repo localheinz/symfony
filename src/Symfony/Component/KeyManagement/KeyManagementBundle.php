@@ -121,12 +121,15 @@ class KeyManagementBundle extends AbstractBundle
                                 if (!preg_match('/^[a-zA-Z_][a-zA-Z0-9_.-]*$/', $name)) {
                                     throw new InvalidArgumentException(\sprintf('The KMS client name "%s" is invalid: it must start with a letter or an underscore and contain only letters, digits, underscores, dots and dashes.', $name));
                                 }
+
                                 if (\array_key_exists($name, $client['members'])) {
                                     throw new InvalidArgumentException(\sprintf('The composite KMS client "%s" cannot be a member of itself.', $name));
                                 }
+
                                 if (\in_array($name, $client['retired'], true)) {
                                     throw new InvalidArgumentException(\sprintf('The composite KMS client "%s" cannot be a retired member of itself.', $name));
                                 }
+
                                 foreach ($client['retired'] as $retired) {
                                     if (\array_key_exists($retired, $client['members'])) {
                                         throw new InvalidArgumentException(\sprintf('The KMS client "%s" cannot be both an active and a retired member of the composite KMS client "%s".', $retired, $name));
@@ -347,6 +350,7 @@ class KeyManagementBundle extends AbstractBundle
             foreach ([EncrypterInterface::class, DecrypterInterface::class, DataKeyGeneratorInterface::class] as $type) {
                 $container->registerAliasForArgument($serviceId, $type, $name.'.kms', $name);
             }
+
             foreach ([EnvelopeEncrypterInterface::class, EnvelopeDecrypterInterface::class] as $type) {
                 $container->registerAliasForArgument($envelopeId, $type, $name.'.envelope_encrypter', $name);
             }

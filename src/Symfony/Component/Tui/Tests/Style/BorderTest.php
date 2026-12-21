@@ -215,6 +215,7 @@ class BorderTest extends TestCase
         foreach ($expectedTopChars as $char) {
             $this->assertStringContainsString($char, $result[0]);
         }
+
         $this->assertStringContainsString($expectedSideChar, $result[1]);
         $this->assertStringContainsString('hello', $result[1]);
         foreach ($expectedBottomChars as $char) {

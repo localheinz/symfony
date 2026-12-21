@@ -111,6 +111,7 @@ class ScalewayRequestParserTest extends AbstractRequestParserTestCase
         foreach (['Message', 'MessageId', 'Timestamp', 'TopicArn', 'Type'] as $key) {
             $signedString .= $key."\n".$envelope[$key]."\n";
         }
+
         openssl_sign($signedString, $signature, file_get_contents(__DIR__.'/Fixtures/signing.key'), \OPENSSL_ALGO_SHA256);
         $envelope['Signature'] = base64_encode($signature);
 

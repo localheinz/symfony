@@ -128,6 +128,7 @@ final class TwitterTransport extends AbstractTransport
             if (null !== $response) {
                 throw new TransportException($e->getMessage(), $response, 0, $e);
             }
+
             throw new RuntimeException($e->getMessage(), 0, $e);
         }
 
@@ -202,6 +203,7 @@ final class TwitterTransport extends AbstractTransport
             if (null !== $response) {
                 throw new TransportException($e->getMessage(), $response, 0, $e);
             }
+
             throw new RuntimeException($e->getMessage(), 0, $e);
         } finally {
             foreach ($pool as $response) {
@@ -278,6 +280,7 @@ final class TwitterTransport extends AbstractTransport
                     'user_data' => [$i, $mediaId, -3, null, null, null],
                 ]);
             }
+
             if (null !== $alt) {
                 $mediaIds[] = $mediaId;
                 $subtitlesVideoIds[$mediaId] = $subtitles;

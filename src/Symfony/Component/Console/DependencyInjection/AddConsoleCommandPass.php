@@ -120,6 +120,7 @@ class AddConsoleCommandPass implements CompilerPassInterface
                 $callableRef = [new Reference($id), $method];
                 $id .= '.'.$method.'.command';
             }
+
             $class = Command::class;
 
             $closureDefinition = new Definition(\Closure::class)
@@ -146,10 +147,12 @@ class AddConsoleCommandPass implements CompilerPassInterface
                     array_unshift($names, '');
                 }
             }
+
             $aliases = implode('|', array_map(static function (string $name) use ($prefix, $reflection) {
                 if ('' === $name) {
                     return $name;
                 }
+
                 if (str_starts_with($name, $prefix.':')) {
                     throw new InvalidArgumentException(\sprintf('The name "%s" of the command "%s::%s()" repeats the class-level name "%s": method-level names are relative to it, use "%s" instead.', $name, $reflection->class, $reflection->name, $prefix, substr($name, \strlen($prefix) + 1)));
                 }
@@ -171,6 +174,7 @@ class AddConsoleCommandPass implements CompilerPassInterface
                 $container->setAlias($commandId, $id)->setPublic(true);
                 $id = $commandId;
             }
+
             $serviceIds[] = $id;
 
             return;

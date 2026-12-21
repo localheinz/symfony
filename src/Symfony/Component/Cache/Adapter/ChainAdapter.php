@@ -59,6 +59,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
             if (!$adapter instanceof CacheItemPoolInterface) {
                 throw new InvalidArgumentException(\sprintf('The class "%s" does not implement the "%s" interface.', get_debug_type($adapter), CacheItemPoolInterface::class));
             }
+
             if ('cli' === \PHP_SAPI && $adapter instanceof ApcuAdapter && !filter_var(\ini_get('apc.enable_cli'), \FILTER_VALIDATE_BOOL)) {
                 continue; // skip putting APCu in the chain when the backend is disabled
             }
@@ -69,6 +70,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 $this->adapters[] = new ProxyAdapter($adapter);
             }
         }
+
         $this->adapterCount = \count($this->adapters);
 
         self::$syncItem ??= \Closure::bind(
@@ -139,14 +141,17 @@ class ChainAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 $callback = $wrap;
                 $beta = \INF === $beta ? \INF : 0;
             }
+
             if ($adapter instanceof CacheInterface && $i !== $this->adapterCount) {
                 $value = $adapter->get($key, $callback, $beta, $metadata);
             } else {
                 $value = $this->doGet($adapter, $key, $callback, $beta, $metadata);
             }
+
             if (null !== $item) {
                 (self::$syncItem)($lastItem ??= $item, $item, $this->defaultLifetime, $metadata);
             }
+
             $save = $chainCallback->save;
 
             return $value;
@@ -326,6 +331,7 @@ class ChainAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
 
             $adapters[] = $adapter->withSubNamespace($namespace);
         }
+
         $clone->adapters = $adapters;
 
         return $clone;

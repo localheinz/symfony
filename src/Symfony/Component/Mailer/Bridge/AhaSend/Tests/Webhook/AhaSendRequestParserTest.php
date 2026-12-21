@@ -105,6 +105,7 @@ class AhaSendRequestParserTest extends AbstractRequestParserTestCase
                 $server['HTTP_'.$header[0]] = $header[1];
             }
         }
+
         $payload = json_encode($payloadArray, \JSON_UNESCAPED_SLASHES);
 
         ClockMock::withClockMock((int) $server['HTTP_webhook-timestamp']);

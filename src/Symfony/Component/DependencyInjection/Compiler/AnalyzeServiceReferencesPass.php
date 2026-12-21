@@ -91,12 +91,14 @@ class AnalyzeServiceReferencesPass extends AbstractRecursivePass
             if ($value instanceof IteratorArgument) {
                 $this->byMultiUseArgument = true;
             }
+
             parent::processValue($value->getValues());
             $this->byMultiUseArgument = $byMultiUseArgument;
             $this->lazy = $lazy;
 
             return $value;
         }
+
         if ($value instanceof Reference) {
             $targetId = $this->getDefinitionId((string) $value);
             $targetDefinition = null !== $targetId ? $this->container->getDefinition($targetId) : null;
@@ -131,17 +133,21 @@ class AnalyzeServiceReferencesPass extends AbstractRecursivePass
 
             return $value;
         }
+
         if (!$value instanceof Definition) {
             return parent::processValue($value, $isRoot);
         }
+
         if ($isRoot) {
             if ($value->isSynthetic() || $value->isAbstract()) {
                 return $value;
             }
+
             $this->currentDefinition = $value;
         } elseif ($this->currentDefinition === $value) {
             return $value;
         }
+
         $this->lazy = false;
 
         $byConstructor = $this->byConstructor;
@@ -156,6 +162,7 @@ class AnalyzeServiceReferencesPass extends AbstractRecursivePass
 
             $factory = new Expression(substr($factory, 2));
         }
+
         $this->processValue($factory);
         $this->byFactory = $byFactory;
 
@@ -200,6 +207,7 @@ class AnalyzeServiceReferencesPass extends AbstractRecursivePass
             $this->processValue($setters);
             $this->processValue($value->getConfigurator());
         }
+
         $this->lazy = $lazy;
 
         return $value;

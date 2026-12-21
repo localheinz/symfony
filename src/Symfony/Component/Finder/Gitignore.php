@@ -116,6 +116,7 @@ class Gitignore
             if (0 === $slashPos) {
                 $gitignoreLine = substr($gitignoreLine, 1);
             }
+
             $isAbsolute = true;
         } else {
             $isAbsolute = false;
@@ -128,6 +129,7 @@ class Gitignore
                 if (str_contains($part, '[') || str_ends_with($part, '\\')) {
                     return '$f'; // an unterminated bracket expression or a trailing backslash never matches
                 }
+
                 $regex .= preg_quote($part, '~');
             } elseif ('\\' === $part[0]) {
                 // escaped characters are written in hex so that the replacements below leave them alone
@@ -138,6 +140,7 @@ class Gitignore
                 $regex .= $part;
             }
         }
+
         // consecutive asterisks only match slashes when they form a whole path segment
         $regex = preg_replace('~(?<=^|/|\\\\x2F)(?:(?:\\\\\*){2,}(/|$|(?=\\\\x2F)))+~', '(?:(?:(?!//).(?<!//))+$1)?', $regex);
         $regex = preg_replace('~(?:\\\\\*)+~', '[^/]*', $regex);

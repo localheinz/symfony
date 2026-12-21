@@ -93,6 +93,7 @@ class FormThemesWarmupTest extends TestCase
                 $formThemes[] = $name;
             }
         }
+
         sort($formThemes);
 
         return $formThemes;

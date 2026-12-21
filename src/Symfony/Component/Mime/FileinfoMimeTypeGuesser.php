@@ -57,6 +57,7 @@ class FileinfoMimeTypeGuesser implements MimeTypeGuesserInterface
         } catch (\Exception $e) {
             throw new RuntimeException($e->getMessage());
         }
+
         $mimeType = $finfo->file($path) ?: null;
 
         if ($mimeType && 0 === (\strlen($mimeType) % 2)) {

@@ -118,6 +118,7 @@ class ExceptionCaster
         if (!$isNested) {
             return $a;
         }
+
         $stub->class = '';
         $stub->handle = 0;
         $stub->cut = $trace->cut;
@@ -129,13 +130,16 @@ class ExceptionCaster
         if (0 > $i = $trace->sliceOffset) {
             $i = max(0, $j + $i);
         }
+
         if (!isset($trace->value[$i])) {
             return [];
         }
+
         $length = $j - $i;
         if (null !== $trace->sliceLength) {
             $length = 0 > $trace->sliceLength ? $length + $trace->sliceLength : min($length, $trace->sliceLength);
         }
+
         $lastCall = isset($frames[$i]['function']) ? (isset($frames[$i]['class']) ? $frames[0]['class'].$frames[$i]['type'] : '').$frames[$i]['function'].'()' : '';
         $frames[] = ['function' => ''];
         $collapse = false;
@@ -165,8 +169,10 @@ class ExceptionCaster
                             $collapse = true;
                         }
                     }
+
                     $label = substr_replace($label, "title=Stack level $j.&", 2, 0);
                 }
+
                 $f = $frames[$i - 1];
                 if ($trace->keepArgs && !empty($f['args']) && $frame instanceof EnumStub) {
                     $frame->value['arguments'] = new ArgsStub($f['args'], $f['function'] ?? null, $f['class'] ?? null);
@@ -182,6 +188,7 @@ class ExceptionCaster
             } else {
                 $label = substr_replace($prefix, "title=Stack level $j.", 2, 0).$lastCall;
             }
+
             $a[substr_replace($label, \sprintf('separator=%s&', $frame instanceof EnumStub ? ' ' : ':'), 2, 0)] = $frame;
 
             $lastCall = $call;
@@ -195,6 +202,7 @@ class ExceptionCaster
         if (!$isNested) {
             return $a;
         }
+
         $f = $frame->value;
         $prefix = Caster::PREFIX_VIRTUAL;
         $srcContext = $frame->srcContext ?? self::$srcContext;
@@ -209,6 +217,7 @@ class ExceptionCaster
                     $f['file'] = substr($f['file'], 0, -\strlen($match[0]));
                     $f['line'] = (int) $match[1];
                 }
+
                 $src = $f['line'];
                 $srcKey = $f['file'];
                 $ellipsis = new LinkStub($srcKey, 0);
@@ -227,6 +236,7 @@ class ExceptionCaster
                         } elseif ((new \ReflectionClass($f['class']))->isInstantiable()) {
                             $template = unserialize(\sprintf('O:%d:"%s":0:{}', \strlen($f['class']), $f['class']), ['allowed_classes' => true]);
                         }
+
                         if (null !== $template) {
                             $ellipsis = 0;
                             $templateSrc = method_exists($template, 'getSourceContext') ? $template->getSourceContext()->getCode() : (method_exists($template, 'getSource') ? $template->getSource() : '');
@@ -235,6 +245,7 @@ class ExceptionCaster
                                 if (!method_exists($template, 'getSourceContext') || !is_file($templatePath = $template->getSourceContext()->getPath())) {
                                     $templatePath = null;
                                 }
+
                                 if (0 > $srcContext) {
                                     $src = $templateInfo[$f['line']];
                                     $srcKey = $templatePath ?: $template->getTemplateName();
@@ -245,6 +256,7 @@ class ExceptionCaster
                             }
                         }
                     }
+
                     if ($srcKey == $f['file'] && 0 <= $srcContext) {
                         $src = self::extractSource(file_get_contents($f['file']), $f['line'], $srcContext, 'php', $f['file'], $f);
                         $srcKey .= ':'.$f['line'];
@@ -252,12 +264,14 @@ class ExceptionCaster
                             $ellipsis += 1 + \strlen($f['line']);
                         }
                     }
+
                     if (0 > $srcContext) {
                         $srcAttr .= \sprintf('&separator=:&file=%s&line=%d', rawurlencode($templatePath ?? $f['file']), $templatePath ? $src : $f['line']);
                     } else {
                         $srcAttr .= \sprintf('&separator= &file=%s&line=%d', rawurlencode($f['file']), $f['line']);
                     }
                 }
+
                 $srcAttr .= $ellipsis ? '&ellipsis-type=path&ellipsis='.$ellipsis.'&ellipsis-tail='.$ellipsisTail : '';
                 self::$framesCache[$cacheKey] = $a[$prefix.'src'] = new EnumStub(["\0~$srcAttr\0$srcKey" => $src]);
             }
@@ -267,11 +281,13 @@ class ExceptionCaster
         if ($frame->inTraceStub) {
             unset($a[$prefix.'class'], $a[$prefix.'type'], $a[$prefix.'function']);
         }
+
         foreach ($a as $k => $v) {
             if (!$v) {
                 unset($a[$k]);
             }
         }
+
         if ($frame->keepArgs && !empty($f['args'])) {
             $a[$prefix.'arguments'] = new ArgsStub($f['args'], $f['function'], $f['class']);
         }
@@ -302,9 +318,11 @@ class ExceptionCaster
             if (($previous = $a[$xPrefix.'previous'] ?? null) instanceof \Throwable && $sharedFrames = self::countSharedFrames($previous->getTrace(), $trace)) {
                 $a[$xPrefix.'previous'] = new PreviousExceptionStub($previous, $sharedFrames);
             }
+
             if (isset($a[Caster::PREFIX_PROTECTED.'file'], $a[Caster::PREFIX_PROTECTED.'line'])) {
                 self::traceUnshift($trace, $stub->class, $a[Caster::PREFIX_PROTECTED.'file'], $a[Caster::PREFIX_PROTECTED.'line']);
             }
+
             $a[Caster::PREFIX_VIRTUAL.'trace'] = $trace = new TraceStub($trace, self::$traceArgs);
 
             if ($stub->value instanceof PreviousExceptionStub) {
@@ -312,9 +330,11 @@ class ExceptionCaster
                 $trace->cut = $stub->value->sharedFrames;
             }
         }
+
         if (empty($a[$xPrefix.'previous'])) {
             unset($a[$xPrefix.'previous']);
         }
+
         unset($a[$xPrefix.'string'], $a[Caster::PREFIX_DYNAMIC.'xdebug_message']);
 
         if (isset($a[Caster::PREFIX_PROTECTED.'message']) && str_contains($a[Caster::PREFIX_PROTECTED.'message'], "@anonymous\0")) {
@@ -361,6 +381,7 @@ class ExceptionCaster
         if (isset($trace[0]['file'], $trace[0]['line']) && $trace[0]['file'] === $file && $trace[0]['line'] === $line) {
             return;
         }
+
         array_unshift($trace, [
             'function' => $class ? 'new '.$class : null,
             'file' => $file,
@@ -414,6 +435,7 @@ class ExceptionCaster
                     }
                 }
             }
+
             ++$ltrim;
         } while (0 > $i && null !== $pad);
 
@@ -423,6 +445,7 @@ class ExceptionCaster
             if ($ltrim) {
                 $c = isset($c[$ltrim]) ? substr($c, $ltrim) : ltrim($c, " \t");
             }
+
             $c = substr($c, 0, -1);
             if ($i !== $srcContext) {
                 $c = new ConstStub('default', $c);
@@ -433,6 +456,7 @@ class ExceptionCaster
                     $c->attr['line'] = $line;
                 }
             }
+
             $c->attr['lang'] = $lang;
             $srcLines[\sprintf("\0~separator=› &%d\0", $i + $line - $srcContext)] = $c;
         }

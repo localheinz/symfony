@@ -406,6 +406,7 @@ class ChoiceFormField extends FormField
                 $text .= $textNode->nodeValue;
             }
         }
+
         $text = self::normalizeWhitespace($text);
         $defaultValue = '' !== $text ? $text : $defaultDefaultValue;
         $option['value'] = $node->hasAttribute('value') ? $node->getAttribute('value') : $defaultValue;

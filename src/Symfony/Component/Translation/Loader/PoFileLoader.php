@@ -30,6 +30,7 @@ class PoFileLoader extends FileLoader
         foreach ($this->metadata as $id => $metadata) {
             $catalogue->setMetadata($id, $metadata, $domain);
         }
+
         $this->metadata = [];
 
         return $catalogue;
@@ -103,18 +104,21 @@ class PoFileLoader extends FileLoader
                 if (null !== $item['translated']) {
                     $this->saveItem($messages, $item, $flags, $defaults);
                 }
+
                 $flags = array_map('trim', explode(',', substr($line, 2)));
             } elseif (str_starts_with($line, 'msgctxt "')) {
                 // msgctxt always precedes its msgid, so the context belongs to the next entry
                 if (null !== $item['translated']) {
                     $this->saveItem($messages, $item, $flags, $defaults);
                 }
+
                 $item['context'] = substr($line, 9, -1);
             } elseif (str_starts_with($line, 'msgid "')) {
                 // We start a new msg so save previous
                 if ($item['ids']) {
                     $this->saveItem($messages, $item, $flags, $defaults);
                 }
+
                 $item['ids']['singular'] = substr($line, 7, -1);
             } elseif (str_starts_with($line, 'msgstr "')) {
                 $item['translated'] = substr($line, 8, -1);
@@ -135,6 +139,7 @@ class PoFileLoader extends FileLoader
                 $item['translated'][(int) substr($line, 7, 1)] = substr($line, $size + 3, -1);
             }
         }
+
         // save last item
         $this->saveItem($messages, $item, $flags, $defaults);
         fclose($stream);
@@ -147,6 +152,7 @@ class PoFileLoader extends FileLoader
         if (!\in_array('fuzzy', $flags, true)) {
             $this->addMessage($messages, $item);
         }
+
         $item = $defaults;
         $flags = [];
     }

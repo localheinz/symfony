@@ -557,6 +557,7 @@ class AccessTokenFactoryTest extends TestCase
         if (!class_exists(OidcTokenHandler::class)) {
             $this->markTestSkipped('OidcTokenHandler not available.');
         }
+
         if (!interface_exists(HttpClientInterface::class)) {
             $this->markTestSkipped('HttpClient component not available.');
         }

@@ -307,6 +307,7 @@ class ScreenWriterTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $lines[] = "Line $i";
         }
+
         $writer->writeFrame(new ArrayLineBuffer($lines));
 
         $terminal->clearOutput();
@@ -1107,6 +1108,7 @@ class ScreenWriterTest extends TestCase
             } else {
                 $lines = $step;
             }
+
             $writer->writeFrame(new ArrayLineBuffer($lines));
         }
 

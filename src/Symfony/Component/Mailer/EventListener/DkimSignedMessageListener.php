@@ -36,6 +36,7 @@ class DkimSignedMessageListener implements EventSubscriberInterface
         if (!$message instanceof Message) {
             return;
         }
+
         $event->setMessage($this->signer->sign($message));
     }
 

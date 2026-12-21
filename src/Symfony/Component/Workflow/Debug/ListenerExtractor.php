@@ -50,6 +50,7 @@ final class ListenerExtractor
                 $eventNames[] = \sprintf('workflow.%s.%s', $name, $subEventName);
                 $eventNames[] = \sprintf('workflow.%s.%s.%s', $name, $subEventName, $place);
             }
+
             foreach ($eventNames as $eventName) {
                 foreach ($this->dispatcher->getListeners($eventName) as $listener) {
                     $listeners["place__$placeId"][$eventName][] = $this->summarizeListener($listener);
@@ -70,6 +71,7 @@ final class ListenerExtractor
                 $eventNames[] = \sprintf('workflow.%s.%s', $name, $subEventName);
                 $eventNames[] = \sprintf('workflow.%s.%s.%s', $name, $subEventName, $transition->getName());
             }
+
             foreach ($eventNames as $eventName) {
                 foreach ($this->dispatcher->getListeners($eventName) as $listener) {
                     $listeners["transition__{$transitionId}"][$eventName][] = $this->summarizeListener($listener, $eventName, $transition);
@@ -104,8 +106,10 @@ final class ListenerExtractor
                 if (null === $eventName || null === $transition) {
                     throw new \LogicException('Missing event name or transition.');
                 }
+
                 $extra['guardExpressions'] = $this->extractGuardExpressions($callable[0], $eventName, $transition);
             }
+
             $r = new \ReflectionMethod($callable[0], $callable[1]);
             $title = (\is_string($callable[0]) ? $callable[0] : \get_class($callable[0])).'::'.$callable[1].'()';
         } else {
@@ -134,6 +138,7 @@ final class ListenerExtractor
                 if ($guard->getTransition() !== $transition) {
                     continue;
                 }
+
                 $expressions[] = $guard->getExpression();
             } else {
                 $expressions[] = $guard;

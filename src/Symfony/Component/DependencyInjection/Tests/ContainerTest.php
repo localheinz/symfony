@@ -213,6 +213,7 @@ class ContainerTest extends TestCase
         } catch (\Exception $e) {
             $this->assertInstanceOf(ServiceNotFoundException::class, $e, '->get() throws a ServiceNotFoundException exception if the service is empty');
         }
+
         $this->assertNull($sc->get('', ContainerInterface::NULL_ON_INVALID_REFERENCE), '->get() returns null if the service is empty');
     }
 
@@ -493,6 +494,7 @@ class ContainerTest extends TestCase
         } else {
             $this->assertNull($caught);
         }
+
         $this->assertSame([$shutdown], $first->calls);
         $this->assertSame([$shutdown], $second->calls);
         $this->assertFalse($container->initialized('first'));
@@ -586,6 +588,7 @@ class ContainerTest extends TestCase
         } catch (\Exception) {
             // Do nothing.
         }
+
         $this->assertFalse($c->initialized('throws_exception_on_service_configuration'));
     }
 
@@ -609,6 +612,7 @@ class ContainerTest extends TestCase
         } catch (\Error $e) {
             // Do nothing.
         }
+
         $this->assertFalse($c->initialized('throws_error_on_service_configuration'));
     }
 
@@ -630,6 +634,7 @@ class ContainerTest extends TestCase
         } catch (\Exception $e) {
             // Do nothing.
         }
+
         $this->assertArrayNotHasKey('throws_exception_on_private_service_configuration', $this->getField($c, 'privates'));
     }
 

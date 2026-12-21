@@ -97,11 +97,14 @@ final class DebugAssetMapperCommand extends Command
                 if (!$input->getOption('full')) {
                     $path = $this->shortenPath($path);
                 }
+
                 if ($name && !str_contains($path, $name) && !str_contains($namespace, $name)) {
                     continue;
                 }
+
                 $pathRows[] = [$path, $namespace];
             }
+
             uasort($pathRows, static fn (array $a, array $b): int => [(bool) $a[1], ...$a] <=> [(bool) $b[1], ...$b]);
             if ($pathRows) {
                 $io->table(['Path', 'Namespace prefix'], $pathRows);
@@ -119,6 +122,7 @@ final class DebugAssetMapperCommand extends Command
                     $this->shortenPath($row[1]),
                 ], $rows);
             }
+
             uasort($rows, static fn (array $a, array $b): int => [$a] <=> [$b]);
             $io->table(['Logical Path', 'Filesystem Path'], $rows);
             if ($this->didShortenPaths) {
@@ -141,9 +145,11 @@ final class DebugAssetMapperCommand extends Command
             if ($extension && $extension !== $asset->publicExtension) {
                 continue;
             }
+
             if (null !== $vendor && $vendor !== $asset->isVendor) {
                 continue;
             }
+
             if ($name && !str_contains($asset->logicalPath, $name) && !str_contains($asset->sourcePath, $name)) {
                 continue;
             }

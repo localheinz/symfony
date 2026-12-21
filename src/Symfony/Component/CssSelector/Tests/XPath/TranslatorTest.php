@@ -181,6 +181,7 @@ class TranslatorTest extends TestCase
                 $this->assertContains((string) $element->attributes()->id, $elementsId);
             }
         }
+
         libxml_clear_errors();
         libxml_use_internal_errors($internalErrors);
     }

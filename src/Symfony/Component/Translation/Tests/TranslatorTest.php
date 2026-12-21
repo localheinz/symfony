@@ -668,6 +668,7 @@ class TranslatorTest extends TestCase
             foreach ($order as $key) {
                 $translator->addGlobalParameter('%'.$key.'%', new TranslatableMessage($key));
             }
+
             $translator->addGlobalParameter('%color%', new TranslatableMessage('color'));
 
             $this->assertSame('%a% / %b% / Blue', $translator->trans('title'));

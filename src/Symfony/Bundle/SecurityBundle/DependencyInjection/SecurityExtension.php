@@ -268,6 +268,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
                 if ($access['path'] || $access['host'] || $access['port'] || $access['ips'] || $access['methods'] || $access['attributes'] || $access['route']) {
                     throw new InvalidConfigurationException('The "request_matcher" option should not be specified alongside other options. Consider integrating your constraints inside your RequestMatcher directly.');
                 }
+
                 $matcher = new Reference($access['request_matcher']);
             } else {
                 $attributes = $access['attributes'];
@@ -276,6 +277,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
                     if (\array_key_exists('_route', $attributes)) {
                         throw new InvalidConfigurationException('The "route" option should not be specified alongside "attributes._route" option. Use just one of the options.');
                     }
+
                     $attributes['_route'] = $access['route'];
                 }
 
@@ -338,6 +340,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
         foreach ($providerIds as $userProviderId) {
             $userProviders[] = new Reference($userProviderId);
         }
+
         $arguments[1] = $userProviderIteratorsArgument = new IteratorArgument($userProviders);
         $contextListenerDefinition->setArguments($arguments);
         $nbUserProviders = \count($userProviders);
@@ -379,8 +382,10 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
                 foreach ($firewallAuthenticators as $originalAuthenticatorId => $managerAuthenticatorId) {
                     $firewallAuthenticatorRefs[$originalAuthenticatorId] = new Reference($originalAuthenticatorId);
                 }
+
                 $authenticators[$name] = ServiceLocatorTagPass::register($container, $firewallAuthenticatorRefs);
             }
+
             $contextId = 'security.firewall.map.context.'.$name;
             $isLazy = !$firewall['stateless'] && $firewall['lazy'];
             $context = new ChildDefinition($isLazy ? 'security.firewall.lazy_context' : 'security.firewall.context');
@@ -396,6 +401,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             $map[$contextId] = $matcher;
             $firewallConfigRefs[$name] = new Reference($configId);
         }
+
         $container
             ->getDefinition('security.helper')
             ->replaceArgument(1, $authenticators)
@@ -466,6 +472,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!isset($providerIds[$normalizedName = str_replace('-', '_', $firewall['provider'])])) {
                 throw new InvalidConfigurationException(\sprintf('Invalid firewall "%s": user provider "%s" not found.', $id, $firewall['provider']));
             }
+
             $defaultProvider = $providerIds[$normalizedName];
             $userClass = $userClasses[$normalizedName];
 
@@ -514,6 +521,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
         } else {
             $sessionStrategyId = 'security.authentication.session_strategy_noop';
         }
+
         $container->setAlias(new Alias('security.authentication.session_strategy.'.$id, false), $sessionStrategyId);
 
         $config->replaceArgument(6, $contextKey);
@@ -1153,6 +1161,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
         if (!$userProvider) {
             throw new InvalidConfigurationException(\sprintf('Not configuring explicitly the provider for the "switch_user" listener on "%s" firewall is ambiguous as there is more than one registered provider.', $id));
         }
+
         if ($stateless && null !== $config['target_route']) {
             throw new InvalidConfigurationException(\sprintf('Cannot set a "target_route" for the "switch_user" listener on the "%s" firewall as it is stateless.', $id));
         }
@@ -1226,6 +1235,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([MethodRequestMatcher::class, $methods]))) {
                 $container->register($lid, MethodRequestMatcher::class)->setArguments([$methods]);
             }
+
             $arguments[] = new Reference($lid);
         }
 
@@ -1233,6 +1243,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([PathRequestMatcher::class, $path]))) {
                 $container->register($lid, PathRequestMatcher::class)->setArguments([$path]);
             }
+
             $arguments[] = new Reference($lid);
         }
 
@@ -1240,6 +1251,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([HostRequestMatcher::class, $host]))) {
                 $container->register($lid, HostRequestMatcher::class)->setArguments([$host]);
             }
+
             $arguments[] = new Reference($lid);
         }
 
@@ -1247,6 +1259,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([IpsRequestMatcher::class, $ips]))) {
                 $container->register($lid, IpsRequestMatcher::class)->setArguments([$ips]);
             }
+
             $arguments[] = new Reference($lid);
         }
 
@@ -1254,6 +1267,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([AttributesRequestMatcher::class, $attributes]))) {
                 $container->register($lid, AttributesRequestMatcher::class)->setArguments([$attributes]);
             }
+
             $arguments[] = new Reference($lid);
         }
 
@@ -1261,6 +1275,7 @@ class SecurityExtension extends Extension implements PrependExtensionInterface
             if (!$container->hasDefinition($lid = '.security.request_matcher.'.ContainerBuilder::hash([PortRequestMatcher::class, $port]))) {
                 $container->register($lid, PortRequestMatcher::class)->setArguments([$port]);
             }
+
             $arguments[] = new Reference($lid);
         }
 

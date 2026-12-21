@@ -78,10 +78,13 @@ class ArrayNode extends Node
                 } else {
                     $array[] = $key;
                 }
+
                 $array[] = ': ';
             }
+
             $array[] = $pair['value'];
         }
+
         $array[0] = $isList ? '[' : '{';
         $array[] = $isList ? ']' : '}';
 
@@ -105,6 +108,7 @@ class ArrayNode extends Node
             if (!$first) {
                 $compiler->raw(', ');
             }
+
             $first = false;
 
             if ($withKeys) {

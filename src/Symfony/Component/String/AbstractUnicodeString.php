@@ -444,6 +444,7 @@ abstract class AbstractUnicodeString extends AbstractString
         if ('' === $chars) {
             return clone $this;
         }
+
         if (" \t\n\r\0\x0B\x0C\u{A0}\u{FEFF}" === $chars) {
             $chars = preg_quote($chars);
         } elseif (false === $ranges = preg_match('/\.\./u', $chars)) {
@@ -463,6 +464,7 @@ abstract class AbstractUnicodeString extends AbstractString
         if ('' === $chars) {
             return clone $this;
         }
+
         if (" \t\n\r\0\x0B\x0C\u{A0}\u{FEFF}" === $chars) {
             $chars = preg_quote($chars);
         } elseif (false === $ranges = preg_match('/\.\./u', $chars)) {
@@ -502,6 +504,7 @@ abstract class AbstractUnicodeString extends AbstractString
         if ('' === $chars) {
             return clone $this;
         }
+
         if (" \t\n\r\0\x0B\x0C\u{A0}\u{FEFF}" === $chars) {
             $chars = preg_quote($chars);
         } elseif (false === $ranges = preg_match('/\.\./u', $chars)) {

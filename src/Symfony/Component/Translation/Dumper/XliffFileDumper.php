@@ -42,6 +42,7 @@ class XliffFileDumper extends FileDumper
         if ('1.2' === $xliffVersion) {
             return $this->dumpXliff1($defaultLocale, $messages, $domain, $options);
         }
+
         if ('2.0' === $xliffVersion) {
             return $this->dumpXliff2($defaultLocale, $messages, $domain);
         }
@@ -112,6 +113,7 @@ class XliffFileDumper extends FileDumper
                     $targetElement->setAttribute($name, $value);
                 }
             }
+
             $t = $translation->appendChild($targetElement);
             $t->appendChild($text);
 
@@ -194,8 +196,10 @@ class XliffFileDumper extends FileDumper
                     foreach ($note as $name => $value) {
                         $n->setAttribute($name, $value);
                     }
+
                     $notesElement->appendChild($n);
                 }
+
                 $translation->appendChild($notesElement);
             }
 
@@ -219,6 +223,7 @@ class XliffFileDumper extends FileDumper
                     $targetElement->setAttribute($name, $value);
                 }
             }
+
             $t = $segment->appendChild($targetElement);
             $t->appendChild($text);
 

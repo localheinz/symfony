@@ -116,6 +116,7 @@ final class EnumMappingMetadataFactory implements ObjectMapperMetadataFactoryInt
         if (null === $backingType) {
             throw new MappingTransformException(\sprintf('Cannot convert enum "%s" to/from scalar. Only BackedEnum can be converted.', $enumType));
         }
+
         if ($backingType !== $scalarType) {
             throw new MappingTransformException(\sprintf('Type mismatch: enum "%s" is backed by "%s", but scalar type is "%s".', $enumType, $backingType, $scalarType));
         }

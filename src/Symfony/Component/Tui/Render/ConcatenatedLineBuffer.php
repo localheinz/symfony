@@ -73,6 +73,7 @@ final class ConcatenatedLineBuffer implements LineBufferInterface
                     $high = $mid - 1;
                 }
             }
+
             $i = $this->lastBuffer = $low;
         }
 
@@ -84,6 +85,7 @@ final class ConcatenatedLineBuffer implements LineBufferInterface
         if ($offset < 0 || $length < 0) {
             throw new OutOfBoundsException('Line slice offset and length must be non-negative.');
         }
+
         if (0 === $length || $offset >= $this->lineCount) {
             return [];
         }
@@ -102,10 +104,12 @@ final class ConcatenatedLineBuffer implements LineBufferInterface
             foreach ($bufferLines as $line) {
                 $lines[] = $line;
             }
+
             $remaining -= \count($bufferLines);
             if (0 === $remaining) {
                 break;
             }
+
             $offset = 0;
         }
 

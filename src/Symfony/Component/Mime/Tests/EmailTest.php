@@ -61,6 +61,7 @@ class EmailTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         EmailTestToStringGadget::$fired = false;
 
@@ -645,6 +646,7 @@ class EmailTest extends TestCase
         foreach ($matches[1] as $contentId) {
             $this->assertContains($contentId, $contentIds, \sprintf('"cid:%s" does not reference any related part.', $contentId));
         }
+
         $this->assertCount($expectedImages, array_unique($matches[1]), 'Several references point to the same related part.');
     }
 

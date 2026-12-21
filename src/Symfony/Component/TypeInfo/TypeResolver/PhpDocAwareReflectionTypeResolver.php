@@ -187,9 +187,11 @@ final class PhpDocAwareReflectionTypeResolver implements TypeResolverInterface
         if ($parent) {
             $interfaces = array_diff($interfaces, $parent->getInterfaceNames());
         }
+
         foreach ($interfaces as $interface) {
             $interfaces = array_diff($interfaces, class_implements($interface));
         }
+
         foreach ($interfaces as $interface) {
             if ($source = $this->getMember(new \ReflectionClass($interface), $member)) {
                 $sources[] = [$source, $source->class];

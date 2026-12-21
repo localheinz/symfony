@@ -253,6 +253,7 @@ class BinaryUtil
         if ($negative && self::TIME_OFFSET_INT < $time = substr($time, 1)) {
             throw new InvalidArgumentException('The given UUID date cannot be earlier than 1582-10-15.');
         }
+
         $time = self::fromBase($time, self::BASE10);
         $time = str_pad($time, 8, "\0", \STR_PAD_LEFT);
 

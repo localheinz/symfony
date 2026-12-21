@@ -55,6 +55,7 @@ final class ViewEvent extends RequestEvent
             $controllerEvent = \Closure::bind(fn () => $this->controllerEvent, $controllerMetadata, ControllerArgumentsEvent::class)();
             $controllerMetadata = new ControllerArgumentsMetadata($controllerEvent, $controllerMetadata);
         }
+
         $this->controllerMetadata = $controllerMetadata;
 
         parent::__construct($kernel, $request, $requestType);

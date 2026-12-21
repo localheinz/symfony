@@ -173,9 +173,11 @@ final class AsyncContext
                 $onProgress($dlNow, $dlSize, $thisInfo + $info);
             };
         }
+
         if (!$this->maxDurationExpiry && 0 < ($info['max_duration'] ?? 0)) {
             $this->maxDurationExpiry = hrtime(true) / 1E9 + $info['max_duration'] - ($info['total_time'] ?? 0);
         }
+
         if ($this->maxDurationExpiry && 0 >= $options['max_duration'] = $this->maxDurationExpiry - hrtime(true) / 1E9) {
             throw new TransportException(\sprintf('Max duration was reached for "%s".', $info['url']));
         }

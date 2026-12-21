@@ -54,9 +54,11 @@ trait MailgunHeadersTrait
             if (null !== $tracking->getOpens() && !$headers->has('X-Mailgun-Track-Opens')) {
                 $headers->addTextHeader('X-Mailgun-Track-Opens', $tracking->getOpens() ? 'yes' : 'no');
             }
+
             if (null !== $tracking->getClicks() && !$headers->has('X-Mailgun-Track-Clicks')) {
                 $headers->addTextHeader('X-Mailgun-Track-Clicks', $tracking->getClicks() ? 'yes' : 'no');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
 

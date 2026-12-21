@@ -113,6 +113,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
                 ++$n;
             }
         }
+
         $label = $widget->getLabel() ?? $id;
 
         $isFirst = !$this->tabs;
@@ -443,6 +444,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
             if ($width + $candidateWidth > $columns) {
                 break;
             }
+
             --$start;
             $segments[$start] = $candidate;
             $width += $candidateWidth;
@@ -454,6 +456,7 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
             if ($width + $candidateWidth > $columns) {
                 break;
             }
+
             ++$end;
             $segments[$end] = $candidate;
             $width += $candidateWidth;
@@ -531,11 +534,13 @@ class TabsWidget extends AbstractWidget implements FocusableInterface, WidgetCon
                 2 => $this->buildVerticalHeaderBorderLine($headerWidth, $chars['outer_bottom'], $innerChars[$r]),
             };
         }
+
         $headerCount = \count($headerLines);
         $lastHeaderLine = array_pop($headerLines);
         if (null === $lastHeaderLine) {
             return [];
         }
+
         $firstHeaderLine = $headerLines[0] ?? $lastHeaderLine;
 
         // Reserve 2 rows for first/last full-width separators

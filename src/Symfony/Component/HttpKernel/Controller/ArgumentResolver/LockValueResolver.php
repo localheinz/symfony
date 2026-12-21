@@ -66,6 +66,7 @@ final class LockValueResolver implements ValueResolverInterface, EventSubscriber
                 $arguments[$i] = $this->getLock($request, $argument);
             }
         }
+
         $event->setArguments($arguments);
     }
 

@@ -47,6 +47,7 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
             if (str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
                 $domain = substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX));
             }
+
             $domains[$domain] = $domain;
         }
 
@@ -140,6 +141,7 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
                     $this->add($intlMessages, $intlDomain);
                     $messages = array_diff_key($messages, $intlMessages);
                 }
+
                 $this->add($messages, $domain);
             }
         } else {
@@ -148,6 +150,7 @@ class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterf
                     $this->add($intlMessages, $domain.self::INTL_DOMAIN_SUFFIX);
                     $messages = array_diff_key($messages, $intlMessages);
                 }
+
                 $this->add($messages, $domain);
             }
         }

@@ -35,9 +35,11 @@ final class Key
         if (1 > $limit) {
             throw new InvalidArgumentException("The limit ($limit) should be greater than 0.");
         }
+
         if (1 > $weight) {
             throw new InvalidArgumentException("The weight ($weight) should be greater than 0.");
         }
+
         if ($weight > $limit) {
             throw new InvalidArgumentException("The weight ($weight) should be lower or equals to the limit ($limit).");
         }

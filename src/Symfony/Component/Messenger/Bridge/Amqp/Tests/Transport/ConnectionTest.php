@@ -471,6 +471,7 @@ class ConnectionTest extends TestCase
                 $calls[] = $method;
             });
         }
+
         $amqpChannel = $this->createStub(\AMQPChannel::class);
         $amqpChannel->method('getConnection')->willReturn($amqpConnection);
         $factory = new TestAmqpFactory($amqpConnection, $amqpChannel, $this->createStub(\AMQPQueue::class), $this->createStub(\AMQPExchange::class));

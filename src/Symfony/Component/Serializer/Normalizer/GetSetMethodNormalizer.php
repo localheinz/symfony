@@ -160,6 +160,7 @@ final class GetSetMethodNormalizer extends AbstractObjectNormalizer
             if (str_starts_with($e->getMessage(), 'Typed property') && str_ends_with($e->getMessage(), 'must not be accessed before initialization')) {
                 throw new UninitializedPropertyException(\sprintf('The property "%s::$%s" is not initialized.', $object::class, $attribute), 0, $e);
             }
+
             throw $e;
         }
 

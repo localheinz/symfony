@@ -117,6 +117,7 @@ class TextDescriptor extends Descriptor
                 'Deprecation message' => 'deprecationMessage',
             ];
         }
+
         $map += [
             'Info' => 'info',
             'Required' => 'required',
@@ -136,12 +137,14 @@ class TextDescriptor extends Descriptor
                 foreach ($definition['nestedOptions'] as $nestedOption) {
                     $nestedOption($nestedResolver, $optionsResolver);
                 }
+
                 $value = OutputFormatter::escape($dump($nestedResolver->getDefinedOptions()));
             }
 
             $rows[] = ["<info>$label</info>", $value];
             $rows[] = new TableSeparator();
         }
+
         array_pop($rows);
 
         $this->output->title(\sprintf('%s (%s)', $options['type']::class, OutputFormatter::escape($options['option'])));
@@ -157,6 +160,7 @@ class TextDescriptor extends Descriptor
             foreach (array_keys($headers) as $group) {
                 $cells[] = $options[$group][$i] ?? null;
             }
+
             $tableRows[] = $cells;
         }
 
@@ -183,6 +187,7 @@ class TextDescriptor extends Descriptor
                 } else {
                     $options[$group][] = null;
                 }
+
                 $options[$group][] = \sprintf('<info>%s</info>', (new \ReflectionClass($class))->getShortName());
                 $options[$group][] = new TableSeparator();
 

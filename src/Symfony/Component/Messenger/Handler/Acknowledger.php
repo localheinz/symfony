@@ -93,6 +93,7 @@ class Acknowledger
         if (!($ack = $this->ack) || (null !== $this->error && (false !== $this->error || null === $e))) {
             throw new LogicException(\sprintf('The acknowledger cannot be called twice by the "%s" batch handler.', $this->handlerClass));
         }
+
         $this->error = $e ?: false;
         $this->result = $result;
         $ack($e, $result);

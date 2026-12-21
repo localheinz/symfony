@@ -59,16 +59,20 @@ class WindowsPipes extends AbstractPipes
                         if (file_exists($file.'.lock')) {
                             continue 2;
                         }
+
                         restore_error_handler();
                         throw new RuntimeException('A temporary file could not be opened to write the process output: '.$lastError);
                     }
+
                     if (!flock($h, \LOCK_EX | \LOCK_NB)) {
                         continue 2;
                     }
+
                     if (isset($this->lockHandles[$pipe])) {
                         flock($this->lockHandles[$pipe], \LOCK_UN);
                         fclose($this->lockHandles[$pipe]);
                     }
+
                     $this->lockHandles[$pipe] = $h;
 
                     if (!($h = fopen($file, 'w')) || !fclose($h) || !$h = fopen($file, 'r')) {
@@ -77,11 +81,14 @@ class WindowsPipes extends AbstractPipes
                         unset($this->lockHandles[$pipe]);
                         continue 2;
                     }
+
                     $this->fileHandles[$pipe] = $h;
                     $this->files[$pipe] = $file;
                 }
+
                 break;
             }
+
             restore_error_handler();
         }
 
@@ -147,6 +154,7 @@ class WindowsPipes extends AbstractPipes
                 usleep((int) (Process::TIMEOUT_PRECISION * 1E6));
             }
         }
+
         foreach ($this->fileHandles as $type => $fileHandle) {
             $data = stream_get_contents($fileHandle, -1, $this->readBytes[$type]);
 
@@ -154,6 +162,7 @@ class WindowsPipes extends AbstractPipes
                 $this->readBytes[$type] += \strlen($data);
                 $read[$type] = $data;
             }
+
             if ($close) {
                 ftruncate($fileHandle, 0);
                 fclose($fileHandle);
@@ -185,6 +194,7 @@ class WindowsPipes extends AbstractPipes
             flock($this->lockHandles[$type], \LOCK_UN);
             fclose($this->lockHandles[$type]);
         }
+
         $this->fileHandles = $this->lockHandles = [];
     }
 

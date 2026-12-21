@@ -47,6 +47,7 @@ final class DkimSigner
         if (!\extension_loaded('openssl')) {
             throw new \LogicException('PHP extension "openssl" is required to use DKIM.');
         }
+
         $this->key = openssl_pkey_get_private($pk, $passphrase) ?: throw new InvalidArgumentException('Unable to load DKIM private key: '.openssl_error_string());
         $this->defaultOptions += [
             'algorithm' => self::ALGO_SHA256,
@@ -65,11 +66,13 @@ final class DkimSigner
         if (!\in_array($options['algorithm'], [self::ALGO_SHA256, self::ALGO_ED25519], true)) {
             throw new InvalidArgumentException(\sprintf('Invalid DKIM signing algorithm "%s".', $options['algorithm']));
         }
+
         $headersToIgnore['return-path'] = true;
         $headersToIgnore['x-transport'] = true;
         foreach ($options['headers_to_ignore'] as $name) {
             $headersToIgnore[strtolower($name)] = true;
         }
+
         unset($headersToIgnore['from']);
         $signedHeaderNames = [];
         $headerCanonData = '';
@@ -115,13 +118,16 @@ final class DkimSigner
         if ($options['body_show_length']) {
             $params['l'] = $bodyLength;
         }
+
         if ($options['signature_expiration_delay']) {
             $params['x'] = $params['t'] + $options['signature_expiration_delay'];
         }
+
         $value = '';
         foreach ($params as $k => $v) {
             $value .= $k.'='.$v.'; ';
         }
+
         $value = trim($value);
         $header = new UnstructuredHeader('DKIM-Signature', $value);
         $headerCanonData .= rtrim($this->canonicalizeHeader($header->toString()."\r\n b=", $options['header_canon']));
@@ -132,6 +138,7 @@ final class DkimSigner
         } else {
             throw new \RuntimeException(\sprintf('The "%s" DKIM signing algorithm is not supported yet.', self::ALGO_ED25519));
         }
+
         $header->setValue($value.' b='.trim(chunk_split(base64_encode($signature), 73, ' ')));
         $headers->add($header);
 
@@ -171,12 +178,14 @@ final class DkimSigner
                         if ($relaxed) {
                             $isSpaceSequence = false;
                         }
+
                         if ('' === $currentLine) {
                             ++$emptyCounter;
                         } else {
                             $currentLine = '';
                             $canon .= "\r\n";
                         }
+
                         break;
                     case ' ':
                     case "\t":
@@ -184,17 +193,20 @@ final class DkimSigner
                             $isSpaceSequence = true;
                             break;
                         }
+
                         // no break
                     default:
                         if ($emptyCounter > 0) {
                             $canon .= str_repeat("\r\n", $emptyCounter);
                             $emptyCounter = 0;
                         }
+
                         if ($isSpaceSequence) {
                             $currentLine .= ' ';
                             $canon .= ' ';
                             $isSpaceSequence = false;
                         }
+
                         $currentLine .= $chunk[$i];
                         $canon .= $chunk[$i];
                 }

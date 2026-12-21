@@ -86,14 +86,18 @@ final class DebugAutoconfigurationCommand extends ContainerDebugCommand
                 foreach ($rule['tags'] as $tag) {
                     $text[] = \sprintf('  tag <fg=cyan>%s</>', $tag);
                 }
+
                 foreach ($rule['calls'] as $method) {
                     $text[] = \sprintf('  call <fg=cyan>%s()</>', $method);
                 }
+
                 foreach ($rule['bindings'] as $binding) {
                     $text[] = \sprintf('  bind <fg=cyan>%s</>', $binding);
                 }
+
                 $io->text($text);
             }
+
             $io->newLine();
         }
 
@@ -103,6 +107,7 @@ final class DebugAutoconfigurationCommand extends ContainerDebugCommand
             foreach ($attributes as $attribute) {
                 $io->text(self::describeClass($attribute));
             }
+
             $io->newLine();
         }
 

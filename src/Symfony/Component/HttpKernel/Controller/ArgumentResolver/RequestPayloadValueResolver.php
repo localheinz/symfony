@@ -132,6 +132,7 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
             } else {
                 continue;
             }
+
             $request = $event->getRequest();
 
             if (!$argument->metadata->getType()) {
@@ -152,12 +153,15 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
                             $template = 'This value should be of type {{ type }}.';
                             $parameters['{{ type }}'] = implode('|', $expectedTypes);
                         }
+
                         if ($error->canUseMessageForUser()) {
                             $parameters['hint'] = $error->getMessage();
                         }
+
                         $message = $trans($template, $parameters, $this->translationDomain);
                         $violations->add(new ConstraintViolation($message, $template, $parameters, null, $error->getPath(), null));
                     }
+
                     if (null !== $extraAttributesError = method_exists($e, 'getExtraAttributesError') ? $e->getExtraAttributesError() : null) {
                         $template = 'This attribute was not expected.';
                         foreach ($extraAttributesError->getExtraAttributes() as $extraAttribute) {
@@ -169,6 +173,7 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
                             $violations->add(new ConstraintViolation($message, $template, [], null, $extraAttribute, null));
                         }
                     }
+
                     $payload = $e->getData();
                 } catch (SerializerInvalidArgumentException $e) {
                     $violations->add(new ConstraintViolation($e->getMessage(), $e->getMessage(), [], null, '', null));
@@ -180,6 +185,7 @@ class RequestPayloadValueResolver implements ValueResolverInterface, EventSubscr
                     if (\is_array($payload) && !empty($constraints) && !$constraints instanceof Assert\All) {
                         $constraints = new Assert\All($constraints);
                     }
+
                     $groups = $this->resolveValidationGroups($argument->validationGroups ?? null, $event);
 
                     if ($argument instanceof MapUploadedFile) {

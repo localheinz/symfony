@@ -44,6 +44,7 @@ class RemotePackageDownloader
         } catch (\InvalidArgumentException) {
             $installed = [];
         }
+
         $entries = $this->importMapConfigReader->getEntries();
         $remoteEntriesToDownload = [];
         $newInstalled = [];

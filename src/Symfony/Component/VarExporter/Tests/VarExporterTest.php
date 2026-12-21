@@ -222,12 +222,14 @@ class VarExporterTest extends TestCase
         if ('incomplete-class' === $testName || 'external-references' === $testName) {
             return;
         }
+
         $marshalledValue = include $fixtureFile;
 
         if (!$isStaticValue || 'named-closure-static' === $testName || 'private-fcc' === $testName) {
             if ($value instanceof MyWakeup) {
                 $value->bis = null;
             }
+
             $this->assertDumpEquals($value, $marshalledValue);
         } else {
             $this->assertSame($value, $marshalledValue);
@@ -490,6 +492,7 @@ final class FinalArrayIterator extends \ArrayIterator
         if ('' === $data) {
             throw new \InvalidArgumentException('Serialized data is empty.');
         }
+
         [, $data] = unserialize($data);
         parent::unserialize($data);
     }

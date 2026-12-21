@@ -118,6 +118,7 @@ class PropertyPath implements \IteratorAggregate, PropertyPathInterface
             if (str_ends_with($element, '\\\\')) {
                 $element = substr($element, 0, -1);
             }
+
             $this->elements[] = $element;
 
             $this->elementPositions[] = $position;

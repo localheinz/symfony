@@ -560,6 +560,7 @@ class XmlEncoderTest extends TestCase
         for ($i = 0; $i < 25000; ++$i) {
             $source .= ' xmlns:n'.$i.'="urn:n"';
         }
+
         $source .= '><foo/></response>';
 
         $start = microtime(true);
@@ -821,6 +822,7 @@ class XmlEncoderTest extends TestCase
         if (@(new \DOMDocument())->loadXML($windows1252."<response>\x80</response>")) {
             yield 'Windows-1252' => [$windows1252."<?ex\xE9mple \x80?>".$xml];
         }
+
         yield 'long prolog' => ['<!-- '.str_repeat('a', 40000).' -->'.$xml];
         yield 'long prolog in ISO-8859-1' => ['<?xml version="1.0" encoding="ISO-8859-1"?><!-- '.str_repeat("\xE9", 15000).' -->'.$xml];
         yield 'Unicode processing instruction' => ['<?exémple value?>'.$xml];

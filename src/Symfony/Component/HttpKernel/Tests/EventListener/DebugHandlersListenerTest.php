@@ -112,6 +112,7 @@ class DebugHandlersListenerTest extends TestCase
             $listener->configure($event);
         } catch (\Exception $exception) {
         }
+
         restore_exception_handler();
 
         if (null !== $exception) {
@@ -180,6 +181,7 @@ class DebugHandlersListenerTest extends TestCase
         } finally {
             restore_exception_handler();
         }
+
         unset($request);
 
         $this->assertNotSame($previous, $getExceptionHandler());
@@ -266,6 +268,7 @@ class DebugHandlersListenerTest extends TestCase
             $listener->configure();
         } catch (\Exception $exception) {
         }
+
         restore_exception_handler();
 
         if (null !== $exception) {

@@ -63,12 +63,14 @@ final class WorkflowServiceRegistrar
         if ($workflow['metadata']) {
             $metadataStoreDefinition->replaceArgument(0, $workflow['metadata']);
         }
+
         $placesMetadata = [];
         foreach ($workflow['places'] as $place) {
             if ($place['metadata']) {
                 $placesMetadata[$place['name']] = $place['metadata'];
             }
         }
+
         if ($placesMetadata) {
             $metadataStoreDefinition->replaceArgument(1, $placesMetadata);
         }
@@ -85,6 +87,7 @@ final class WorkflowServiceRegistrar
                     $transition[$direction][$k] = new Definition(Arc::class, [$arc['place'], $arc['weight'] ?? 1]);
                 }
             }
+
             if ('workflow' === $type) {
                 $transitionId = \sprintf('.%s.transition.%s', $workflowId, $transitionCounter++);
                 $container->register($transitionId, Transition::class)
@@ -94,6 +97,7 @@ final class WorkflowServiceRegistrar
                     $eventName = \sprintf('workflow.%s.guard.%s', $name, $transition['name']);
                     $guardsConfiguration[$eventName][] = new Definition(GuardExpression::class, [new Reference($transitionId), $transition['guard']]);
                 }
+
                 if ($transition['metadata']) {
                     $transitionsMetadataDefinition->addMethodCall('offsetSet', [new Reference($transitionId), $transition['metadata']]);
                 }
@@ -108,6 +112,7 @@ final class WorkflowServiceRegistrar
                             $eventName = \sprintf('workflow.%s.guard.%s', $name, $transition['name']);
                             $guardsConfiguration[$eventName][] = new Definition(GuardExpression::class, [new Reference($transitionId), $transition['guard']]);
                         }
+
                         if ($transition['metadata']) {
                             $transitionsMetadataDefinition->addMethodCall('offsetSet', [new Reference($transitionId), $transition['metadata']]);
                         }
@@ -115,6 +120,7 @@ final class WorkflowServiceRegistrar
                 }
             }
         }
+
         $metadataStoreDefinition->replaceArgument(2, $transitionsMetadataDefinition);
         $metadataStoreId = \sprintf('%s.metadata_store', $workflowId);
         $container->setDefinition($metadataStoreId, $metadataStoreDefinition);

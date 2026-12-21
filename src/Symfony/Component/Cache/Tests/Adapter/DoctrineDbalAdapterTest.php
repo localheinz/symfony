@@ -361,6 +361,7 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -399,6 +400,7 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $root->exec('DROP DATABASE IF EXISTS symfony_cache_test');
         }
     }
@@ -450,6 +452,7 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -481,6 +484,7 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -517,6 +521,7 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -545,9 +550,11 @@ class DoctrineDbalAdapterTest extends AdapterTestCase
             if ($conn->isTransactionActive()) {
                 $conn->rollBack();
             }
+
             if ($other->isTransactionActive()) {
                 $other->rollBack();
             }
+
             $conn->executeStatement('DROP TABLE IF EXISTS cache_items');
         }
     }

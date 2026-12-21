@@ -31,6 +31,7 @@ class RelayClusterAdapterTest extends AbstractRedisAdapterTestCase
         if (!class_exists(RelayCluster::class)) {
             self::markTestSkipped('The Relay\Cluster class is required.');
         }
+
         if (!$hosts = getenv('REDIS_CLUSTER_HOSTS')) {
             self::markTestSkipped('REDIS_CLUSTER_HOSTS env var is not defined.');
         }

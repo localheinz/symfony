@@ -350,6 +350,7 @@ class SignalRegistryTest extends TestCase
             spl_autoload_unregister($autoloader);
             pcntl_alarm(0);
         }
+
         $this->assertTrue(class_exists($class, false));
     }
 

@@ -103,6 +103,7 @@ final class TreeHelper implements \RecursiveIterator
             if (isset($visited[$currentNode])) {
                 throw new \LogicException(\sprintf('Cycle detected at node: "%s".', $currentNode->getValue()));
             }
+
             $visited[$currentNode] = true;
 
             $this->output->writeln($node);

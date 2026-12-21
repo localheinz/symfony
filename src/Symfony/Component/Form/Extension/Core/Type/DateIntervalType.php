@@ -48,48 +48,60 @@ class DateIntervalType extends AbstractType
         if (!$options['with_years'] && !$options['with_months'] && !$options['with_weeks'] && !$options['with_days'] && !$options['with_hours'] && !$options['with_minutes'] && !$options['with_seconds']) {
             throw new InvalidConfigurationException('You must enable at least one interval field.');
         }
+
         if ($options['with_invert'] && 'single_text' === $options['widget']) {
             throw new InvalidConfigurationException('The single_text widget does not support invertible intervals.');
         }
+
         if ($options['with_weeks'] && $options['with_days']) {
             throw new InvalidConfigurationException('You cannot enable weeks and days fields together.');
         }
+
         $format = 'P';
         $parts = [];
         if ($options['with_years']) {
             $format .= '%yY';
             $parts[] = 'years';
         }
+
         if ($options['with_months']) {
             $format .= '%mM';
             $parts[] = 'months';
         }
+
         if ($options['with_weeks']) {
             $format .= '%wW';
             $parts[] = 'weeks';
         }
+
         if ($options['with_days']) {
             $format .= '%dD';
             $parts[] = 'days';
         }
+
         if ($options['with_hours'] || $options['with_minutes'] || $options['with_seconds']) {
             $format .= 'T';
         }
+
         if ($options['with_hours']) {
             $format .= '%hH';
             $parts[] = 'hours';
         }
+
         if ($options['with_minutes']) {
             $format .= '%iM';
             $parts[] = 'minutes';
         }
+
         if ($options['with_seconds']) {
             $format .= '%sS';
             $parts[] = 'seconds';
         }
+
         if ($options['with_invert']) {
             $parts[] = 'invert';
         }
+
         if ('single_text' === $options['widget']) {
             $builder->addViewTransformer(new DateIntervalToStringTransformer($format));
             // \DateInterval rejects components longer than 12 digits
@@ -121,6 +133,7 @@ class DateIntervalType extends AbstractType
                         $childOptions['choices'] = $options[$part];
                         $childOptions['placeholder'] = $options['placeholder'][$part];
                     }
+
                     $childForm = $builder->create($part, self::WIDGETS[$options['widget']], $childOptions);
                     if ('integer' === $options['widget']) {
                         $childForm->addModelTransformer(
@@ -129,9 +142,11 @@ class DateIntervalType extends AbstractType
                             )
                         );
                     }
+
                     $builder->add($childForm);
                 }
             }
+
             if ($options['with_invert']) {
                 $builder->add('invert', CheckboxType::class, [
                     'label' => $options['labels']['invert'],
@@ -140,8 +155,10 @@ class DateIntervalType extends AbstractType
                     'translation_domain' => $options['translation_domain'],
                 ]);
             }
+
             $builder->addViewTransformer(new DateIntervalToArrayTransformer($parts, 'text' === $options['widget']));
         }
+
         if ('string' === $options['input']) {
             $builder->addModelTransformer(
                 new ReversedTransformer(
@@ -166,6 +183,7 @@ class DateIntervalType extends AbstractType
         foreach (self::TIME_PARTS as $part) {
             $vars['with_'.$part] = $options['with_'.$part];
         }
+
         $view->vars = array_replace($view->vars, $vars);
 
         if ('single_text' === $options['widget']) {

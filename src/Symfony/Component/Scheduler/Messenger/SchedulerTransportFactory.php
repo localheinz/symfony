@@ -37,9 +37,11 @@ class SchedulerTransportFactory implements TransportFactoryInterface
         if ('schedule://' === $dsn) {
             throw new InvalidArgumentException('The Schedule DSN must contains a name, e.g. "schedule://default".');
         }
+
         if (false === $scheduleName = parse_url($dsn, \PHP_URL_HOST)) {
             throw new InvalidArgumentException(\sprintf('The given Schedule DSN "%s" is invalid.', $dsn));
         }
+
         if (!$this->scheduleProviders->has($scheduleName)) {
             throw new InvalidArgumentException(\sprintf('The schedule "%s" is not found.', $scheduleName));
         }

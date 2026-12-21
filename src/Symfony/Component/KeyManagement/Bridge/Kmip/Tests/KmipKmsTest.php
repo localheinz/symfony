@@ -182,6 +182,7 @@ final class KmipKmsTest extends TestCase
                 foreach (Ttlv::items($payload, ProtocolVersion::Version20) as $item) {
                     $fields[$item['tag']] = $item;
                 }
+
                 $this->requests[] = [$operation, $fields];
 
                 return [
@@ -216,6 +217,7 @@ final class KmipKmsTest extends TestCase
                 foreach (Ttlv::items($payload, ProtocolVersion::Version20) as $item) {
                     $fields[$item['tag']] = $item;
                 }
+
                 $this->associatedData[] = $fields[ProtocolClient::AAD]['value'];
 
                 if (ProtocolClient::ENCRYPT === $operation) {
@@ -254,6 +256,7 @@ final class KmipKmsTest extends TestCase
                 foreach (Ttlv::items($payload, ProtocolVersion::Version20) as $item) {
                     $fields[$item['tag']] = $item;
                 }
+
                 $this->requests[] = [$operation, $fields];
 
                 return [
@@ -552,6 +555,7 @@ final class KmipKmsTest extends TestCase
         if (\is_string($argument)) {
             return str_contains($argument, $secret);
         }
+
         if (\is_array($argument)) {
             foreach ($argument as $value) {
                 if (self::argumentContains($value, $secret)) {

@@ -256,6 +256,7 @@ abstract class Descriptor implements DescriptorInterface
                 }
             }
         }
+
         uasort($maxPriority, static fn ($a, $b) => $b <=> $a);
 
         return array_keys($maxPriority);
@@ -399,6 +400,7 @@ abstract class Descriptor implements DescriptorInterface
             if (false === ($runtimeValue = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name))) {
                 $runtimeValue = null;
             }
+
             $processedValue = ($hasRuntime = null !== $runtimeValue) || $hasDefault ? $getEnvReflection->invoke($container, $env) : null;
 
             $envs["$name$processor"] = [
@@ -413,6 +415,7 @@ abstract class Descriptor implements DescriptorInterface
                 'inlined' => isset($inlined[$env]),
             ];
         }
+
         ksort($envs);
 
         return array_values($envs);
@@ -485,6 +488,7 @@ abstract class Descriptor implements DescriptorInterface
         if (!$method) {
             return $routes;
         }
+
         $filteredRoutes = clone $routes;
 
         foreach ($filteredRoutes as $routeName => $route) {
@@ -518,6 +522,7 @@ abstract class Descriptor implements DescriptorInterface
         foreach ($routesArray as $name => $route) {
             $sortValues[$name] = $getSortValue($name, $route);
         }
+
         asort($sortValues);
 
         $sortedRoutes = new RouteCollection();

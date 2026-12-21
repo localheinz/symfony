@@ -262,6 +262,7 @@ class UrlGenerator implements UrlGeneratorInterface, ConfigurableRequirementsInt
                     $segments[$i] = '%2E%2E';
                 }
             }
+
             $url = implode('/', $segments);
         }
 

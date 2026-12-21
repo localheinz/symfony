@@ -30,6 +30,7 @@ class SecretsRemoveCommandTest extends TestCase
         } else {
             $localVault = null;
         }
+
         $command = new SecretsRemoveCommand($vault, $localVault);
         $tester = new CommandCompletionTester($command);
         $suggestions = $tester->complete($input);

@@ -50,6 +50,7 @@ class CutStub extends Stub
                 if ('Unknown' === $this->class = @get_resource_type($value)) {
                     $this->class = 'Closed';
                 }
+
                 $this->cut = -1;
                 break;
 

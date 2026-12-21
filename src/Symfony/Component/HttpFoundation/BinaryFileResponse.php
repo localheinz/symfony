@@ -210,6 +210,7 @@ class BinaryFileResponse extends Response
         } elseif (false === $fileSize = $this->file->getSize()) {
             return $this;
         }
+
         $this->headers->remove('Transfer-Encoding');
         $this->headers->set('Content-Length', $fileSize);
 
@@ -228,6 +229,7 @@ class BinaryFileResponse extends Response
             if (false === $path) {
                 $path = $this->file->getPathname();
             }
+
             if ('X-Accel-Redirect' === $type) {
                 // Do X-Accel-Mapping substitutions.
                 // @link https://github.com/rack/rack/blob/main/lib/rack/sendfile.rb
@@ -235,6 +237,7 @@ class BinaryFileResponse extends Response
                 if (!$request->headers->has('X-Accel-Mapping')) {
                     throw new \LogicException('The "X-Accel-Mapping" header must be set when "X-Sendfile-Type" is set to "X-Accel-Redirect".');
                 }
+
                 $parts = HeaderUtils::split($request->headers->get('X-Accel-Mapping'), ',=');
                 foreach ($parts as $part) {
                     [$pathPrefix, $location] = $part;
@@ -344,14 +347,17 @@ class BinaryFileResponse extends Response
                 if (false === $data = $file->fread($read)) {
                     break;
                 }
+
                 while ('' !== $data) {
                     $read = fwrite($out, $data);
                     if (false === $read || connection_aborted()) {
                         break 2;
                     }
+
                     if (0 < $length) {
                         $length -= $read;
                     }
+
                     $data = substr($data, $read);
                 }
             }

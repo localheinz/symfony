@@ -244,6 +244,7 @@ final class FormExtension extends AbstractExtension
         if (!$this->translator || !$value || false === $domain) {
             return null !== $value ? (string) $value : null;
         }
+
         if ($value instanceof TranslatableInterface) {
             return $value->trans($this->translator);
         }

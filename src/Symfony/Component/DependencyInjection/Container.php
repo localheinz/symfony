@@ -182,9 +182,11 @@ class Container implements ContainerInterface, ResetInterface
         if (isset($this->aliases[$id])) {
             $id = $this->aliases[$id];
         }
+
         if (isset($this->services[$id])) {
             return true;
         }
+
         if ('service_container' === $id) {
             return true;
         }
@@ -238,9 +240,11 @@ class Container implements ContainerInterface, ResetInterface
             if (!$id) {
                 throw new ServiceNotFoundException($id);
             }
+
             if (isset($container->syntheticIds[$id])) {
                 throw new ServiceNotFoundException($id, null, null, [], \sprintf('The "%s" service is synthetic, it needs to be set at boot time before it can be used.', $id));
             }
+
             if (isset($container->getRemovedIds()[$id])) {
                 throw new ServiceNotFoundException($id, null, null, [], \sprintf('The "%s" service or alias has been removed or inlined when the container was compiled. You should either make it public, or stop using the container directly and use dependency injection instead.', $id));
             }
@@ -250,6 +254,7 @@ class Container implements ContainerInterface, ResetInterface
                 if ('' === $knownId || '.' === $knownId[0]) {
                     continue;
                 }
+
                 $lev = levenshtein($id, $knownId);
                 if ($lev <= \strlen($id) / 3 || str_contains($knownId, $id)) {
                     $alternatives[] = $knownId;
@@ -377,12 +382,15 @@ class Container implements ContainerInterface, ResetInterface
         if (isset($this->resolving[$envName = "env($name)"])) {
             throw new ParameterCircularReferenceException(array_keys($this->resolving));
         }
+
         if (isset($this->envCache[$name]) || \array_key_exists($name, $this->envCache)) {
             return $this->envCache[$name];
         }
+
         if (!$this->has($id = 'container.env_var_processors_locator')) {
             $this->set($id, new ServiceLocator([]));
         }
+
         $this->getEnv ??= $this->getEnv(...);
         $processors = $this->get($id);
 
@@ -415,15 +423,19 @@ class Container implements ContainerInterface, ResetInterface
         if ('service_container' === $id) {
             return $this;
         }
+
         if (\is_string($load)) {
             throw new RuntimeException($load);
         }
+
         if (null === $method) {
             return false !== $registry ? $this->{$registry}[$id] ?? null : null;
         }
+
         if (false !== $registry) {
             return $this->{$registry}[$id] ??= $load ? $this->load($method) : $this->{$method}($this);
         }
+
         if (!$load) {
             return $this->{$method}($this);
         }

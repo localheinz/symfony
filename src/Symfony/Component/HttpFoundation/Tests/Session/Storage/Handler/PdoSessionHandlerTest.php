@@ -408,6 +408,7 @@ class PdoSessionHandlerTest extends TestCase
             if (!isset($expectedValue)) {
                 continue;
             }
+
             $property = $reflection->getProperty($property);
             $this->assertSame($expectedValue, $property->getValue($storage));
         }

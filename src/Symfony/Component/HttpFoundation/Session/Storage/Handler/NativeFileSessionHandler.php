@@ -51,6 +51,7 @@ class NativeFileSessionHandler extends \SessionHandler implements ClearableSessi
         if ($savePath !== \ini_get('session.save_path')) {
             ini_set('session.save_path', $savePath);
         }
+
         if ('files' !== \ini_get('session.save_handler')) {
             ini_set('session.save_handler', 'files');
         }

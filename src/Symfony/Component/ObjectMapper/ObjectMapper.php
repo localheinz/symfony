@@ -268,6 +268,7 @@ final class ObjectMapper implements ObjectMapperInterface, ObjectMapperAwareInte
                 if (\is_object($value) || $mapping->transform) {
                     $value = $this->getSourceValue($source, $mappedTarget, $value, $objectMap, $mapping, $propertyMapping['targetPropertyClass'], $declaredTarget, $targetPropertyName, $ctorArguments, $writable, $ctorParameterClasses[$targetPropertyName] ?? null, $mergeTargets[$targetPropertyName] ?? null);
                 }
+
                 // a later mapping of the same property must not write into an object copied as is from the source
                 $mergeTargets[$targetPropertyName] = \is_object($value) && $value !== $sourceValue ? $value : null;
                 $explicitTargets[$targetPropertyName] = true;
@@ -295,6 +296,7 @@ final class ObjectMapper implements ObjectMapperInterface, ObjectMapperAwareInte
                 if (\is_object($value) || $propertyMetadata['sameNameMapping']?->transform) {
                     $value = $this->getSourceValue($source, $mappedTarget, $value, $objectMap, $propertyMetadata['sameNameMapping'], $propertyMetadata['targetPropertyClass'], $declaredTarget, $propertyName, $ctorArguments, $writable, $ctorParameterClasses[$propertyName] ?? null);
                 }
+
                 $implicitValues[$propertyName] = [$value, $writable, $propertyMetadata['targetSetter']];
 
                 continue;
@@ -367,6 +369,7 @@ final class ObjectMapper implements ObjectMapperInterface, ObjectMapperAwareInte
                 if (\is_object($value) || $propertyMetadata['sameNameMapping']?->transform) {
                     $value = $this->getSourceValue($source, $mappedTarget, $value, $objectMap, $propertyMetadata['sameNameMapping'], $propertyMetadata['targetPropertyClass'], $declaredTarget, $propertyName, $ctorArguments, $writeDirectly && $propertyMetadata['targetWritable']);
                 }
+
                 $this->storeValue($propertyName, $mapToProperties, $ctorArguments, $value, $writeDirectly && $propertyMetadata['targetWritable'], $propertyMetadata['targetSetter'], $targetName);
             }
         }
@@ -723,6 +726,7 @@ final class ObjectMapper implements ObjectMapperInterface, ObjectMapperAwareInte
             if ($fn instanceof ObjectMapperAwareInterface) {
                 $fn = $fn->withObjectMapper($this->objectMapper ?? $this);
             }
+
             $value = $fn instanceof MappingAwareTransformCallableInterface
                 ? $fn($value, $source, $target, $map)
                 : $this->call($fn, $value, $source, $target);

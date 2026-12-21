@@ -59,6 +59,7 @@ class Connection
         foreach ($this->contextProviders as $name => $provider) {
             $context[$name] = $provider->getContext();
         }
+
         $context = array_filter($context);
         $encodedPayload = base64_encode(serialize([$data, $context]))."\n";
 
@@ -67,11 +68,13 @@ class Connection
             if (-1 !== stream_socket_sendto($this->socket, $encodedPayload)) {
                 return true;
             }
+
             if (!$socketIsFresh) {
                 stream_socket_shutdown($this->socket, \STREAM_SHUT_RDWR);
                 fclose($this->socket);
                 $this->socket = $this->createSocket();
             }
+
             if (-1 !== stream_socket_sendto($this->socket, $encodedPayload)) {
                 return true;
             }

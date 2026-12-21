@@ -426,6 +426,7 @@ class Request
         if (($i = strcspn($uri, ':/?#')) && ':' === ($uri[$i] ?? null) && (strspn($uri, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-.') !== $i || strcspn($uri, 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'))) {
             throw new BadRequestException('Invalid URI: Scheme is malformed.');
         }
+
         if (false === $components = parse_url(\strlen($uri) !== strcspn($uri, '?#') ? $uri : $uri.'#')) {
             throw new BadRequestException('Invalid URI.');
         }
@@ -435,19 +436,24 @@ class Request
         if (':' !== $part && \strlen($part) !== strcspn($part, '[]')) {
             throw new BadRequestException('Invalid URI: Userinfo is malformed.');
         }
+
         if (($part = $components['host'] ?? '') && !self::isHostValid($part)) {
             throw new BadRequestException('Invalid URI: Host is malformed.');
         }
+
         if (isset($components['scheme']) && !isset($components['host']) && \in_array(strtolower($components['scheme']), ['http', 'https'], true)) {
             // Clients read "http:example.com" or "http:/example.com" as a URL on example.com, not as a path on the current host
             throw new BadRequestException('Invalid URI: Host is missing.');
         }
+
         if (false !== ($i = strpos($uri, '\\')) && $i < strcspn($uri, '?#')) {
             throw new BadRequestException('Invalid URI: A URI cannot contain a backslash.');
         }
+
         if (\strlen($uri) !== strcspn($uri, "\r\n\t")) {
             throw new BadRequestException('Invalid URI: A URI cannot contain CR/LF/TAB characters.');
         }
+
         if ('' !== $uri && (\ord($uri[0]) <= 32 || \ord($uri[-1]) <= 32)) {
             throw new BadRequestException('Invalid URI: A URI must not start nor end with ASCII control characters or spaces.');
         }
@@ -500,6 +506,7 @@ class Request
                 if (!isset($server['CONTENT_TYPE'])) {
                     $server['CONTENT_TYPE'] = 'application/x-www-form-urlencoded';
                 }
+
                 // no break
             case 'PATCH':
                 $request = $parameters;
@@ -563,18 +570,23 @@ class Request
             if (null !== $query) {
                 $dup->query = new InputBag($query);
             }
+
             if (null !== $request) {
                 $dup->request = new InputBag($request);
             }
+
             if (null !== $attributes) {
                 $dup->attributes = new ParameterBag($attributes);
             }
+
             if (null !== $cookies) {
                 $dup->cookies = new InputBag($cookies);
             }
+
             if (null !== $files) {
                 $dup->files = new FileBag($files);
             }
+
             if (null !== $server) {
                 $dup->server = new ServerBag($server);
                 $dup->headers = new HeaderBag($dup->server->getHeaders());
@@ -582,6 +594,7 @@ class Request
         } finally {
             self::$writingBags = false;
         }
+
         $dup->languages = null;
         $dup->charsets = null;
         $dup->encodings = null;
@@ -1267,6 +1280,7 @@ class Request
             if (!$this->isHostValid) {
                 return '';
             }
+
             $this->isHostValid = false;
 
             throw new SuspiciousOperationException(\sprintf('Invalid Host "%s".', $host));
@@ -1292,6 +1306,7 @@ class Request
             if (!$this->isHostValid) {
                 return '';
             }
+
             $this->isHostValid = false;
 
             throw new SuspiciousOperationException(\sprintf('Untrusted Host "%s".', $host));
@@ -1431,6 +1446,7 @@ class Request
                     self::$formatsByMimeType[self::lowercaseMediaType($type)] = $format;
                 }
             }
+
             self::$indexedFormats = static::$formats;
         }
 
@@ -1454,6 +1470,7 @@ class Request
             if (str_starts_with($subtype, 'x-')) {
                 $subtype = substr($subtype, 2);
             }
+
             if (!str_contains($subtype, '+')) {
                 return $subtype;
             }
@@ -1481,6 +1498,7 @@ class Request
         if (false !== $pos = strpos($mimeType, ';')) {
             $mimeType = trim(substr($mimeType, 0, $pos));
         }
+
         $mimeType = strtolower($mimeType);
 
         if (!str_starts_with($mimeType, 'application/') || false === $suffix = strrchr($mimeType, '+')) {
@@ -1823,9 +1841,11 @@ class Request
             if (0 >= $acceptHeaderItem->getQuality()) {
                 continue;
             }
+
             $lang = $acceptHeaderItem->getValue();
             $this->languages[] = self::formatLocale($lang);
         }
+
         $this->languages = array_values(array_unique($this->languages));
 
         return $this->languages;
@@ -1895,6 +1915,7 @@ class Request
         if (!preg_match($pattern, $locale, $matches)) {
             return [$locale, null, null];
         }
+
         if (str_starts_with($matches[1], 'i-')) {
             // Language not listed in ISO 639 that are not variants
             // of any listed language, which can be registered with the
@@ -2016,6 +2037,7 @@ class Request
             if ('' != $this->server->get('QUERY_STRING')) {
                 $requestUri .= '?'.$this->server->get('QUERY_STRING');
             }
+
             $this->server->remove('ORIG_PATH_INFO');
         }
 
@@ -2136,6 +2158,7 @@ class Request
         if (false !== $pos = strpos($requestUri, '?')) {
             $requestUri = substr($requestUri, 0, $pos);
         }
+
         if ('' !== $requestUri && '/' !== $requestUri[0]) {
             $requestUri = '/'.$requestUri;
         }
@@ -2291,12 +2314,15 @@ class Request
                 if (null === $v = HeaderUtils::combine($subParts)[$param] ?? null) {
                     continue;
                 }
+
                 if (self::HEADER_X_FORWARDED_PORT === $type) {
                     if (str_ends_with($v, ']') || false === $v = strrchr($v, ':')) {
                         $v = $this->isSecure() ? ':443' : ':80';
                     }
+
                     $v = '0.0.0.0'.$v;
                 }
+
                 $forwardedValues[] = $v;
             }
         }
@@ -2317,6 +2343,7 @@ class Request
         if (!$this->isForwardedValid) {
             return $this->trustedValuesCache[$cacheKey] = null !== $ip ? ['0.0.0.0', $ip] : [];
         }
+
         $this->isForwardedValid = false;
 
         if (null === $forwardedValues) {
@@ -2331,6 +2358,7 @@ class Request
         if (!$clientIps) {
             return [];
         }
+
         $clientIps[] = $ip; // Complete the IP chain with the IP the request actually came from
         $firstTrustedIp = null;
         $isClientHidden = false;

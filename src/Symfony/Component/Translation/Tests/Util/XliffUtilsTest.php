@@ -76,6 +76,7 @@ class XliffUtilsTest extends TestCase
             if (\is_string($tmpfile)) {
                 @unlink($tmpfile);
             }
+
             @rmdir($dir);
         }
     }
@@ -178,6 +179,7 @@ class XliffUtilsTest extends TestCase
             foreach (glob($tmpDir.'/*') as $file) {
                 @unlink($file);
             }
+
             @unlink($workspace.'/translation.phar');
             @rmdir($tmpDir);
             @rmdir($workspace);

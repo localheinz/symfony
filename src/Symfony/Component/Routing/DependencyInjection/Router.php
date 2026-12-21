@@ -143,12 +143,14 @@ final class Router extends BaseRouter implements WarmableInterface, ServiceSubsc
             foreach ($route->getSchemes() as $scheme) {
                 $schemes[] = explode('|', $this->resolve($scheme));
             }
+
             $route->setSchemes(array_merge([], ...$schemes));
 
             $methods = [];
             foreach ($route->getMethods() as $method) {
                 $methods[] = explode('|', $this->resolve($method));
             }
+
             $route->setMethods(array_merge([], ...$methods));
             $route->setCondition($this->resolve($route->getCondition()));
         }

@@ -32,6 +32,7 @@ class CachePoolClearerPass implements CompilerPassInterface
                     $pools[$name] = new Reference($ref);
                 }
             }
+
             $clearer->replaceArgument(0, $pools);
         }
     }

@@ -76,6 +76,7 @@ class SmtpTransportTest extends TestCase
                 ++$heloCommands;
             }
         }
+
         $this->assertSame(2, $heloCommands, 'The transport must reconnect after a read timeout.');
     }
 
@@ -199,6 +200,7 @@ class SmtpTransportTest extends TestCase
                 ++$heloCommands;
             }
         }
+
         $this->assertSame(2, $heloCommands, 'The transport must reconnect when the server queued another reply.');
     }
 
@@ -230,6 +232,7 @@ class SmtpTransportTest extends TestCase
         } catch (TransportException $exception) {
             $catch = true;
         }
+
         $this->assertTrue($catch);
         $this->assertTrue($stream->isClosed());
 

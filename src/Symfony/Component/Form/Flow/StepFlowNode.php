@@ -145,6 +145,7 @@ class StepFlowNode
             if ($ancestor->skip && ($ancestor->skip)($data)) {
                 return true;
             }
+
             $ancestor = $ancestor->parent;
         }
 
@@ -173,6 +174,7 @@ class StepFlowNode
             if ($ancestor->nextSibling) {
                 return $ancestor->nextSibling;
             }
+
             $ancestor = $ancestor->parent;
         }
 

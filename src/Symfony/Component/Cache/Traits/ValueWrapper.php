@@ -44,6 +44,7 @@ class ©
             $c <<= 1;
             ++$e;
         }
+
         $c = (0x7FE0 & ($c >> 16)) | $e;
 
         $pack = pack('Vn', (int) (0.1 + ($this->metadata['expiry'] ?: self::INT32_MAX + self::EXPIRY_OFFSET) - self::EXPIRY_OFFSET), $c);

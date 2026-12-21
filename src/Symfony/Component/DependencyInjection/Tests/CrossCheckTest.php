@@ -66,6 +66,7 @@ class CrossCheckTest extends TestCase
         foreach ($container1 as $id => $service) {
             $services1[$id] = serialize($service);
         }
+
         $services2 = [];
         foreach ($container2 as $id => $service) {
             $services2[$id] = serialize($service);

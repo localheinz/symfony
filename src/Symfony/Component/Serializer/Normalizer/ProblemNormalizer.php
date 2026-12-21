@@ -92,6 +92,7 @@ class ProblemNormalizer implements NormalizerInterface, SerializerAwareInterface
                         ];
                     }
                 }
+
                 $error = [
                     self::TYPE => 'https://symfony.com/errors/validation',
                     self::TITLE => 'Validation Failed',

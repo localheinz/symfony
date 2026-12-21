@@ -85,10 +85,12 @@ class WorkflowDumpCommand extends Command
         if (!$this->workflows->has($workflowName)) {
             throw new InvalidArgumentException(\sprintf('The workflow named "%s" cannot be found.', $workflowName));
         }
+
         $workflow = $this->workflows->get($workflowName);
         if ($workflow instanceof TraceableWorkflow) {
             $workflow = $workflow->getInner();
         }
+
         $type = $workflow instanceof StateMachine ? 'state_machine' : 'workflow';
         $definition = $workflow->getDefinition();
 
@@ -119,6 +121,7 @@ class WorkflowDumpCommand extends Command
             if (!$this->listenerExtractor) {
                 throw new InvalidArgumentException('You cannot use the "--with-listeners" option if a dispatcher is not injected in the constructor.');
             }
+
             $listeners = $this->listenerExtractor->extractListeners($workflowName, $definition);
         }
 

@@ -44,6 +44,7 @@ class FlockStoreRemoveOnReleaseTest extends AbstractStoreTestCase
             foreach (glob($this->lockPath.'/*') as $file) {
                 @unlink($file);
             }
+
             @rmdir($this->lockPath);
         }
     }
@@ -111,6 +112,7 @@ class FlockStoreRemoveOnReleaseTest extends AbstractStoreTestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('Windows does not deny reading a file through its permissions.');
         }
+
         if (\function_exists('posix_geteuid') && 0 === posix_geteuid()) {
             $this->markTestSkipped('The permissions of a file do not apply to root.');
         }

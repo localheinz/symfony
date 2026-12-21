@@ -77,6 +77,7 @@ final class Dechunker
                         if (2 * \PHP_INT_SIZE - 1 < \strlen($this->size)) {
                             throw new TransportException('Malformed chunked body: chunk size is too big.');
                         }
+
                         break;
                     }
 
@@ -115,6 +116,7 @@ final class Dechunker
                     if (0 === $this->remaining -= \strlen($chunk)) {
                         $this->state = self::STATE_DATA_CR;
                     }
+
                     break;
 
                 case self::STATE_DATA_CR:
@@ -151,6 +153,7 @@ final class Dechunker
                     } elseif (false !== $colon = strpos($line, ':')) {
                         $this->trailers[strtolower(trim(substr($line, 0, $colon)))][] = trim(substr($line, $colon + 1));
                     }
+
                     break;
 
                 case self::STATE_DONE:

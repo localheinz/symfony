@@ -55,6 +55,7 @@ final class HttpClientKernel implements HttpKernelInterface
             $headers = array_merge($headers, $part->getPreparedHeaders()->toArray());
             $body = $part->bodyToIterable();
         }
+
         $response = $this->client->request($request->getMethod(), $request->getUri(), [
             'headers' => $headers,
             'body' => $body,
@@ -107,10 +108,12 @@ final class HttpClientKernel implements HttpKernelInterface
         foreach ($request->headers as $key => $value) {
             $headers[$key] = $value;
         }
+
         $cookies = [];
         foreach ($request->cookies->all() as $name => $value) {
             $cookies[] = $name.'='.$value;
         }
+
         if ($cookies) {
             $headers['cookie'] = implode('; ', $cookies);
         }

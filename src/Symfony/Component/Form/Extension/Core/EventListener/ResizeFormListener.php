@@ -150,6 +150,7 @@ class ResizeFormListener implements EventSubscriberInterface
             foreach ($viewData as $key => $value) {
                 $keys[$key] = isset($viewData[$key]);
             }
+
             $this->initialKeys[$form] = $keys;
         }
 
@@ -183,6 +184,7 @@ class ResizeFormListener implements EventSubscriberInterface
                     while (isset($usedKeys[$key])) {
                         ++$key;
                     }
+
                     $usedKeys[$key] = true;
                 }
 
@@ -256,20 +258,25 @@ class ResizeFormListener implements EventSubscriberInterface
             foreach ($data as $key => $value) {
                 $dataKeys[] = $key;
             }
+
             foreach ($dataKeys as $key) {
                 unset($data[$key]);
             }
+
             $index = 0;
             foreach ($form as $child) {
                 // only the entries from the first misplaced entry are renumbered, the previous entries are left untouched
                 if ($formReindex || $this->keyOf($child) !== (string) $index) {
                     $formReindex[$index] = $child;
                 }
+
                 $data[$index++] = $child->getData();
             }
+
             foreach ($formReindex as $child) {
                 $form->remove($child->getName());
             }
+
             foreach ($formReindex as $index => $child) {
                 $name = null === $this->entryName ? $index : $child->getName();
 

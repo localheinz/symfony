@@ -133,6 +133,7 @@ class PsrHttpFactory implements HttpMessageFactoryInterface
                 $files[$key] = $this->uploadedFileFactory->createUploadedFile($this->streamFactory->createStream(), 0, \UPLOAD_ERR_NO_FILE);
                 continue;
             }
+
             if ($value instanceof UploadedFile) {
                 $files[$key] = $this->createUploadedFile($value);
             } else {

@@ -229,6 +229,7 @@ trait MongoDbTrait
         if (isset($driver['name'])) {
             $name .= '/'.$driver['name'];
         }
+
         if (isset($driver['version'])) {
             $version .= '/'.$driver['version'];
         }
@@ -283,6 +284,7 @@ trait MongoDbTrait
         if (isset($options['database']) && '' === $options['database']) {
             throw new InvalidArgumentException('The "database" option must not be empty.');
         }
+
         if (isset($options['collection']) && '' === $options['collection']) {
             throw new InvalidArgumentException('The "collection" option must not be empty.');
         }

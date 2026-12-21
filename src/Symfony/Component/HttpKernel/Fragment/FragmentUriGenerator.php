@@ -55,6 +55,7 @@ final class FragmentUriGenerator implements FragmentUriGeneratorInterface
         if (!isset($controller->attributes['_format'])) {
             $controller->attributes['_format'] = $request->getRequestFormat();
         }
+
         if (!isset($controller->attributes['_locale'])) {
             $controller->attributes['_locale'] = $request->getLocale();
         }

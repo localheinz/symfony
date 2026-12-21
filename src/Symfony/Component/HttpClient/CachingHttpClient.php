@@ -633,6 +633,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                     ];
                 }, \INF);
             }
+
             $chunkKey = $nextChunkKey;
             $buffer = '';
 
@@ -707,9 +708,11 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
             if ($mockResponses) {
                 yield from MockResponse::stream($mockResponses, $timeout);
             }
+
             if ($clientResponses) {
                 yield from $this->client->stream($clientResponses, $timeout);
             }
+
             if ($asyncResponses) {
                 yield from $this->asyncStream($asyncResponses, $timeout);
             }
@@ -785,6 +788,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                 $parts[$lower] = $lower.'='.implode(',', array_map(rawurlencode(...), (array) $normalizedHeaders[$lower]));
             }
         }
+
         ksort($parts);
 
         return implode('&', $parts);
@@ -1297,6 +1301,7 @@ class CachingHttpClient implements HttpClientInterface, LoggerAwareInterface, Re
                 if ('cookie' === $field ? $this->sharedCache : !preg_match('/^[!#$%&\'*+\-.^_`|~0-9A-Za-z]+$/D', $field)) {
                     $field = '*';
                 }
+
                 $varyFields[] = $field;
             }
         }

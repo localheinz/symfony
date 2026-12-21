@@ -47,11 +47,13 @@ class DoctrineDbalPostgreSqlStore implements BlockingSharedLockStoreInterface, B
             if (!$connOrUrl->getDatabasePlatform() instanceof PostgreSQLPlatform) {
                 throw new InvalidArgumentException(\sprintf('The adapter "%s" does not support the "%s" platform.', __CLASS__, $connOrUrl->getDatabasePlatform()::class));
             }
+
             $this->conn = $connOrUrl;
         } else {
             if (!class_exists(DriverManager::class)) {
                 throw new InvalidArgumentException('Failed to parse DSN. Try running "composer require doctrine/dbal".');
             }
+
             $params = (new DsnParser([
                 'db2' => 'ibm_db2',
                 'mssql' => 'pdo_sqlsrv',

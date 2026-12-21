@@ -53,6 +53,7 @@ final class ScreenBuffer
         for ($row = 0; $row < $this->height; ++$row) {
             $this->cells[$row] = [];
         }
+
         $this->cursorRow = 0;
         $this->cursorCol = 0;
         $this->styleTracker->reset();
@@ -99,6 +100,7 @@ final class ScreenBuffer
                     $this->scrollUp();
                     $this->cursorRow = $this->height - 1;
                 }
+
                 ++$i;
                 continue;
             }
@@ -109,6 +111,7 @@ final class ScreenBuffer
                 for ($j = 0; $j < $spaces && $this->cursorCol < $this->width; ++$j) {
                     $this->putChar(' ');
                 }
+
                 ++$i;
                 continue;
             }
@@ -118,6 +121,7 @@ final class ScreenBuffer
                 if ($this->cursorCol > 0) {
                     --$this->cursorCol;
                 }
+
                 ++$i;
                 continue;
             }
@@ -129,6 +133,7 @@ final class ScreenBuffer
                     // Clear the character at the new cursor position
                     $this->cells[$this->cursorRow][$this->cursorCol] = ['char' => ' ', 'style' => ''];
                 }
+
                 ++$i;
                 continue;
             }
@@ -169,6 +174,7 @@ final class ScreenBuffer
             if ('' !== $trimmed = rtrim($this->getLineText($row))) {
                 $lastNonEmpty = $row;
             }
+
             $result[] = $trimmed;
         }
 
@@ -200,6 +206,7 @@ final class ScreenBuffer
                     }
                 }
             }
+
             $result[] = rtrim($line);
         }
 
@@ -282,6 +289,7 @@ final class ScreenBuffer
             if ('' === $char) {
                 continue;
             }
+
             $line .= $char;
         }
 
@@ -315,9 +323,11 @@ final class ScreenBuffer
                 if ('' !== $lastStyle) {
                     $line .= "\x1b[0m"; // Reset before changing
                 }
+
                 if ('' !== $style) {
                     $line .= $style;
                 }
+
                 $lastStyle = $style;
             }
 
@@ -374,6 +384,7 @@ final class ScreenBuffer
             if (!isset($row[$col])) {
                 continue;
             }
+
             if ('' === $row[$col]['char']) {
                 // This is a continuation cell, clear the wide char to its left
                 if ($col > 0 && isset($row[$col - 1]) && '' !== $row[$col - 1]['char'] && ' ' !== $row[$col - 1]['char']) {
@@ -442,6 +453,7 @@ final class ScreenBuffer
             while ($j < $len && \ord($data[$j]) >= 0x20 && \ord($data[$j]) <= 0x2F) {
                 ++$j;
             }
+
             if ($j < $len && \ord($data[$j]) >= 0x30 && \ord($data[$j]) <= 0x7E) {
                 return $j + 1 - $start;
             }
@@ -473,10 +485,12 @@ final class ScreenBuffer
                 // BEL terminator
                 return $i - $start + 1;
             }
+
             if ("\x1b" === $data[$i] && $i + 1 < $len && '\\' === $data[$i + 1]) {
                 // ST terminator (ESC \)
                 return $i - $start + 2;
             }
+
             ++$i;
         }
 
@@ -594,12 +608,14 @@ final class ScreenBuffer
                 for ($i = $this->cursorRow + 1; $i < $this->height; ++$i) {
                     $this->cells[$i] = [];
                 }
+
                 break;
 
             case 1: // Erase from start to cursor
                 for ($i = 0; $i < $this->cursorRow; ++$i) {
                     $this->cells[$i] = [];
                 }
+
                 $this->eraseInLine(1);
                 break;
 
@@ -610,6 +626,7 @@ final class ScreenBuffer
                 for ($i = 0; $i < $this->height; ++$i) {
                     $this->cells[$i] = [];
                 }
+
                 break;
         }
     }
@@ -634,11 +651,13 @@ final class ScreenBuffer
                     && $this->cursorCol > 0 && isset($row[$this->cursorCol - 1])) {
                     unset($row[$this->cursorCol - 1]);
                 }
+
                 foreach ($row as $col => $cell) {
                     if ($col >= $this->cursorCol) {
                         unset($row[$col]);
                     }
                 }
+
                 break;
 
             case 1: // Erase from start of line to cursor
@@ -647,10 +666,12 @@ final class ScreenBuffer
                         unset($row[$col]);
                     }
                 }
+
                 // If the last erased cell was a wide char's main cell, also clear its continuation
                 if (isset($row[$this->cursorCol + 1]) && '' === $row[$this->cursorCol + 1]['char']) {
                     unset($row[$this->cursorCol + 1]);
                 }
+
                 break;
 
             case 2: // Erase entire line

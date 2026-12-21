@@ -79,21 +79,27 @@ final class PostalApiTransport extends AbstractApiTransport
         if ($emails = $email->getCc()) {
             $payload['cc'] = array_map(static fn (Address $address) => $address->toString(), $emails);
         }
+
         if ($emails = $email->getBcc()) {
             $payload['bcc'] = array_map(static fn (Address $address) => $address->getAddress(), $emails);
         }
+
         if ($email->getTextBody()) {
             $payload['plain_body'] = $email->getTextBody();
         }
+
         if ($email->getHtmlBody()) {
             $payload['html_body'] = $email->getHtmlBody();
         }
+
         if ($attachments = $this->prepareAttachments($email)) {
             $payload['attachments'] = $attachments;
         }
+
         if ($headers = $this->getCustomHeaders($email)) {
             $payload['headers'] = $headers;
         }
+
         if ($emails = $email->getReplyTo()) {
             $payload['reply_to'] = $emails[0]->toString();
         }

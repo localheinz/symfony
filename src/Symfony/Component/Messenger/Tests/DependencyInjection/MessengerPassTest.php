@@ -2049,6 +2049,7 @@ class MessengerPassTest extends TestCase
                 if (isset($tagAttributes['method'])) {
                     throw new LogicException(\sprintf('AsMessageHandler attribute cannot declare a method on "%s::%s()".', $reflector->class, $reflector->name));
                 }
+
                 $tagAttributes['method'] = $reflector->getName();
             }
 

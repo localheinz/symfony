@@ -224,6 +224,7 @@ class CliDumperTest extends TestCase
         $var = (array) json_decode('{"0":{},"1":null}');
         foreach ($var as &$v) {
         }
+
         $var[] = &$v;
         $var[''] = 2;
 

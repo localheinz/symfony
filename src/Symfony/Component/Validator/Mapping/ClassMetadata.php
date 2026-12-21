@@ -403,6 +403,7 @@ class ClassMetadata extends GenericMetadata implements ClassMetadataInterface
                 $groups[$i] = $this->getDefaultGroup();
             }
         }
+
         if ($groups !== $groupSequence->groups) {
             $groupSequence = new GroupSequence($groups);
         }

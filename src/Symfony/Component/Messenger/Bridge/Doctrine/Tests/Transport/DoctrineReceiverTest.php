@@ -93,6 +93,7 @@ class DoctrineReceiverTest extends TestCase
         } catch (TransportException $exception) {
             // skip, and retry
         }
+
         $this->assertSame([], $receiver->get());
         $this->assertSame([], $receiver->get());
         $this->expectException(TransportException::class);
@@ -202,6 +203,7 @@ class DoctrineReceiverTest extends TestCase
             foreach ((new DoctrineReceiver($connection, $this->createSerializer()))->all() as $envelope) {
                 $envelopes[] = $envelope;
             }
+
             $this->fail('A TransportException should have been thrown.');
         } catch (TransportException $e) {
             $this->assertSame($exception, $e->getPrevious());

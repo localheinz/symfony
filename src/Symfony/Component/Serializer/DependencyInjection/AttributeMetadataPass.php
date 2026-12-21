@@ -50,6 +50,7 @@ final class AttributeMetadataPass implements CompilerPassInterface
             if (!$definition->hasTag('serializer.attribute_metadata')) {
                 continue;
             }
+
             $class = $resolve($definition->getClass());
             foreach ($definition->getTag('serializer.attribute_metadata') as $attributes) {
                 $for = $attributes['for'] ?? $class;
@@ -60,6 +61,7 @@ final class AttributeMetadataPass implements CompilerPassInterface
                     if (isset($discriminatorMapTypes[$for][$type]) && $class !== $discriminatorMapTypes[$for][$type]) {
                         throw new MappingException(\sprintf('Discriminator map type "%s" for "%s" is already mapped to "%s".', $type, $for, $discriminatorMapTypes[$for][$type]));
                     }
+
                     $discriminatorMapTypes[$for][$type] = $class;
 
                     continue;
@@ -94,10 +96,12 @@ final class AttributeMetadataPass implements CompilerPassInterface
         if (!$r = $container->getReflectionClass($source)) {
             throw new MappingException(\sprintf('Class "%s" cannot extend serialization for "%s" because it cannot be found.', $source, $target));
         }
+
         $source = $r;
         if (!$r = $container->getReflectionClass($target)) {
             throw new MappingException(\sprintf('Class "%s" cannot extend serialization for "%s" because the target class cannot be found.', $source->name, $target));
         }
+
         $target = $r;
 
         foreach ($source->getProperties() as $p) {
@@ -118,10 +122,12 @@ final class AttributeMetadataPass implements CompilerPassInterface
         if (!$r = $container->getReflectionClass($source)) {
             throw new MappingException(\sprintf('Class "%s" cannot add a discriminator map type for "%s" because it cannot be found.', $source, $target));
         }
+
         $source = $r;
         if (!$r = $container->getReflectionClass($target)) {
             throw new MappingException(\sprintf('Class "%s" cannot add a discriminator map type for "%s" because the target class cannot be found.', $source->name, $target));
         }
+
         $target = $r;
 
         if (!is_a($source->name, $target->name, true)) {

@@ -46,6 +46,7 @@ final class AmpSqlSenderTest extends TestCase
             do {
                 $traces[] = $e->getTrace();
             } while ($e = $e->getPrevious());
+
             self::assertFalse(self::containsString($traces, base64_encode($serializedBody)));
         } finally {
             $connection->close();
@@ -91,6 +92,7 @@ final class AmpSqlSenderTest extends TestCase
             do {
                 $traces[] = $e->getTrace();
             } while ($e = $e->getPrevious());
+
             self::assertFalse(self::containsString($traces, $serializedBody));
             self::assertFalse(self::containsString($traces, base64_encode($serializedBody)));
         } finally {
@@ -119,20 +121,25 @@ final class AmpSqlSenderTest extends TestCase
         if (\is_string($value)) {
             return str_contains($value, $needle);
         }
+
         if ($value instanceof \SensitiveParameterValue) {
             return false;
         }
+
         if (\is_object($value)) {
             $seen ??= new \SplObjectStorage();
             if ($seen->offsetExists($value)) {
                 return false;
             }
+
             $seen[$value] = true;
             $value = (array) $value;
         }
+
         if (!\is_array($value)) {
             return false;
         }
+
         foreach ($value as $item) {
             if (self::containsString($item, $needle, $seen)) {
                 return true;

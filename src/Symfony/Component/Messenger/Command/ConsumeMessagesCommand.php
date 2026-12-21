@@ -230,6 +230,7 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
             foreach ($input->getArgument('receivers') as $receiver) {
                 $receiverNames = array_merge($receiverNames, preg_grep(\sprintf('{^%s$}', $receiver), $this->receiverNames) ?: [$receiver]);
             }
+
             $receiverNames = array_unique($receiverNames);
         }
 
@@ -375,6 +376,7 @@ class ConsumeMessagesCommand extends Command implements SignalableCommandInterfa
         if ($this->shouldStop) {
             $this->worker->stop();
         }
+
         $options = [
             'sleep' => $input->getOption('sleep') * 1000000,
             'time_limit' => null !== $timeLimit ? (int) $timeLimit : null,

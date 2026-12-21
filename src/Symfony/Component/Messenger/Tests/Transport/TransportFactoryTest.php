@@ -28,6 +28,7 @@ class TransportFactoryTest extends TestCase
             $this->expectException(InvalidArgumentException::class);
             $this->expectExceptionMessage($expectedMessage);
         }
+
         $serializer = $this->createStub(SerializerInterface::class);
         $factories = [];
         foreach ($transportSupport as $supported) {
@@ -90,6 +91,7 @@ class TransportFactoryTest extends TestCase
                 'No transport supports the given Messenger DSN. Run "composer require symfony/amp-sql-messenger" to install AMPHP SQL transport.',
             ];
         }
+
         yield 'password' => [
             [false],
             'amqp://myuser:mypassword@broker:5672/vhost',

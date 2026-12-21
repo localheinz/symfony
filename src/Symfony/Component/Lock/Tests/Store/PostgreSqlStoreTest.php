@@ -124,6 +124,7 @@ class PostgreSqlStoreTest extends AbstractStoreTestCase
             $store2->waitAndSave(new Key(__METHOD__));
         } catch (\PDOException $waitSaveError) {
         }
+
         $this->assertInstanceOf(\PDOException::class, $waitSaveError, 'waitAndSave should have thrown');
         $pdo->exec('SET statement_timeout = 0');
 
@@ -162,6 +163,7 @@ class PostgreSqlStoreTest extends AbstractStoreTestCase
             $store2->waitAndSaveRead(new Key(__METHOD__));
         } catch (\PDOException $waitSaveError) {
         }
+
         $this->assertInstanceOf(\PDOException::class, $waitSaveError, 'waitAndSave should have thrown');
 
         $store1->delete($store1Key);
@@ -223,6 +225,7 @@ class PostgreSqlStoreTest extends AbstractStoreTestCase
             $this->fail('The store shouldn\'t promote a read lock shared with another connection');
         } catch (\PDOException) {
         }
+
         $pdo->exec('SET statement_timeout = 0');
 
         $this->assertTrue($store1->exists($key1));

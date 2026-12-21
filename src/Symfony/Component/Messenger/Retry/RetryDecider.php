@@ -51,6 +51,7 @@ final class RetryDecider
                     $shouldNotRetry = false;
                 }
             }
+
             if ($shouldNotRetry) {
                 return false;
             }
@@ -82,6 +83,7 @@ final class RetryDecider
                 ) {
                     continue;
                 }
+
                 if ($retryDelay < ($delay ?? \PHP_INT_MAX)) {
                     $delay = $retryDelay;
                 }

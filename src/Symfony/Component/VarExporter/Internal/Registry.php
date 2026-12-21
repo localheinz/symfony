@@ -66,6 +66,7 @@ class Registry
         if (!($isClass = class_exists($class)) && !interface_exists($class, false) && !trait_exists($class, false)) {
             throw new ClassNotFoundException($class);
         }
+
         $reflector = new \ReflectionClass($class);
 
         if ($instantiableWithoutConstructor) {
@@ -101,14 +102,17 @@ class Registry
                             throw new NotInstantiableTypeException($class, $e);
                         }
                     }
+
                     if (false === $proto) {
                         if (!method_exists($class, '__unserialize')) {
                             throw new NotInstantiableTypeException($class);
                         }
+
                         $proto = null;
                     }
                 }
             }
+
             if (null !== $proto && !$proto instanceof \Throwable && !$proto instanceof \Serializable && !method_exists($class, '__sleep') && !method_exists($class, '__serialize')) {
                 try {
                     serialize($proto);

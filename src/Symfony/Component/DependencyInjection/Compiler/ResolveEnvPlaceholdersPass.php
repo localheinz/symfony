@@ -36,15 +36,18 @@ class ResolveEnvPlaceholdersPass extends AbstractRecursivePass
         if (\is_string($value)) {
             return $this->container->resolveEnvPlaceholders($value, $this->format);
         }
+
         if ($value instanceof EnvClosureArgument) {
             // the closure reads the env var at runtime, so only its expression is formatted
             return true === $this->format ? $value : new EnvClosureArgument($this->container->resolveEnvPlaceholders($value->getValue(), $this->format), $value->getDefault(), $value->isStringable());
         }
+
         if ($value instanceof Definition) {
             $changes = $value->getChanges();
             if (isset($changes['class'])) {
                 $value->setClass($this->container->resolveEnvPlaceholders($value->getClass(), $this->format));
             }
+
             if (isset($changes['file'])) {
                 $value->setFile($this->container->resolveEnvPlaceholders($value->getFile(), $this->format));
             }

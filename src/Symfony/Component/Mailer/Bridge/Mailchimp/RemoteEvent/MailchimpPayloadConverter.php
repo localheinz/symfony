@@ -47,6 +47,7 @@ final class MailchimpPayloadConverter implements PayloadConverterInterface
         if (!$date = \DateTimeImmutable::createFromFormat('U', $payload['msg']['ts'])) {
             throw new ParseException(\sprintf('Invalid date "%s".', $payload['msg']['ts']));
         }
+
         $event->setDate($date);
         $event->setRecipientEmail($payload['msg']['email']);
         $event->setMetadata($payload['msg']['metadata']);
@@ -60,6 +61,7 @@ final class MailchimpPayloadConverter implements PayloadConverterInterface
         if (null !== $payload['msg']['diag']) {
             return $payload['msg']['diag'];
         }
+
         if (null !== $payload['msg']['bounce_description']) {
             return $payload['msg']['bounce_description'];
         }

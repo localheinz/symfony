@@ -67,6 +67,7 @@ abstract class FileDumper implements DumperInterface
                     if ($messages->all($domain)) {
                         file_put_contents($fullpath, $this->formatCatalogue($messages, $domain, $options));
                     }
+
                     continue;
                 } finally {
                     $messages->replace($intlMessages, $intlDomain);

@@ -49,6 +49,7 @@ class AuthorizationChecker implements AuthorizationCheckerInterface, GuestAuthor
                 $token = new NullToken();
             }
         }
+
         $accessDecision ??= end($this->accessDecisionStack) ?: new AccessDecision();
         $this->accessDecisionStack[] = $accessDecision;
 

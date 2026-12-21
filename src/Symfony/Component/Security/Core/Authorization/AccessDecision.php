@@ -45,6 +45,7 @@ class AccessDecision
                 if ($vote->result !== $access) {
                     continue;
                 }
+
                 foreach ($vote->reasons as $reason) {
                     $message .= ' '.$reason;
                 }

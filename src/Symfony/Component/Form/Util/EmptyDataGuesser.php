@@ -113,6 +113,7 @@ final class EmptyDataGuesser
             while (!$reflector->hasProperty($property) && $reflector->getParentClass()) {
                 $reflector = $reflector->getParentClass();
             }
+
             $property = $reflector->getProperty($property);
         } catch (\ReflectionException) {
             return null;

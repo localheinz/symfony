@@ -41,6 +41,7 @@ class WindowTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         WindowTestToStringGadget::$fired = false;
 

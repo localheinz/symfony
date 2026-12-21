@@ -108,6 +108,7 @@ class DateCaster
 
                 break;
             }
+
             $dates[] = \sprintf('%s) %s', $i + 1, self::formatDateTime($d));
         }
 

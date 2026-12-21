@@ -224,6 +224,7 @@ class UriSignerTest extends TestCase
             if (null === ($locale = $libc->setlocale(\LC_CTYPE, 'fr_FR.ISO-8859-1')) || \FFI::isNull($locale)) {
                 $this->markTestSkipped('A single-byte locale is required.');
             }
+
             if ('x_' !== parse_url('?x'."\x85", \PHP_URL_QUERY)) {
                 $this->markTestSkipped('This locale does not classify the byte as a control character.');
             }

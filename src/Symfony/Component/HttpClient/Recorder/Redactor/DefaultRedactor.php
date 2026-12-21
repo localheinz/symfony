@@ -190,6 +190,7 @@ final class DefaultRedactor implements RedactorInterface
                         $redacted .= substr($json, $copyFrom, $i - $copyFrom).json_encode(self::MASK);
                         $i = $copyFrom = self::skipValue($json, $i);
                     }
+
                     break;
 
                 case '{':

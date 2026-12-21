@@ -26,6 +26,7 @@ final class PoEditorHttpClient implements HttpClientInterface
             if ('POST' === $method) {
                 $options['body'] = $options['poeditor_credentials'] + $options['body'];
             }
+
             unset($options['poeditor_credentials']);
         }
 

@@ -69,6 +69,7 @@ final class OidcDiscovery implements ResetInterface
         if ('' === $openIdConfigurationUrl) {
             $openIdConfigurationUrl = '.well-known/openid-configuration';
         }
+
         // OIDC Discovery 1.0, Section 4.1: the well-known path is appended to the issuer
         $this->openIdConfigurationUrl = null !== $this->issuer && !preg_match('#^https?://#i', $openIdConfigurationUrl)
             ? $this->issuer.'/'.ltrim($openIdConfigurationUrl, '/')
@@ -136,6 +137,7 @@ final class OidcDiscovery implements ResetInterface
                     self::checkEndpointScheme($aliases[$endpoint], 'mtls_endpoint_aliases.'.$endpoint, $url);
                 }
             }
+
             $save = '' !== $url;
 
             // the raw payload is cached next to the URL that served it, rather than the

@@ -81,6 +81,7 @@ class DumpExtensionTest extends TestCase
             $dump = preg_replace('/sf-dump-\d+/', 'sf-dump', $dump);
             $dump = preg_replace('/<samp [^>]++>/', '<samp>', $dump);
         }
+
         $this->assertEquals($expectedOutput, $dump);
     }
 

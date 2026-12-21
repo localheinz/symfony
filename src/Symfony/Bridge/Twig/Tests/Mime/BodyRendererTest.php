@@ -188,9 +188,11 @@ class BodyRendererTest extends TestCase
         if (null !== $text) {
             $email->textTemplate('text');
         }
+
         if (null !== $html) {
             $email->htmlTemplate('html');
         }
+
         $renderer->render($email);
 
         return $email;

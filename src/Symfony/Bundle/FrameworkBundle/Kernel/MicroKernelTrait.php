@@ -156,6 +156,7 @@ trait MicroKernelTrait
             if ($bundle instanceof BundleAdapter) {
                 $parameters['kernel.bundles'][$name] = $bundle->getInnerBundle()::class;
             }
+
             $parameters['kernel.bundles_metadata'][$name]['namespace'] = $bundle->getNamespace();
         }
 

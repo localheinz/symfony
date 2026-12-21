@@ -90,6 +90,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
                 if ($this->container->has('services_resetter')) {
                     $this->container->get('services_resetter')->reset();
                 }
+
                 $this->resetServices = false;
                 if ($this->debug) {
                     $this->startTime = microtime(true);
@@ -279,6 +280,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
             if ($bundle instanceof BundleAdapter) {
                 $parameters['kernel.bundles'][$name] = $bundle->getInnerBundle()::class;
             }
+
             $parameters['kernel.bundles_metadata'][$name]['namespace'] = $bundle->getNamespace();
         }
 
@@ -305,6 +307,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
             if (\function_exists('putenv')) {
                 putenv('SHELL_VERBOSITY=3');
             }
+
             $_ENV['SHELL_VERBOSITY'] = 3;
             $_SERVER['SHELL_VERBOSITY'] = 3;
         }
@@ -334,6 +337,7 @@ abstract class Kernel extends AbstractKernel implements KernelInterface, Reboota
                     if (!\defined($const = Request::class.'::HEADER_'.strtr(strtoupper($header), '-', '_'))) {
                         throw new \InvalidArgumentException(\sprintf('The trusted header "%s" is not supported.', $header));
                     }
+
                     $trustedHeaderSet |= \constant($const);
                 }
             } else {

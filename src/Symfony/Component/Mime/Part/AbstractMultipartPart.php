@@ -58,6 +58,7 @@ abstract class AbstractMultipartPart extends AbstractPart
         foreach ($parts as $part) {
             $string .= '--'.$this->getBoundary()."\r\n".$part->toString()."\r\n";
         }
+
         $string .= '--'.$this->getBoundary()."--\r\n";
 
         return $string;
@@ -71,6 +72,7 @@ abstract class AbstractMultipartPart extends AbstractPart
             yield from $part->toIterable();
             yield "\r\n";
         }
+
         yield '--'.$this->getBoundary()."--\r\n";
     }
 

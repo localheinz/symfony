@@ -191,10 +191,12 @@ final class PufferPostApiTransport extends AbstractApiTransport implements Remot
                 if ($cc) {
                     $message['cc'] = $cc;
                 }
+
                 if ($bcc) {
                     $message['bcc'] = $bcc;
                 }
             }
+
             $messages[] = $message;
         }
 

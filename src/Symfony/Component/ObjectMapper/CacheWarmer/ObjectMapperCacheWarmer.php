@@ -68,6 +68,7 @@ final class ObjectMapperCacheWarmer extends AbstractPhpFileCacheWarmer
                     if (!$source = $this->instantiate($sourceClass)) {
                         continue;
                     }
+
                     if (!$target = $this->instantiate($targetClass)) {
                         continue;
                     }

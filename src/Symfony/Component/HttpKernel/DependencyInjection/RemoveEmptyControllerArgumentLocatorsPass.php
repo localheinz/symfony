@@ -52,6 +52,7 @@ class RemoveEmptyControllerArgumentLocatorsPass implements CompilerPassInterface
                         break;
                     }
                 }
+
                 if (!$reason) {
                     // see Symfony\Component\HttpKernel\Controller\ContainerControllerResolver
                     $controllers[$id.':'.$action] = $argumentRef;
@@ -59,6 +60,7 @@ class RemoveEmptyControllerArgumentLocatorsPass implements CompilerPassInterface
                     if ('__invoke' === $action) {
                         $controllers[$id] = $argumentRef;
                     }
+
                     continue;
                 }
             }

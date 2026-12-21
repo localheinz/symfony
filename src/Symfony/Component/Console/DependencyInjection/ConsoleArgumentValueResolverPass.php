@@ -53,6 +53,7 @@ class ConsoleArgumentValueResolverPass implements CompilerPassInterface
                 $container->register('.debug.console.value_resolver.'.$resolver, TraceableValueResolver::class)
                     ->setArguments([$resolver, new Reference('debug.stopwatch')]);
             }
+
             foreach ($namedResolvers as $name => $resolver) {
                 $namedResolvers[$name] = new Reference('.debug.console.value_resolver.'.$resolver);
                 $container->register('.debug.console.value_resolver.'.$resolver, TraceableValueResolver::class)

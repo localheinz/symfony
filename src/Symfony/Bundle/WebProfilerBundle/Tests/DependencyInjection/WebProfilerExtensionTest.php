@@ -46,6 +46,7 @@ class WebProfilerExtensionTest extends TestCase
             if (isset($removedIds[$id])) {
                 continue;
             }
+
             try {
                 $container->get($id);
             } catch (\Exception $e) {
@@ -210,6 +211,7 @@ class WebProfilerExtensionTest extends TestCase
         if ($this->container->has('web_profiler.debug_toolbar')) {
             $this->container->getDefinition('web_profiler.debug_toolbar')->setPublic(true);
         }
+
         $this->container->compile();
         $this->container->set('kernel', $this->kernel);
 

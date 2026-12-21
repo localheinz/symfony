@@ -136,6 +136,7 @@ class SchemaGeneratorTest extends TestCase
             if (!is_dir(\dirname($expectedFile))) {
                 mkdir(\dirname($expectedFile), recursive: true);
             }
+
             file_put_contents($expectedFile, $json);
             $this->markTestIncomplete('TEST_GENERATE_FIXTURES is set');
         }

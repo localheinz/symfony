@@ -167,6 +167,7 @@ class MongoDbReceiverTest extends TestCase
         foreach ($envelopes as $envelope) {
             break;
         }
+
         $this->assertSame(1, $claims);
     }
 

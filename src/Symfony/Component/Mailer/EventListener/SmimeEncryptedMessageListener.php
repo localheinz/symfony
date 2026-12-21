@@ -72,10 +72,12 @@ final class SmimeEncryptedMessageListener implements EventSubscriberInterface
         if (!$message instanceof Message) {
             return;
         }
+
         $headers = $message->getHeaders();
         if (!$headers->has('X-SMime-Encrypt')) {
             return;
         }
+
         $onMissingCertificate = $this->resolveOnMissingCertificate($headers->get('X-SMime-Encrypt')?->getBodyAsString());
 
         $envelope = $event->getEnvelope();
@@ -88,6 +90,7 @@ final class SmimeEncryptedMessageListener implements EventSubscriberInterface
 
                 continue;
             }
+
             $certificatePaths[$recipient->getAddress()] = $certificatePath;
         }
 
@@ -114,6 +117,7 @@ final class SmimeEncryptedMessageListener implements EventSubscriberInterface
                 if (!$keptRecipients) {
                     throw new RuntimeException('No S/MIME certificate found for any recipient.');
                 }
+
                 $envelope->setRecipients($keptRecipients);
             }
         }
@@ -190,6 +194,7 @@ final class SmimeEncryptedMessageListener implements EventSubscriberInterface
             if (!$header instanceof MailboxListHeader) {
                 continue;
             }
+
             foreach ($header->getAddresses() as $address) {
                 $addresses[strtolower($address->getAddress())] = true;
             }

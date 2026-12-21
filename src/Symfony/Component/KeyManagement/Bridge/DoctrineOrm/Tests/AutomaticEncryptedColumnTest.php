@@ -320,6 +320,7 @@ class AutomaticEncryptedColumnTest extends TestCase
                 });
             }
         }
+
         $this->store->forget();
 
         $reader = $this->manager([AutomaticRecord::class], $cache, null, null, true);
@@ -359,6 +360,7 @@ class AutomaticEncryptedColumnTest extends TestCase
         } else {
             $this->registry()->override($metadata->getTypeOfField('first'), new StringType());
         }
+
         $this->store->forget();
 
         $reader = $this->manager([AutomaticRecord::class], $metadataCache, null, new EncryptedColumnListener([], new StoredEnvelopeEncrypter($this->store), $typesCache), true);
@@ -577,6 +579,7 @@ class AutomaticEncryptedColumnTest extends TestCase
         foreach ($renamesFirst ? [$renamer, $listener] : [$listener, $renamer] as $subscriber) {
             $events->addEventListener(Events::loadClassMetadata, $subscriber);
         }
+
         $manager = new EntityManager($this->connection, $this->configuration([AutomaticRecord::class], $metadataCache), $events);
         $listener->register($manager);
 
@@ -610,10 +613,12 @@ class AutomaticEncryptedColumnTest extends TestCase
         if (method_exists($config, 'setUseSchemaEditorApi') && method_exists(Schema::class, 'edit')) {
             $config->setUseSchemaEditorApi(true);
         }
+
         $config->enableNativeLazyObjects(true);
         if (null !== $cache) {
             $config->setMetadataCache($cache);
         }
+
         if (null !== $strategy) {
             $config->setNamingStrategy($strategy);
         }

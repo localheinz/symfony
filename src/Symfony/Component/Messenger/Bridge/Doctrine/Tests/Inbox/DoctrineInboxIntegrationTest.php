@@ -65,6 +65,7 @@ class DoctrineInboxIntegrationTest extends TestCase
         foreach (['messenger_inbox', 'messenger_messages', 'orders'] as $table) {
             $this->connection->executeStatement("DROP TABLE IF EXISTS $table");
         }
+
         $this->connection->executeStatement('CREATE TABLE orders (name VARCHAR(255) NOT NULL)');
 
         $inbox = new DoctrineInbox($this->connection);
@@ -96,6 +97,7 @@ class DoctrineInboxIntegrationTest extends TestCase
         foreach (['messenger_inbox', 'messenger_messages', 'orders'] as $table) {
             $this->connection->executeStatement("DROP TABLE IF EXISTS $table");
         }
+
         $this->connection->close();
     }
 

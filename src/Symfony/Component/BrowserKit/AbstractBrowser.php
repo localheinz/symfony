@@ -412,6 +412,7 @@ abstract class AbstractBrowser
         if ($this->wrapContentPattern) {
             $responseContent = \sprintf($this->wrapContentPattern, $responseContent);
         }
+
         $this->crawler = $this->createCrawlerFromContent($this->internalRequest->getUri(), $responseContent, $this->internalResponse->getHeader('Content-Type') ?? '');
 
         // Check for meta refresh redirect

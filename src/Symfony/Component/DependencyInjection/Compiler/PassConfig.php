@@ -145,6 +145,7 @@ class PassConfig
         if (!isset($passes[$priority])) {
             $passes[$priority] = [];
         }
+
         $passes[$priority][] = $pass;
     }
 

@@ -369,9 +369,11 @@ final class PhpAstExtractorTest extends TestCase
             if ($fileInfo->isDot()) {
                 continue;
             }
+
             if (\in_array($fileInfo->getBasename(), ['translatable.html.php', 'translatable-fqn.html.php', 'translatable-short.html.php', 'translatable-short-fqn.html.php', 'translation.html.php', 'validator-constraints.php'], true)) {
                 $phpFiles[] = $fileInfo->getPathname();
             }
+
             $splFiles[] = $fileInfo->getFileInfo();
         }
 

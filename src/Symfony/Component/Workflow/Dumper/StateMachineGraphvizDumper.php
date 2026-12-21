@@ -60,6 +60,7 @@ class StateMachineGraphvizDumper extends GraphvizDumper
             if (null !== $labelColor) {
                 $attributes['fontcolor'] = $labelColor;
             }
+
             $arrowColor = $workflowMetadata->getMetadata('arrow_color', $transition);
             if (null !== $arrowColor) {
                 $attributes['color'] = $arrowColor;

@@ -167,6 +167,7 @@ class HtmlErrorRenderer implements ErrorRendererInterface
                 $exceptionAsArray[$i]['message'] = str_replace('"composer require ', '"'.$binary.' composer require ', $e['message']);
             }
         }
+
         $exceptionMessage = $this->escape($exceptionAsArray[0]['message']);
 
         return $this->include($debugTemplate, [
@@ -456,6 +457,7 @@ class HtmlErrorRenderer implements ErrorRendererInterface
                     if (false === $end = strpos($html, '>', $i)) {
                         break;
                     }
+
                     $i = $end;
                 } elseif (' ' === $html[$i] || "\t" === $html[$i]) {
                     ++$count;

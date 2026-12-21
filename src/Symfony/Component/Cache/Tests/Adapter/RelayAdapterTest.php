@@ -30,6 +30,7 @@ class RelayAdapterTest extends AbstractRedisAdapterTestCase
         } catch (\Relay\Exception $e) {
             self::markTestSkipped(getenv('REDIS_HOST').': '.$e->getMessage());
         }
+
         self::$redis = AbstractAdapter::createConnection('redis://'.getenv('REDIS_HOST'), ['lazy' => true, 'class' => Relay::class]);
         self::assertInstanceOf(RelayProxy::class, self::$redis);
     }

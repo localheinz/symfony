@@ -356,6 +356,7 @@ final class ChromeApplierTest extends TestCase
         foreach ($result as $line) {
             $this->assertSame(20, AnsiUtils::visibleWidth($line));
         }
+
         // Content should be on line 2 (index 2)
         $this->assertStringContainsString('Text', $result[2]);
     }

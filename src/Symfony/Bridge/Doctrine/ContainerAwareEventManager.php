@@ -44,6 +44,7 @@ class ContainerAwareEventManager extends EventManager
         if (!$this->initializedSubscribers) {
             $this->initializeSubscribers();
         }
+
         if (!isset($this->listeners[$eventName])) {
             return;
         }
@@ -64,6 +65,7 @@ class ContainerAwareEventManager extends EventManager
         if (!$this->initializedSubscribers) {
             $this->initializeSubscribers();
         }
+
         if (!isset($this->initialized[$event])) {
             $this->initializeListeners($event);
         }
@@ -175,6 +177,7 @@ class ContainerAwareEventManager extends EventManager
                     // removed while another listener service was being built
                     continue;
                 }
+
                 unset($this->listeners[$eventName][$hash]);
 
                 if (\is_string($listener)) {

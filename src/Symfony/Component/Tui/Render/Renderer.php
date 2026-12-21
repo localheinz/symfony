@@ -223,6 +223,7 @@ final class Renderer implements WidgetRendererInterface
                 foreach ($children as $child) {
                     $totalWidth += $this->measureIntrinsicWidth($child, $innerColumns, $rows);
                 }
+
                 $contentWidth = $totalWidth;
             } else {
                 // Vertical container: widest child

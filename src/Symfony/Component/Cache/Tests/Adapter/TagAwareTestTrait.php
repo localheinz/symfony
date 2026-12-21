@@ -99,6 +99,7 @@ trait TagAwareTestTrait
                 $pool->save($pool->getItem($key)->set([]));
             } catch (InvalidArgumentException $e) {
             }
+
             try {
                 $psr16->set($key, []);
             } catch (InvalidArgumentException $e) {

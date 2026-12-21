@@ -57,6 +57,7 @@ class TranslatorPass implements CompilerPassInterface
                 if (!$definition->hasTag('validator.constraint_validator')) {
                     continue;
                 }
+
                 // Resolve constraint validator FQCN even if defined as %foo.validator.class% parameter
                 $className = $container->getParameterBag()->resolveValue($definition->getClass());
                 // Extraction of the constraint class name from the Constraint Validator FQCN
@@ -79,6 +80,7 @@ class TranslatorPass implements CompilerPassInterface
                 $definition->replaceArgument(7, $paths);
             }
         }
+
         if ($container->hasDefinition('console.command.translation_extract')) {
             $definition = $container->getDefinition('console.command.translation_extract');
             $definition->replaceArgument(6, $container->getParameter('twig.default_path'));

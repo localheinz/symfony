@@ -142,6 +142,7 @@ class PdoTagAwareAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items, cache_tags');
         }
     }
@@ -173,6 +174,7 @@ class PdoTagAwareAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items, cache_tags');
         }
     }

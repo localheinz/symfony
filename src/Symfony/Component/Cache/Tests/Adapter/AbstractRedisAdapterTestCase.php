@@ -38,6 +38,7 @@ abstract class AbstractRedisAdapterTestCase extends AdapterTestCase
         if (!\extension_loaded('redis')) {
             self::markTestSkipped('Extension redis required.');
         }
+
         try {
             (new \Redis())->connect(...explode(':', getenv('REDIS_HOST')));
         } catch (\Exception $e) {

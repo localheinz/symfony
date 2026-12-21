@@ -431,6 +431,7 @@ bar';
                 @unlink($file);
             }
         }
+
         @rmdir(sys_get_temp_dir().'/sf_framework-bundle_'.hash('xxh32', __FILE__));
     }
 }

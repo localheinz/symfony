@@ -96,11 +96,13 @@ class MarkdownWidget extends AbstractWidget
             $environment->addExtension(new GithubFlavoredMarkdownExtension());
             $parser = new MarkdownParser($environment);
         }
+
         $this->parser = $parser;
 
         if (null === $highlighter && !class_exists(Highlighter::class)) {
             throw new LogicException(\sprintf('You cannot use "%s" as the Tempest Highlight package is not installed. Try running "composer require tempest/highlight".', __CLASS__));
         }
+
         $this->highlighter = $highlighter ?? new Highlighter(new DarkTerminalTheme());
     }
 
@@ -179,6 +181,7 @@ class MarkdownWidget extends AbstractWidget
             if (!$isFirst && !$child instanceof TableRow) {
                 $lines[] = '';
             }
+
             $isFirst = false;
 
             $blockLines = $this->renderNode($child, $columns);
@@ -311,6 +314,7 @@ class MarkdownWidget extends AbstractWidget
             } finally {
                 $this->restoreBlock = $previousRestoreBlock;
             }
+
             foreach ($childLines as $line) {
                 $styledLine = $quoteStyle->apply($line);
                 $border = $quoteBorderStyle->apply('│ ').$this->restoreContext;
@@ -343,6 +347,7 @@ class MarkdownWidget extends AbstractWidget
             if (null !== $taskMarker = $this->detachTaskListItemMarker($item)) {
                 $marker .= $taskMarker->isChecked() ? '[x] ' : '[ ] ';
             }
+
             $markerWidth = AnsiUtils::visibleWidth($marker);
             $bullet = $listBulletStyle->apply($marker).$this->restoreContext;
             $continuation = str_repeat(' ', $markerWidth);
@@ -380,6 +385,7 @@ class MarkdownWidget extends AbstractWidget
             } else {
                 $childLines = $this->renderNode($child, $columns);
             }
+
             array_push($parts, ...$childLines);
         }
 
@@ -468,6 +474,7 @@ class MarkdownWidget extends AbstractWidget
             if ($headers) {
                 $lines[] = implode(' | ', $headers);
             }
+
             foreach ($rows as $row) {
                 $lines[] = implode(' | ', $row);
             }
@@ -504,6 +511,7 @@ class MarkdownWidget extends AbstractWidget
                     $padded = $text.str_repeat(' ', max(0, $columnWidths[$colIdx] - AnsiUtils::visibleWidth($text)));
                     $rowParts[] = $this->resolveElement('bold')->apply($padded);
                 }
+
                 $lines[] = '│ '.implode(' │ ', $rowParts).' │';
             }
 
@@ -527,6 +535,7 @@ class MarkdownWidget extends AbstractWidget
                     $text = $rowCellLines[$colIdx][$lineIdx] ?? '';
                     $rowParts[] = $text.str_repeat(' ', max(0, $columnWidths[$colIdx] - AnsiUtils::visibleWidth($text)));
                 }
+
                 $lines[] = '│ '.implode(' │ ', $rowParts).' │';
             }
         }
@@ -762,6 +771,7 @@ class MarkdownWidget extends AbstractWidget
             while ($previous instanceof Text && '' === $previous->getLiteral()) {
                 $previous = $previous->previous();
             }
+
             $next = $node->next();
             $node->detach();
             if ($next instanceof Text && (null === $previous || ($previous instanceof Text && preg_match('/[ \t]$/', $previous->getLiteral())))) {

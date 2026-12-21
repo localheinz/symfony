@@ -36,6 +36,7 @@ class AutowireCallable extends AutowireInline
         if (!(null !== $callable xor null !== $service)) {
             throw new LogicException('#[AutowireCallable] attribute must declare exactly one of $callable or $service.');
         }
+
         if (null === $service && null !== $method) {
             throw new LogicException('#[AutowireCallable] attribute cannot have a $method without a $service.');
         }

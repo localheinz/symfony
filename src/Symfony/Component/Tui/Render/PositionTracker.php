@@ -123,6 +123,7 @@ final class PositionTracker
         if (0 !== $rowOffset || 0 !== $colOffset) {
             $this->shiftSubtree($widget, $rowOffset, $colOffset);
         }
+
         $this->widgetPositions[$widget] = $rect;
 
         return true;

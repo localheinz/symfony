@@ -76,6 +76,7 @@ class UndefinedFunctionErrorEnhancer implements ErrorEnhancerInterface
             } else {
                 $candidates = '"'.$last;
             }
+
             $message .= "\nDid you mean to call ".$candidates;
         }
 

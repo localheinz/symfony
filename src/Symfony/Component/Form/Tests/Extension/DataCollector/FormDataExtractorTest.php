@@ -388,6 +388,7 @@ class FormDataExtractorTest extends TestCase
                 ]
                 EODUMP;
         }
+
         $this->assertDumpMatchesFormat($expectedFormat,
             $this->dataExtractor->extractSubmittedData($form)
         );

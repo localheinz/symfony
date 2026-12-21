@@ -36,11 +36,13 @@ class ResolveChildDefinitionsPass extends AbstractRecursivePass
         if (!$value instanceof Definition) {
             return parent::processValue($value, $isRoot);
         }
+
         if ($isRoot) {
             // yes, we are specifically fetching the definition from the
             // container to ensure we are not operating on stale data
             $value = $this->container->getDefinition($this->currentId);
         }
+
         if ($value instanceof ChildDefinition) {
             $this->currentPath = [];
             $value = $this->resolveDefinition($value);
@@ -106,6 +108,7 @@ class ResolveChildDefinitionsPass extends AbstractRecursivePass
             $deprecation = $parentDef->getDeprecation('%service_id%');
             $def->setDeprecated($deprecation['package'], $deprecation['version'], $deprecation['message']);
         }
+
         $def->setFactory($parentDef->getFactory());
         $def->setConfigurator($parentDef->getConfigurator());
         $def->setFile($parentDef->getFile());
@@ -123,33 +126,42 @@ class ResolveChildDefinitionsPass extends AbstractRecursivePass
         if (isset($changes['class'])) {
             $def->setClass($definition->getClass());
         }
+
         if (isset($changes['factory'])) {
             $def->setFactory($definition->getFactory());
         }
+
         if (isset($changes['configurator'])) {
             $def->setConfigurator($definition->getConfigurator());
         }
+
         if (isset($changes['file'])) {
             $def->setFile($definition->getFile());
         }
+
         if (isset($changes['public'])) {
             $def->setPublic($definition->isPublic());
         } else {
             $def->setPublic($parentDef->isPublic());
         }
+
         if (isset($changes['lazy'])) {
             $def->setLazy($definition->isLazy());
         }
+
         if (isset($changes['deprecated']) && $definition->isDeprecated()) {
             $deprecation = $definition->getDeprecation('%service_id%');
             $def->setDeprecated($deprecation['package'], $deprecation['version'], $deprecation['message']);
         }
+
         if (isset($changes['autowired'])) {
             $def->setAutowired($definition->isAutowired());
         }
+
         if (isset($changes['shared'])) {
             $def->setShared($definition->isShared());
         }
+
         if (isset($changes['decorated_service'])) {
             $decoratedService = $definition->getDecoratedService();
             if (null === $decoratedService) {

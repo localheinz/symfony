@@ -71,6 +71,7 @@ abstract class AbstractSessionHandler implements \SessionHandlerInterface, \Sess
             $this->prefetchData = false;
             $this->prefetchError = $e;
         }
+
         $this->prefetchId = $sessionId;
 
         return '' !== $this->prefetchData;
@@ -91,6 +92,7 @@ abstract class AbstractSessionHandler implements \SessionHandlerInterface, \Sess
                 if ($prefetchError) {
                     throw $prefetchError;
                 }
+
                 $this->newSessionId = '' === $prefetchData ? $sessionId : null;
 
                 return $prefetchData;
@@ -120,6 +122,7 @@ abstract class AbstractSessionHandler implements \SessionHandlerInterface, \Sess
         if ('' === $data || $this->igbinaryEmptyData === $data) {
             return $this->destroy($sessionId);
         }
+
         $this->newSessionId = null;
 
         return $this->doWrite($sessionId, $data);
@@ -132,6 +135,7 @@ abstract class AbstractSessionHandler implements \SessionHandlerInterface, \Sess
             if (!isset($this->sessionName)) {
                 throw new \LogicException(\sprintf('Session name cannot be empty, did you forget to call "parent::open()" in "%s"?.', static::class));
             }
+
             $cookie = SessionUtils::popSessionCookie($this->sessionName, $sessionId);
 
             /*

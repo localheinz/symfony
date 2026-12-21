@@ -97,6 +97,7 @@ class ImportMapGenerator
         foreach ($entrypointNames as $i => $entrypointName) {
             $eagerImports[$i] = $this->findEagerEntrypointImports($entrypointName);
         }
+
         if (self::ENTRIES_REACHABLE === $this->entries) {
             foreach ($entrypointNames as $entrypointName) {
                 $reachableImports[] = $this->findReachableEntrypointImports($entrypointName);
@@ -177,6 +178,7 @@ class ImportMapGenerator
             if (null !== $integrity = $this->getIntegrity($asset)) {
                 $data['integrity'] = $integrity;
             }
+
             $rawImportMapData[$entry->importName] = $data;
         }
 
@@ -265,6 +267,7 @@ class ImportMapGenerator
             // should only be possible at this point for root importmap.php entries
             throw $this->createMissingImportMapAssetException($entry);
         }
+
         $resolvedAssets[$entry->importName] = $asset;
 
         foreach ($asset->getJavaScriptImports() as $javaScriptImport) {
@@ -330,9 +333,11 @@ class ImportMapGenerator
                 if (!$includeLazy && $javaScriptImport->isLazy) {
                     continue;
                 }
+
                 if (isset($dependencies[$javaScriptImport->importName])) {
                     continue;
                 }
+
                 $dependencies[$javaScriptImport->importName] = true;
 
                 // Follow its imports!
@@ -340,6 +345,7 @@ class ImportMapGenerator
                     // should not happen at this point, unless something added a bogus JavaScriptImport to this asset
                     throw new LogicException(\sprintf('Cannot find JavaScript asset "%s" (imported in "%s") in asset mapper.', $javaScriptImport->assetLogicalPath, $asset->logicalPath));
                 }
+
                 $queue[] = $javaScriptAsset;
             }
         }

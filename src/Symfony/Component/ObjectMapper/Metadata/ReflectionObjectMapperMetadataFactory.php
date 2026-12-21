@@ -42,10 +42,12 @@ final class ReflectionObjectMapperMetadataFactory implements ObjectMapperMetadat
             if ($property && null === $target = $this->getPropertyFromHierarchy($refl, $property)) {
                 return $this->attributesCache[$object::class][$key] = [];
             }
+
             $attributes = $target->getAttributes(Map::class, \ReflectionAttribute::IS_INSTANCEOF);
             if (!$property && !$attributes && $object instanceof Proxy && $parent = $refl->getParentClass()) {
                 $attributes = $parent->getAttributes(Map::class, \ReflectionAttribute::IS_INSTANCEOF);
             }
+
             $mappings = [];
             foreach ($attributes as $attribute) {
                 $map = $attribute->newInstance();

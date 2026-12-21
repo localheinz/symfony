@@ -34,6 +34,7 @@ class Rfc2231EncoderTest extends TestCase
             $char = pack('C', $octet);
             $string .= $char;
         }
+
         $encoder = new Rfc2231Encoder();
         $encoded = $encoder->encodeString($string);
 
@@ -49,6 +50,7 @@ class Rfc2231EncoderTest extends TestCase
             $char = pack('C', $octet);
             $string .= $char;
         }
+
         $encoder = new Rfc2231Encoder();
         $encoded = $encoder->encodeString($string);
 
@@ -64,6 +66,7 @@ class Rfc2231EncoderTest extends TestCase
             $char = 'a';
             $string .= $char;
         }
+
         $encoder = new Rfc2231Encoder();
         $encoded = $encoder->encodeString($string, 'utf-8', 0, 75);
 
@@ -84,6 +87,7 @@ class Rfc2231EncoderTest extends TestCase
             $char = 'a';
             $string .= $char;
         }
+
         $encoder = new Rfc2231Encoder();
         $encoded = $encoder->encodeString($string, 'utf-8', 24, 72);
 
@@ -121,9 +125,11 @@ class Rfc2231EncoderTest extends TestCase
                         'Encoded string should decode back to original string for sample '.$dir.'/'.$encoding.'/'.$sampleFile
                     );
                 }
+
                 closedir($fileFp);
             }
         }
+
         closedir($sampleFp);
     }
 

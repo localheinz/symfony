@@ -39,8 +39,10 @@ while ($read || $write) {
         if (false === $written) {
             exit(ERR_WRITE_FAILED);
         }
+
         $out = (string) substr($out, $written);
     }
+
     if (null === $read && '' === $out) {
         $write = array_diff($write, [\STDOUT]);
     }
@@ -50,8 +52,10 @@ while ($read || $write) {
         if (false === $written) {
             exit(ERR_WRITE_FAILED);
         }
+
         $err = (string) substr($err, $written);
     }
+
     if (null === $read && '' === $err) {
         $write = array_diff($write, [\STDERR]);
     }
@@ -62,6 +66,7 @@ while ($read || $write) {
             $out .= $str;
             $err .= $str;
         }
+
         if (false === $str || feof(\STDIN)) {
             $read = null;
             if (!feof(\STDIN)) {

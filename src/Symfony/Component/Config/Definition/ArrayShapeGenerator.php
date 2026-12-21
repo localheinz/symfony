@@ -149,6 +149,7 @@ final class ArrayShapeGenerator
         if ($node instanceof IntegerNode) {
             return 'int';
         }
+
         if ($node instanceof FloatNode) {
             return 'float';
         }

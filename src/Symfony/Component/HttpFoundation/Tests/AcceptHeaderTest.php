@@ -50,6 +50,7 @@ class AcceptHeaderTest extends TestCase
         foreach ($parsed as $item) {
             $item->setIndex(0);
         }
+
         $this->assertEquals($items, $parsed);
     }
 

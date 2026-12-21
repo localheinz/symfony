@@ -891,6 +891,7 @@ class CompoundFormTest extends TestCase
             $parent->add($child = $parent->create('level'.$i, FormType::class));
             $parent = $child;
         }
+
         $parent->add('leaf', TextType::class);
 
         $form = $builder->getForm();
@@ -900,6 +901,7 @@ class CompoundFormTest extends TestCase
         for ($i = 0; $i < 18; ++$i) {
             $leaf = $leaf->get('level'.$i);
         }
+
         $leaf->get('leaf')->addError(new FormError('Error!'));
 
         $start = microtime(true);

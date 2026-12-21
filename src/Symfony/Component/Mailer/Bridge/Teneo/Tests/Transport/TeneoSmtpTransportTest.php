@@ -93,6 +93,7 @@ class TeneoSmtpTransportTest extends TestCase
         for ($i = 0; $i < 140; ++$i) {
             $email->getHeaders()->add(new TagHeader('tag'.(100 + $i)));
         }
+
         $email->getHeaders()->add(new TagHeader('tag1000'));
 
         $this->expectException(TransportException::class);

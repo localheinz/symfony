@@ -35,6 +35,7 @@ class WorkflowValidator implements DefinitionValidatorInterface
                 if (\in_array($transition->getName(), $places[$from], true)) {
                     throw new InvalidDefinitionException(\sprintf('All transitions for a place must have an unique name. Multiple transitions named "%s" where found for place "%s" in workflow "%s".', $transition->getName(), $from, $name));
                 }
+
                 $places[$from][] = $transition->getName();
             }
         }
@@ -53,6 +54,7 @@ class WorkflowValidator implements DefinitionValidatorInterface
                     throw new InvalidDefinitionException(\sprintf('The marking store of workflow "%s" cannot store many places. But the transition "%s" has an arc from place "%s" with a weight of %d.', $name, $transition->getName(), $arc->place, $arc->weight));
                 }
             }
+
             foreach ($transition->getTos(true) as $arc) {
                 if (1 < $arc->weight) {
                     throw new InvalidDefinitionException(\sprintf('The marking store of workflow "%s" cannot store many places. But the transition "%s" has an arc to place "%s" with a weight of %d.', $name, $transition->getName(), $arc->place, $arc->weight));

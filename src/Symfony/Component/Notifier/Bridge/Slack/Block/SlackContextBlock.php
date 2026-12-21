@@ -38,6 +38,7 @@ final class SlackContextBlock extends AbstractSlackBlock
         } else {
             $element['emoji'] = $emoji;
         }
+
         $this->options['elements'][] = $element;
 
         return $this;

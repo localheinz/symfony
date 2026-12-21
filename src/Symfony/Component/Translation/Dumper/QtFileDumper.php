@@ -41,6 +41,7 @@ class QtFileDumper extends FileDumper
                     }
                 }
             }
+
             $message->appendChild($dom->createElement('source'))->appendChild($dom->createTextNode($source));
             $message->appendChild($dom->createElement('translation'))->appendChild($dom->createTextNode($target));
         }

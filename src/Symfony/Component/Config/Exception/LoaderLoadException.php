@@ -46,6 +46,7 @@ class LoaderLoadException extends \Exception
             } else {
                 $message .= \sprintf('%s', $previous->getMessage()).' in ';
             }
+
             $message .= $resource.' ';
 
             // show tweaked trace to complete the human readable sentence
@@ -54,6 +55,7 @@ class LoaderLoadException extends \Exception
             } else {
                 $message .= \sprintf('(which is being imported from "%s")', $sourceResource);
             }
+
             $message .= '.';
 
         // if there's no previous message, present it the default way

@@ -77,6 +77,7 @@ class DoctrineDataCollector extends DataCollector implements LateDataCollectorIn
             $this->collectState->index = 0;
             $this->collectState = null;
         }
+
         $this->data = [];
         $this->debugDataHolder->reset();
     }
@@ -164,9 +165,11 @@ class DoctrineDataCollector extends DataCollector implements LateDataCollectorIn
         if (!\is_array($query['params'])) {
             $query['params'] = [$query['params']];
         }
+
         if (!\is_array($query['types'])) {
             $query['types'] = [];
         }
+
         $connection = $this->registry->getConnection($connectionName);
 
         foreach ($query['params'] as $j => $param) {
@@ -179,6 +182,7 @@ class DoctrineDataCollector extends DataCollector implements LateDataCollectorIn
                     $config = $connection->getConfiguration();
                     $type = method_exists($config, 'getTypeProvider') ? $config->getTypeProvider()->get($type) : Type::getType($type);
                 }
+
                 if ($type instanceof Type) {
                     $query['types'][$j] = $type->getBindingType();
                     try {

@@ -35,6 +35,7 @@ class FileProfilerStorage implements ProfilerStorageInterface
         if (!str_starts_with($dsn, 'file:')) {
             throw new \RuntimeException(\sprintf('Please check your configuration. You are trying to use FileStorage with an invalid dsn "%s". The expected format is "file:/path/to/the/storage/folder".', $dsn));
         }
+
         $this->folder = substr($dsn, 5);
 
         if (!is_dir($this->folder) && !@mkdir($this->folder, 0o777, true) && !is_dir($this->folder)) {
@@ -371,8 +372,10 @@ class FileProfilerStorage implements ProfilerStorageInterface
             if (self::isValidToken($csvToken)) {
                 @unlink($this->getFilename($csvToken));
             }
+
             $offset += \strlen($line);
         }
+
         fclose($handle);
 
         file_put_contents($file.'.offset', $offset);

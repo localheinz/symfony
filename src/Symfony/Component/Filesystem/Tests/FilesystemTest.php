@@ -778,6 +778,7 @@ class FilesystemTest extends FilesystemTestCase
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('Long file names are an issue on Windows');
         }
+
         $basePath = $this->workspace.'\\directory\\';
         $maxPathLength = \PHP_MAXPATHLEN - 2;
 

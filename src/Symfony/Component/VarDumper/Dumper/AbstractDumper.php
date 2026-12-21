@@ -74,6 +74,7 @@ abstract class AbstractDumper implements DataDumperInterface, DumperInterface
             if (\is_string($output)) {
                 $output = fopen($output, 'w');
             }
+
             $this->outputStream = $output;
             $this->lineDumper = $this->echoLine(...);
         }
@@ -129,9 +130,11 @@ abstract class AbstractDumper implements DataDumperInterface, DumperInterface
         if ($returnDump = true === $output) {
             $output = fopen('php://memory', 'r+');
         }
+
         if ($output) {
             $prevOutput = $this->setOutput($output);
         }
+
         try {
             $data->dump($this);
             $this->dumpLine(-1);
@@ -146,6 +149,7 @@ abstract class AbstractDumper implements DataDumperInterface, DumperInterface
             if ($output) {
                 $this->setOutput($prevOutput);
             }
+
             if ($locale) {
                 setlocale(\LC_NUMERIC, $locale);
             }
@@ -189,6 +193,7 @@ abstract class AbstractDumper implements DataDumperInterface, DumperInterface
             if (false !== $c = @iconv($this->charset, 'UTF-8', $s)) {
                 return $c;
             }
+
             if ('CP1252' !== $this->charset && false !== $c = @iconv('CP1252', 'UTF-8', $s)) {
                 return $c;
             }

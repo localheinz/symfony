@@ -676,6 +676,7 @@ class AnsiUtilsTest extends TestCase
                 ++$escapes;
                 continue;
             }
+
             $cells[] = [$token['text'], $token['col']];
         }
 

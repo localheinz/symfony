@@ -50,9 +50,11 @@ final class MailgunPayloadConverter implements PayloadConverterInterface
             };
             $event = new MailerEngagementEvent($name, $payload['id'], $payload);
         }
+
         if (!$date = \DateTimeImmutable::createFromFormat('U.u', \sprintf('%.6F', $payload['timestamp']))) {
             throw new ParseException(\sprintf('Invalid date "%s".', \sprintf('%.6F', $payload['timestamp'])));
         }
+
         $event->setDate($date);
         $event->setRecipientEmail($payload['recipient']);
         $event->setMetadata($payload['user-variables'] ?? []);
@@ -66,6 +68,7 @@ final class MailgunPayloadConverter implements PayloadConverterInterface
         if ('temporary' === $payload['severity']) {
             return MailerDeliveryEvent::DEFERRED;
         }
+
         if (\in_array($payload['delivery-status']['code'], self::MAILGUN_SPECIFIC_DROPPED_CODES, true)) {
             return MailerDeliveryEvent::DROPPED;
         }
@@ -78,9 +81,11 @@ final class MailgunPayloadConverter implements PayloadConverterInterface
         if ('' !== ($payload['delivery-status']['description'] ?? '')) {
             return $payload['delivery-status']['description'];
         }
+
         if ('' !== ($payload['delivery-status']['message'] ?? '')) {
             return $payload['delivery-status']['message'];
         }
+
         if ('' !== ($payload['reason'] ?? '')) {
             return $payload['reason'];
         }

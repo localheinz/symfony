@@ -63,6 +63,7 @@ class DoctrinePostgreSqlKeepaliveIntegrationTest extends TestCase
         if (class_exists(DefaultSchemaManagerFactory::class)) {
             $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
         }
+
         $config->setMiddlewares([$this->createAlarmOnCommitMiddleware($this->alarm)]);
 
         $this->driverConnection = DriverManager::getConnection($params, $config);
@@ -79,6 +80,7 @@ class DoctrinePostgreSqlKeepaliveIntegrationTest extends TestCase
         if (!isset($this->driverConnection)) {
             return;
         }
+
         $this->driverConnection->createSchemaManager()->dropTable('keepalive_queue_table');
         $this->driverConnection->close();
     }

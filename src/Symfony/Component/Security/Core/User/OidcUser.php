@@ -80,6 +80,7 @@ class OidcUser implements UserInterface
             if ('' === $value || null === $value) {
                 continue;
             }
+
             $claim = u($claim)->camel()->toString();
 
             // drop the claims whose value cannot fit their typed constructor argument:

@@ -190,6 +190,7 @@ class RecorderHttpClientTest extends TestCase
             if (!isset($result[$url])) {
                 $result[$url] = '';
             }
+
             $result[$url] .= $chunk->getContent();
         }
 
@@ -211,6 +212,7 @@ class RecorderHttpClientTest extends TestCase
             if (!isset($result[$url])) {
                 $result[$url] = '';
             }
+
             $result[$url] .= $chunk->getContent();
         }
 

@@ -35,6 +35,7 @@ final class Base64ContentEncoder extends Base64Encoder implements ContentEncoder
         while (!feof($stream)) {
             yield fread($stream, 16372);
         }
+
         stream_filter_remove($filter);
     }
 

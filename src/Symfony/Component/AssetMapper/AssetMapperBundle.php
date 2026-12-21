@@ -221,6 +221,7 @@ class AssetMapperBundle extends AbstractBundle
                 $paths[$dir] = \sprintf('bundles/%s', preg_replace('/bundle$/', '', strtolower($name)));
             }
         }
+
         $excludedPathPatterns = [];
         foreach ($config['excluded_patterns'] as $path) {
             $excludedPathPatterns[] = Glob::toRegex($path, true, false);

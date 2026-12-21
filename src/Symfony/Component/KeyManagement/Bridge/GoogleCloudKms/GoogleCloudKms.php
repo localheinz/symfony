@@ -162,6 +162,7 @@ final class GoogleCloudKms implements DecrypterInterface, EncrypterInterface, Da
         if ($length < 16) {
             throw new InvalidArgumentException(\sprintf('Data key length must be at least 16 bytes, %d given.', $length));
         }
+
         if (!self::isResourceName($keyId)) {
             throw new InvalidArgumentException(\sprintf('Google Cloud KMS key id "%s" must be a resource name of the form "projects/<project>/locations/<location>/keyRings/<ring>/cryptoKeys/<key>", optionally followed by "/cryptoKeyVersions/<version>".', $keyId));
         }
@@ -227,6 +228,7 @@ final class GoogleCloudKms implements DecrypterInterface, EncrypterInterface, Da
                 if (!isset($body[$field])) {
                     continue;
                 }
+
                 $bytes = base64_decode($body[$field], true);
                 if (false === $bytes || !self::matchesChecksum($bytes, $body[$field.'Crc32c'] ?? null)) {
                     throw new RuntimeException('Google Cloud KMS request integrity verification failed.');
@@ -250,6 +252,7 @@ final class GoogleCloudKms implements DecrypterInterface, EncrypterInterface, Da
             } catch (DecodingExceptionInterface|TransportExceptionInterface $e) {
                 throw new RuntimeException(\sprintf('Google Cloud KMS request failed (HTTP %d) for "%s".', $status, $response->getInfo('url')), 0, $e);
             }
+
             $message = $payload['error']['message'] ?? $payload['error']['status'] ?? null;
             $message = \is_string($message) ? $message : 'unknown error';
 

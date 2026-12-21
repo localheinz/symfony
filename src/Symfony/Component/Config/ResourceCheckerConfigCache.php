@@ -85,6 +85,7 @@ class ResourceCheckerConfigCache implements ConfigCacheInterface
                 if (!$checker->supports($resource)) {
                     continue; // next checker
                 }
+
                 if ($checker->isFresh($resource, $time)) {
                     break; // no need to further check this resource
                 }
@@ -130,6 +131,7 @@ class ResourceCheckerConfigCache implements ConfigCacheInterface
                     // discard touch failure (some filesystems may not support changing modification times)
                 }
             }
+
             try {
                 $filesystem->chmod($this->metaFile, $mode, $umask);
             } catch (IOException) {

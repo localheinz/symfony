@@ -102,9 +102,11 @@ class DynamoDbStore implements PersistingStoreInterface
             if (null !== $options['session_token']) {
                 $clientConfiguration['sessionToken'] = $options['session_token'];
             }
+
             if (isset($options['debug'])) {
                 $clientConfiguration['debug'] = $options['debug'];
             }
+
             unset($query['region']);
 
             if ('default' !== ($params['host'] ?? 'default')) {

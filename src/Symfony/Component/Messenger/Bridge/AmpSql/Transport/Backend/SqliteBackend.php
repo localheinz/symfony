@@ -39,6 +39,7 @@ final class SqliteBackend implements BackendInterface
         if (!\is_string($version)) {
             throw new TransportException('Could not determine the SQLite version.');
         }
+
         if (version_compare($version, '3.42.0', '<')) {
             throw new TransportException('AMPHP SQL requires SQLite 3.42 or newer.');
         }
@@ -76,6 +77,7 @@ final class SqliteBackend implements BackendInterface
         foreach ($messages as [$body, $headers, $delay]) {
             array_push($params, $body, $headers, $queueName, $delay);
         }
+
         $transaction->execute(\sprintf('INSERT INTO %s (body, headers, queue_name, created_at, available_at) VALUES %s', $table, $values), $params);
 
         // RETURNING yields the rows in an arbitrary order

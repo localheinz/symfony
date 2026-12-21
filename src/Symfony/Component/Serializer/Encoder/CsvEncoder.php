@@ -84,6 +84,7 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
                 // Generators can only be iterated once — convert to array to allow multiple traversals
                 $data = iterator_to_array($data);
             }
+
             // Sequential arrays of arrays are considered as collections
             $i = 0;
             foreach ($data as $key => $value) {
@@ -106,6 +107,7 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
                         break 2;
                     }
                 }
+
                 ++$firstRowToFlatten;
             }
         }
@@ -125,13 +127,16 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
                 foreach ($headers as $label => $path) {
                     $remapped[$label] = $value[$path] ?? '';
                 }
+
                 $value = $remapped;
             }
+
             unset($value);
             $headers = array_keys($headers);
         } else {
             $headers = array_merge(array_values($headers), array_diff($this->extractHeaders($data), $headers));
         }
+
         $endOfLine = $context[self::END_OF_LINE] ?? $this->defaultContext[self::END_OF_LINE];
 
         if (!($context[self::NO_HEADERS_KEY] ?? $this->defaultContext[self::NO_HEADERS_KEY])) {
@@ -143,6 +148,7 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
                     }
                 }
             }
+
             fputcsv($handle, $headerRow, $delimiter, $enclosure, '', $endOfLine);
         }
 
@@ -220,6 +226,7 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
                         if (\count($header) > self::MAX_HEADER_DEPTH) {
                             throw new NotEncodableValueException(\sprintf('CSV headers cannot be nested more than %d levels deep.', self::MAX_HEADER_DEPTH));
                         }
+
                         $headers[] = $header;
                         $headerCount[] = \count($header);
                     }
@@ -290,6 +297,7 @@ class CsvEncoder implements EncoderInterface, DecoderInterface
 
             $result[] = $item;
         }
+
         fclose($handle);
 
         if ($asCollection) {

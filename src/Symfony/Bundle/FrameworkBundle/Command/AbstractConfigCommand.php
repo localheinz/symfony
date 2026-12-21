@@ -76,6 +76,7 @@ abstract class AbstractConfigCommand extends ContainerDebugCommand
             if (isset($bundleExtensions[$extension::class])) {
                 continue;
             }
+
             $rows[] = [$alias];
         }
 

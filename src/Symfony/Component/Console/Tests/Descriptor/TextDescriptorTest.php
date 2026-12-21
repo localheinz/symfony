@@ -99,6 +99,7 @@ class TextDescriptorTest extends AbstractDescriptorTestCase
         foreach ($lines as $line) {
             $this->assertLessThanOrEqual(60, \strlen($line), \sprintf('Line exceeds terminal width: "%s"', $line));
         }
+
         $this->assertStringContainsString('[default: "txt"]', $result);
     }
 
@@ -165,6 +166,7 @@ class TextDescriptorTest extends AbstractDescriptorTestCase
         foreach ($lines as $line) {
             $this->assertLessThanOrEqual(60, Helper::width(Helper::removeDecoration(new OutputFormatter(), $line)));
         }
+
         // wrapping on bytes would count the accents twice and break one word earlier
         $this->assertStringEndsWith('accentués', Helper::removeDecoration(new OutputFormatter(), $lines[0]));
     }

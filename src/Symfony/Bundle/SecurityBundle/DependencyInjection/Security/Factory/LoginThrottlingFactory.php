@@ -115,6 +115,7 @@ class LoginThrottlingFactory implements AuthenticatorFactoryInterface
 
             $limiter->replaceArgument(2, new Reference($limiterConfig['lock_factory']));
         }
+
         unset($limiterConfig['lock_factory']);
 
         if (null === $storageId = $limiterConfig['storage_service'] ?? null) {

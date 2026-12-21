@@ -107,6 +107,7 @@ class PdoStore implements PersistingStoreInterface
             if ($this->isTableMissing($e) && (!$conn->inTransaction() || \in_array($this->getDriver(), ['sqlite', 'sqlsrv'], true))) {
                 $this->createTable();
             }
+
             $stmt = $conn->prepare($sql);
         }
 
@@ -153,6 +154,7 @@ class PdoStore implements PersistingStoreInterface
             if (!$this->isTableMissing($e)) {
                 throw $e;
             }
+
             // PostgreSQL supports DDL inside a transaction, so we can always create the table.
             $this->createTable();
             $stmt = $this->executeInSavepoint($sql, $id, $token);

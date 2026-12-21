@@ -53,6 +53,7 @@ final class ProcessStream extends AbstractStream
         if ($err = stream_get_contents($pipes[2])) {
             throw new TransportException('Process could not be started: '.$err);
         }
+
         $this->in = &$pipes[0];
         $this->out = &$pipes[1];
         $this->err = &$pipes[2];

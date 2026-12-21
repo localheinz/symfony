@@ -119,6 +119,7 @@ final class DateTimeNormalizer implements NormalizerInterface, DenormalizerInter
                     if ('-' === $data[0] && is_numeric($data) && str_repeat('0', $digits) !== $fraction = substr($data, -$digits)) {
                         $data = \sprintf('%.0F.%0'.$digits.'d', (float) substr($data, 0, -$digits - 1) - 1, 10 ** $digits - (int) $fraction);
                     }
+
                     break;
             }
         }

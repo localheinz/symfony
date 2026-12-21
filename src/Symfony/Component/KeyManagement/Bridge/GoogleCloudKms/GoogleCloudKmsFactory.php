@@ -100,6 +100,7 @@ final class GoogleCloudKmsFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }
@@ -116,9 +117,11 @@ final class GoogleCloudKmsFactory implements KmsFactoryInterface
             if (null === $value = $dsn->getOption($option)) {
                 continue;
             }
+
             if (!is_numeric($value) || !is_finite((float) $value) || (float) $value <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be positive.', $option, $dsn->scheme));
             }
+
             $options[$option] = (float) $value;
         }
 

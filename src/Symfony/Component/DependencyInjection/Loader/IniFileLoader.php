@@ -79,6 +79,7 @@ class IniFileLoader extends FileLoader
         if ($value !== $v = rtrim($value)) {
             $value = '""' === substr_replace($v, '', 1, -1) ? substr($v, 1, -1) : $v;
         }
+
         $lowercaseValue = strtolower($value);
 
         return match (true) {

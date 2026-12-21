@@ -65,6 +65,7 @@ final class CssAssetUrlCompiler implements AssetCompilerInterface
                     if ($matchPos < $block[1]) {
                         return $matches[0][0];
                     }
+
                     break;
                 }
             }
@@ -76,6 +77,7 @@ final class CssAssetUrlCompiler implements AssetCompilerInterface
 
                 return $matches[0][0];
             }
+
             $dependentAsset = $assetMapper->getAssetFromSourcePath($resolvedSourcePath);
 
             if (null === $dependentAsset) {
@@ -85,6 +87,7 @@ final class CssAssetUrlCompiler implements AssetCompilerInterface
                 } else {
                     $message .= 'does not exist.';
                 }
+
                 $this->handleMissingImport($message);
 
                 // return original, unchanged path

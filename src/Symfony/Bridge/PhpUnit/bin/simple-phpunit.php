@@ -57,11 +57,13 @@ $getEnvVar = static function ($name, $default = false) use ($argv) {
             if ('--' === $cliArgument) {
                 break;
             }
+
             // long option
             if ('--configuration' === $cliArgument && array_key_exists($cliArgumentIndex + 1, $argv)) {
                 $phpunitConfigFilename = $getPhpUnitConfig($argv[$cliArgumentIndex + 1]);
                 break;
             }
+
             // short option
             if (str_starts_with($cliArgument, '-c')) {
                 if ('-c' === $cliArgument && array_key_exists($cliArgumentIndex + 1, $argv)) {
@@ -69,6 +71,7 @@ $getEnvVar = static function ($name, $default = false) use ($argv) {
                 } else {
                     $phpunitConfigFilename = $getPhpUnitConfig(substr($cliArgument, 2));
                 }
+
                 break;
             }
         }
@@ -82,11 +85,13 @@ $getEnvVar = static function ($name, $default = false) use ($argv) {
             $phpunitConfig = false;
         }
     }
+
     if (false !== $phpunitConfig) {
         $var = new DOMXPath($phpunitConfig);
         foreach ($var->query('//php/server[@name="'.$name.'"]') as $var) {
             return $var->getAttribute('value');
         }
+
         foreach ($var->query('//php/env[@name="'.$name.'"]') as $var) {
             return $var->getAttribute('value');
         }
@@ -125,6 +130,7 @@ $findRoot = static function ($dir) use ($COMPOSER_JSON) {
         if ($dir === dirname($dir)) {
             return null;
         }
+
         $dir = dirname($dir);
     }
 
@@ -180,12 +186,14 @@ if ($prevCacheDir) {
         @mkdir($prevCacheDir, 0o777, true);
         $absoluteCacheDir = realpath($prevCacheDir);
     }
+
     if ($absoluteCacheDir) {
         putenv("COMPOSER_CACHE_DIR=$absoluteCacheDir");
     } else {
         $prevCacheDir = false;
     }
 }
+
 $SYMFONY_PHPUNIT_REMOVE = $getEnvVar('SYMFONY_PHPUNIT_REMOVE', 'phpspec/prophecy');
 $SYMFONY_PHPUNIT_REQUIRE = $getEnvVar('SYMFONY_PHPUNIT_REQUIRE', '');
 $configurationHash = md5(implode(\PHP_EOL, [md5_file(__FILE__), $SYMFONY_PHPUNIT_REMOVE, $SYMFONY_PHPUNIT_REQUIRE, (int) $PHPUNIT_REMOVE_RETURN_TYPEHINT]));
@@ -243,6 +251,7 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
     if ($SYMFONY_PHPUNIT_REMOVE) {
         $passthruOrFail("$COMPOSER remove --no-update ".$SYMFONY_PHPUNIT_REMOVE);
     }
+
     if ($SYMFONY_PHPUNIT_REQUIRE) {
         $passthruOrFail("$COMPOSER require --no-update ".$SYMFONY_PHPUNIT_REQUIRE);
     }
@@ -252,6 +261,7 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
     } else {
         $passthruOrFail("$COMPOSER config --unset platform.php");
     }
+
     if (file_exists($path = $root.'/vendor/symfony/phpunit-bridge')) {
         $haystack = "$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR";
         $rootLen = strlen($root);
@@ -260,6 +270,7 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
         if (realpath($p) === realpath($path)) {
             $path = $p;
         }
+
         $passthruOrFail("$COMPOSER require --no-update symfony/phpunit-bridge \"*@dev\"");
         $passthruOrFail("$COMPOSER config repositories.phpunit-bridge path ".escapeshellarg(str_replace('/', \DIRECTORY_SEPARATOR, $path)));
         if ('\\' === \DIRECTORY_SEPARATOR) {
@@ -268,21 +279,25 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
     } else {
         $passthruOrFail("$COMPOSER require --no-update symfony/phpunit-bridge \"*\"");
     }
+
     $prevRoot = getenv('COMPOSER_ROOT_VERSION');
     putenv("COMPOSER_ROOT_VERSION=$PHPUNIT_VERSION.99");
     // the cooldown of Composer doesn't apply to the PHPUnit release installed above, it shouldn't block the dependencies released with it
     if (false === $prevCooldown = getenv('COMPOSER_POLICY_COOLDOWN_BLOCK')) {
         putenv('COMPOSER_POLICY_COOLDOWN_BLOCK=0');
     }
+
     // --no-suggest is not in the list to keep compat with composer 1.0, which is shipped with Ubuntu 16.04LTS
     $exit = proc_close(proc_open("$COMPOSER update --no-dev --prefer-dist --no-progress", [], $p, getcwd()));
     putenv('COMPOSER_ROOT_VERSION'.(false !== $prevRoot ? '='.$prevRoot : ''));
     if (false === $prevCooldown) {
         putenv('COMPOSER_POLICY_COOLDOWN_BLOCK');
     }
+
     if ($prevCacheDir) {
         putenv("COMPOSER_CACHE_DIR=$prevCacheDir");
     }
+
     if ($exit) {
         exit($exit);
     }
@@ -293,6 +308,7 @@ if (!file_exists("$PHPUNIT_DIR/$PHPUNIT_VERSION_DIR/phpunit") || $configurationH
         if ($PHPUNIT_REMOVE_RETURN_TYPEHINT) {
             $alteredCode = preg_replace('/^    ((?:protected|public)(?: static)? function \w+\(\)): void/m', '    $1', $alteredCode);
         }
+
         file_put_contents($alteredFile, $alteredCode);
 
         // Mutate Assert code
@@ -344,8 +360,10 @@ if ('\\' === \DIRECTORY_SEPARATOR) {
     if (file_exists('phpunit')) {
         @unlink('phpunit');
     }
+
     @symlink($PHPUNIT_VERSION_DIR, 'phpunit');
 }
+
 chdir($oldPwd);
 
 if (filter_var(getenv('SYMFONY_PHPUNIT_DISABLE_RESULT_CACHE'), \FILTER_VALIDATE_BOOLEAN)) {
@@ -360,6 +378,7 @@ $exit = 0;
 if (isset($argv[1]) && 'symfony' === $argv[1] && !file_exists('symfony') && file_exists('src/Symfony')) {
     $argv[1] = 'src/Symfony';
 }
+
 if (isset($argv[1]) && is_dir($argv[1]) && !file_exists($argv[1].'/phpunit.xml.dist')) {
     // Find Symfony components in plain php for Windows portability
 
@@ -372,6 +391,7 @@ if (isset($argv[1]) && is_dir($argv[1]) && !file_exists($argv[1].'/phpunit.xml.d
             $components[] = dirname($fileInfo->getPathname());
         }
     }
+
     if ($components) {
         array_shift($cmd);
     }
@@ -472,6 +492,7 @@ if ($components) {
         {
         }
     }
+
     array_splice($argv, 1, 0, ['--colors='.('' === $getEnvVar('NO_COLOR', '') ? 'always' : 'never')]);
     $_SERVER['argv'] = $argv;
     $_SERVER['argc'] = ++$argc;

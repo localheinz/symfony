@@ -85,9 +85,11 @@ final class DelayedEnvelope extends Envelope
         if ($sender = $headers->get('Sender')) {
             return $sender->getAddress();
         }
+
         if ($return = $headers->get('Return-Path')) {
             return $return->getAddress();
         }
+
         if (($from = $headers->get('From')) && $addresses = $from->getAddresses()) {
             return $addresses[0];
         }

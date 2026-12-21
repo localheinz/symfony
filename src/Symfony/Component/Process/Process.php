@@ -180,6 +180,7 @@ class Process implements \IteratorAggregate
         if (null === $this->cwd && (\defined('ZEND_THREAD_SAFE') || '\\' === \DIRECTORY_SEPARATOR)) {
             $this->cwd = getcwd();
         }
+
         if (null !== $env) {
             $this->setEnv($env);
         }
@@ -421,6 +422,7 @@ class Process implements \IteratorAggregate
         if (!$process) {
             throw new ProcessStartFailedException($this, $lastError);
         }
+
         $this->process = $process;
         $this->status = self::STATUS_STARTED;
 
@@ -448,6 +450,7 @@ class Process implements \IteratorAggregate
                 $this->callback = $previousCallback;
             }
         }
+
         $this->checkTimeout();
     }
 
@@ -507,6 +510,7 @@ class Process implements \IteratorAggregate
                 $this->stop(0);
                 throw new LogicException('Pass the callback to the "Process::start" method or call enableOutput to use a callback with "Process::wait".');
             }
+
             $this->callback = $this->buildCallback($callback);
         }
 
@@ -591,9 +595,11 @@ class Process implements \IteratorAggregate
                         $this->fallbackStatus['exitcode'] = (int) $data;
                     }
                 }
+
                 if ($ready) {
                     return true;
                 }
+
                 if (!$running) {
                     return false;
                 }
@@ -649,6 +655,7 @@ class Process implements \IteratorAggregate
         if ($this->isRunning()) {
             throw new RuntimeException('Disabling output while the process is running is not possible.');
         }
+
         if (null !== $this->idleTimeout) {
             throw new LogicException('Output cannot be disabled while an idle timeout is set.');
         }
@@ -1031,6 +1038,7 @@ class Process implements \IteratorAggregate
 
                 return $this->stop(0, $signal);
             }
+
             $this->close();
         }
 
@@ -1128,6 +1136,7 @@ class Process implements \IteratorAggregate
         if (null !== $timeout && $this->outputDisabled) {
             throw new LogicException('Idle timeout cannot be set while the output is disabled.');
         }
+
         if (null !== $timeout && $this->stdioInherited) {
             throw new LogicException('Idle timeout cannot be set while the standard streams are inherited.');
         }
@@ -1210,9 +1219,11 @@ class Process implements \IteratorAggregate
         if ($this->isRunning()) {
             throw new RuntimeException('Inheriting the standard streams while the process is running is not possible.');
         }
+
         if ($this->tty) {
             throw new LogicException('The standard streams cannot be inherited while the TTY mode is enabled.');
         }
+
         if (null !== $this->idleTimeout) {
             throw new LogicException('The standard streams cannot be inherited while an idle timeout is set.');
         }
@@ -1375,6 +1386,7 @@ class Process implements \IteratorAggregate
                 $this->options = $defaultOptions;
                 throw new LogicException(\sprintf('Invalid option "%s" passed to "%s()". Supported options are "%s".', $key, __METHOD__, implode('", "', $existingOptions)));
             }
+
             $this->options[$key] = $value;
         }
     }
@@ -1429,6 +1441,7 @@ class Process implements \IteratorAggregate
         if ($this->input instanceof \Iterator) {
             $this->input->rewind();
         }
+
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->processPipes = new WindowsPipes($this->input, !$this->outputDisabled || $hasCallback, $this->stdioInherited);
         } else {
@@ -1478,6 +1491,7 @@ class Process implements \IteratorAggregate
         if ($this->processInformation['running'] ?? true) {
             $this->processInformation = proc_get_status($this->process);
         }
+
         $running = $this->processInformation['running'];
 
         $read = $this->readPipes($running && $blocking, '\\' !== \DIRECTORY_SEPARATOR || !$running);
@@ -1588,6 +1602,7 @@ class Process implements \IteratorAggregate
             proc_close($this->process);
             $this->process = null;
         }
+
         $this->exitcode = $this->processInformation['exitcode'];
         $this->status = self::STATUS_TERMINATED;
 
@@ -1671,6 +1686,7 @@ class Process implements \IteratorAggregate
             } elseif ($ok = proc_open(\sprintf('kill -%d %d', $signal, $pid), [2 => ['pipe', 'w']], $pipes)) {
                 $ok = false === fgets($pipes[2]);
             }
+
             if (!$ok) {
                 if ($throwException) {
                     throw new RuntimeException(\sprintf('Error while sending signal "%s".', $signal));
@@ -1730,12 +1746,15 @@ class Process implements \IteratorAggregate
                 if (!isset($m[1])) {
                     return $m[0];
                 }
+
                 if (isset($varCache[$m[0]])) {
                     return $varCache[$m[0]];
                 }
+
                 if (str_contains($value = $m[1], "\0")) {
                     $value = str_replace("\0", '?', $value);
                 }
+
                 if (false === strpbrk($value, "\"%!\n")) {
                     return '"'.$value.'"';
                 }
@@ -1801,15 +1820,19 @@ class Process implements \IteratorAggregate
         if ('' === $argument || null === $argument) {
             return '""';
         }
+
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             return "'".str_replace("'", "'\\''", $argument)."'";
         }
+
         if (str_contains($argument, "\0")) {
             $argument = str_replace("\0", '?', $argument);
         }
+
         if (!preg_match('/[()%!^"<>&|\s[\]=;*?\'$]/', $argument)) {
             return $argument;
         }
+
         $argument = preg_replace('/(\\\\+)$/', '$1$1', $argument);
 
         return '"'.str_replace(['"', '^', '%', '!', "\n"], ['""', '"^^"', '"^%"', '"^!"', '!LF!'], $argument).'"';

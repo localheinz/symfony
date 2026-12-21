@@ -104,12 +104,14 @@ class FrankenPhpWorkerRunner implements RunnerInterface
             if (null !== $terminationException) {
                 throw $terminationException;
             }
+
             $sfRequest = $sfResponse = null;
 
             if ($resetKernel) {
                 if ($this->application instanceof KernelInterface) {
                     $this->application->shutdown();
                 }
+
                 $this->application = clone $this->application;
                 gc_collect_cycles();
             } elseif (($gc = gc_status())['roots'] >= $gc['threshold'] / 2) {

@@ -36,6 +36,7 @@ class VarDumperTestTraitTest extends TestCase
                   ]\n
                 EODUMP;
         }
+
         $expected .= "]\n";
 
         $this->assertDumpEquals($expected, $data);

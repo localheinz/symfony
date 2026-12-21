@@ -122,6 +122,7 @@ class SerializerKernel extends AppKernel implements CompilerPassInterface
             if (null === $reflectionConstructor = (new \ReflectionClass($class))->getConstructor()) {
                 continue;
             }
+
             foreach ($reflectionConstructor->getParameters() as $reflectionParam) {
                 if ('array $defaultContext' === $reflectionParam->getType()->getName().' $'.$reflectionParam->getName()) {
                     $normalizersAndEncoders[] = $serviceId.'.alias';

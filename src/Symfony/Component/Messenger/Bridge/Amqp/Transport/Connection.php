@@ -297,6 +297,7 @@ class Connection
             if (!\is_array($queueOptions)) {
                 $queueOptions = [];
             }
+
             if (\is_array($queueOptions['arguments'] ?? false)) {
                 $queueOptions['arguments'] = self::normalizeQueueArguments($queueOptions['arguments']);
             }
@@ -769,6 +770,7 @@ class Connection
             if (!\is_array($exchangeConfig['binding_keys'] ?? false) || !$exchangeConfig['binding_keys']) {
                 throw new InvalidArgumentException(\sprintf('The "binding_keys" option must be set to a non-empty array for exchange "%s".', $exchangeName));
             }
+
             foreach ($exchangeConfig['binding_keys'] as $bindingKey) {
                 $this->exchange()->bind($exchangeName, $bindingKey, $exchangeConfig['binding_arguments'] ?? []);
             }
@@ -790,6 +792,7 @@ class Connection
                 }
             }
         }
+
         $this->autoSetupExchange = false;
     }
 

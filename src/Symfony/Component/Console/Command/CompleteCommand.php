@@ -99,6 +99,7 @@ final class CompleteCommand extends Command
         if ($mergeArgs) {
             $this->fullDefinition->setArguments($application->getDefinition()->getArguments());
         }
+
         $this->fullDefinition->addArguments($definition->getArguments());
     }
 
@@ -170,6 +171,7 @@ final class CompleteCommand extends Command
                     // the first argument is not a valid command name, nothing to walk
                 }
             }
+
             if ($node && $tree = $this->completeCommandTree($node, $input, $suggestions)) {
                 if (\is_array($tree)) {
                     [$command, $completionInput] = $tree;
@@ -177,10 +179,12 @@ final class CompleteCommand extends Command
                     $treeSuggested = true;
                 }
             }
+
             if ($command && !$treeSuggested) {
                 $command->mergeApplicationDefinition();
                 $completionInput->bind($command->getDefinition());
             }
+
             if ($treeSuggested) {
                 $this->log('  Suggesting the sub-commands and options of a command tree level.');
             } elseif (null === $command) {
@@ -200,6 +204,7 @@ final class CompleteCommand extends Command
                         break;
                     }
                 }
+
                 $suggestions->suggestValues($commandNames);
             } else {
                 if (CompletionInput::TYPE_OPTION_NAME === $completionInput->getCompletionType()) {
@@ -232,6 +237,7 @@ final class CompleteCommand extends Command
             if ($paths) {
                 $this->log('  <comment>'.ucfirst($paths).'</> are completed by the shell');
             }
+
             if ($options = $suggestions->getOptionSuggestions()) {
                 $this->log('  --'.implode(' --', array_map(static fn ($o) => $o->getName(), $options)));
             } elseif ($values = $suggestions->getValueSuggestions()) {
@@ -243,6 +249,7 @@ final class CompleteCommand extends Command
             if ($paths) {
                 $output->writeln(':'.$paths);
             }
+
             $completionOutput->write($suggestions, $output);
         } catch (\Throwable $e) {
             $this->log([
@@ -316,9 +323,11 @@ final class CompleteCommand extends Command
             } else {
                 $definition->setOptions($application->getDefinition()->getOptions());
             }
+
             if ($isRoot) {
                 $definition->setArguments($application->getDefinition()->getArguments());
             }
+
             $definition->setIgnoreExtraArguments(true);
 
             $levelInput = new ArgvInput(['', ...$tokens]);
@@ -327,6 +336,7 @@ final class CompleteCommand extends Command
             } catch (ExceptionInterface) {
                 return null;
             }
+
             $unparsed = $levelInput->getUnparsedTokens();
             $consumed = \array_slice($tokens, 0, \count($tokens) - \count($unparsed));
 
@@ -351,6 +361,7 @@ final class CompleteCommand extends Command
                 foreach ($getDescendants($path) as $name) {
                     $segments[explode(':', substr($name, $prefixLength))[0]] = true;
                 }
+
                 foreach (array_keys($segments) as $segment) {
                     $childPath = $path.':'.$segment;
                     $suggestions->suggestValue(new Suggestion($segment, $application->has($childPath) ? $application->get($childPath)->getDescription() : ''));
@@ -370,6 +381,7 @@ final class CompleteCommand extends Command
             if ($registered = $application->has($childPath) && $application->get($childPath)->getName() !== $path) {
                 $childPath = $application->get($childPath)->getName();
             }
+
             $childDescendants = $getDescendants($childPath);
 
             if (!$registered && !$childDescendants) {

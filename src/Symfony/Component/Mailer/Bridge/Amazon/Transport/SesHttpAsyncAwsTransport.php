@@ -97,14 +97,17 @@ class SesHttpAsyncAwsTransport extends AbstractTransport
             if ($configurationSetHeader = $originalMessage->getHeaders()->get('X-SES-CONFIGURATION-SET')) {
                 $request['ConfigurationSetName'] = $configurationSetHeader->getBodyAsString();
             }
+
             if ($sourceArnHeader = $originalMessage->getHeaders()->get('X-SES-SOURCE-ARN')) {
                 $request['FromEmailAddressIdentityArn'] = $sourceArnHeader->getBodyAsString();
             }
+
             if ($header = $originalMessage->getHeaders()->get('X-SES-LIST-MANAGEMENT-OPTIONS')) {
                 if (preg_match('/^(contactListName=)*(?<ContactListName>[^;]+)(;\s?topicName=(?<TopicName>.+))?$/ix', $header->getBodyAsString(), $listManagementOptions)) {
                     $request['ListManagementOptions'] = array_filter($listManagementOptions, static fn ($e) => \in_array($e, ['ContactListName', 'TopicName'], true), \ARRAY_FILTER_USE_KEY);
                 }
             }
+
             $tenant = $this->getTenant($originalMessage->getHeaders());
             foreach ($originalMessage->getHeaders()->all() as $header) {
                 if ($header instanceof MetadataHeader) {
@@ -154,6 +157,7 @@ class SesHttpAsyncAwsTransport extends AbstractTransport
         foreach ($metadataNames as $name) {
             $headers->remove($name);
         }
+
         if (!$headers->has('Message-ID')) {
             $headers->addIdHeader('Message-ID', $message->getMessageId());
         }

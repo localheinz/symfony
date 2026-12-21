@@ -35,6 +35,7 @@ class FormFieldRegistry
             if (!\is_array($target)) {
                 $target = [];
             }
+
             $path = array_shift($segments);
             if ('' === $path) {
                 $target = &$target[];
@@ -42,6 +43,7 @@ class FormFieldRegistry
                 $target = &$target[$path];
             }
         }
+
         $target = $field;
     }
 
@@ -57,8 +59,10 @@ class FormFieldRegistry
             if (!\is_array($target) || !\array_key_exists($path, $target)) {
                 return;
             }
+
             $target = &$target[$path];
         }
+
         unset($target[array_shift($segments)]);
     }
 
@@ -79,6 +83,7 @@ class FormFieldRegistry
 
                 break;
             }
+
             $target = &$target[$path];
         }
 
@@ -101,6 +106,7 @@ class FormFieldRegistry
             if (!\is_array($target) || !\array_key_exists($path, $target)) {
                 return false;
             }
+
             $target = $target[$path];
         }
 

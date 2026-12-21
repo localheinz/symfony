@@ -74,6 +74,7 @@ class ConsoleLogger extends AbstractLogger
             if ($this->output instanceof ConsoleOutputInterface) {
                 $output = $output->getErrorOutput();
             }
+
             $this->errored = true;
         }
 

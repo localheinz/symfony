@@ -60,6 +60,7 @@ class XmlReferenceDumper
                 $rootName = $singular;
             }
         }
+
         $rootName = str_replace('_', '-', $rootName);
 
         $rootAttributes = [];
@@ -87,6 +88,7 @@ class XmlReferenceDumper
                 if (null !== $prototype->getInfo()) {
                     $info .= ': '.$prototype->getInfo();
                 }
+
                 array_unshift($rootComments, $info);
 
                 if ($key = $node->getKeyAttribute()) {

@@ -330,6 +330,7 @@ class DotenvTest extends TestCase
             if ($where['env']) {
                 $_ENV['EXT_VAR'] = 'secret$word';
             }
+
             if ($where['server']) {
                 $_SERVER['EXT_VAR'] = 'secret$word';
             }

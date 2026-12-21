@@ -194,9 +194,11 @@ final class Ttlv
             if ($length < 0 || $length > self::MAX_FRAME - self::ITEM_HEADER_LENGTH || $length > $total - $offset - self::ITEM_HEADER_LENGTH || ($padded = $length + (self::ITEM_ALIGNMENT - $length % self::ITEM_ALIGNMENT) % self::ITEM_ALIGNMENT) > $total - $offset - self::ITEM_HEADER_LENGTH) {
                 throw new RuntimeException('Invalid KMIP item length or padding.');
             }
+
             if (!\in_array($tag >> self::TAG_PREFIX_SHIFT_BITS, [self::STANDARD_TAG_PREFIX, self::EXTENSION_TAG_PREFIX], true) || self::UNUSED_TAG === $tag || $type < self::STRUCTURE || $type > (ProtocolVersion::Version14 === $version ? self::INTERVAL : self::DATE_TIME_EXTENDED)) {
                 throw new RuntimeException('Invalid KMIP tag or type.');
             }
+
             if ((\in_array($type, [self::STRUCTURE, self::BIG_INTEGER], true) && 0 !== $length % self::ITEM_ALIGNMENT)
                 || (\in_array($type, [self::INTEGER, self::ENUMERATION, self::INTERVAL], true) && self::INTEGER_LENGTH !== $length)
                 || (\in_array($type, [self::LONG_INTEGER, self::BOOLEAN, self::DATE_TIME, self::DATE_TIME_EXTENDED], true) && self::LONG_INTEGER_LENGTH !== $length)) {
@@ -207,6 +209,7 @@ final class Ttlv
             if (self::BOOLEAN === $type && !\in_array($value, [self::BOOLEAN_FALSE, self::BOOLEAN_TRUE], true)) {
                 throw new RuntimeException('Invalid KMIP Boolean value.');
             }
+
             if (self::TEXT === $type && !preg_match(self::UTF8_VALIDATION_PATTERN, $value)) {
                 throw new RuntimeException('Invalid KMIP UTF-8 text string.');
             }
@@ -240,6 +243,7 @@ final class Ttlv
         if (!\in_array($type, [self::INTEGER, self::ENUMERATION, self::INTERVAL], true)) {
             throw new RuntimeException('Invalid KMIP numeric type.');
         }
+
         $value = self::requireType($item, $tag, $type);
         if (self::INTEGER_LENGTH !== \strlen($value)) {
             throw new RuntimeException('Invalid KMIP numeric field.');
@@ -251,6 +255,7 @@ final class Ttlv
         if ($high < self::SIGN_BIT_IN_HIGH_WORD) {
             return ($high << self::WORD_BITS) | $low;
         }
+
         if (self::INTEGER === $type) {
             return ($high - self::WORD_MODULUS) * self::WORD_MODULUS + $low;
         }

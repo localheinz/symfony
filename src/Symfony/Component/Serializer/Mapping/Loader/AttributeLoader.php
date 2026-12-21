@@ -201,6 +201,7 @@ class AttributeLoader implements LoaderChainAwareInterface
             if ($method->class !== $className) {
                 continue;
             }
+
             $name = $method->name;
 
             if (0 === stripos($name, 'get') && $method->getNumberOfRequiredParameters()) {
@@ -318,6 +319,7 @@ class AttributeLoader implements LoaderChainAwareInterface
                     if (\Error::class !== $e::class) {
                         throw $e;
                     }
+
                     $on = match (true) {
                         $reflector instanceof \ReflectionClass => ' on class '.$reflector->name,
                         $reflector instanceof \ReflectionMethod => \sprintf(' on "%s::%s()"', $reflector->class, $reflector->name),

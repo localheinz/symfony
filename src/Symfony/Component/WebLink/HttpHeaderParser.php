@@ -39,6 +39,7 @@ class HttpHeaderParser
         if (\is_array($headers)) {
             $headers = implode(', ', $headers);
         }
+
         $links = [];
 
         if (!preg_match_all(self::LINK_PATTERN, $headers, $matches, \PREG_SET_ORDER)) {

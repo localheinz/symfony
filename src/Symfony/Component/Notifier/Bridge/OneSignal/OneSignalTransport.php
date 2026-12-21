@@ -83,6 +83,7 @@ final class OneSignalTransport extends AbstractTransport
         } else {
             $options['include_subscription_ids'] = [$recipientId];
         }
+
         $options['headings'] ??= ['en' => $message->getSubject()];
         $options['contents'] ??= ['en' => $message->getContent()];
 

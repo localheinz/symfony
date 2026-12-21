@@ -58,6 +58,7 @@ final class ConsoleCommandProcessor implements EventSubscriberInterface, ResetIn
         if ($this->includeArguments) {
             $commandData['arguments'] = $event->getInput()->getArguments();
         }
+
         if ($this->includeOptions) {
             $commandData['options'] = $event->getInput()->getOptions();
         }

@@ -33,6 +33,7 @@ class RegisterDebugRoleHierarchyPass implements CompilerPassInterface
             $hierarchy = $definition->getArgument(0);
             $definition = new Definition(DebugRoleHierarchy::class, [$hierarchy]);
         }
+
         $container->setDefinition('debug.security.role_hierarchy', $definition);
     }
 }

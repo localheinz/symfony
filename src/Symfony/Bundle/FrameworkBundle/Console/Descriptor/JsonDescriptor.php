@@ -115,6 +115,7 @@ class JsonDescriptor extends Descriptor
                 if ($service->hasTag('container.excluded')) {
                     continue;
                 }
+
                 $data['definitions'][$serviceId] = $this->getContainerDefinitionData($service, $omitTags, $container, $serviceId);
             } else {
                 $data['services'][$serviceId] = $service::class;
@@ -285,6 +286,7 @@ class JsonDescriptor extends Descriptor
                 } else {
                     $data['factory_class'] = $factory[0];
                 }
+
                 $data['factory_method'] = $factory[1];
             } else {
                 $data['factory_function'] = $factory;
@@ -404,6 +406,7 @@ class JsonDescriptor extends Descriptor
             if ($r->isAnonymous()) {
                 return $data;
             }
+
             $data['name'] = $r->name;
 
             if ($class = $r->getClosureCalledClass()) {
@@ -472,6 +475,7 @@ class JsonDescriptor extends Descriptor
             if (null !== $default = $value->getDefault()) {
                 $data['default'] = $default;
             }
+
             if ($value->isStringable()) {
                 $data['stringable'] = true;
             }

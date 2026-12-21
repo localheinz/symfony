@@ -47,6 +47,7 @@ class RecursiveDirectoryIterator extends \RecursiveDirectoryIterator
         if ('/' !== \DIRECTORY_SEPARATOR && !($flags & self::UNIX_PATHS)) {
             $this->directorySeparator = \DIRECTORY_SEPARATOR;
         }
+
         if ($flags & self::FOLLOW_SYMLINKS && false !== ($realPath = realpath($path))) {
             $this->realPaths[$realPath] = true;
         }
@@ -62,10 +63,12 @@ class RecursiveDirectoryIterator extends \RecursiveDirectoryIterator
         if (!isset($this->subPath)) {
             $this->subPath = $this->getSubPath();
         }
+
         $subPathname = $this->subPath;
         if ('' !== $subPathname) {
             $subPathname .= $this->directorySeparator;
         }
+
         $subPathname .= $this->getFilename();
         $basePath = $this->rootPath;
 

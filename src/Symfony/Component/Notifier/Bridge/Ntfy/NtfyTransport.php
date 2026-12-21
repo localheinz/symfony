@@ -82,6 +82,7 @@ final class NtfyTransport extends AbstractTransport
         if (!isset($options['title'])) {
             $options['title'] = $message->getSubject();
         }
+
         if (!isset($options['message'])) {
             $options['message'] = $message->getContent();
         }

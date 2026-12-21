@@ -115,6 +115,7 @@ final class JavaScriptImportScanner
                     if (!array_pop($braces)) {
                         break;
                     }
+
                     // no break: a substitution ends, its template literal continues
 
                 case '`':
@@ -123,6 +124,7 @@ final class JavaScriptImportScanner
                     if ($isSubstitution) {
                         $braces[] = true;
                     }
+
                     break;
 
                 case '/':
@@ -140,6 +142,7 @@ final class JavaScriptImportScanner
                     } else {
                         $division = $p;
                     }
+
                     break;
 
                 default:
@@ -374,6 +377,7 @@ final class JavaScriptImportScanner
                     if (!str_contains("\n\r", $code[++$i] ?? "\n")) {
                         break;
                     }
+
                     // no break
 
                 default:

@@ -80,9 +80,11 @@ class ResolveBindingsPass extends AbstractRecursivePass
                 if ($this->errorMessages) {
                     $message .= \sprintf("\nCould be related to%s:", 1 < \count($this->errorMessages) ? ' one of' : '');
                 }
+
                 foreach ($this->errorMessages as $m) {
                     $message .= "\n - ".$m;
                 }
+
                 throw new InvalidArgumentException($message);
             }
         } finally {
@@ -172,6 +174,7 @@ class ResolveBindingsPass extends AbstractRecursivePass
                     if ($value->getFactory()) {
                         continue;
                     }
+
                     throw $e;
                 }
             }
@@ -184,9 +187,11 @@ class ResolveBindingsPass extends AbstractRecursivePass
                 if (\array_key_exists($key, $arguments) && '' !== $arguments[$key] && !$arguments[$key] instanceof AbstractArgument) {
                     continue;
                 }
+
                 if (\array_key_exists($parameter->name, $arguments) && '' !== $arguments[$parameter->name] && !$arguments[$parameter->name] instanceof AbstractArgument) {
                     continue;
                 }
+
                 if (
                     $value->isAutowired()
                     && !$value->hasTag('container.ignore_attributes')
@@ -236,6 +241,7 @@ class ResolveBindingsPass extends AbstractRecursivePass
                     if (!\array_key_exists($key, $arguments)) {
                         $arguments[$key] = $arguments[$name];
                     }
+
                     unset($arguments[$name]);
                 }
             }

@@ -273,6 +273,7 @@ class ScalewayRequestParserSignatureTest extends TestCase
         foreach ($signedKeys as $signedKey) {
             $signedString .= $signedKey."\n".$envelope[$signedKey]."\n";
         }
+
         openssl_sign($signedString, $signature, file_get_contents($key), '1' === $signatureVersion ? \OPENSSL_ALGO_SHA1 : \OPENSSL_ALGO_SHA256);
         $envelope['Signature'] = base64_encode($signature);
 

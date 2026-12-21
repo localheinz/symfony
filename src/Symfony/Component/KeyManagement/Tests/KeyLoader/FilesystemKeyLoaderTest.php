@@ -32,9 +32,11 @@ class FilesystemKeyLoaderTest extends TestCase
         if (!is_dir($this->dir)) {
             return;
         }
+
         foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->dir, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST) as $f) {
             $f->isDir() ? rmdir($f->getPathname()) : unlink($f->getPathname());
         }
+
         rmdir($this->dir);
     }
 

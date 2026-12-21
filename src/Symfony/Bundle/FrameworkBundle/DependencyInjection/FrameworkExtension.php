@@ -113,6 +113,7 @@ class FrameworkExtension extends Extension
         if (!class_exists(RequestHeaderValueResolver::class)) {
             $container->removeDefinition('argument_resolver.header_value_resolver');
         }
+
         if (!class_exists(ControllerAttributesListener::class)) {
             $container->removeDefinition('kernel.controller_attributes_listener');
             $container->removeDefinition('serialize_controller_result_listener');
@@ -130,6 +131,7 @@ class FrameworkExtension extends Extension
             if (!class_exists(BaseXliffLintCommand::class)) {
                 $container->removeDefinition('console.command.xliff_lint');
             }
+
             if (!class_exists(BaseYamlLintCommand::class)) {
                 $container->removeDefinition('console.command.yaml_lint');
             } elseif (!ContainerBuilder::willBeAvailable('symfony/yaml', SchemaResolverInterface::class, ['symfony/framework-bundle'])) {
@@ -185,6 +187,7 @@ class FrameworkExtension extends Extension
                 $emptySecretHint = \sprintf('"%s" env var%s', implode('", "', $usedEnvs), 1 === \count($usedEnvs) ? '' : 's');
             }
         }
+
         $container->parameterCannotBeEmpty('kernel.secret', 'A non-empty value for the parameter "kernel.secret" is required. Did you forget to configure the '.$emptySecretHint.'?');
 
         $container->setParameter('kernel.http_method_override', $config['http_method_override']);
@@ -248,6 +251,7 @@ class FrameworkExtension extends Extension
             if (!isset($exception['log_channel'])) {
                 continue;
             }
+
             $loggers[$exception['log_channel']] = new Reference('monolog.logger.'.$exception['log_channel'], ContainerInterface::NULL_ON_INVALID_REFERENCE);
         }
 
@@ -276,6 +280,7 @@ class FrameworkExtension extends Extension
         if (null === $config['csrf_protection']['enabled']) {
             $this->writeConfigEnabled('csrf_protection', ($config['csrf_protection']['stateless_token_ids'] || $this->readConfigEnabled('session', $container, $config['session'])) && !class_exists(FullStack::class) && ContainerBuilder::willBeAvailable('symfony/security-csrf', CsrfTokenManagerInterface::class, ['symfony/framework-bundle']), $config['csrf_protection']);
         }
+
         $this->registerSecurityCsrfConfiguration($config['csrf_protection'], $container, $loader);
 
         // form depends on csrf being registered
@@ -374,6 +379,7 @@ class FrameworkExtension extends Extension
             $container->removeAlias(ViolationMapperInterface::class);
             $container->getDefinition('form.type_extension.form.validator')->replaceArgument(1, false);
         }
+
         if (null === $config['form']['csrf_protection']['enabled']) {
             $this->writeConfigEnabled('form.csrf_protection', $config['csrf_protection']['enabled'], $config['form']['csrf_protection']);
         }
@@ -613,6 +619,7 @@ class FrameworkExtension extends Extension
             if (!\array_key_exists('save_path', $config)) {
                 $config['save_path'] = '%kernel.share_dir%/sessions';
             }
+
             $container->resolveEnvPlaceholders($config['handler_id'], null, $usedEnvs);
 
             if ($usedEnvs || str_contains($config['handler_id'], '://')) {
@@ -700,6 +707,7 @@ class FrameworkExtension extends Extension
         if (!class_exists(CsrfToken::class)) {
             throw new LogicException('CSRF support cannot be enabled as the Security CSRF component is not installed. Try running "composer require symfony/security-csrf".');
         }
+
         if (!$config['stateless_token_ids'] && !$this->isInitializedConfigEnabled('session')) {
             throw new \LogicException('CSRF protection needs sessions to be enabled.');
         }

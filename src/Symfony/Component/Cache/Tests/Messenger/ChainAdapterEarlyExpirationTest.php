@@ -295,6 +295,7 @@ class ChainAdapterEarlyExpirationTest extends TestCase
         if ($registerPool) {
             $container->set('pool', $pool);
         }
+
         $container->set('callback', $computation);
         $reverseContainer = new ReverseContainer($container, new ServiceLocator([]));
         $middlewares = [];

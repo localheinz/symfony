@@ -155,6 +155,7 @@ class StreamWrapper
                 $data = substr($this->content, 0, $count);
                 $this->content = substr($this->content, $count);
             }
+
             $this->offset += \strlen($data);
 
             return $data;
@@ -180,6 +181,7 @@ class StreamWrapper
                         $this->content ??= substr($data, $count);
                         $data = substr($data, 0, $count);
                     }
+
                     $this->offset += \strlen($data);
 
                     return $data;

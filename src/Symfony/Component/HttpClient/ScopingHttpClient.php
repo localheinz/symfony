@@ -110,6 +110,7 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
                 $options['base_uri'] = self::parseUrl($options['base_uri']);
                 $resolved = true;
             }
+
             $url = implode('', self::resolveUrl($url, $options['base_uri'] ?? null, self::mergeDefaultQuery($this->configuredOptions['query'] ?? [], $defaultOptions['query'] ?? [])));
 
             // A network-path reference can point outside of the base URI's authority: the options of the default scope must not follow it
@@ -129,6 +130,7 @@ class ScopingHttpClient implements HttpClientInterface, ResetInterface
                 if (null === $e || $regexp !== $this->defaultRegexp) {
                     $options = self::mergeDefaultOptions($options, $defaultOptions, true);
                 }
+
                 break;
             }
         }

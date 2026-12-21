@@ -69,6 +69,7 @@ class XliffUtils
                 // Keep accepting XLIFF 2.2 files written with the legacy 2.0 namespace.
                 $schema = str_replace('urn:oasis:names:tc:xliff:document:2.2', 'urn:oasis:names:tc:xliff:document:2.0', $schema);
             }
+
             libxml_clear_errors();
 
             if (!@$dom->schemaValidateSource($schema)) {

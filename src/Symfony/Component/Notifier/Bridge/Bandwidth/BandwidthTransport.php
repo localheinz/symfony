@@ -60,6 +60,7 @@ final class BandwidthTransport extends AbstractTransport
         if (!$message instanceof SmsMessage) {
             throw new UnsupportedMessageTypeException(__CLASS__, SmsMessage::class, $message);
         }
+
         $options = $message->getOptions()?->toArray() ?? [];
         $options['text'] = $message->getSubject();
         $options['from'] = $message->getFrom() ?: $this->from;

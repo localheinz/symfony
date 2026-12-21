@@ -44,6 +44,7 @@ class ConfigCache extends ResourceCheckerConfigCache
             if (null !== $skippedResourceTypes) {
                 $checkers[] = new SkippingResourceChecker($skippedResourceTypes);
             }
+
             $checkers[] = new SelfCheckingResourceChecker();
         }
 

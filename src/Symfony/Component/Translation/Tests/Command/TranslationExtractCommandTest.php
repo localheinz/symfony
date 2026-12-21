@@ -269,6 +269,7 @@ class TranslationExtractCommandTest extends TestCase
         if (null !== $templateDirectory) {
             $this->fs->dumpFile($bundlePath.'/'.$templateDirectory.'/page.php', '<?php $translator->trans("bundle.template");');
         }
+
         $kernel = $this->createStub(KernelInterface::class);
         if ($useDirectory) {
             $this->fs->mkdir($bundlePath.'/translations');
@@ -276,6 +277,7 @@ class TranslationExtractCommandTest extends TestCase
         } else {
             $kernel->method('getBundle')->willReturn($this->getBundle($bundlePath));
         }
+
         $kernel->method('getProjectDir')->willReturn($this->translationDir);
         $tester = $this->createCommandTester([], [], $kernel, [], [
             $bundlePath.'/Service.php',
@@ -294,6 +296,7 @@ class TranslationExtractCommandTest extends TestCase
         } else {
             $this->assertStringContainsString('application.template', $display);
         }
+
         $this->assertStringNotContainsString('application.source', $display);
         $this->assertStringNotContainsString('other.bundle', $display);
         $this->assertStringNotContainsString('bundle.vendor', $display);
@@ -301,6 +304,7 @@ class TranslationExtractCommandTest extends TestCase
         if (null !== $templateDirectory) {
             $this->assertStringContainsString('bundle.template', $display);
         }
+
         $this->assertStringContainsString((null !== $templateDirectory && !$useDirectory ? '4' : '3').' messages were successfully extracted', $display);
     }
 

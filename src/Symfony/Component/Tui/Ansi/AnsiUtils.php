@@ -162,10 +162,12 @@ final class AnsiUtils
                     continue;
                 }
             }
+
             if (null === $ansi = self::extractAnsiCode($str, $escPos)) {
                 $fastPath = false;
                 break;
             }
+
             $i = $escPos + $ansi['length'];
         }
 
@@ -250,6 +252,7 @@ final class AnsiUtils
             if ($j < $len && \ord($str[$j]) >= 0x40 && \ord($str[$j]) <= 0x7E) {
                 return ['code' => substr($str, $pos, $j + 1 - $pos), 'length' => $j + 1 - $pos];
             }
+
             // Rare: scan intermediate bytes (0x20-0x2F) then check final byte
             if ($j < $len && \ord($str[$j]) >= 0x20 && \ord($str[$j]) <= 0x2F) {
                 $j += strspn($str, self::CSI_INTERMEDIATE_CHARS, $j);
@@ -271,12 +274,15 @@ final class AnsiUtils
                 if ($j >= $len) {
                     break;
                 }
+
                 if ("\x07" === $str[$j]) {
                     return ['code' => substr($str, $pos, $j + 1 - $pos), 'length' => $j + 1 - $pos];
                 }
+
                 if ("\x1b" === $str[$j] && isset($str[$j + 1]) && '\\' === $str[$j + 1]) {
                     return ['code' => substr($str, $pos, $j + 2 - $pos), 'length' => $j + 2 - $pos];
                 }
+
                 ++$j;
             }
 
@@ -408,14 +414,17 @@ final class AnsiUtils
                                 $result .= $pendingAnsi;
                                 $pendingAnsi = '';
                             }
+
                             $result .= $code;
                         } elseif ($currentCol < $startCol) {
                             $pendingAnsi .= $code;
                         }
+
                         $i = $j + 1;
                         continue;
                     }
                 }
+
                 $ansi = self::extractAnsiCode($line, $i);
                 if (null !== $ansi) {
                     if ($currentCol >= $startCol && $currentCol < $endCol) {
@@ -423,10 +432,12 @@ final class AnsiUtils
                             $result .= $pendingAnsi;
                             $pendingAnsi = '';
                         }
+
                         $result .= $ansi['code'];
                     } elseif ($currentCol < $startCol) {
                         $pendingAnsi .= $ansi['code'];
                     }
+
                     $i += $ansi['length'];
                     continue;
                 }
@@ -457,6 +468,7 @@ final class AnsiUtils
                         $result .= $pendingAnsi;
                         $pendingAnsi = '';
                     }
+
                     $result .= $segment;
                     $resultWidth += $segLen;
                     $currentCol = $segEndCol;
@@ -470,9 +482,11 @@ final class AnsiUtils
                             $result .= $pendingAnsi;
                             $pendingAnsi = '';
                         }
+
                         $result .= substr($segment, $skipChars, $takeChars);
                         $resultWidth += $takeChars;
                     }
+
                     $currentCol = $segEndCol;
                 }
             } else {
@@ -486,6 +500,7 @@ final class AnsiUtils
                         $result .= $pendingAnsi;
                         $pendingAnsi = '';
                     }
+
                     $result .= $textPortion;
                     $resultWidth += $segWidth;
                     $currentCol += $segWidth;
@@ -503,9 +518,11 @@ final class AnsiUtils
                                 $result .= $pendingAnsi;
                                 $pendingAnsi = '';
                             }
+
                             $result .= $grapheme;
                             $resultWidth += $w;
                         }
+
                         $currentCol += $w;
 
                         if ($currentCol >= $endCol) {
@@ -573,6 +590,7 @@ final class AnsiUtils
             if (false === $textEnd = strpos($line, "\x1b", $i)) {
                 $textEnd = $len;
             }
+
             $segment = substr($line, $i, $textEnd - $i);
 
             if (preg_match('/^[\x20-\x7E]*+$/', $segment)) {
@@ -640,6 +658,7 @@ final class AnsiUtils
                 } else {
                     $pendingAnsi .= $token['text'];
                 }
+
                 continue;
             }
 
@@ -780,6 +799,7 @@ final class AnsiUtils
                         continue;
                     }
                 }
+
                 if (null !== $ansi = self::extractAnsiCode($line, $i)) {
                     $result .= $ansi['code'];
                     $i += $ansi['length'];
@@ -803,6 +823,7 @@ final class AnsiUtils
                 } else {
                     $result .= substr($segment, 0, $take);
                 }
+
                 $currentCol += $take;
             } else {
                 // Unicode path
@@ -819,6 +840,7 @@ final class AnsiUtils
                             // segment contribute columns the prefix never reached.
                             return $result;
                         }
+
                         $result .= $grapheme;
                         $currentCol += $w;
                     }
@@ -865,6 +887,7 @@ final class AnsiUtils
                 if (48 === $n) {
                     $state = true;
                 }
+
                 if ($idx + 1 < $count) {
                     if ('5' === $parts[$idx + 1]) {
                         $idx += 2; // skip N and 5; ++$idx below advances past I
@@ -879,6 +902,7 @@ final class AnsiUtils
                 // Standard (40-47) and bright (100-107) background colors
                 $state = true;
             }
+
             ++$idx;
         }
 
@@ -927,6 +951,7 @@ final class AnsiUtils
                     $size *= 2;
                     continue;
                 }
+
                 array_splice($graphemes, -2);
             }
 
@@ -934,6 +959,7 @@ final class AnsiUtils
                 yield $grapheme;
                 $offset += \strlen($grapheme);
             }
+
             $size = self::GRAPHEME_CHUNK_SIZE;
         }
     }

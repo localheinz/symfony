@@ -44,6 +44,7 @@ class Collection implements CollectionInterface
             if (false === $searchCount) {
                 throw new LdapException('Error while retrieving entry count: '.ldap_error($con));
             }
+
             $count += $searchCount;
         }
 

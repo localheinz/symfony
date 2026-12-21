@@ -141,6 +141,7 @@ class Session implements FlashBagAwareSessionInterface, \IteratorAggregate, \Cou
                 ($this->usageReporter)();
             }
         }
+
         foreach ($this->data as &$data) {
             if ($data) {
                 return false;

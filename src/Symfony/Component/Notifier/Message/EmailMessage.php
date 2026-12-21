@@ -107,6 +107,7 @@ class EmailMessage implements MessageInterface, FromNotificationInterface
         if (!$this->message instanceof Email) {
             throw new LogicException('Cannot set a Transport on a RawMessage instance.');
         }
+
         if (null === $transport) {
             return $this;
         }

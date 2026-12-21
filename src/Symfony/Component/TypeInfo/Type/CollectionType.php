@@ -110,6 +110,7 @@ class CollectionType extends Type implements WrappingTypeInterface
                 if (\in_array($t, $seenTypes[$key] ?? [])) {
                     continue;
                 }
+
                 $seenTypes[$key][] = $t;
 
                 // cannot create an union with a standalone type

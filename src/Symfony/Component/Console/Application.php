@@ -230,6 +230,7 @@ class Application implements ResetInterface
             if ($e instanceof \Exception && !$this->catchExceptions) {
                 throw $e;
             }
+
             if (!$e instanceof \Exception && !$this->catchErrors) {
                 throw $e;
             }
@@ -252,6 +253,7 @@ class Application implements ResetInterface
                 if (set_exception_handler($renderException) === $renderException) {
                     restore_exception_handler();
                 }
+
                 restore_exception_handler();
             } elseif (!$errorHandler) {
                 $finalHandler = $phpHandler[0]->setExceptionHandler(null);
@@ -265,9 +267,11 @@ class Application implements ResetInterface
             if ($empty === $_ENV['SHELL_VERBOSITY'] = $prevShellVerbosity[0]) {
                 unset($_ENV['SHELL_VERBOSITY']);
             }
+
             if ($empty === $_SERVER['SHELL_VERBOSITY'] = $prevShellVerbosity[1]) {
                 unset($_SERVER['SHELL_VERBOSITY']);
             }
+
             if (\function_exists('putenv')) {
                 @putenv('SHELL_VERBOSITY'.(false === ($prevShellVerbosity[2] ?? false) ? '' : '='.$prevShellVerbosity[2]));
             }
@@ -419,9 +423,11 @@ class Application implements ResetInterface
             if ($helpCommand instanceof LazyCommand) {
                 $helpCommand = $helpCommand->getCommand();
             }
+
             if ($helpCommand instanceof HelpCommand) {
                 $helpCommand->setCommand($command);
             }
+
             $command = $helpCommand;
         }
 
@@ -494,6 +500,7 @@ class Application implements ResetInterface
                 if ($command->isHidden() || $command->getName() !== $name) {
                     continue;
                 }
+
                 $suggestions->suggestValue(new Suggestion($command->getName(), $command->getDescription()));
                 foreach ($command->getAliases() as $name) {
                     $suggestions->suggestValue(new Suggestion($name, $command->getDescription()));
@@ -878,6 +885,7 @@ class Application implements ResetInterface
             foreach ($abbrevs as $abbrev) {
                 $maxLen = max(Helper::width($abbrev), $maxLen);
             }
+
             $abbrevs = array_map(static function ($cmd) use ($commandList, $usableWidth, $maxLen, &$commands) {
                 if ($commandList[$cmd]->isHidden()) {
                     unset($commands[array_search($cmd, $commands)]);
@@ -987,6 +995,7 @@ class Application implements ResetInterface
             if ('' !== $binary = $_SERVER['SYMFONY_CLI_BINARY_NAME'] ?? '') {
                 $message = str_replace('"composer require ', '"'.$binary.' composer require ', $message);
             }
+
             if ('' === $message || OutputInterface::VERBOSITY_VERBOSE <= $output->getVerbosity()) {
                 $class = get_debug_type($e);
                 $title = \sprintf('  [%s%s]  ', $class, 0 !== ($code = $e->getCode()) ? ' ('.$code.')' : '');
@@ -1015,13 +1024,16 @@ class Application implements ResetInterface
             if (!$e instanceof ExceptionInterface || OutputInterface::VERBOSITY_VERBOSE <= $output->getVerbosity()) {
                 $messages[] = \sprintf('<comment>%s</comment>', OutputFormatter::escape(\sprintf('In %s line %s:', basename($e->getFile()) ?: 'n/a', $e->getLine() ?: 'n/a')));
             }
+
             $messages[] = $emptyLine = \sprintf('<error>%s</error>', str_repeat(' ', $len));
             if ('' === $message || OutputInterface::VERBOSITY_VERBOSE <= $output->getVerbosity()) {
                 $messages[] = \sprintf('<error>%s%s</error>', $title, str_repeat(' ', max(0, $len - Helper::width($title))));
             }
+
             foreach ($lines as $line) {
                 $messages[] = \sprintf('<error>  %s  %s</error>', OutputFormatter::escape($line[0]), str_repeat(' ', $len - $line[1]));
             }
+
             $messages[] = $emptyLine;
             $messages[] = '';
 
@@ -1091,6 +1103,7 @@ class Application implements ResetInterface
         if (\function_exists('putenv')) {
             @putenv('SHELL_VERBOSITY='.$shellVerbosity);
         }
+
         $_ENV['SHELL_VERBOSITY'] = $shellVerbosity;
         $_SERVER['SHELL_VERBOSITY'] = $shellVerbosity;
     }
@@ -1144,6 +1157,7 @@ class Application implements ResetInterface
                             } else {
                                 $alarmEvent->abortExit();
                             }
+
                             $this->dispatcher->dispatch($alarmEvent);
                             $exitCode = $alarmEvent->getExitCode();
                         }
@@ -1451,6 +1465,7 @@ class Application implements ResetInterface
         if ($this->initialized) {
             return;
         }
+
         $this->initialized = true;
 
         foreach ($this->getDefaultCommands() as $command) {
@@ -1469,9 +1484,11 @@ class Application implements ResetInterface
         if ($this->container->has('event_dispatcher')) {
             $this->setDispatcher($this->container->get('event_dispatcher'));
         }
+
         if ($this->container->has('console.argument_resolver')) {
             $this->setArgumentResolver($this->container->get('console.argument_resolver'));
         }
+
         if ($this->container->has('console.command_loader')) {
             $this->setCommandLoader($this->container->get('console.command_loader'));
         }
@@ -1527,9 +1544,11 @@ class Application implements ResetInterface
             } else {
                 $definition->setOptions($this->getDefinition()->getOptions());
             }
+
             if ($isRoot) {
                 $definition->setArguments($this->getDefinition()->getArguments());
             }
+
             $definition->setIgnoreExtraArguments(true);
 
             $levelInput = null === $tokens ? clone $input : new ArgvInput(['', ...$tokens]);
@@ -1543,6 +1562,7 @@ class Application implements ResetInterface
                 // the node ignores validation errors, so the remaining tokens are its own
                 break;
             }
+
             $unparsed = $levelInput->getUnparsedTokens();
             $consumed = null === $tokens ? [] : \array_slice($tokens, 0, \count($tokens) - \count($unparsed));
 

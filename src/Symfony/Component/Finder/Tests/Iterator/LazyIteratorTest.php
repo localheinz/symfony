@@ -43,9 +43,11 @@ class LazyIteratorTest extends TestCase
 
         foreach ($iterator as $x) {
         }
+
         $this->assertSame(1, $count);
         foreach ($iterator as $x) {
         }
+
         $this->assertSame(2, $count);
     }
 }

@@ -105,8 +105,10 @@ class ServerLogHandlerTest extends TestCase
                     return;
                 }
             }
+
             usleep(100000);
         }
+
         $this->fail('Fail to read message from server');
     }
 }

@@ -41,6 +41,7 @@ class DateIntervalToStringTransformer implements DataTransformerInterface
         if (null === $value) {
             return '';
         }
+
         if (!$value instanceof \DateInterval) {
             throw new UnexpectedTypeException($value, \DateInterval::class);
         }
@@ -60,19 +61,24 @@ class DateIntervalToStringTransformer implements DataTransformerInterface
         if (null === $value) {
             return null;
         }
+
         if (!\is_string($value)) {
             throw new UnexpectedTypeException($value, 'string');
         }
+
         if ('' === $value) {
             return null;
         }
+
         if (!$this->isISO8601($value)) {
             throw new TransformationFailedException('Non ISO 8601 date strings are not supported yet.');
         }
+
         $valuePattern = '/^'.preg_replace('/%([yYmMdDhHiIsSwW])(\w)/', '(?P<$1>\d+)$2', $this->format).'$/';
         if (!preg_match($valuePattern, $value)) {
             throw new TransformationFailedException(\sprintf('Value "%s" contains intervals not accepted by format "%s".', $value, $this->format));
         }
+
         try {
             $dateInterval = new \DateInterval($value);
         } catch (\Exception $e) {

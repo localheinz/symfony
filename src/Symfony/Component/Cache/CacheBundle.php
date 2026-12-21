@@ -132,6 +132,7 @@ class CacheBundle extends AbstractBundle
                                         if ([0] === array_keys($values) && \is_array($values[0])) {
                                             return $values[0];
                                         }
+
                                         $adapters = [];
 
                                         foreach ($values as $k => $v) {
@@ -196,15 +197,18 @@ class CacheBundle extends AbstractBundle
         if (isset($config['prefix_seed'])) {
             $container->setParameter('cache.prefix.seed', $config['prefix_seed']);
         }
+
         if ($container->hasParameter('cache.prefix.seed')) {
             // Inline any env vars referenced in the parameter
             $container->setParameter('cache.prefix.seed', $container->resolveEnvPlaceholders($container->getParameter('cache.prefix.seed'), true));
         }
+
         foreach (['psr6', 'redis', 'valkey', 'memcached', 'doctrine_dbal', 'pdo', 'mongodb'] as $name) {
             if (isset($config[$name = 'default_'.$name.'_provider'])) {
                 $container->setAlias('cache.'.$name, new Alias(CachePoolPass::getServiceProvider($container, $config[$name]), false));
             }
         }
+
         $configuredPools = array_keys($config['pools']);
         foreach (['app', 'system'] as $name) {
             $config['pools']['cache.'.$name] = [
@@ -215,11 +219,13 @@ class CacheBundle extends AbstractBundle
                 'tags' => false,
             ];
         }
+
         $nativeTagAwareAdapters = [['cache.adapter.redis_tag_aware'], ['cache.adapter.valkey_tag_aware'], ['cache.adapter.pdo_tag_aware'], ['cache.adapter.mongodb_tag_aware']];
         foreach ($config['pools'] as $name => $pool) {
             if (null === ($pool['provider'] ??= null)) {
                 unset($pool['provider']);
             }
+
             // no adapter named and a provider given: the DSN decides which adapter to build
             $isDsnPool = !$pool['adapters'] && isset($pool['provider']);
             $pool['adapters'] = $pool['adapters'] ?: ['cache.app'];
@@ -246,6 +252,7 @@ class CacheBundle extends AbstractBundle
                 if (!isset($pool['provider']) && !\is_int($provider)) {
                     $pool['provider'] = $provider;
                 }
+
                 $definition = new ChildDefinition($adapter);
             } else {
                 $definition = new Definition(ChainAdapter::class, [$pool['adapters'], 0]);
@@ -263,6 +270,7 @@ class CacheBundle extends AbstractBundle
                 if (true !== $pool['tags'] && ($config['pools'][$pool['tags']]['tags'] ?? false)) {
                     $pool['tags'] = '.'.$pool['tags'].'.inner';
                 }
+
                 $container->register($name, TagAwareAdapter::class)
                     ->addArgument(new Reference('.'.$name.'.inner'))
                     ->addArgument(true !== $pool['tags'] ? new Reference($pool['tags']) : null)

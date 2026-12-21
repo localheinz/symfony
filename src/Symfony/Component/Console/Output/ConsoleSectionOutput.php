@@ -262,6 +262,7 @@ class ConsoleSectionOutput extends StreamOutput
                 if (!str_ends_with($sectionContent, \PHP_EOL)) {
                     $sectionContent .= \PHP_EOL;
                 }
+
                 $erasedContent[] = $sectionContent;
             }
         }
@@ -312,6 +313,7 @@ class ConsoleSectionOutput extends StreamOutput
                 ++$rows;
                 $column = 0;
             }
+
             $column += $charWidth;
         }
 

@@ -49,6 +49,7 @@ final class VonageRequestParser extends AbstractRequestParser
         if (!$request->headers->has('Authorization')) {
             throw new RejectWebhookException(406, 'Missing "Authorization" header.');
         }
+
         $claims = $this->validateSignature(substr($request->headers->get('Authorization'), \strlen('Bearer ')), $secret);
 
         if (!\is_string($claims['payload_hash'] ?? null) || !hash_equals(hash('sha256', $request->getContent()), $claims['payload_hash'])) {

@@ -46,6 +46,7 @@ final class InputFile extends \SplFileInfo
                 register_shutdown_function(self::cleanupAll(...));
                 self::$shutdownRegistered = true;
             }
+
             self::$tempFiles[$path] = getmypid();
         }
     }
@@ -201,6 +202,7 @@ final class InputFile extends \SplFileInfo
             if (!@rename($this->getPathname(), $target)) {
                 throw new InvalidFileException(\sprintf('Could not move the file "%s" to "%s".', $this->getPathname(), $target));
             }
+
             unset(self::$tempFiles[$this->getPathname()]);
         } else {
             if (!@copy($this->getPathname(), $target)) {

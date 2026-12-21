@@ -271,6 +271,7 @@ final class SameOriginCsrfTokenManager implements CsrfTokenManagerInterface
             if (!$request->headers->has($header)) {
                 continue;
             }
+
             $source = $request->headers->get($header);
 
             if (str_starts_with($source.'/', $target)) {

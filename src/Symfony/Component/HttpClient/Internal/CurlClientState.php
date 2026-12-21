@@ -119,10 +119,12 @@ final class CurlClientState extends ClientState
             if (\defined('CURLPIPE_MULTIPLEX')) {
                 curl_multi_setopt($this->handle, \CURLMOPT_PIPELINING, \CURLPIPE_MULTIPLEX);
             }
+
             $maxHostConnections = $this->maxHostConnections;
             if (\defined('CURLMOPT_MAX_HOST_CONNECTIONS') && 0 < $maxHostConnections) {
                 $maxHostConnections = curl_multi_setopt($this->handle, \CURLMOPT_MAX_HOST_CONNECTIONS, $maxHostConnections) ? min(50 * $maxHostConnections, 4294967295) : $maxHostConnections;
             }
+
             if (\defined('CURLMOPT_MAXCONNECTS') && 0 < $maxHostConnections) {
                 curl_multi_setopt($this->handle, \CURLMOPT_MAXCONNECTS, $maxHostConnections);
             }

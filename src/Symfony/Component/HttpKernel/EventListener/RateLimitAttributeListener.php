@@ -102,6 +102,7 @@ final class RateLimitAttributeListener implements EventSubscriberInterface
             if (filter_var($ip, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6)) {
                 $ip = IpUtils::anonymize($ip, 0, 8);
             }
+
             $key = $ip.'~'.$path;
         } elseif (\is_string($key = $attribute->key) && str_contains($key, '{')) {
             $key = KeyPlaceholderResolver::resolve($key, $event);

@@ -124,10 +124,12 @@ class CollapsibleWidget extends AbstractWidget implements FocusableInterface, Pa
         if ($this->expanded) {
             $this->detachChild($this->content);
         }
+
         $this->content = $content;
         if ($this->expanded) {
             $this->attachChild($content);
         }
+
         $this->invalidate();
 
         return $this;
@@ -148,6 +150,7 @@ class CollapsibleWidget extends AbstractWidget implements FocusableInterface, Pa
             $this->detachChild($this->content);
             $this->dispatch(new CollapseEvent($this));
         }
+
         $this->invalidate();
     }
 

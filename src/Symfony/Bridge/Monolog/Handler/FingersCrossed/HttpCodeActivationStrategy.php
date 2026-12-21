@@ -36,6 +36,7 @@ final class HttpCodeActivationStrategy implements ActivationStrategyInterface
             if (!\array_key_exists('code', $exclusion)) {
                 throw new \LogicException('An exclusion must have a "code" key.');
             }
+
             if (!\array_key_exists('urls', $exclusion)) {
                 throw new \LogicException('An exclusion must have a "urls" key.');
             }

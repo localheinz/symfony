@@ -38,12 +38,15 @@ trait CompiledUrlMatcherTrait
         if ($ret = $this->doMatch($pathinfo, $allow, $allowSchemes, $trailingSlashSchemes)) {
             return $ret;
         }
+
         if ($allow) {
             throw new MethodNotAllowedException(array_keys($allow));
         }
+
         if (!$this instanceof RedirectableUrlMatcherInterface) {
             throw new ResourceNotFoundException(\sprintf('No routes found for "%s".', $pathinfo));
         }
+
         if (!\in_array($this->context->getMethod(), ['HEAD', 'GET'], true)) {
             // no-op
         } elseif ($allowSchemes) {
@@ -65,9 +68,11 @@ trait CompiledUrlMatcherTrait
             if ($ret = $this->doMatch($pathinfo, $allow, $allowSchemes, $trailingSlashSchemes)) {
                 return $this->redirect(preg_replace(['#^/[\t\n\r]*+\K/#', '#^/[\t\n\r]*+\K\\\\#'], ['%2F', '%5C'], $pathinfo), $ret['_route']) + $ret;
             }
+
             if ($allowSchemes = $allowSchemes ?: $trailingSlashSchemes) {
                 goto redirect_scheme;
             }
+
             if ($allowSchemes = $fallbackSchemes) {
                 $pathinfo = $fallbackPathinfo;
                 goto redirect_scheme;
@@ -106,6 +111,7 @@ trait CompiledUrlMatcherTrait
         if ('HEAD' === $requestMethod) {
             $canonicalMethod = 'GET';
         }
+
         $supportsRedirections = 'GET' === $canonicalMethod && $this instanceof RedirectableUrlMatcherInterface;
 
         foreach ($this->staticRoutes[$trimmedPathinfo] ?? [] as [$ret, $requiredHost, $requiredMethods, $requiredSchemes, $hasTrailingSlash, , $condition]) {
@@ -117,6 +123,7 @@ trait CompiledUrlMatcherTrait
                 if ('{' !== $requiredHost[0] ? $requiredHost !== $host : !preg_match($requiredHost, $host, $hostMatches)) {
                     continue;
                 }
+
                 if ('{' === $requiredHost[0] && $hostMatches) {
                     $hostMatches['_route'] = $ret['_route'];
                     $ret = $this->mergeDefaults($hostMatches, $ret);
@@ -133,6 +140,7 @@ trait CompiledUrlMatcherTrait
 
                     return $allow = $allowSchemes = [];
                 }
+
                 continue;
             }
 
@@ -188,6 +196,7 @@ trait CompiledUrlMatcherTrait
 
                             return $allow = $allowSchemes = [];
                         }
+
                         continue;
                     }
 

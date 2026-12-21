@@ -61,6 +61,7 @@ class YamlEncoder implements EncoderInterface, DecoderInterface
         if (!$dumper) {
             $dumper = \array_key_exists(self::YAML_INDENTATION, $defaultContext) ? new Dumper($defaultContext[self::YAML_INDENTATION]) : new Dumper();
         }
+
         $this->dumper = $dumper;
         $this->parser = $parser ?? new Parser();
         unset($defaultContext[self::YAML_INDENTATION]);

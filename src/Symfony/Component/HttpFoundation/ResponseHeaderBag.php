@@ -131,9 +131,11 @@ class ResponseHeaderBag extends HeaderBag
             if ($replace) {
                 $this->cookies = [];
             }
+
             foreach ((array) $values as $cookie) {
                 $this->setCookie(Cookie::fromString($cookie));
             }
+
             $this->headerNames[$uniqueKey] = $key;
 
             return;

@@ -25,6 +25,7 @@ final class WithAccessors
         if (!($this->getter || $this->setter || $this->adder || $this->remover)) {
             throw new LogicException('At least one of "getter", "setter", "adder", or "remover" must be defined.');
         }
+
         if ($this->adder xor $this->remover) {
             throw new LogicException('Both "adder" and "remover" must be defined when either is set.');
         }

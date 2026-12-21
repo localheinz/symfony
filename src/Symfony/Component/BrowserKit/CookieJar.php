@@ -59,9 +59,11 @@ class CookieJar
                 if (!self::pathMatches($cookiePath, $path) || !isset($namedCookies[$name])) {
                     continue;
                 }
+
                 if ($domain && $namedCookies[$name]->isHostOnly() && ltrim($domain, '.') !== self::normalizeDomain($namedCookies[$name]->getDomain())) {
                     continue;
                 }
+
                 if (null === $match || self::isMoreSpecific($namedCookies[$name], $match)) {
                     $match = $namedCookies[$name];
                 }
@@ -186,6 +188,7 @@ class CookieJar
         if (isset($parts['host'])) {
             $parts['host'] = self::normalizeDomain($parts['host']);
         }
+
         $cookies = [];
         foreach ($this->cookieJar as $domain => $pathCookies) {
             if ($domain) {

@@ -162,9 +162,11 @@ class RegisterListenersPass implements CompilerPassInterface
             if (!$r = $container->getReflectionClass($class)) {
                 throw new InvalidArgumentException(\sprintf('Class "%s" used for service "%s" cannot be found.', $class, $id));
             }
+
             if (!$r->isSubclassOf(EventSubscriberInterface::class)) {
                 throw new InvalidArgumentException(\sprintf('Service "%s" must implement interface "%s".', $id, EventSubscriberInterface::class));
             }
+
             $class = $r->name;
 
             $dispatcherDefinitions = [];
@@ -196,9 +198,11 @@ class RegisterListenersPass implements CompilerPassInterface
                     ++$noPreload;
                 }
             }
+
             if ($noPreload && \count($extractingDispatcher->listeners) === $noPreload) {
                 $container->getDefinition($id)->addTag('container.no_preload');
             }
+
             $extractingDispatcher->listeners = [];
             ExtractingEventDispatcher::$aliases = [];
         }

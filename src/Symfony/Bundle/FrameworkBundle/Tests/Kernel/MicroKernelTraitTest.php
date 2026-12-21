@@ -226,6 +226,7 @@ class MicroKernelTraitTest extends TestCase
         } finally {
             ini_set('error_log', $initialErrorLog);
         }
+
         $this->assertCount(1, $logger->getLogs());
 
         $kernel->getContainer()->get('services_resetter')->reset();

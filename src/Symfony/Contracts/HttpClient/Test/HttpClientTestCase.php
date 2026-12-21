@@ -257,6 +257,7 @@ abstract class HttpClientTestCase extends TestCase
             foreach ($client->stream($response) as $chunk) {
                 $this->assertTrue($chunk->isFirst());
             }
+
             $this->fail(ClientExceptionInterface::class.' expected');
         } catch (ClientExceptionInterface) {
         }
@@ -294,6 +295,7 @@ abstract class HttpClientTestCase extends TestCase
         try {
             foreach ($client->stream($response) as $r => $chunk) {
             }
+
             $this->fail(TransportExceptionInterface::class.' expected');
         } catch (TransportExceptionInterface) {
             $this->addToAssertionCount(1);
@@ -668,6 +670,7 @@ abstract class HttpClientTestCase extends TestCase
         try {
             foreach ($client->stream([$response]) as $chunk) {
             }
+
             $this->fail(ClientExceptionInterface::class.' expected');
         } catch (TransportExceptionInterface $e) {
             $this->assertSame('Aborting the request.', $e->getPrevious()->getMessage());
@@ -692,6 +695,7 @@ abstract class HttpClientTestCase extends TestCase
         try {
             foreach ($client->stream([$response]) as $chunk) {
             }
+
             $this->fail('Error expected');
         } catch (\Error $e) {
             $this->assertSame('BUG.', $e->getMessage());
@@ -903,6 +907,7 @@ abstract class HttpClientTestCase extends TestCase
                 } catch (TransportExceptionInterface) {
                 }
             }
+
             $responses = [];
 
             $duration = microtime(true) - $start;

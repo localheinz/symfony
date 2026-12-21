@@ -59,6 +59,7 @@ class HttpUtils
         if (null !== $this->secureDomainRegexp && 'https' === $this->urlMatcher->getContext()->getScheme() && preg_match('#^https?:[/\\\\]{2,}+[^/\\\\?\#]*+\\\\?#i', $path, $host) && !preg_match(\sprintf($this->secureDomainRegexp, preg_quote($request->getHttpHost())), $host[0])) {
             $path = '/';
         }
+
         if (null !== $this->domainRegexp && preg_match('#^https?:[/\\\\]{2,}+[^/\\\\?\#]*+\\\\?#i', $path, $host) && !preg_match(\sprintf($this->domainRegexp, preg_quote($request->getHttpHost())), $host[0])) {
             $path = '/';
         }
@@ -78,6 +79,7 @@ class HttpUtils
         if ($trustedProxies = Request::getTrustedProxies()) {
             Request::setTrustedProxies([], Request::getTrustedHeaderSet());
         }
+
         $request->server->remove('SYMFONY_SUB_REQUEST_TRUSTED_HEADER_SET');
 
         // Trusted proxies are disabled above, so getBaseUrl() now returns only the
@@ -100,9 +102,11 @@ class HttpUtils
             if ($trustedProxies) {
                 Request::setTrustedProxies($trustedProxies, Request::getTrustedHeaderSet());
             }
+
             if (isset($server['SYMFONY_SUB_REQUEST_TRUSTED_HEADER_SET'])) {
                 $request->server->set('SYMFONY_SUB_REQUEST_TRUSTED_HEADER_SET', $server['SYMFONY_SUB_REQUEST_TRUSTED_HEADER_SET']);
             }
+
             if ($resetBaseUrl) {
                 $context->setBaseUrl($contextBaseUrl);
             }
@@ -116,9 +120,11 @@ class HttpUtils
         if ($request->attributes->has(SecurityRequestAttributes::AUTHENTICATION_ERROR)) {
             $newRequest->attributes->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $request->attributes->get(SecurityRequestAttributes::AUTHENTICATION_ERROR));
         }
+
         if ($request->attributes->has(SecurityRequestAttributes::ACCESS_DENIED_ERROR)) {
             $newRequest->attributes->set(SecurityRequestAttributes::ACCESS_DENIED_ERROR, $request->attributes->get(SecurityRequestAttributes::ACCESS_DENIED_ERROR));
         }
+
         if ($request->attributes->has(SecurityRequestAttributes::LAST_USERNAME)) {
             $newRequest->attributes->set(SecurityRequestAttributes::LAST_USERNAME, $request->attributes->get(SecurityRequestAttributes::LAST_USERNAME));
         }
@@ -126,6 +132,7 @@ class HttpUtils
         if ($request->attributes->has('_format')) {
             $newRequest->attributes->set('_format', $request->attributes->get('_format'));
         }
+
         if ($request->getDefaultLocale() !== $request->getLocale()) {
             $newRequest->setLocale($request->getLocale());
         }

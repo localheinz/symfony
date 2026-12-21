@@ -444,6 +444,7 @@ class LazyProxyTraitTest extends TestCase
             $class = __CLASS__.'\\'.debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['function'].'_L'.$r->getStartLine();
             class_alias($r->name, $class);
         }
+
         $proxy = str_replace($r->name, $class, ProxyHelper::generateLazyProxy($r));
         $class = str_replace('\\', '_', $class).'_'.md5($proxy);
 

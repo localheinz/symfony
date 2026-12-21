@@ -65,6 +65,7 @@ final class AmqpStamp implements SenderStampInterface
                 $attr['priority'] = $priority;
             }
         }
+
         $attr['timestamp'] ??= $amqpEnvelope->getTimestamp();
         $attr['app_id'] ??= $amqpEnvelope->getAppId();
         $attr['message_id'] ??= $amqpEnvelope->getMessageId();

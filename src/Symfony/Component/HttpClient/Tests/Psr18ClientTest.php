@@ -113,6 +113,7 @@ class Psr18ClientTest extends TestCase
                 while ('' !== $chunk = $sentBody()) {
                     $received .= $chunk;
                 }
+
                 $sentBody = $received;
             }
 

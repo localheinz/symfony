@@ -292,6 +292,7 @@ class DeepCloneTest extends TestCase
         foreach ($clone->storage as $k) {
             $clonedKey = $k;
         }
+
         $this->assertSame($clone->keyOutside, $clonedKey, 'Identity must be preserved between the storage key and the outside reference');
     }
 
@@ -315,6 +316,7 @@ class DeepCloneTest extends TestCase
         foreach ($clone->storage as $k) {
             $clonedKey = $k;
         }
+
         $this->assertSame($clone->valueOutside, $clone->storage[$clonedKey], 'Identity must be preserved between the stored value and the outside reference');
     }
 
@@ -1049,13 +1051,16 @@ class DeepCloneTest extends TestCase
             if (\is_resource($value)) {
                 self::fail(\sprintf('Found resource of type "%s" at path "%s" in serialized data.', get_resource_type($value), $currentPath));
             }
+
             if (\is_object($value)) {
                 self::fail(\sprintf('Found object of class "%s" at path "%s" in serialized data.', $value::class, $currentPath));
             }
+
             if (\is_array($value)) {
                 self::assertPureArray($value, $currentPath, false);
             }
         }
+
         if ($root) {
             self::assertTrue(true);
         }

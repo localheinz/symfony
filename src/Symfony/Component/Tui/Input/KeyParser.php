@@ -379,6 +379,7 @@ final class KeyParser
         if (($modifier & self::MOD_SHIFT) && isset($match[2]) && '' !== $match[2]) {
             $codepoint = (int) $match[2];
         }
+
         $codepoint = self::KEYPAD_CODEPOINTS[$codepoint] ?? $codepoint;
 
         // Control characters and the private use area of functional keys type nothing
@@ -429,10 +430,12 @@ final class KeyParser
                 $kitty['codepoint'] = $kitty['shifted_symbol'];
                 $kitty['modifier'] &= ~self::MOD_SHIFT;
             }
+
             if (null !== $kitty && null !== $keyName = $this->keyNameFromCodepoint($kitty['codepoint'])) {
                 if (null === $mods = $this->modsFromFlags($kitty['modifier'])) {
                     return null;
                 }
+
                 $key = $mods ? implode('+', $mods).'+'.$keyName : $keyName;
 
                 return ['key' => $key, 'event_type' => $kitty['event_type']];
@@ -483,6 +486,7 @@ final class KeyParser
         if (!$this->kittyProtocolActive && "\n" === $data) {
             return $press('enter');
         }
+
         if (!$this->kittyProtocolActive) {
             $matched = match ($data) {
                 "\x1b\r" => $press('alt+enter'),
@@ -500,9 +504,11 @@ final class KeyParser
                 if ($code >= 1 && $code <= 26) {
                     return $press('ctrl+alt+'.\chr($code + 96));
                 }
+
                 if (($code >= 48 && $code <= 57) || ($code >= 97 && $code <= 122) || \in_array($data[1], self::SYMBOL_KEYS, true)) {
                     return $press('alt+'.$data[1]);
                 }
+
                 if ($code >= 65 && $code <= 90) {
                     return $press('shift+alt+'.strtolower($data[1]));
                 }
@@ -514,6 +520,7 @@ final class KeyParser
             if ($code >= 1 && $code <= 26) {
                 return $press('ctrl+'.\chr($code + 96));
             }
+
             if ($code >= 32 && $code <= 126) {
                 return $press($data);
             }
@@ -626,6 +633,7 @@ final class KeyParser
         if (!preg_match('/^\x1b\[1;(\d+)(?::(\d+))?([HF])$/', $data, $match)) {
             return null;
         }
+
         $modifierValue = (int) $match[1];
         $eventType = $this->parseEventType('' !== $match[2] ? $match[2] : null);
         $codepoint = self::FUNCTIONAL_CODEPOINTS['H' === $match[3] ? 'home' : 'end'];
@@ -713,6 +721,7 @@ final class KeyParser
         if ($effective & ~(self::MOD_SHIFT | self::MOD_ALT | self::MOD_CTRL | self::MOD_CSI_ONLY)) {
             return null;
         }
+
         foreach (self::MODIFIER_NAMES as $name => $bit) {
             if ($effective & $bit) {
                 $mods[] = $name;
@@ -754,10 +763,12 @@ final class KeyParser
                     if ($ctrl && !$alt && !$shift && "\x00" === $data) {
                         return true;
                     }
+
                     if ($alt && !$ctrl && !$shift && "\x1b " === $data) {
                         return true;
                     }
                 }
+
                 if (0 === $modifier) {
                     return ' ' === $data || $this->matchesKittySequence($data, self::CODEPOINTS['space'], 0);
                 }
@@ -768,6 +779,7 @@ final class KeyParser
                 if ($shift && !$ctrl && !$alt) {
                     return "\x1b[Z" === $data || $this->matchesKittySequence($data, self::CODEPOINTS['tab'], self::MOD_SHIFT);
                 }
+
                 if (0 === $modifier) {
                     return "\t" === $data || $this->matchesKittySequence($data, self::CODEPOINTS['tab'], 0);
                 }
@@ -783,12 +795,14 @@ final class KeyParser
                     ) {
                         return true;
                     }
+
                     if ($this->kittyProtocolActive) {
                         return "\x1b\r" === $data || "\n" === $data;
                     }
 
                     return false;
                 }
+
                 if ($alt && !$ctrl && !$shift) {
                     if (
                         $this->matchesKittySequence($data, self::CODEPOINTS['enter'], self::MOD_ALT)
@@ -796,12 +810,14 @@ final class KeyParser
                     ) {
                         return true;
                     }
+
                     if (!$this->kittyProtocolActive) {
                         return "\x1b\r" === $data;
                     }
 
                     return false;
                 }
+
                 if (0 === $modifier) {
                     return "\r" === $data
                         || (!$this->kittyProtocolActive && "\n" === $data)
@@ -821,6 +837,7 @@ final class KeyParser
 
                     return $this->matchesKittySequence($data, self::CODEPOINTS['backspace'], self::MOD_ALT);
                 }
+
                 if (0 === $modifier) {
                     return "\x7f" === $data || "\x08" === $data || $this->matchesKittySequence($data, self::CODEPOINTS['backspace'], 0);
                 }
@@ -832,6 +849,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['insert'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['insert'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'insert', $modifier)) {
                     return true;
                 }
@@ -843,6 +861,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['delete'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['delete'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'delete', $modifier)) {
                     return true;
                 }
@@ -861,6 +880,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['home'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['home'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'home', $modifier)) {
                     return true;
                 }
@@ -872,6 +892,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['end'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['end'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'end', $modifier)) {
                     return true;
                 }
@@ -883,6 +904,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['page_up'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['page_up'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'page_up', $modifier)) {
                     return true;
                 }
@@ -894,6 +916,7 @@ final class KeyParser
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['page_down'])
                         || $this->matchesKittySequence($data, self::FUNCTIONAL_CODEPOINTS['page_down'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'page_down', $modifier)) {
                     return true;
                 }
@@ -904,10 +927,12 @@ final class KeyParser
                 if ($alt && !$ctrl && !$shift) {
                     return "\x1bp" === $data || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['up'], self::MOD_ALT);
                 }
+
                 if (0 === $modifier) {
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['up'])
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['up'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'up', $modifier)) {
                     return true;
                 }
@@ -918,10 +943,12 @@ final class KeyParser
                 if ($alt && !$ctrl && !$shift) {
                     return "\x1bn" === $data || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['down'], self::MOD_ALT);
                 }
+
                 if (0 === $modifier) {
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['down'])
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['down'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'down', $modifier)) {
                     return true;
                 }
@@ -935,15 +962,18 @@ final class KeyParser
                         || "\x1bb" === $data
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['left'], self::MOD_ALT);
                 }
+
                 if ($ctrl && !$alt && !$shift) {
                     return "\x1b[1;5D" === $data
                         || $this->matchesLegacyModifierSequence($data, 'left', self::MOD_CTRL)
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['left'], self::MOD_CTRL);
                 }
+
                 if (0 === $modifier) {
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['left'])
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['left'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'left', $modifier)) {
                     return true;
                 }
@@ -957,15 +987,18 @@ final class KeyParser
                         || "\x1bf" === $data
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['right'], self::MOD_ALT);
                 }
+
                 if ($ctrl && !$alt && !$shift) {
                     return "\x1b[1;5C" === $data
                         || $this->matchesLegacyModifierSequence($data, 'right', self::MOD_CTRL)
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['right'], self::MOD_CTRL);
                 }
+
                 if (0 === $modifier) {
                     return $this->matchesLegacySequence($data, self::LEGACY_KEY_SEQUENCES['right'])
                         || $this->matchesKittySequence($data, self::ARROW_CODEPOINTS['right'], 0);
                 }
+
                 if ($this->matchesLegacyModifierSequence($data, 'right', $modifier)) {
                     return true;
                 }
@@ -1143,6 +1176,7 @@ final class KeyParser
                 // An unknown modifier must not match the bare key
                 return null;
             }
+
             $modifier |= $bit;
         }
 

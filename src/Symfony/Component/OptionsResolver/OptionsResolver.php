@@ -1018,6 +1018,7 @@ class OptionsResolver implements Options
                         $resolver->prototypeIndex = $index;
                         $values[$index] = $resolver->resolve($prototypeValue);
                     }
+
                     $value = $values;
                 } else {
                     $value = $resolver->resolve($value);

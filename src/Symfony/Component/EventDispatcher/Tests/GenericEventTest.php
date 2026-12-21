@@ -113,6 +113,7 @@ class GenericEventTest extends TestCase
         foreach ($this->event as $key => $value) {
             $data[$key] = $value;
         }
+
         $this->assertEquals(['name' => 'Event'], $data);
     }
 }

@@ -48,6 +48,7 @@ class BoundsType extends AbstractType
             if (isset($emptyData['from'])) {
                 $fromOptions['empty_data'] = $emptyData['from'];
             }
+
             if (isset($emptyData['to'])) {
                 $toOptions['empty_data'] = $emptyData['to'];
             }

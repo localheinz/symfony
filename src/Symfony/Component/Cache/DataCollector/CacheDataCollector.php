@@ -141,6 +141,7 @@ class CacheDataCollector extends DataCollector implements LateDataCollectorInter
                     ++$statistics[$name]['deletes'];
                 }
             }
+
             if ($statistics[$name]['reads']) {
                 $statistics[$name]['hit_read_ratio'] = round(100 * $statistics[$name]['hits'] / $statistics[$name]['reads'], 2);
             } else {
@@ -168,6 +169,7 @@ class CacheDataCollector extends DataCollector implements LateDataCollectorInter
                 $totals[$key] += $statistics[$name][$key];
             }
         }
+
         if ($totals['reads']) {
             $totals['hit_read_ratio'] = round(100 * $totals['hits'] / $totals['reads'], 2);
         } else {

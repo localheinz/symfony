@@ -72,6 +72,7 @@ class FormRegistry implements FormRegistryInterface
                 if (!class_exists($name)) {
                     throw new InvalidArgumentException(\sprintf('Could not load type "%s": class does not exist.', $name));
                 }
+
                 if (!is_subclass_of($name, FormTypeInterface::class)) {
                     if ((new \ReflectionClass($name))->getAttributes(AsFormType::class, \ReflectionAttribute::IS_INSTANCEOF)) {
                         throw new InvalidArgumentException(\sprintf('Could not load type "%s": the class uses the #[AsFormType] attribute but is not registered as a form type. Make sure the class is discovered by the service container.', $name));

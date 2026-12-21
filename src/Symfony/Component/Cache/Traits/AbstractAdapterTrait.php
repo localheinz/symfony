@@ -113,12 +113,14 @@ trait AbstractAdapterTrait
                     $namespaceVersionToClear = $v;
                 }
             }
+
             $namespaceToClear = $rootNamespace.$namespaceVersionToClear;
             $namespaceVersion = self::formatNamespaceVersion(mt_rand());
             try {
                 $e = $this->doSave([static::NS_SEPARATOR.$rootNamespace => $namespaceVersion], 0);
             } catch (\Exception $e) {
             }
+
             if (true !== $e && [] !== $e) {
                 $cleared = false;
                 $message = 'Failed to save the new namespace'.($e instanceof \Exception ? ': '.$e->getMessage() : '.');
@@ -177,6 +179,7 @@ trait AbstractAdapterTrait
                 }
             } catch (\Exception $e) {
             }
+
             $message = 'Failed to delete key "{key}"'.($e instanceof \Exception ? ': '.$e->getMessage() : '.');
             CacheItem::log($this->logger, $message, ['key' => $key, 'exception' => $e, 'cache-adapter' => get_debug_type($this)]);
             $ok = false;
@@ -229,6 +232,7 @@ trait AbstractAdapterTrait
             CacheItem::log($this->logger, 'Failed to fetch items: '.$e->getMessage(), ['keys' => $keys, 'exception' => $e, 'cache-adapter' => get_debug_type($this)]);
             $items = [];
         }
+
         $ids = array_combine($ids, $keys);
 
         return $this->generateItems($items, $ids);
@@ -239,6 +243,7 @@ trait AbstractAdapterTrait
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         $this->deferred[$item->getKey()] = $item;
 
         return $this->commit();
@@ -249,6 +254,7 @@ trait AbstractAdapterTrait
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         $this->deferred[$item->getKey()] = $item;
 
         return true;
@@ -293,6 +299,7 @@ trait AbstractAdapterTrait
         if ($this->deferred) {
             $this->commit();
         }
+
         $this->namespaceVersion = '';
         $this->ids = [];
     }
@@ -323,6 +330,7 @@ trait AbstractAdapterTrait
                 if (!isset($keys[$id])) {
                     throw new InvalidArgumentException(\sprintf('Could not match value id "%s" to keys "%s".', $id, implode('", "', $keys)));
                 }
+
                 $key = $keys[$id];
                 unset($keys[$id]);
                 yield $key => $f($key, $value, true);
@@ -353,6 +361,7 @@ trait AbstractAdapterTrait
                 foreach ($this->doFetch([static::NS_SEPARATOR.$rootNamespace]) as $v) {
                     $this->namespaceVersion = $v;
                 }
+
                 $e = true;
                 if ('1'.static::NS_SEPARATOR === $this->namespaceVersion) {
                     $this->namespaceVersion = self::formatNamespaceVersion(time());
@@ -360,6 +369,7 @@ trait AbstractAdapterTrait
                 }
             } catch (\Exception $e) {
             }
+
             if (true !== $e && [] !== $e) {
                 $message = 'Failed to save the new namespace'.($e instanceof \Exception ? ': '.$e->getMessage() : '.');
                 CacheItem::log($this->logger, $message, ['exception' => $e instanceof \Exception ? $e : null, 'cache-adapter' => get_debug_type($this)]);
@@ -381,6 +391,7 @@ trait AbstractAdapterTrait
             if (null === $this->maxIdLength) {
                 return $namespace.$key;
             }
+
             if (\strlen($id = $namespace.$key) <= $this->maxIdLength) {
                 return $id;
             }
@@ -388,6 +399,7 @@ trait AbstractAdapterTrait
             // The hash must resist collisions, or two keys could share the same id
             $this->ids[$key] = $id = substr_replace(base64_encode(substr(hash('sha256', $key, true), 0, 16)), static::NS_SEPARATOR, -(\strlen($this->namespaceVersion) + 2));
         }
+
         $id = $namespace.$id;
 
         if (null !== $this->maxIdLength && \strlen($id) > $this->maxIdLength) {

@@ -88,6 +88,7 @@ class TestContainer extends Container
             if (!$service instanceof \Closure) {
                 throw new InvalidArgumentException(\sprintf('The "%s" service is non-shared and must be replaced by a closure that should act as a factory.', $id));
             }
+
             $container->factories[$renamedId] = $container->factories['service_container'][$renamedId] = $service;
 
             return;

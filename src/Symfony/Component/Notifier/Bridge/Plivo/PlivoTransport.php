@@ -83,6 +83,7 @@ final class PlivoTransport extends AbstractTransport
             } catch (JsonException) {
                 $error['error'] = $response->getContent(false);
             }
+
             throw new TransportException(\sprintf('Unable to send the SMS - status code: "%s": "%s".', $statusCode, $error['error'] ?? 'unknown error'), $response);
         }
 

@@ -190,6 +190,7 @@ class Profiler implements ResetInterface
         foreach ($this->collectors as $collector) {
             $collector->reset();
         }
+
         $this->enabled = $this->initiallyEnabled;
     }
 

@@ -181,6 +181,7 @@ final class MapInput
                 if ($spec->isRequired() && \in_array($value, [null, []], true)) {
                     continue;
                 }
+
                 $this->class->getProperty($name)->setValue($instance, $this->resolveValue($input, $name));
             } elseif ($spec instanceof Option) {
                 $this->class->getProperty($name)->setValue($instance, $this->resolveValue($input, $name));

@@ -86,9 +86,11 @@ class Esi extends AbstractSurrogate
             if (isset($options['src'])) {
                 $chunks[$i] = $boundary.$options['src']."\n".($options['alt'] ?? '')."\n".('continue' === ($options['onerror'] ?? ''))."\n";
             }
+
             $chunks[$i + 1] = '';
             $i += 3;
         }
+
         $content = $boundary.strtr(implode('', $chunks), $sections).$boundary;
 
         $response->setContent($content);

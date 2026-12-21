@@ -169,6 +169,7 @@ class LockStoreTest extends AbstractStoreTestCase
                 if (isset($this->stored[(string) $key]) && $this->stored[(string) $key] !== $key) {
                     throw new LockConflictedException();
                 }
+
                 $this->stored[(string) $key] = $key;
                 $this->keys[] = $key;
             }
@@ -344,6 +345,7 @@ class LockStoreTest extends AbstractStoreTestCase
                 if ($this->saveCalls === $this->failAtCall) {
                     throw new \RuntimeException('forced save failure');
                 }
+
                 $this->stored[(string) $key] = true;
             }
 

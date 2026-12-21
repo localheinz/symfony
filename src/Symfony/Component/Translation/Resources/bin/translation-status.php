@@ -188,6 +188,7 @@ function findTransUnitMismatches(array $baseTranslationKeys, array $translatedKe
         if (!isset($translatedKeys[$translationId])) {
             continue;
         }
+
         if ($translatedKeys[$translationId] !== $translationKey) {
             $mismatches[$translationId] = [
                 'found' => $translatedKeys[$translationId],
@@ -234,6 +235,7 @@ function printTable($translations, $verboseOutput, bool $includeCompletedLanguag
 
         return;
     }
+
     $longestLocaleNameLength = max(array_map('strlen', array_keys($translations)));
 
     foreach ($translations as $locale => $translation) {
@@ -267,8 +269,10 @@ function printTable($translations, $verboseOutput, bool $includeCompletedLanguag
             foreach ($translation['missingKeys'] as $id => $content) {
                 echo sprintf('|      (id=%s) %s', $id, $content).\PHP_EOL;
             }
+
             $shouldBeClosed = true;
         }
+
         if ($verboseOutput && $translation['mismatches']) {
             echo '|    Mismatches between trans-unit id and source:'.\PHP_EOL;
 
@@ -276,16 +280,20 @@ function printTable($translations, $verboseOutput, bool $includeCompletedLanguag
                 echo sprintf('|      (id=%s) Expected: %s', $id, $content['expected']).\PHP_EOL;
                 echo sprintf('|              Found:    %s', $content['found']).\PHP_EOL;
             }
+
             $shouldBeClosed = true;
         }
+
         if ($verboseOutput && $translation['mixedAlphabetWords']) {
             echo '|    Words mixing letters from the Latin, Cyrillic and Greek alphabets:'.\PHP_EOL;
 
             foreach ($translation['mixedAlphabetWords'] as [$id, $word]) {
                 echo sprintf('|      (id=%s) %s', $id, $word).\PHP_EOL;
             }
+
             $shouldBeClosed = true;
         }
+
         if ($shouldBeClosed) {
             echo str_repeat('-', 80).\PHP_EOL;
         }

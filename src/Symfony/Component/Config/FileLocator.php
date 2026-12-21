@@ -63,6 +63,7 @@ class FileLocator implements FileLocatorInterface
                 if ($first) {
                     return $file;
                 }
+
                 $filepaths[] = $file;
             } else {
                 $notfound[] = $file;

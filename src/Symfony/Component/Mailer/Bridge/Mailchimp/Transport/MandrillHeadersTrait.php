@@ -58,6 +58,7 @@ trait MandrillHeadersTrait
                 if (true === $tracking->getOpens()) {
                     $enabledAspects[] = 'opens';
                 }
+
                 if (true === $tracking->getClicks()) {
                     $enabledAspects[] = 'clicks';
                 }
@@ -66,6 +67,7 @@ trait MandrillHeadersTrait
                 // other value, so "none" is used deliberately when no aspect is explicitly enabled.
                 $headers->addTextHeader('X-MC-Track', $enabledAspects ? implode(',', $enabledAspects) : 'none');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
 

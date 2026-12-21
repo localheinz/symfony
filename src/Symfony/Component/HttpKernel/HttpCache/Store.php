@@ -48,6 +48,7 @@ class Store implements StoreInterface
         if (!is_dir($this->root) && !@mkdir($this->root, 0o777, true) && !is_dir($this->root)) {
             throw new \RuntimeException(\sprintf('Unable to create the store directory (%s).', $this->root));
         }
+
         $this->keyCache = new \SplObjectStorage();
         $this->options['private_headers'] ??= ['Set-Cookie'];
     }
@@ -84,6 +85,7 @@ class Store implements StoreInterface
             if (!is_dir(\dirname($path)) && !@mkdir(\dirname($path), 0o777, true) && !is_dir(\dirname($path))) {
                 return $path;
             }
+
             $h = fopen($path, 'c');
             if (!flock($h, \LOCK_EX | \LOCK_NB)) {
                 fclose($h);
@@ -427,6 +429,7 @@ class Store implements StoreInterface
 
             return false;
         }
+
         @fwrite($fp, $data);
         @fclose($fp);
 

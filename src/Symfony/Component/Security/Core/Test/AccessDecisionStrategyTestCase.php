@@ -54,9 +54,11 @@ abstract class AccessDecisionStrategyTestCase extends TestCase
         for ($i = 0; $i < $grants; ++$i) {
             $voters[] = static::getVoter(VoterInterface::ACCESS_GRANTED);
         }
+
         for ($i = 0; $i < $denies; ++$i) {
             $voters[] = static::getVoter(VoterInterface::ACCESS_DENIED);
         }
+
         for ($i = 0; $i < $abstains; ++$i) {
             $voters[] = static::getVoter(VoterInterface::ACCESS_ABSTAIN);
         }

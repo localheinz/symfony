@@ -49,6 +49,7 @@ class EsmtpTransport extends SmtpTransport
                 new Auth\XOAuth2Authenticator(),
             ];
         }
+
         $this->setAuthenticators($authenticators);
 
         /** @var SocketStream $stream */
@@ -61,9 +62,11 @@ class EsmtpTransport extends SmtpTransport
                 $tls = \defined('OPENSSL_VERSION_NUMBER') && 0 === $port && 'localhost' !== $host;
             }
         }
+
         if (!$tls) {
             $stream->disableTls();
         }
+
         if (0 === $port) {
             $port = $tls ? 465 : 25;
         }

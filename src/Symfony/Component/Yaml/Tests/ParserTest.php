@@ -4439,6 +4439,7 @@ class ParserTest extends TestCase
         for ($i = 0; $i < 100; ++$i) {
             $yaml .= str_repeat(' ', $i)."k:\n";
         }
+
         $yaml .= str_repeat(' ', 100)."a: 1\n".str_repeat("\n#", 10000)."\n";
         $yaml .= str_repeat(' ', 100).'b: !php/object '.serialize(new MemoryUsageRecorder());
 
@@ -4497,9 +4498,11 @@ class ParserTest extends TestCase
         for ($i = 0; $i < 100; ++$i) {
             $yaml .= str_repeat(' ', $i)."k:\n";
         }
+
         for ($i = 0; $i < $lines; ++$i) {
             $yaml .= str_repeat(' ', 100)."a$i: ".str_repeat('x', $length)."\n";
         }
+
         $yaml .= str_repeat(' ', 100).'b: !php/object '.serialize(new MemoryUsageRecorder());
 
         $memoryUsage = memory_get_usage();
@@ -4528,6 +4531,7 @@ class ParserTest extends TestCase
         for ($i = 1; $i < 10000; ++$i) {
             $yaml .= str_repeat(' ', 200)."a$i: $i\n";
         }
+
         $yaml .= str_repeat(' ', 200).'b: !php/object '.serialize(new MemoryUsageRecorder());
 
         $memoryUsage = memory_get_usage();

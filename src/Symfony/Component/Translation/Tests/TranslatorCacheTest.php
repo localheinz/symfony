@@ -46,12 +46,14 @@ class TranslatorCacheTest extends TestCase
             if (preg_match('#[/\\\\]\.\.?$#', $path->__toString())) {
                 continue;
             }
+
             if ($path->isDir()) {
                 @rmdir($path->__toString());
             } else {
                 @unlink($path->__toString());
             }
         }
+
         rmdir($this->tmpDir);
     }
 
@@ -322,6 +324,7 @@ class TranslatorCacheTest extends TestCase
         foreach ($messages as $key => $translation) {
             $catalogue->set($key, $translation);
         }
+
         foreach ($resources as $resource) {
             $catalogue->addResource($resource);
         }

@@ -96,6 +96,7 @@ final class AssetMapperCompileCommand extends Command
                 $this->compiledConfigReader->saveConfig($reachableEntrypointFiles[$entrypointName], $this->importMapGenerator->findReachableEntrypointImports($entrypointName));
             }
         }
+
         $styledEntrypointNames = array_map(static fn (string $entrypointName) => \sprintf('<info>%s</>', $entrypointName), array_keys($entrypointFiles));
         $io->comment(\sprintf('Entrypoint metadata written for <comment>%d</> entrypoints (%s).', \count($entrypointFiles), implode(', ', $styledEntrypointNames)));
 
@@ -128,6 +129,7 @@ final class AssetMapperCompileCommand extends Command
 
             $manifest[$asset->logicalPath] = $asset->publicPath;
         }
+
         ksort($manifest);
         $io->comment(\sprintf('Compiled <info>%d</info> assets', \count($manifest)));
 

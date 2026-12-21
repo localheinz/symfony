@@ -126,6 +126,7 @@ final class KmipKms implements EncrypterInterface, DecrypterInterface, DataKeyGe
         if ($length < self::MIN_DATA_KEY_LENGTH || $length > Ttlv::MAX_FRAME - self::FRAME_SIZE_RESERVE) {
             throw new InvalidArgumentException(\sprintf('The KMIP data key length must be at least %d bytes and fit in one frame.', self::MIN_DATA_KEY_LENGTH));
         }
+
         $plaintext = random_bytes($length);
 
         return new DataKey($plaintext, $this->encrypt($keyId, $plaintext, $aad));

@@ -42,6 +42,7 @@ final class Rfc2231Encoder implements EncoderInterface
                 $currentLine = &$lines[$lineCount++];
                 $thisLineLength = $maxLineLength;
             }
+
             $currentLine .= $encodedChar;
         }
 

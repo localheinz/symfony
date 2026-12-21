@@ -185,6 +185,7 @@ class PropertyAccessor implements PropertyAccessorInterface
                             $ref = &$zval[self::REF];
                             $ref = $zval[self::VALUE];
                         }
+
                         $this->writeIndex($zval, $property, $value);
                         if ($overwrite) {
                             $zval[self::VALUE] = $zval[self::REF];
@@ -218,11 +219,13 @@ class PropertyAccessor implements PropertyAccessorInterface
         if (!isset($trace[$i]['file']) || __FILE__ !== $trace[$i]['file']) {
             return;
         }
+
         if (preg_match('/^(?:\S+(?:\0.*)?::\S+|\S+@anonymous)\(\): Argument #\d+ \(\$\S+\) must be of type (\S+), (\S+) given/s', $message, $matches)) {
             [, $expectedType, $actualType] = $matches;
 
             throw new InvalidTypeException($expectedType, $actualType, $propertyPath, $previous);
         }
+
         if (preg_match('/^Cannot assign (\S+) to property \S+(?:\0.*)?::\$\S+ of type (\S+)$/s', $message, $matches)) {
             [, $actualType, $expectedType] = $matches;
 
@@ -715,13 +718,16 @@ class PropertyAccessor implements PropertyAccessorInterface
         if ($previousValue instanceof \Traversable) {
             $previousValue = iterator_to_array($previousValue);
         }
+
         if ($previousValue && \is_array($previousValue)) {
             if (\is_object($collection)) {
                 $collection = iterator_to_array($collection);
             }
+
             if (\count($collection) === \count($previousValue) && array_all($collection, static fn (mixed $item): bool => \is_object($item)) && $previousValue === $collection) {
                 return;
             }
+
             foreach ($previousValue as $key => $item) {
                 if (!\in_array($item, $collection, true)) {
                     unset($previousValue[$key]);

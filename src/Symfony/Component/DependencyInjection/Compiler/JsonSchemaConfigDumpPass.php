@@ -43,6 +43,7 @@ class JsonSchemaConfigDumpPass implements CompilerPassInterface
             if (null === $envs || ($envs['all'] ?? false)) {
                 $allAliases[] = $alias;
             }
+
             foreach ($envs ?? [] as $env => $active) {
                 if ($active && 'all' !== $env) {
                     $envAliases[$env][] = $alias;
@@ -76,6 +77,7 @@ class JsonSchemaConfigDumpPass implements CompilerPassInterface
             foreach ($aliases as $alias) {
                 $whenProperties[$alias] = ['$ref' => '#/$defs/nodes/'.$alias];
             }
+
             ksort($whenProperties);
             $rootProperties['when@'.$env] = [
                 '$ref' => '#/$defs/types/object_null',

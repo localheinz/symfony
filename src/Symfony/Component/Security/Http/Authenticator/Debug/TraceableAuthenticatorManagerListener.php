@@ -48,6 +48,7 @@ final class TraceableAuthenticatorManagerListener extends AbstractListener imple
                 new TraceableAuthenticator($authenticator)
             ;
         }
+
         $request->attributes->set('_security_authenticators', $supportedAuthenticators);
 
         return $supports;

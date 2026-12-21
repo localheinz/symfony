@@ -171,9 +171,11 @@ class TranslationExtractCommand extends Command
                 if ($this->defaultTransPath) {
                     $transPaths[] = $this->defaultTransPath;
                 }
+
                 if ($this->defaultViewsPath) {
                     $codePaths[] = $this->defaultViewsPath;
                 }
+
                 $currentName = $foundBundle->getName();
             } catch (\InvalidArgumentException) {
                 // such a bundle does not exist, so treat the argument as path
@@ -367,6 +369,7 @@ class TranslationExtractCommand extends Command
         if ($messages = array_diff($catalogue->all($domain), $intlMessages)) {
             $filteredCatalogue->add($messages, $domain);
         }
+
         foreach ($catalogue->getResources() as $resource) {
             $filteredCatalogue->addResource($resource);
         }

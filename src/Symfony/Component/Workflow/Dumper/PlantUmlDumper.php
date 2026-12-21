@@ -70,12 +70,14 @@ class PlantUmlDumper implements DumperInterface
         foreach ($definition->getPlaces() as $place) {
             $code[] = $this->getState($place, $definition, $marking);
         }
+
         if ($this->isWorkflowTransitionType()) {
             foreach ($definition->getTransitions() as $transition) {
                 $transitionEscaped = $this->escape($transition->getName());
                 $code[] = "agent $transitionEscaped";
             }
         }
+
         foreach ($definition->getTransitions() as $transition) {
             $transitionEscaped = $this->escape($transition->getName());
             foreach ($transition->getFroms(true) as $fromArc) {
@@ -146,6 +148,7 @@ class PlantUmlDumper implements DumperInterface
         if (isset($options['title'])) {
             $code[] = "title {$options['title']}";
         }
+
         if (isset($options['name'])) {
             $code[] = "title {$options['name']}";
         }
@@ -165,14 +168,17 @@ class PlantUmlDumper implements DumperInterface
                 if (!$this->isWorkflowTransitionType() && 'agent' === $skinparamKey) {
                     continue;
                 }
+
                 if (!\is_array($skinparamValue)) {
                     $code[] = "skinparam {$skinparamKey} $skinparamValue";
                     continue;
                 }
+
                 $code[] = "skinparam {$skinparamKey} {";
                 foreach ($skinparamValue as $key => $value) {
                     $code[] = "    {$key} $value";
                 }
+
                 $code[] = '}';
             }
         }

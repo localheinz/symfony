@@ -26,6 +26,7 @@ class RedisArrayStoreTest extends AbstractRedisStoreTestCase
         if (!class_exists(\RedisArray::class)) {
             self::markTestSkipped('The RedisArray class is required.');
         }
+
         try {
             (new \Redis())->connect(...explode(':', getenv('REDIS_HOST')));
         } catch (\Exception $e) {

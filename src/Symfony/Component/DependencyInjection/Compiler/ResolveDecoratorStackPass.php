@@ -70,6 +70,7 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
                         throw new ServiceNotFoundException($decoratesTag, $id);
                     }
                 }
+
                 $definitionCloner ??= new DeepCloner($definition);
                 $stackCloner ??= new DeepCloner($stack);
                 $hasTagDecorator = true;
@@ -113,6 +114,7 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
                 foreach ($definition->getTag('container.decoration_order') as $constraints) {
                     $resolved[key($resolved)]->addTag('container.decoration_order', $constraints);
                 }
+
                 $resolved[key($resolved)]->addTag('container.decoration_order', ['alias' => $id]);
             }
 
@@ -167,6 +169,7 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
                 $definitions[$decoratedId = $p.$k] = $definition instanceof ChildDefinition ? $definition->setParent($k) : new ChildDefinition($k);
                 $definition = null;
             }
+
             array_pop($path);
         }
 
@@ -174,6 +177,7 @@ class ResolveDecoratorStackPass implements CompilerPassInterface
             foreach ($definitions as $k => $definition) {
                 $definition->setPublic(false)->setTags([])->setDecoratedService($decoratedId);
             }
+
             $definition->setDecoratedService(null);
         }
 

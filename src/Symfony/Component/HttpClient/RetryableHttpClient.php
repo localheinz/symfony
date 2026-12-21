@@ -102,6 +102,7 @@ class RetryableHttpClient implements HttpClientInterface, ResetInterface
             } catch (TransportExceptionInterface $exception) {
                 // catch TransportExceptionInterface to send it to the strategy
             }
+
             if (null !== $exception) {
                 for ($e = $exception; null !== $e && !$e instanceof BlockedHostException; $e = $e->getPrevious()) {
                 }

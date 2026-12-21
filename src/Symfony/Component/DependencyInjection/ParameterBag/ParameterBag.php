@@ -92,6 +92,7 @@ class ParameterBag implements ParameterBagInterface
                         if (\is_array($this->get($key))) {
                             $nonNestedAlternative = $key;
                         }
+
                         break;
                     }
 

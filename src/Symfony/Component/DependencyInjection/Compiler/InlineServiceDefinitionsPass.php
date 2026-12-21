@@ -52,6 +52,7 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
         } else {
             $analyzedContainer = $container;
         }
+
         try {
             $notInlinableIds = [];
             $remainingInlinedIds = [];
@@ -61,6 +62,7 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
                     $analyzedContainer->setDefinitions(array_intersect_key($analyzedContainer->getDefinitions(), $this->connectedIds));
                     $this->analyzingPass->process($analyzedContainer);
                 }
+
                 $this->graph = $analyzedContainer->getCompiler()->getServiceReferenceGraph();
                 $notInlinedIds = $this->notInlinedIds;
                 $notInlinableIds += $this->notInlinableIds;
@@ -70,9 +72,11 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
                     if (!$this->graph->hasNode($id)) {
                         continue;
                     }
+
                     if ($definition->isPublic()) {
                         $this->connectedIds[$id] = true;
                     }
+
                     foreach ($this->graph->getNode($id)->getOutEdges() as $edge) {
                         if (isset($notInlinedIds[$edge->getSourceNode()->getId()])) {
                             $this->currentId = $id;
@@ -128,6 +132,7 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
             if ($value->isShared()) {
                 return $value;
             }
+
             $value = clone $value;
         }
 
@@ -180,6 +185,7 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
 
             return true;
         }
+
         if ($definition->hasErrors() || $definition->isDeprecated() || $definition->isLazy() || $definition->isSynthetic() || $definition->hasTag('container.do_not_inline')) {
             return false;
         }
@@ -217,6 +223,7 @@ class InlineServiceDefinitionsPass extends AbstractRecursivePass
             if ($edge->isWeak() || $edge->isLazy()) {
                 return false;
             }
+
             $srcIds[$srcId] = true;
             ++$srcCount;
         }

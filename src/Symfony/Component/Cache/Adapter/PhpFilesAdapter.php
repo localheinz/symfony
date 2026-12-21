@@ -110,6 +110,7 @@ class PhpFilesAdapter extends AbstractAdapter implements PruneableInterface
             $missingIds = $ids;
             $ids = [];
         }
+
         $values = [];
 
         while (true) {
@@ -130,6 +131,7 @@ class PhpFilesAdapter extends AbstractAdapter implements PruneableInterface
                     unset($values[$id], $this->values[$id]);
                     $missingIds[] = $id;
                 }
+
                 if (!$this->appendOnly) {
                     unset($this->values[$id]);
                 }
@@ -207,6 +209,7 @@ class PhpFilesAdapter extends AbstractAdapter implements PruneableInterface
         } finally {
             restore_error_handler();
         }
+
         if ($this->appendOnly) {
             $now = 0;
             $this->values[$id] = $value;
@@ -239,6 +242,7 @@ class PhpFilesAdapter extends AbstractAdapter implements PruneableInterface
                 if ('N;' === $value) {
                     $isStaticValue = false;
                 }
+
                 $value = var_export($value, true);
             } elseif (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('Cache key "%s" has non-serializable "%s" value.', $key, get_debug_type($value)));
@@ -266,6 +270,7 @@ class PhpFilesAdapter extends AbstractAdapter implements PruneableInterface
                 @opcache_invalidate($file, true);
                 @opcache_compile_file($file);
             }
+
             unset(self::$valuesCache[$file]);
         }
 

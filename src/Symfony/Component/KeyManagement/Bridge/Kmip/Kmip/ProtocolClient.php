@@ -177,6 +177,7 @@ final class ProtocolClient implements RequestClientInterface
             $credentialValue = Ttlv::structure(self::TAG_CREDENTIAL_VALUE, Ttlv::text(self::TAG_USERNAME, $this->username).Ttlv::text(self::TAG_PASSWORD, $this->material()));
             $authentication = Ttlv::structure(self::TAG_AUTHENTICATION, Ttlv::structure(self::TAG_CREDENTIAL, Ttlv::integer(self::TAG_CREDENTIAL_TYPE, self::CREDENTIAL_USERNAME_AND_PASSWORD, Ttlv::ENUMERATION).$credentialValue));
         }
+
         $header = Ttlv::structure(self::TAG_REQUEST_HEADER, $version.$authentication.Ttlv::integer(self::TAG_BATCH_COUNT, self::SINGLE_BATCH_ITEM));
         $batch = Ttlv::structure(self::TAG_BATCH_ITEM, Ttlv::integer(self::TAG_OPERATION, $operation, Ttlv::ENUMERATION).Ttlv::structure(self::TAG_REQUEST_PAYLOAD, $payload));
 
@@ -191,52 +192,65 @@ final class ProtocolClient implements RequestClientInterface
         if (\strlen($frame) > Ttlv::MAX_FRAME) {
             throw new RuntimeException('KMIP response exceeds the maximum frame size.');
         }
+
         $outer = Ttlv::items($frame, $this->version);
         if (self::RESPONSE_ROOT_ITEM_COUNT !== \count($outer)) {
             throw new RuntimeException('Invalid KMIP response message.');
         }
+
         $message = Ttlv::children($outer[self::ROOT_MESSAGE_INDEX], self::TAG_RESPONSE_MESSAGE, $this->version);
         if (self::RESPONSE_MESSAGE_ITEM_COUNT !== \count($message)) {
             throw new RuntimeException('KMIP response must contain one batch item.');
         }
+
         $header = self::fields(Ttlv::children($message[self::RESPONSE_HEADER_INDEX], self::TAG_RESPONSE_HEADER, $this->version), self::RESPONSE_HEADER_FIELDS, [self::TAG_ATTESTATION_TYPE]);
         foreach (self::REQUIRED_RESPONSE_HEADER_FIELDS as $tag) {
             if (!isset($header[$tag])) {
                 throw new RuntimeException('Missing KMIP response header field.');
             }
         }
+
         $versionFields = self::fields(Ttlv::children($header[self::TAG_PROTOCOL_VERSION], self::TAG_PROTOCOL_VERSION, $this->version), [self::TAG_PROTOCOL_VERSION_MAJOR, self::TAG_PROTOCOL_VERSION_MINOR]);
         if (self::VERSION_FIELD_COUNT !== \count($versionFields)) {
             throw new RuntimeException('Invalid KMIP response version.');
         }
+
         $version = Ttlv::number($versionFields[self::TAG_PROTOCOL_VERSION_MAJOR], self::TAG_PROTOCOL_VERSION_MAJOR).self::VERSION_SEPARATOR.Ttlv::number($versionFields[self::TAG_PROTOCOL_VERSION_MINOR], self::TAG_PROTOCOL_VERSION_MINOR);
         if (Ttlv::DATE_TIME !== $header[self::TAG_TIME_STAMP]['type'] || self::DATE_TIME_LENGTH !== \strlen($header[self::TAG_TIME_STAMP]['value'])) {
             throw new RuntimeException('Invalid KMIP response time stamp.');
         }
+
         if (self::SINGLE_BATCH_ITEM !== Ttlv::number($header[self::TAG_BATCH_COUNT], self::TAG_BATCH_COUNT)) {
             throw new RuntimeException('Invalid KMIP response batch count.');
         }
+
         foreach ($header as $tag => $field) {
             if (\in_array($tag, self::REQUIRED_RESPONSE_HEADER_FIELDS, true)) {
                 continue;
             }
+
             if (self::TAG_SERVER_HASHED_PASSWORD === $tag && ProtocolVersion::Version14 === $this->version) {
                 throw new RuntimeException('KMIP response header field is unavailable in this protocol version.');
             }
+
             if (\in_array($tag, [self::TAG_CLIENT_CORRELATION_VALUE, self::TAG_SERVER_CORRELATION_VALUE], true)) {
                 Ttlv::requireType($field, $tag, Ttlv::TEXT);
             }
+
             if (self::TAG_ATTESTATION_TYPE === $tag) {
                 Ttlv::number($field, $tag, Ttlv::ENUMERATION);
             }
+
             if (self::TAG_NONCE === $tag) {
                 $nonce = self::fields(Ttlv::children($field, $tag, $this->version), [self::TAG_NONCE_ID, self::TAG_NONCE_VALUE]);
                 if (self::NONCE_FIELD_COUNT !== \count($nonce)) {
                     throw new RuntimeException('Malformed KMIP response nonce.');
                 }
+
                 Ttlv::requireType($nonce[self::TAG_NONCE_ID], self::TAG_NONCE_ID, Ttlv::BYTES);
                 Ttlv::requireType($nonce[self::TAG_NONCE_VALUE], self::TAG_NONCE_VALUE, Ttlv::BYTES);
             }
+
             if (self::TAG_SERVER_HASHED_PASSWORD === $tag) {
                 Ttlv::requireType($field, $tag, Ttlv::BYTES);
             }
@@ -246,36 +260,46 @@ final class ProtocolClient implements RequestClientInterface
         if (!isset($batch[self::TAG_RESULT_STATUS])) {
             throw new RuntimeException('Missing KMIP result status.');
         }
+
         $status = Ttlv::number($batch[self::TAG_RESULT_STATUS], self::TAG_RESULT_STATUS, Ttlv::ENUMERATION);
         if (isset($batch[self::TAG_OPERATION]) && $expectedOperation !== Ttlv::number($batch[self::TAG_OPERATION], self::TAG_OPERATION, Ttlv::ENUMERATION)) {
             throw new RuntimeException('KMIP response operation does not match the request.');
         }
+
         if (isset($batch[self::TAG_RESULT_MESSAGE])) {
             Ttlv::requireType($batch[self::TAG_RESULT_MESSAGE], self::TAG_RESULT_MESSAGE, Ttlv::TEXT);
         }
+
         if (isset($batch[self::TAG_UNIQUE_BATCH_ITEM_ID])) {
             Ttlv::requireType($batch[self::TAG_UNIQUE_BATCH_ITEM_ID], self::TAG_UNIQUE_BATCH_ITEM_ID, Ttlv::BYTES);
         }
+
         if (isset($batch[self::TAG_MESSAGE_EXTENSION])) {
             $this->checkExtension($batch[self::TAG_MESSAGE_EXTENSION]);
         }
+
         if (self::STATUS_OPERATION_FAILED === $status) {
             if (!isset($batch[self::TAG_RESULT_REASON]) || isset($batch[self::TAG_RESPONSE_PAYLOAD]) || !\in_array($version, [$this->version->value, self::LEGACY_ERROR_VERSION], true) || (self::LEGACY_ERROR_VERSION === $version && isset($batch[self::TAG_OPERATION]))) {
                 throw new RuntimeException('Malformed KMIP operation failure.');
             }
+
             $reason = Ttlv::number($batch[self::TAG_RESULT_REASON], self::TAG_RESULT_REASON, Ttlv::ENUMERATION);
 
             throw new OperationFailed($reason, isset($batch[self::TAG_OPERATION]));
         }
+
         if (self::STATUS_OPERATION_PENDING === $status) {
             throw new RuntimeException('KMIP operation is pending, which this client does not support.');
         }
+
         if (self::STATUS_OPERATION_UNDONE === $status) {
             throw new RuntimeException('KMIP operation was undone.');
         }
+
         if (self::STATUS_SUCCESS === $status && ProtocolVersion::Version14->value === $version && isset($batch[self::TAG_RESULT_REASON])) {
             Ttlv::number($batch[self::TAG_RESULT_REASON], self::TAG_RESULT_REASON, Ttlv::ENUMERATION);
         }
+
         if (self::STATUS_SUCCESS !== $status || $version !== $this->version->value || !isset($batch[self::TAG_OPERATION], $batch[self::TAG_RESPONSE_PAYLOAD]) || isset($batch[self::TAG_RESULT_REASON]) && ProtocolVersion::Version14->value !== $version || isset($batch[self::TAG_RESULT_MESSAGE]) || isset($batch[self::TAG_ASYNCHRONOUS_CORRELATION_VALUE])) {
             throw new RuntimeException('Malformed KMIP operation success.');
         }
@@ -293,8 +317,10 @@ final class ProtocolClient implements RequestClientInterface
                 if (!isset($payload[$tag])) {
                     throw new RuntimeException('Missing KMIP Encrypt response field.');
                 }
+
                 Ttlv::requireType($payload[$tag], $tag, $type);
             }
+
             if (isset($payload[self::IV])) {
                 Ttlv::requireType($payload[self::IV], self::IV, Ttlv::BYTES);
             }
@@ -302,9 +328,11 @@ final class ProtocolClient implements RequestClientInterface
             if (!isset($payload[self::UNIQUE_IDENTIFIER], $payload[self::DATA])) {
                 throw new RuntimeException('Missing KMIP Decrypt response field.');
             }
+
             Ttlv::requireType($payload[self::UNIQUE_IDENTIFIER], self::UNIQUE_IDENTIFIER, Ttlv::TEXT);
             Ttlv::requireType($payload[self::DATA], self::DATA, Ttlv::BYTES);
         }
+
         if (isset($payload[self::TAG_CORRELATION_VALUE])) {
             Ttlv::requireType($payload[self::TAG_CORRELATION_VALUE], self::TAG_CORRELATION_VALUE, Ttlv::BYTES);
         }
@@ -333,9 +361,11 @@ final class ProtocolClient implements RequestClientInterface
             if (false === $position || $position < $previous || isset($fields[$item['tag']]) && !\in_array($item['tag'], $repeatable, true)) {
                 throw new RuntimeException(\sprintf('Unknown or duplicate KMIP field 0x%X.', $item['tag']));
             }
+
             if (\in_array($item['tag'], $repeatable, true)) {
                 Ttlv::number($item, $item['tag'], Ttlv::ENUMERATION);
             }
+
             $fields[$item['tag']] = $item;
             $previous = $position;
         }
@@ -352,10 +382,12 @@ final class ProtocolClient implements RequestClientInterface
         if (self::MESSAGE_EXTENSION_FIELD_COUNT !== \count($fields)) {
             throw new RuntimeException('Malformed KMIP message extension.');
         }
+
         $vendor = Ttlv::requireType($fields[self::TAG_VENDOR_IDENTIFICATION], self::TAG_VENDOR_IDENTIFICATION, Ttlv::TEXT);
         if ('' === $vendor || !preg_match(self::UTF8_VALIDATION_PATTERN, $vendor) || ProtocolVersion::Version14 !== $this->version && !preg_match(self::VENDOR_IDENTIFICATION_PATTERN, $vendor)) {
             throw new RuntimeException('Invalid KMIP vendor identification.');
         }
+
         $critical = self::requireCriticalityIndicator($fields[self::TAG_CRITICALITY_INDICATOR]);
         Ttlv::children($fields[self::TAG_VENDOR_EXTENSION], self::TAG_VENDOR_EXTENSION, $this->version);
         if (self::CRITICAL_EXTENSION_INDICATOR === $critical) {

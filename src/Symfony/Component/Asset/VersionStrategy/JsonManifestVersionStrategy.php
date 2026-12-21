@@ -76,6 +76,7 @@ class JsonManifestVersionStrategy implements VersionStrategyInterface
                     if ($this->strictMode) {
                         throw new RuntimeException(\sprintf('Error loading JSON from asset manifest URL "%s".', $this->manifestPath), 0, $e);
                     }
+
                     $this->manifestData = [];
                 }
             } else {
@@ -83,6 +84,7 @@ class JsonManifestVersionStrategy implements VersionStrategyInterface
                     if ($this->strictMode) {
                         throw new RuntimeException(\sprintf('Asset manifest file "%s" does not exist. Did you forget to build the assets with npm or yarn?', $this->manifestPath));
                     }
+
                     $this->manifestData = [];
                 } else {
                     try {

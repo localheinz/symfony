@@ -159,6 +159,7 @@ class TextPart extends AbstractPart
             if ($this->seekable) {
                 rewind($this->body);
             }
+
             yield from $this->getEncoder()->encodeByteStream($this->body);
         } else {
             yield $this->getEncoder()->encodeString($this->body);
@@ -173,9 +174,11 @@ class TextPart extends AbstractPart
         if ($this->charset) {
             $headers->setHeaderParameter('Content-Type', 'charset', $this->charset);
         }
+
         if (isset($this->name[0]) && 'form-data' !== $this->disposition) {
             $headers->setHeaderParameter('Content-Type', 'name', $this->name);
         }
+
         $headers->setHeaderBody('Text', 'Content-Transfer-Encoding', $this->encoding ?? $this->chooseEncoding());
 
         if (!$headers->has('Content-Disposition') && null !== $this->disposition) {
@@ -194,6 +197,7 @@ class TextPart extends AbstractPart
         if (null !== $this->charset) {
             $str .= ' charset: '.$this->charset;
         }
+
         if (null !== $this->disposition) {
             $str .= ' disposition: '.$this->disposition;
         }

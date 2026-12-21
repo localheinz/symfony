@@ -51,6 +51,7 @@ abstract class ConstraintValidator implements ConstraintValidatorInterface
                 trigger_deprecation('symfony/validator', '8.1', \sprintf('Overriding "%s::initialize()" in "%s" is deprecated. Put the additional logic in the "validate()" method instead.', self::class, static::class));
                 $this->initialize($context);
             }
+
             $this->validate($value, $constraint);
         } finally {
             if (null !== $oldContext) {

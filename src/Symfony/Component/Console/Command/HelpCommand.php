@@ -79,6 +79,7 @@ class HelpCommand extends Command
                     if (!$application->has($childPath) && !$isNamespace($childPath)) {
                         break;
                     }
+
                     $name = $childPath;
                 }
             }

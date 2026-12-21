@@ -38,6 +38,7 @@ class MemcachedAdapterTest extends AdapterTestCase
         if (!MemcachedAdapter::isSupported()) {
             self::markTestSkipped('Extension memcached > 3.1.5 required.');
         }
+
         self::$client = AbstractAdapter::createConnection('memcached://'.getenv('MEMCACHED_HOST'), ['binary_protocol' => false]);
         self::$client->get('foo');
         $code = self::$client->getResultCode();
@@ -149,6 +150,7 @@ class MemcachedAdapterTest extends AdapterTestCase
                 11211,
             ];
         }
+
         yield [
             'memcached:///var/run/memcached.sock?weight=25',
             '/var/run/memcached.sock',

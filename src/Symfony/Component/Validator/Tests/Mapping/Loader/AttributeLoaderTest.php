@@ -314,6 +314,7 @@ class AttributeLoaderTest extends TestCase
                 break;
             }
         }
+
         $this->assertInstanceOf(Callback::class, $callbackConstraint);
         $this->assertEquals('validateClass', $callbackConstraint->callback);
 
@@ -325,6 +326,7 @@ class AttributeLoaderTest extends TestCase
                 break;
             }
         }
+
         $this->assertInstanceOf(Expression::class, $expressionConstraint);
         $this->assertEquals('this.name != null', $expressionConstraint->expression);
 

@@ -32,6 +32,7 @@ trait ClassHierarchyTrait
                 if (isset($seenNames[$name])) {
                     continue;
                 }
+
                 $seenNames[$name] = true;
                 $properties[] = $property;
             }

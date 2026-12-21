@@ -171,6 +171,7 @@ class ImportMapVersionChecker
         if ($result = version_compare($version1, $version2)) {
             return $result;
         }
+
         if (null === $preRelease1 || null === $preRelease2) {
             return (null === $preRelease1) <=> (null === $preRelease2);
         }

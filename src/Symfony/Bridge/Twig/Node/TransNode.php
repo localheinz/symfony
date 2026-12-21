@@ -32,12 +32,15 @@ final class TransNode extends Node
         if (null !== $domain) {
             $nodes['domain'] = $domain;
         }
+
         if (null !== $count) {
             $nodes['count'] = $count;
         }
+
         if (null !== $vars) {
             $nodes['vars'] = $vars;
         }
+
         if (null !== $locale) {
             $nodes['locale'] = $locale;
         }
@@ -54,6 +57,7 @@ final class TransNode extends Node
             $defaults = $this->getNode('vars');
             $vars = null;
         }
+
         [$msg, $defaults] = $this->compileString($this->getNode('body'), $defaults, (bool) $vars);
         $compiler
             ->write('yield $this->env->getExtension(\'Symfony\Bridge\Twig\Extension\TranslationExtension\')->trans(')

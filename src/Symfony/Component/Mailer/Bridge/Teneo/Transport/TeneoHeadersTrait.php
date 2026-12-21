@@ -93,6 +93,7 @@ trait TeneoHeadersTrait
             foreach ($metadataNames as $name => $_) {
                 $headers->remove($name);
             }
+
             $headers->addTextHeader('X-Metadata', $value);
         }
 

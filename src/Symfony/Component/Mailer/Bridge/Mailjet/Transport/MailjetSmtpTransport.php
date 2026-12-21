@@ -50,9 +50,11 @@ class MailjetSmtpTransport extends EsmtpTransport
             if (null !== $tracking->getOpens() && !$headers->has('X-Mailjet-TrackOpen')) {
                 $headers->addTextHeader('X-Mailjet-TrackOpen', $tracking->getOpens() ? '1' : '0');
             }
+
             if (null !== $tracking->getClicks() && !$headers->has('X-Mailjet-TrackClick')) {
                 $headers->addTextHeader('X-Mailjet-TrackClick', $tracking->getClicks() ? '1' : '0');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
     }

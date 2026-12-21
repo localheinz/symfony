@@ -37,6 +37,7 @@ class ReportMissingDependenciesPassTest extends TestCase
         foreach (array_values(array_unique($dependents)) as $needed) {
             $kept->register($needed);
         }
+
         new RemoveMissingDependenciesPass()->process($kept);
 
         $dropped = $this->loadConfig($file);

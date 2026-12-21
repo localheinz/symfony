@@ -54,6 +54,7 @@ class TemplateAttributeListener implements EventSubscriberInterface
         if (!\is_array($parameters ?? [])) {
             return;
         }
+
         $attribute = $event->getRequest()->attributes->get('_template');
 
         if (!$attribute instanceof Template && !$attribute = $event->{class_exists(ControllerArgumentsMetadata::class, false) ? 'controllerMetadata' : 'controllerArgumentsEvent'}?->getAttributes(Template::class)[0] ?? null) {
@@ -67,9 +68,11 @@ class TemplateAttributeListener implements EventSubscriberInterface
             if (!$v instanceof FormInterface) {
                 continue;
             }
+
             if ($v->isSubmitted() && !$v->isValid()) {
                 $status = 422;
             }
+
             $parameters[$k] = $v->createView();
         }
 

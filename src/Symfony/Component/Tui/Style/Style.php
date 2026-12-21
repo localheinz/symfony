@@ -787,10 +787,12 @@ final class Style
             $prefix .= $this->restoreCodes[39] = $this->foregroundColor->toForegroundCode();
             $suffix = Color::resetForeground().$suffix;
         }
+
         if (null !== $this->backgroundColor) {
             $prefix .= $this->restoreCodes[49] = $this->backgroundColor->toBackgroundCode();
             $suffix = Color::resetBackground().$suffix;
         }
+
         // Bold (SGR 1) and dim (SGR 2) share the same reset code (SGR 22),
         // so they must be handled together. Emit the reset first, then
         // re-enable whichever attributes should be active.
@@ -798,33 +800,40 @@ final class Style
         if (true === $this->bold) {
             $intensity .= "\x1b[1m";
         }
+
         if (true === $this->dim) {
             $intensity .= "\x1b[2m";
         }
+
         if ('' !== $intensity) {
             $prefix .= $this->restoreCodes[22] = $intensity;
         }
+
         if (true === $this->bold || true === $this->dim) {
             $suffix = "\x1b[22m".$suffix;
         }
+
         if (true === $this->italic) {
             $prefix .= $this->restoreCodes[23] = "\x1b[3m";
             $suffix = "\x1b[23m".$suffix;
         } elseif (false === $this->italic) {
             $prefix .= $this->restoreCodes[23] = "\x1b[23m";
         }
+
         if (true === $this->strikethrough) {
             $prefix .= $this->restoreCodes[29] = "\x1b[9m";
             $suffix = "\x1b[29m".$suffix;
         } elseif (false === $this->strikethrough) {
             $prefix .= $this->restoreCodes[29] = "\x1b[29m";
         }
+
         if (true === $this->underline) {
             $prefix .= $this->restoreCodes[24] = "\x1b[4m";
             $suffix = "\x1b[24m".$suffix;
         } elseif (false === $this->underline) {
             $prefix .= $this->restoreCodes[24] = "\x1b[24m";
         }
+
         if (true === $this->reverse) {
             $prefix .= $this->restoreCodes[27] = "\x1b[7m";
             $suffix = "\x1b[27m".$suffix;
@@ -842,6 +851,7 @@ final class Style
                     $codes[] = $code;
                 }
             }
+
             $this->restorePattern = '/\x1b\[((?:[\d:]*;)*(?:0?|'.implode('|', $codes).')(?:;[\d;:]*)?)m/';
         }
     }

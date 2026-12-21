@@ -360,6 +360,7 @@ class FlattenException
             if (++$count > 1e4) {
                 return 0 === $level ? [['array', '*SKIPPED over 10000 entries*']] : '*SKIPPED over 10000 entries*';
             }
+
             if ($value instanceof \__PHP_Incomplete_Class) {
                 $result[$key] = ['incomplete-object', $this->getClassNameFromIncomplete($value)];
             } elseif (\is_object($value)) {
@@ -425,6 +426,7 @@ class FlattenException
             } else {
                 $next = true;
             }
+
             $message .= $exception->getClass();
 
             if ('' != $exception->getMessage()) {

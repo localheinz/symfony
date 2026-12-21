@@ -865,6 +865,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
         foreach ($attributes as $name => $value) {
             $node->setAttribute($name, $value);
         }
+
         $node->setAttribute('name', 'name');
 
         foreach ($options as $value => $selected) {
@@ -873,6 +874,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
             if ($selected) {
                 $option->setAttribute('selected', $selectedAttrText);
             }
+
             $node->appendChild($option);
         }
 
@@ -887,6 +889,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
         foreach ($attributes as $name => $value) {
             $node->setAttribute($name, $value);
         }
+
         $node->setAttribute('name', 'name');
 
         foreach ($options as $value => $selected) {
@@ -894,6 +897,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
             if ($selected) {
                 $option->setAttribute('selected', 'selected');
             }
+
             $node->appendChild($option);
         }
 
@@ -915,6 +919,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
         foreach ($attributes as $name => $value) {
             $node->setAttribute($name, $value);
         }
+
         $node->setAttribute('name', 'name');
 
         foreach ($options as $option) {
@@ -923,6 +928,7 @@ class ChoiceFormFieldTest extends FormFieldTestCase
             if ($option['disabled'] ?? false) {
                 $optionNode->setAttribute('disabled', 'disabled');
             }
+
             $node->appendChild($optionNode);
         }
 

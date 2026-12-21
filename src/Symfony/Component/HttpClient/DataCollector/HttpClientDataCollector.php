@@ -233,9 +233,11 @@ final class HttpClientDataCollector extends DataCollector implements LateDataCol
                 } catch (TransportException) {
                     return null;
                 }
+
                 if (!\is_string($body)) {
                     return null;
                 }
+
                 foreach (explode('&', $body) as $value) {
                     $dataArg[] = '--data-raw '.$this->escapeArgument(urldecode($value));
                 }

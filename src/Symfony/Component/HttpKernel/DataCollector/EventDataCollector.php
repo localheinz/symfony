@@ -47,6 +47,7 @@ class EventDataCollector extends DataCollector implements LateDataCollectorInter
         if ($dispatchers instanceof EventDispatcherInterface) {
             $dispatchers = [$this->defaultDispatcher => $dispatchers];
         }
+
         $this->dispatchers = $dispatchers ?? [];
     }
 

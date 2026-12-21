@@ -507,9 +507,11 @@ class EditorTest extends TestCase
         foreach ($setup as $input) {
             $editor->handleInput($input);
         }
+
         foreach ($action as $input) {
             $editor->handleInput($input);
         }
+
         $this->assertSame($expected, $editor->getText());
     }
 
@@ -659,9 +661,11 @@ class EditorTest extends TestCase
         foreach ($setup as $input) {
             $editor->handleInput($input);
         }
+
         foreach ($action as $input) {
             $editor->handleInput($input);
         }
+
         $this->assertSame($expected, $editor->getText());
     }
 
@@ -775,6 +779,7 @@ class EditorTest extends TestCase
         foreach (range(1, 4) as $_) {
             $editor->handleInput("\x1b[A"); // Up, to the start of the first line in the end
         }
+
         $editor->handleInput('3');
         $this->assertSame("3x\naaa 1bbb ccc2", $editor->getText());
     }
@@ -804,6 +809,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 50; ++$i) {
             $lines[] = "Line $i";
         }
+
         $editor->setText(implode("\n", $lines));
         $editor->handleInput("\x1b[H"); // Home
 
@@ -828,6 +834,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 50; ++$i) {
             $lines[] = "Line $i";
         }
+
         $editor->setText(implode("\n", $lines));
 
         // Go to last line
@@ -860,9 +867,11 @@ class EditorTest extends TestCase
         foreach ($setup as $input) {
             $editor->handleInput($input);
         }
+
         foreach ($action as $input) {
             $editor->handleInput($input);
         }
+
         $this->assertSame($expected, $editor->getText());
     }
 
@@ -1311,6 +1320,7 @@ class EditorTest extends TestCase
         if ('' !== $before) {
             $editor->handleInput($before);
         }
+
         $this->simulatePaste($editor, $content);
         if ('' !== $after) {
             $editor->handleInput($after);
@@ -1421,6 +1431,7 @@ class EditorTest extends TestCase
         for ($i = 1; $i <= 12; ++$i) {
             $lines[] = "line $i";
         }
+
         $content = implode($separator, $lines);
 
         $this->simulatePaste($editor, $content);
@@ -1484,6 +1495,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $lines[] = "Line $i";
         }
+
         $editor->setText(implode("\n", $lines));
         $editor->handleInput("\x1b[H"); // Home - cursor at line 0
 
@@ -1516,6 +1528,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 100; ++$i) {
             $lines[] = "Line $i";
         }
+
         $editor->setText(implode("\n", $lines));
         $editor->handleInput("\x1b[H"); // Home
 
@@ -1602,6 +1615,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 50; ++$i) {
             $lines[] = "Line $i";
         }
+
         $editor->setText(implode("\n", $lines));
         $editor->handleInput("\x1b[H"); // Home
 
@@ -1626,6 +1640,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $content[] = "Line $i: This is a long line that will definitely wrap.";
         }
+
         $editor->setText(implode("\n", $content));
 
         // Render with 12 rows available (10 display rows for content + 2 borders)
@@ -1658,6 +1673,7 @@ class EditorTest extends TestCase
         for ($i = 0; $i < 20; ++$i) {
             $content[] = "Line $i: This text is long enough to wrap in the editor.";
         }
+
         $editor->setText(implode("\n", $content));
         $tui->add($editor);
         $tui->setFocus($editor);

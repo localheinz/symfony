@@ -55,6 +55,7 @@ class SubRequestHandler
             $trustedIps[] = $ip;
             $trustedValues[] = \sprintf('for="%s"', $ip);
         }
+
         if ($ip !== $remoteAddr) {
             $trustedIps[] = $remoteAddr;
             $trustedValues[] = \sprintf('for="%s"', $remoteAddr);
@@ -66,6 +67,7 @@ class SubRequestHandler
             $request->headers->set('Forwarded', $v = implode(', ', $trustedValues));
             $request->server->set('HTTP_FORWARDED', $v);
         }
+
         if (Request::HEADER_X_FORWARDED_FOR & $trustedHeaderSet) {
             $request->headers->set('X-Forwarded-For', $v = implode(', ', $trustedIps));
             $request->server->set('HTTP_X_FORWARDED_FOR', $v);

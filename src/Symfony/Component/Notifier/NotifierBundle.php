@@ -102,6 +102,7 @@ class NotifierBundle extends AbstractBundle
             $container->removeDefinition('chatter');
             $container->removeAlias(ChatterInterface::class);
         }
+
         if ($config['texter_transports']) {
             $container->getDefinition('texter.transports')->setArgument(0, $config['texter_transports']);
         } else {

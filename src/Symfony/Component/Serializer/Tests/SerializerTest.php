@@ -973,6 +973,7 @@ class SerializerTest extends TestCase
             $expected->child = $child;
             $expected->v = 'x';
         }
+
         $child = $expected;
         $expected = new DummyNestedUnionA();
         $expected->child = $child;
@@ -1038,6 +1039,7 @@ class SerializerTest extends TestCase
             $types[] = $type = 'DummyTypeForLargeUnion'.$i;
             eval(\sprintf('namespace %s; class %s { public function __construct(public DummyATypeForUnion $a, public int $p%d) {} }', __NAMESPACE__, $type, $i));
         }
+
         eval(\sprintf('namespace %s; class DummyLargeUnion { public %s $v; }', __NAMESPACE__, implode('|', $types)));
 
         $extractor = new PropertyInfoExtractor([], [new PhpDocExtractor(), new ReflectionExtractor()]);
@@ -2116,6 +2118,7 @@ class SerializerTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $data = ['value' => 'a', 'child' => $data];
         }
+
         $serializer = new Serializer([new ObjectNormalizer(null, null, null, new ReflectionExtractor())]);
 
         try {
@@ -2186,6 +2189,7 @@ class SerializerTest extends TestCase
         for ($i = 0; $i < 100; ++$i) {
             $data = ['extra' => 1, 'value' => 1, 'child' => $data];
         }
+
         $serializer = new Serializer([new ObjectNormalizer(new ClassMetadataFactory(new AttributeLoader()), null, null, new ReflectionExtractor())]);
 
         try {
@@ -2573,6 +2577,7 @@ class SerializerTest extends TestCase
             $this->assertCount(1, $object->children);
             $object = $object->children[0];
         }
+
         $this->assertSame('leaf', $object->name);
 
         $this->assertSame($expectedPaths, array_map(function (NotNormalizableValueException $e) {
@@ -2586,12 +2591,14 @@ class SerializerTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $paths[] = str_repeat('children[0].', $i).'name';
         }
+
         yield [RecursiveConstructorDummy::class, '{"children":[],"name":"leaf"}', '{"children":[%s],"name":[]}', array_reverse($paths)];
 
         $paths = [];
         for ($i = 0; $i < 10; ++$i) {
             $paths[] = str_repeat('children.', $i).'name';
         }
+
         yield [RecursiveVariadicConstructorDummy::class, '{"name":"leaf","children":[]}', '{"name":[],"children":[%s]}', $paths];
     }
 }
@@ -2630,6 +2637,7 @@ class Model
         if (isset($array['title'])) {
             $model->setTitle($array['title']);
         }
+
         if (isset($array['numbers'])) {
             $model->setNumbers($array['numbers']);
         }

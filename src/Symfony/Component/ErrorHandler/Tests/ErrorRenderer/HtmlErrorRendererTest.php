@@ -116,6 +116,7 @@ class HtmlErrorRendererTest extends TestCase
                 self::assertStringContainsString('nonce="'.$tag[1].'&quot;&amp;"', $tag[0]);
             }
         }
+
         if ($debug) {
             self::assertStringContainsString('Sfdump(', $html);
             self::assertStringContainsString($buffer, $html);
@@ -230,6 +231,7 @@ class HtmlErrorRendererTest extends TestCase
         if ($withSymfonyIde) {
             $_ENV['SYMFONY_IDE'] = $fileLinkFormat;
         }
+
         $errorRenderer = new HtmlErrorRenderer(true, null, $withSymfonyIde ? null : $fileLinkFormat);
 
         $this->assertStringContainsString($expected, $errorRenderer->render($exception)->getAsString());

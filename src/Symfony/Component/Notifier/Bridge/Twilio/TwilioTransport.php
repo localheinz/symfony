@@ -71,6 +71,7 @@ final class TwilioTransport extends AbstractTransport
         if (isset($options['webhook_url'])) {
             $body['StatusCallback'] = $options['webhook_url'];
         }
+
         $response = $this->client->request('POST', $endpoint, [
             'auth_basic' => [$this->accountSid, $this->authToken],
             'body' => $body,

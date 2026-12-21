@@ -59,6 +59,7 @@ class TransitKmsTest extends TestCase
             if (str_contains($u, '/keys/')) {
                 return new MockResponse(json_encode(['data' => ['derived' => true]]));
             }
+
             $captured = json_decode($o['body'], true);
 
             return new MockResponse(json_encode(['data' => ['ciphertext' => 'vault:v1:x']]));
@@ -119,6 +120,7 @@ class TransitKmsTest extends TestCase
             if (str_contains($url, '/keys/')) {
                 return new MockResponse(json_encode(['data' => ['derived' => true]]));
             }
+
             if (str_contains($url, '/decrypt/')) {
                 return new MockResponse(json_encode(['data' => ['plaintext' => base64_encode('hello')]]));
             }
@@ -391,6 +393,7 @@ class TransitKmsTest extends TestCase
 
                 return new MockResponse(json_encode(['data' => ['derived' => true]]));
             }
+
             $contexts[] = json_decode($options['body'], true)['context'] ?? null;
 
             return new MockResponse(json_encode(['data' => [
@@ -416,6 +419,7 @@ class TransitKmsTest extends TestCase
 
                 return new MockResponse(json_encode(['data' => ['derived' => true]]));
             }
+
             $contexts[] = json_decode($options['body'], true)['context'] ?? null;
 
             return new MockResponse(json_encode(['data' => [

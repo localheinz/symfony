@@ -119,11 +119,13 @@ class Compiler implements ResetInterface
                 if (!$first) {
                     $this->raw(', ');
                 }
+
                 $first = false;
                 $this->repr($key);
                 $this->raw(' => ');
                 $this->repr($value);
             }
+
             $this->raw(']');
         } else {
             $this->string($value);

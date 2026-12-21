@@ -78,6 +78,7 @@ class ServicesResetterTest extends TestCase
             $resetMap[$service] = $methods;
             $services = $resetMethods = [];
         }
+
         $resetter = new ServicesResetter(new \ArrayIterator($services), $resetMethods, $resetMap);
 
         $resetter->reset();
@@ -131,6 +132,7 @@ class ServicesResetterTest extends TestCase
             $resetMap[$service] = $methods;
             $services = $resetMethods = [];
         }
+
         $resetter = new ServicesResetter(new \ArrayIterator($services), $resetMethods, $resetMap);
 
         $resetter->reset();

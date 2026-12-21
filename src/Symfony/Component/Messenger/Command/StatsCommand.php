@@ -86,12 +86,14 @@ class StatsCommand extends Command
 
                 continue;
             }
+
             $transport = $this->transportLocator->get($transportName);
             if (!$transport instanceof MessageCountAwareInterface) {
                 $uncountableTransports[] = $transportName;
 
                 continue;
             }
+
             $outputTable[] = [$transportName, $transport->getMessageCount()];
         }
 

@@ -60,6 +60,7 @@ final class HandlerDescriptor
             if (!$type instanceof \ReflectionNamedType || $type->isBuiltin() || $parameter->isVariadic()) {
                 continue;
             }
+
             $class = $type->getName();
 
             if (Envelope::class === $class || is_subclass_of($class, StampInterface::class)) {

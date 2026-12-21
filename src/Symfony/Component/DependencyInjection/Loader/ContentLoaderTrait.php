@@ -167,6 +167,7 @@ trait ContentLoaderTrait
             if (!\is_array($import)) {
                 $import = ['resource' => $import];
             }
+
             if (!isset($import['resource'])) {
                 throw new InvalidArgumentException(\sprintf('An import should provide a resource in "%s".', $file));
             }
@@ -193,15 +194,18 @@ trait ContentLoaderTrait
             if (!\is_array($instanceof)) {
                 throw new InvalidArgumentException(\sprintf('Service "_instanceof" key must be an array, "%s" given in "%s".', get_debug_type($instanceof), $file));
             }
+
             $this->instanceof = [];
             $this->isLoadingInstanceof = true;
             foreach ($instanceof as $id => $service) {
                 if (!$service || !\is_array($service)) {
                     throw new InvalidArgumentException(\sprintf('Type definition "%s" must be a non-empty array within "_instanceof" in "%s".', $id, $file));
                 }
+
                 if (\is_string($service) && str_starts_with($service, '@')) {
                     throw new InvalidArgumentException(\sprintf('Type definition "%s" cannot be an alias within "_instanceof" in "%s".', $id, $file));
                 }
+
                 $this->parseDefinition($id, $service, $file, [], false, $trackBindings);
             }
         }
@@ -221,6 +225,7 @@ trait ContentLoaderTrait
         if (!\array_key_exists('_defaults', $content['services'])) {
             return [];
         }
+
         $defaults = $content['services']['_defaults'];
         unset($content['services']['_defaults']);
 
@@ -255,6 +260,7 @@ trait ContentLoaderTrait
                     if (!isset($tag['name'])) {
                         throw new InvalidArgumentException(\sprintf('A "%s" entry in "_defaults" is missing a "name" key in "%s".', $type, $file));
                     }
+
                     $name = $tag['name'];
                     unset($tag['name']);
                 }
@@ -441,9 +447,11 @@ trait ContentLoaderTrait
         if (isset($defaults['public'])) {
             $definition->setPublic($defaults['public']);
         }
+
         if (isset($defaults['autowire'])) {
             $definition->setAutowired($defaults['autowire']);
         }
+
         if (isset($defaults['autoconfigure'])) {
             $definition->setAutoconfigured($defaults['autoconfigure']);
         }
@@ -592,6 +600,7 @@ trait ContentLoaderTrait
                     if (!isset($tag['name'])) {
                         throw new InvalidArgumentException(\sprintf('A "%s" entry is missing a "name" key for service "%s" in "%s".', $type, $id, $file));
                     }
+
                     $name = $tag['name'];
                     unset($tag['name']);
                 }
@@ -711,6 +720,7 @@ trait ContentLoaderTrait
             if (!\is_string($service['resource'])) {
                 throw new InvalidArgumentException(\sprintf('A "resource" attribute must be of type string for service "%s" in "%s".', $id, $file));
             }
+
             $exclude = $service['exclude'] ?? null;
             $namespace = $service['namespace'] ?? $id;
             $this->registerClasses($definition, $namespace, $service['resource'], $exclude, $file);
@@ -735,6 +745,7 @@ trait ContentLoaderTrait
                 if ('factory' !== $parameter) {
                     throw new InvalidArgumentException(\sprintf('Using expressions in "%s" for the "%s" service is not supported in "%s".', $parameter, $id, $file));
                 }
+
                 if (!class_exists(Expression::class)) {
                     throw new \LogicException('The "@=" expression syntax cannot be used without the ExpressionLanguage component. Try running "composer require symfony/expression-language".');
                 }
@@ -780,19 +791,23 @@ trait ContentLoaderTrait
                     ->setFactory(['Closure', 'fromCallable'])
                     ->addArgument($argument);
             }
+
             if ('iterator' === $value->getTag()) {
                 if (!\is_array($argument)) {
                     throw new InvalidArgumentException(\sprintf('"!iterator" tag only accepts sequences in "%s".', $file));
                 }
+
                 $argument = $this->resolveServices($argument, $file, $isParameter);
 
                 return new IteratorArgument($argument);
             }
+
             if ('service_closure' === $value->getTag()) {
                 $argument = $this->resolveServices($argument, $file, $isParameter);
 
                 return new ServiceClosureArgument($argument);
             }
+
             if ('lazy_proxy' === $value->getTag()) {
                 $interfaces = [];
 
@@ -813,6 +828,7 @@ trait ContentLoaderTrait
 
                 return new LazyProxyArgument($argument, $interfaces);
             }
+
             if ('env_closure' === $value->getTag()) {
                 if (\is_array($argument)) {
                     $envExpr = $argument[0] ?? null;
@@ -834,6 +850,7 @@ trait ContentLoaderTrait
 
                 return new EnvClosureArgument($envExpr, $default, $stringable);
             }
+
             if ('service_locator' === $value->getTag()) {
                 if (!\is_array($argument)) {
                     throw new InvalidArgumentException(\sprintf('"!service_locator" tag only accepts maps in "%s".', $file));
@@ -843,6 +860,7 @@ trait ContentLoaderTrait
 
                 return new ServiceLocatorArgument($argument);
             }
+
             if (\in_array($value->getTag(), ['tagged_iterator', 'tagged_locator'], true)) {
                 $forLocator = 'tagged_locator' === $value->getTag();
 
@@ -873,6 +891,7 @@ trait ContentLoaderTrait
 
                 return $argument;
             }
+
             if ('tagged_class_map' === $value->getTag()) {
                 if (\is_array($argument) && isset($argument['tag']) && $argument['tag']) {
                     if ($diff = array_diff(array_keys($argument), $supportedKeys = ['tag', 'index_by', 'exclude'])) {
@@ -881,12 +900,14 @@ trait ContentLoaderTrait
 
                     return new TaggedClassMapArgument($argument['tag'], $argument['index_by'] ?? null, (array) ($argument['exclude'] ?? null));
                 }
+
                 if (\is_string($argument) && $argument) {
                     return new TaggedClassMapArgument($argument);
                 }
 
                 throw new InvalidArgumentException(\sprintf('"!tagged_class_map" tags only accept a non empty string or an array with a key "tag" in "%s".', $file));
             }
+
             if ('service' === $value->getTag()) {
                 if ($isParameter) {
                     throw new InvalidArgumentException(\sprintf('Using an anonymous service in a parameter is not allowed in "%s".', $file));
@@ -911,6 +932,7 @@ trait ContentLoaderTrait
 
                 return new Reference($id);
             }
+
             if ('abstract' === $value->getTag()) {
                 return new AbstractArgument($value->getValue());
             }
@@ -938,6 +960,7 @@ trait ContentLoaderTrait
 
                 return new ServiceClosureArgument($argument);
             }
+
             if (str_starts_with($value, '@~')) {
                 $argument = $this->resolveServices(substr_replace($value, '', 1, 1), $file, $isParameter);
 
@@ -947,6 +970,7 @@ trait ContentLoaderTrait
 
                 return new LazyProxyArgument($argument);
             }
+
             if (str_starts_with($value, '@@')) {
                 $value = substr($value, 1);
                 $invalidBehavior = null;
@@ -975,6 +999,7 @@ trait ContentLoaderTrait
             if (\in_array($namespace, ['imports', 'parameters', 'services'], true)) {
                 continue;
             }
+
             if (str_starts_with($namespace, 'when@')) {
                 $knownEnvs = $this->container->hasParameter('.container.known_envs') ? array_flip($this->container->getParameter('.container.known_envs')) : [];
                 $this->container->setParameter('.container.known_envs', array_keys($knownEnvs + [substr($namespace, 5) => true]));

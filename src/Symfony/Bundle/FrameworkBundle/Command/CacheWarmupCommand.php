@@ -63,6 +63,7 @@ class CacheWarmupCommand extends Command
         if (!$input->getOption('no-optional-warmers')) {
             $this->cacheWarmer->enableOptionalWarmers();
         }
+
         $cacheDir = $kernel->getContainer()->getParameter('kernel.cache_dir');
 
         if ($kernel instanceof WarmableInterface) {

@@ -147,6 +147,7 @@ final class Terminal implements TerminalInterface
         if (!$this->started) {
             return;
         }
+
         $this->started = false;
 
         // Cancel STDIN watcher and the timer that kept the loop alive without it

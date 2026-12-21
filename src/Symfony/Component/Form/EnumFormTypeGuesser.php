@@ -68,6 +68,7 @@ final class EnumFormTypeGuesser implements FormTypeGuesserInterface
             while (!$reflector->hasProperty($property) && $reflector->getParentClass()) {
                 $reflector = $reflector->getParentClass();
             }
+
             $propertyReflection = $reflector->getProperty($property);
         } catch (\ReflectionException) {
             return $this->cache[$class][$property] = false;

@@ -27,10 +27,12 @@ trait PrefixTrait
             foreach ($prefix as $locale => $localePrefix) {
                 $prefix[$locale] = trim(trim($localePrefix), '/');
             }
+
             $aliases = [];
             foreach ($routes->getAliases() as $name => $alias) {
                 $aliases[$alias->getId()][] = $name;
             }
+
             foreach ($routes->all() as $name => $route) {
                 if (null === $locale = $route->getDefault('_locale')) {
                     $priority = $routes->getPriority($name) ?? 0;
@@ -38,6 +40,7 @@ trait PrefixTrait
                     foreach ($aliases[$name] ?? [] as $aliasName) {
                         $routes->remove($aliasName);
                     }
+
                     foreach ($prefix as $locale => $localePrefix) {
                         $localizedRoute = clone $route;
                         $localizedRoute->setDefault('_locale', $locale);

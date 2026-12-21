@@ -147,6 +147,7 @@ class AddScheduleMessengerPassTest extends TestCase
         foreach ($commandTags as $commandTag) {
             $definition->addTag('console.command', $commandTag);
         }
+
         $definition->addTag('scheduler.task', ['trigger' => 'every', 'frequency' => '1 hour', 'method' => 'one']);
         $container->setDefinition(PrefixedMethodsSchedulableCommand::class, $definition);
 

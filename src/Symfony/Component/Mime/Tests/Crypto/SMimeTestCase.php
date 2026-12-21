@@ -32,6 +32,7 @@ abstract class SMimeTestCase extends TestCase
         foreach ($this->tmpFiles as $file) {
             @unlink($file);
         }
+
         $this->tmpFiles = [];
     }
 

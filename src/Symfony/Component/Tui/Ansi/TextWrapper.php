@@ -102,6 +102,7 @@ final class TextWrapper
                     $chunkStart = $byteOffset;
                     $currentWidth = 0;
                 }
+
                 $wrapOppIndex = -1;
             }
 
@@ -232,6 +233,7 @@ final class TextWrapper
                 for ($i = 0; $i < $lastIndex; ++$i) {
                     $wrapped[] = rtrim($brokenLines[$i]);
                 }
+
                 $currentLine = $brokenLines[$lastIndex] ?? '';
                 $currentVisibleLength = $broken['last_width'];
                 continue;
@@ -254,6 +256,7 @@ final class TextWrapper
                 if ('' !== $lineEndReset = $tracker->getLineEndReset()) {
                     $lineToWrap .= $lineEndReset;
                 }
+
                 $wrapped[] = $lineToWrap;
 
                 if ($isWhitespace) {
@@ -315,6 +318,7 @@ final class TextWrapper
                         continue;
                     }
                 }
+
                 $ansi = AnsiUtils::extractAnsiCode($text, $i);
                 if (null !== $ansi) {
                     $pendingAnsi .= $ansi['code'];
@@ -431,10 +435,12 @@ final class TextWrapper
                         $pieces[] = $current;
                         $current = '';
                     }
+
                     $pieces[] = $pendingAnsi.$grapheme;
                 } else {
                     $current .= $pendingAnsi.$grapheme;
                 }
+
                 $pendingAnsi = '';
             }
         }
@@ -499,6 +505,7 @@ final class TextWrapper
             foreach ($graphemes ?: [] as $grapheme) {
                 $segments[] = ['type' => 'grapheme', 'value' => $grapheme];
             }
+
             $i = $end;
         }
 
@@ -523,10 +530,12 @@ final class TextWrapper
                     $tracker->processText($m[0]);
                     $pendingAnsi = substr($pendingAnsi, \strlen($m[0]));
                 }
+
                 // Turn off the styles that would bleed into the padding
                 if ('' !== $lineEndReset = $tracker->getLineEndReset()) {
                     $currentLine .= $lineEndReset;
                 }
+
                 $lines[] = $currentLine;
                 $currentLine = $tracker->getActiveCodes();
                 $currentWidth = 0;

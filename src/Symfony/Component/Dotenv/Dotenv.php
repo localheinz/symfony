@@ -377,6 +377,7 @@ final class Dotenv
         if (!preg_match('/(export[ \t]++)?('.self::VARNAME_REGEX.')/A', $this->data, $matches, 0, $this->cursor)) {
             throw $this->createFormatException('Invalid character in variable name');
         }
+
         $this->moveCursor($matches[0]);
 
         if ($this->cursor === $this->end || "\n" === $this->data[$this->cursor] || '#' === $this->data[$this->cursor]) {
@@ -394,6 +395,7 @@ final class Dotenv
         if ('=' !== $this->data[$this->cursor]) {
             throw $this->createFormatException('Missing = in the environment variable declaration');
         }
+
         ++$this->cursor;
 
         return $matches[2];
@@ -473,6 +475,7 @@ final class Dotenv
 
                     ++$this->cursor;
                 }
+
                 $value = rtrim($value);
                 $resolvedValue = $this->protectEscapedDollars($value);
 
@@ -579,6 +582,7 @@ final class Dotenv
                     $env[$name] = $value;
                 }
             }
+
             $process->setEnv($env);
 
             try {
@@ -647,6 +651,7 @@ final class Dotenv
                     // unlike values parsed from a .env file, external ones are not escaped yet
                     $value = str_replace('\\', '\\\\', $value);
                 }
+
                 $value = str_replace('$', "\x00", $value);
             }
 
@@ -760,6 +765,7 @@ final class Dotenv
                         $this->overriddenValues[$name] = $external;
                     }
                 }
+
                 if (isset($loadedVars[$name]) || $overrideExistingVars || !$alreadyExternal) {
                     $this->loadedRawVars[$name] = true;
                 }
@@ -809,9 +815,11 @@ final class Dotenv
         if (null !== $envBackup) {
             $_ENV[$name] = $envBackup;
         }
+
         if (null !== $serverBackup) {
             $_SERVER[$name] = $serverBackup;
         }
+
         if ($this->usePutenv) {
             putenv("$name=$getenvBackup");
         }
@@ -863,6 +871,7 @@ final class Dotenv
                         } else {
                             unset($_ENV[$name], $_SERVER[$name]);
                         }
+
                         if ($this->usePutenv) {
                             $getenvBackup = (string) getenv($name);
                             if (isset($this->overriddenValues[$name])) {
@@ -880,11 +889,13 @@ final class Dotenv
                         if (null !== $envBackup) {
                             $_ENV[$name] = $envBackup;
                         }
+
                         if (null !== $serverBackup) {
                             $_SERVER[$name] = $serverBackup;
                         } else {
                             unset($_SERVER[$name]);
                         }
+
                         if ($this->usePutenv) {
                             putenv("$name=$getenvBackup");
                         }
@@ -894,11 +905,14 @@ final class Dotenv
                         $resolved[$name] = $resolvedValue;
                     }
                 }
+
                 if (!$resolved) {
                     break;
                 }
+
                 $this->populate($resolved, true);
             }
+
             if (5 === $pass && $resolved) {
                 throw new VariableCircularReferenceException('Too many levels of variable indirection in env vars: '.implode(', ', array_keys($resolved)).'.');
             }
@@ -911,6 +925,7 @@ final class Dotenv
                     $restored[$name] = $newValue;
                 }
             }
+
             if ($restored) {
                 $this->populate($restored, true);
             }
@@ -919,6 +934,7 @@ final class Dotenv
                 foreach ($this->pendingPutenv as $name => $_) {
                     putenv($name.'='.($_ENV[$name] ?? ''));
                 }
+
                 $this->pendingPutenv = [];
             }
         } finally {
@@ -936,6 +952,7 @@ final class Dotenv
         if (!$this->usePutenv) {
             return;
         }
+
         if ($this->deferPutenv) {
             $this->pendingPutenv['SYMFONY_DOTENV_PATH'] = true;
         } else {

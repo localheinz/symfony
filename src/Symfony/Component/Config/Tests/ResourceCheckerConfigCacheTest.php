@@ -153,6 +153,7 @@ class ResourceCheckerConfigCacheTest extends TestCase
             sleep(20);
             $this->assertFalse($cache->isFresh());
         }
+
         sleep(10);
         $cache->write('cached', []);
         clearstatcache();

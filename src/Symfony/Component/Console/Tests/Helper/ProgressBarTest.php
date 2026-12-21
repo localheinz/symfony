@@ -1139,11 +1139,13 @@ And, as in uffish thought he stood, The Jabberwock, with eyes of flame, Came whi
             if ($i <= 2) {
                 $bar1->advance();
             }
+
             $output->write("\n");
             $bar2->advance();
             $output->write("\n");
             $bar3->advance();
         }
+
         $output->write("\033[2A");
         $output->write("\n");
         $output->write("\n");

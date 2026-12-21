@@ -99,6 +99,7 @@ class DebugAutowiringCommand extends ContainerDebugCommand
         if ($search) {
             $io->text(\sprintf('(only showing classes/interfaces matching <comment>%s</comment>)', $search));
         }
+
         $hasAlias = [];
         $all = $input->getOption('all');
         $previousId = '-';
@@ -108,6 +109,7 @@ class DebugAutowiringCommand extends ContainerDebugCommand
             if ($container->hasDefinition($serviceId) && $container->getDefinition($serviceId)->hasTag('container.excluded')) {
                 continue;
             }
+
             try {
                 if ($container->findDefinition($serviceId)->isAbstract()) {
                     continue;
@@ -115,10 +117,12 @@ class DebugAutowiringCommand extends ContainerDebugCommand
             } catch (ServiceNotFoundException) {
                 // the alias targets a service that was removed, it is listed as is
             }
+
             if (!$all && $container->hasAlias($serviceId) && $container->getAlias($serviceId)->isDeprecated()) {
                 ++$deprecatedAliasesNb;
                 continue;
             }
+
             $text = [];
             $resolvedServiceId = $serviceId;
             $description = '';
@@ -143,6 +147,7 @@ class DebugAutowiringCommand extends ContainerDebugCommand
                     if (!str_starts_with($id, '.'.$previousId.' $') || !str_contains($serviceId, ' $')) {
                         continue;
                     }
+
                     $target = substr($id, \strlen($previousId) + 3);
 
                     if ($container->findDefinition($id) === $container->findDefinition($serviceId)) {
@@ -167,22 +172,27 @@ class DebugAutowiringCommand extends ContainerDebugCommand
                         if ('' !== $description) {
                             $text[] = \sprintf('  %s', $description);
                         }
+
                         $targetLine = \sprintf('  <fg=magenta>#[Target(\'</><fg=cyan>%s</><fg=magenta>\')]</>', $target);
                         if ($alias !== $target) {
                             $targetLine .= \sprintf(' → <fg=cyan>%s</>', $alias);
                         }
+
                         if ($serviceAlias->isDeprecated()) {
                             $targetLine .= ' <fg=magenta>[deprecated]</>';
                         }
+
                         $text[] = $targetLine;
                     } else {
                         // Regular main entry: Type → alias
                         if ($alias !== $target) {
                             $typeLine .= \sprintf(' → <fg=cyan>%s</>', $alias);
                         }
+
                         if ($serviceAlias->isDeprecated()) {
                             $typeLine .= ' <fg=magenta>[deprecated]</>';
                         }
+
                         $text[] = $typeLine;
                         if ('' !== $description) {
                             $text[] = \sprintf('  %s', $description);
@@ -195,12 +205,15 @@ class DebugAutowiringCommand extends ContainerDebugCommand
                     } else {
                         $variantLine = \sprintf('  <fg=yellow>%s</>', $serviceId);
                     }
+
                     if ($alias !== $target) {
                         $variantLine .= \sprintf(' → <fg=cyan>%s</>', $alias);
                     }
+
                     if ($serviceAlias->isDeprecated()) {
                         $variantLine .= ' <fg=magenta>[deprecated]</>';
                     }
+
                     $text[] = $variantLine;
                 }
             } elseif (!$all) {
@@ -212,14 +225,17 @@ class DebugAutowiringCommand extends ContainerDebugCommand
                 if ('' !== $fileLink = $this->getFileLink($previousId)) {
                     $serviceLine = \sprintf('<fg=yellow;href=%s>%s</>', $fileLink, $previousId);
                 }
+
                 if ($container->getDefinition($serviceId)->isDeprecated()) {
                     $serviceLine .= ' <fg=magenta>[deprecated]</>';
                 }
+
                 $text[] = $serviceLine;
                 if ($isNewGroup && '' !== $description) {
                     $text[] = \sprintf('  %s', $description);
                 }
             }
+
             $io->text($text);
         }
 
@@ -229,12 +245,15 @@ class DebugAutowiringCommand extends ContainerDebugCommand
         if (0 < $serviceIdsNb) {
             $hidden[] = \sprintf('%s more concrete service%s', $serviceIdsNb, $serviceIdsNb > 1 ? 's' : '');
         }
+
         if (0 < $deprecatedAliasesNb) {
             $hidden[] = \sprintf('%s deprecated alias%s', $deprecatedAliasesNb, $deprecatedAliasesNb > 1 ? 'es' : '');
         }
+
         if ($hidden) {
             $io->text(\sprintf('%s would be displayed when adding the "--all" option.', implode(' and ', $hidden)));
         }
+
         if ($all) {
             $io->text('Pro-tip: use interfaces in your type-hints instead of classes to benefit from the dependency inversion principle.');
         }

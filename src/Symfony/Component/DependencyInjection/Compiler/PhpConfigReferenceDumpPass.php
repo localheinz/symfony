@@ -118,6 +118,7 @@ class PhpConfigReferenceDumpPass implements CompilerPassInterface
                 }
             }
         }
+
         krsort($extensionsPerEnv);
 
         $resolveAlias = fn (string $alias): ?string => isset($trees[$alias]) ? $this->camelCase($alias).'Config' : null;
@@ -130,11 +131,13 @@ class PhpConfigReferenceDumpPass implements CompilerPassInterface
         if (false === $i = strpos($phpdoc = $r->getDocComment(), "\n * @psalm-type ConfigType = ")) {
             throw new \LogicException(\sprintf('Cannot insert config shape in "%s".', AppReference::class));
         }
+
         $appTypes = substr_replace($phpdoc, $appTypes, $i, 0);
 
         if (false === $i = strrpos($phpdoc = $appTypes, "\n *     ...<string, ExtensionType|array{")) {
             throw new \LogicException(\sprintf('Cannot insert config shape in "%s".', AppReference::class));
         }
+
         $appTypes = substr_replace($phpdoc, $this->getShapeForExtensions($anyEnvExtensions), $i, 0);
         $i += \strlen($appTypes) - \strlen($phpdoc);
 
@@ -144,6 +147,7 @@ class PhpConfigReferenceDumpPass implements CompilerPassInterface
                 '{SHAPE}' => $this->getShapeForExtensions($extensions, '    '),
             ]), $i, 0);
         }
+
         $appParam = $r->getMethod('config')->getDocComment();
 
         $routesReference = '';
@@ -153,10 +157,12 @@ class PhpConfigReferenceDumpPass implements CompilerPassInterface
             if (false === $i = strpos($phpdoc = $r->getDocComment(), "\n * @psalm-type RoutesConfig = ")) {
                 throw new \LogicException(\sprintf('Cannot insert config shape in "%s".', RoutesReference::class));
             }
+
             $routesTypes = '';
             foreach ($knownEnvs as $env) {
                 $routesTypes .= strtr(self::WHEN_ENV_ROUTES_TEMPLATE, ['{ENV}' => $env]);
             }
+
             if ('' !== $routesTypes) {
                 $routesTypes = strtr(self::ROUTES_TYPES_TEMPLATE, ['{SHAPE}' => $routesTypes]);
                 $routesTypes = substr_replace($phpdoc, $routesTypes, $i);
@@ -184,6 +190,7 @@ class PhpConfigReferenceDumpPass implements CompilerPassInterface
             if (!is_file($this->referenceFile) || file_get_contents($this->referenceFile) !== $configReference) {
                 file_put_contents($this->referenceFile, $configReference);
             }
+
             $container->addResource(new FileResource($this->referenceFile));
         }
     }

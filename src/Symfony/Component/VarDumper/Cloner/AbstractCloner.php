@@ -322,12 +322,14 @@ abstract class AbstractCloner implements ClonerInterface
         if ($gc = gc_enabled()) {
             gc_disable();
         }
+
         try {
             return new Data($this->doClone($var));
         } finally {
             if ($gc) {
                 gc_enable();
             }
+
             restore_error_handler();
             $this->prevErrorHandler = null;
             $this->previousExceptions = [];
@@ -365,6 +367,7 @@ abstract class AbstractCloner implements ClonerInterface
         if (str_contains($class, "@anonymous\0")) {
             $stub->class = get_debug_type($obj);
         }
+
         if (isset($this->classInfo[$class])) {
             [$i, $parents, $hasDebugInfo, $fileInfo] = $this->classInfo[$class];
         } else {
@@ -376,10 +379,12 @@ abstract class AbstractCloner implements ClonerInterface
                 $parents[] = $p;
                 ++$i;
             }
+
             foreach (class_implements($class) as $p) {
                 $parents[] = $p;
                 ++$i;
             }
+
             $parents[] = '*';
 
             $r = new \ReflectionClass($class);

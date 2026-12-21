@@ -33,6 +33,7 @@ class ConsumeRemoteEventHandler
         if (!$this->consumers->has($message->getType())) {
             throw new LogicException(\sprintf('Unable to find a consumer for message of type "%s".', $message->getType()));
         }
+
         $consumer = $this->consumers->get($message->getType());
 
         if (!$consumer instanceof ConsumerInterface) {

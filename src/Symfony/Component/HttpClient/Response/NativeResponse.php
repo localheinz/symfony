@@ -89,6 +89,7 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
             if (null !== ($host = $multi->openHandles[$id][6] ?? null) && isset($multi->hosts[$host]) && 0 >= --$multi->hosts[$host]) {
                 unset($multi->hosts[$host]);
             }
+
             unset($multi->openHandles[$id], $multi->handlesActivity[$id], $multi->streamingResponses[$id]);
         });
     }
@@ -322,6 +323,7 @@ final class NativeResponse implements ResponseInterface, StreamableInterface
                 if (null !== ($host = $multi->openHandles[$i][6] ?? null) && isset($multi->hosts[$host]) && 0 >= --$multi->hosts[$host]) {
                     unset($multi->hosts[$host]);
                 }
+
                 unset($multi->openHandles[$i]);
                 $multi->sleep = false;
             }

@@ -53,6 +53,7 @@ class CollectionConfigurator
         if (null === $this->prefixes) {
             $this->addPrefix($this->collection, $this->route->getPath(), $this->trailingSlashOnRoot);
         }
+
         if (null !== $this->host) {
             $this->addHost($this->collection, $this->host);
         }
@@ -93,6 +94,7 @@ class CollectionConfigurator
                     $prefix[$locale] = $this->parentPrefixes[$locale].$localePrefix;
                 }
             }
+
             $this->prefixes = $prefix;
             $this->route->setPath('/');
         } else {

@@ -82,6 +82,7 @@ final class LockRegistry
                 fclose($file);
             }
         }
+
         self::$openedFiles = self::$lockedFiles = [];
 
         return $previousFiles;
@@ -133,6 +134,7 @@ final class LockRegistry
 
                     return $value;
                 }
+
                 // if we failed the race, retry locking in blocking mode to wait for the winner
                 $logger?->info('Item "{key}" is locked, waiting for it to be released', ['key' => $item->getKey()]);
 
@@ -148,11 +150,13 @@ final class LockRegistry
                         $deadline = min($deadline, $end - 1.0);
                     }
                 }
+
                 $acquired = false;
                 do {
                     if ($acquired = flock($lock, \LOCK_SH | \LOCK_NB)) {
                         break;
                     }
+
                     usleep(100_000);
                 } while (microtime(true) < $deadline);
 
@@ -164,6 +168,7 @@ final class LockRegistry
                         unset(self::$files[$key]);
                         self::$files = array_values(self::$files);
                     }
+
                     $lock = null;
 
                     return self::compute($callback, $item, $save, $pool, $setMetadata, $logger, $beta);
@@ -177,6 +182,7 @@ final class LockRegistry
                 if ($lock) {
                     flock($lock, \LOCK_UN);
                 }
+
                 unset(self::$lockedFiles[$file]);
             }
 
@@ -190,6 +196,7 @@ final class LockRegistry
                 if (self::$signalingException !== $e) {
                     throw $e;
                 }
+
                 $logger?->info('Item "{key}" not found while lock was released, now retrying', ['key' => $item->getKey()]);
             }
         }
@@ -205,6 +212,7 @@ final class LockRegistry
         if (null !== $h = self::$openedFiles[$file] ?? null) {
             return $h;
         }
+
         set_error_handler(static fn () => null);
         try {
             $h = fopen($file, 'r+');

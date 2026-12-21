@@ -70,6 +70,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 if (null !== $tags) {
                     $item->metadata[CacheItem::METADATA_TAGS] = $tags;
                 }
+
                 if (null !== $expiry) {
                     $item->metadata[CacheItem::METADATA_EXPIRY] = $expiry;
                 }
@@ -97,6 +98,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 if (isset($this->tags[$key])) {
                     $metadata[CacheItem::METADATA_TAGS] = $this->tags[$key];
                 }
+
                 if (isset($this->explicitExpiries[$key])) {
                     $metadata[CacheItem::METADATA_EXPIRY] = $this->explicitExpiries[$key];
                 }
@@ -106,6 +108,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
 
             $item = (self::$createCacheItem)($key, null, false, $this->tags[$key] ?? null, $this->explicitExpiries[$key] ?? null, $this->clock);
         }
+
         $metadata = $item->getMetadata();
 
         // ArrayAdapter works in memory, we don't care about stampede protection
@@ -137,6 +140,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
 
             return true;
         }
+
         \assert('' !== CacheItem::validateKey($key));
 
         return isset($this->expiries[$key]) && !$this->deleteItem($key);
@@ -191,6 +195,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         $item = (array) $item;
         $key = $item["\0*\0key"];
         $value = $item["\0*\0value"];
@@ -207,6 +212,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 return true;
             }
         }
+
         if ($this->deepClone) {
             try {
                 $cloner = new DeepCloner($value, null, true);
@@ -214,6 +220,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 if (!isset($this->expiries[$key])) {
                     unset($this->values[$key]);
                 }
+
                 $type = get_debug_type($value);
                 $message = \sprintf('Failed to save key "{key}" of type %s: %s', $type, $e->getMessage());
                 CacheItem::log($this->logger, $message, ['key' => $key, 'exception' => $e, 'cache-adapter' => get_debug_type($this)]);
@@ -228,6 +235,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                 $value = $cloner;
             }
         }
+
         if (null === $expiry && 0 < $this->defaultLifetime) {
             $expiry = $this->defaultLifetime;
             $expiry = $now + ($expiry > ($this->maxLifetime ?: $expiry) ? $this->maxLifetime : $expiry);
@@ -253,6 +261,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
                         $nextExpiry = $expiresAt;
                     }
                 }
+
                 $this->nextExpiry = $nextExpiry;
             }
 
@@ -362,6 +371,7 @@ class ArrayAdapter implements AdapterInterface, CacheInterface, NamespacedPoolIn
             if (null === $v) {
                 continue;
             }
+
             try {
                 $values[$k] = serialize($v instanceof DeepCloner ? $v->clone(null, true) : $v);
             } catch (\Exception) {

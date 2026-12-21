@@ -164,6 +164,7 @@ final class LayoutEngine
                     [$parentAbsRow, $parentAbsCol] = $this->positionTracker->currentOffset();
                     $this->positionTracker->push($parentAbsRow + $lineCount, $parentAbsCol);
                 }
+
                 $childLines = $this->widgetRenderer->renderWidgetLines($child, $context);
                 $cacheHit = $hadCachedRender && $revision === $child->getRenderRevision();
                 if ($hasPositionStack) {
@@ -185,6 +186,7 @@ final class LayoutEngine
                     if ($hasPositionStack) {
                         $this->positionTracker->removeWidgetRect($child);
                     }
+
                     continue;
                 }
 
@@ -253,12 +255,14 @@ final class LayoutEngine
         if ($maxChildren < 1) {
             $maxChildren = 1;
         }
+
         if ($count > $maxChildren) {
             if ($this->positionTracker->isActive()) {
                 foreach (\array_slice($children, $maxChildren) as $child) {
                     $this->positionTracker->removeWidgetRect($child);
                 }
             }
+
             $children = \array_slice($children, 0, $maxChildren);
             $count = $maxChildren;
         }
@@ -500,6 +504,7 @@ final class LayoutEngine
                 } else {
                     $allocated = 0;
                 }
+
                 $result[$index] = max(1, $allocated);
                 $flexColumnsUsed += $result[$index];
             }
@@ -544,9 +549,11 @@ final class LayoutEngine
                     $widest = $index;
                 }
             }
+
             if (null === $widest) {
                 break;
             }
+
             --$widths[$widest];
             --$used;
         }

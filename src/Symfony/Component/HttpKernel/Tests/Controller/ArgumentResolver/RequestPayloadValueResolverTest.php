@@ -594,6 +594,7 @@ class RequestPayloadValueResolverTest extends TestCase
         } else {
             $exception = NotNormalizableValueException::createForUnexpectedDataType('Error with no types', '', []);
         }
+
         $serializer->method('deserialize')->willThrowException(new PartialDenormalizationException([], [$exception]));
 
         $resolver = new RequestPayloadValueResolver($serializer, (new ValidatorBuilder())->getValidator());

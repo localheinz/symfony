@@ -127,6 +127,7 @@ class ValidatorTypeGuesser implements FormTypeGuesserInterface
                     case 'string':
                         return new TypeGuess(TextType::class, [], Guess::LOW_CONFIDENCE);
                 }
+
                 break;
 
             case Country::class:
@@ -221,18 +222,21 @@ class ValidatorTypeGuesser implements FormTypeGuesserInterface
                 if (is_numeric($constraint->max) && Length::COUNT_GRAPHEMES !== $constraint->countUnit) {
                     return new ValueGuess($constraint->max, Guess::HIGH_CONFIDENCE);
                 }
+
                 break;
 
             case Type::class:
                 if (\in_array($constraint->type, ['double', 'float', 'numeric', 'real'], true)) {
                     return new ValueGuess(null, Guess::MEDIUM_CONFIDENCE);
                 }
+
                 break;
 
             case Range::class:
                 if (is_numeric($constraint->max)) {
                     return new ValueGuess(\strlen((string) $constraint->max), Guess::LOW_CONFIDENCE);
                 }
+
                 break;
         }
 
@@ -249,6 +253,7 @@ class ValidatorTypeGuesser implements FormTypeGuesserInterface
                 if (is_numeric($constraint->min) && Length::COUNT_BYTES !== $constraint->countUnit && 0 === strcasecmp('UTF-8', $constraint->charset)) {
                     return new ValueGuess(\sprintf('.{%s,}', (string) $constraint->min), Guess::LOW_CONFIDENCE);
                 }
+
                 break;
 
             case Regex::class:
@@ -257,18 +262,21 @@ class ValidatorTypeGuesser implements FormTypeGuesserInterface
                 if (null !== $htmlPattern) {
                     return new ValueGuess($htmlPattern, Guess::HIGH_CONFIDENCE);
                 }
+
                 break;
 
             case Range::class:
                 if (is_numeric($constraint->min)) {
                     return new ValueGuess(\sprintf('.{%s,}', \strlen((string) $constraint->min)), Guess::LOW_CONFIDENCE);
                 }
+
                 break;
 
             case Type::class:
                 if (\in_array($constraint->type, ['double', 'float', 'numeric', 'real'], true)) {
                     return new ValueGuess(null, Guess::MEDIUM_CONFIDENCE);
                 }
+
                 break;
         }
 

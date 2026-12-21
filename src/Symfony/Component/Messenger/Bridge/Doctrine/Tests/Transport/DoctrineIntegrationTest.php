@@ -135,6 +135,7 @@ class DoctrineIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $this->connection->send('{"message": "'.$message.'"}', ['type' => DummyMessage::class]);
         }
+
         $encoded = $this->connection->get(3);
 
         $this->connection->release($encoded[1]['id']);
@@ -214,6 +215,7 @@ class DoctrineIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $this->connection->send('{"message": "'.$message.'"}', ['type' => DummyMessage::class]);
         }
+
         $encoded = $this->connection->get(3);
         $this->assertTrue($this->connection->ack($encoded[0]['id']));
         $this->assertTrue($this->connection->reject($encoded[1]['id']));
@@ -230,6 +232,7 @@ class DoctrineIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $this->connection->send('{"message": "'.$message.'"}', ['type' => DummyMessage::class]);
         }
+
         $encoded = $this->connection->get(3);
         $this->connection->release($encoded[2]['id']);
 
@@ -256,6 +259,7 @@ class DoctrineIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $transport->send(new Envelope(new DummyMessage($message)));
         }
+
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new StopWorkerOnMessageLimitListener(1));
 
@@ -272,6 +276,7 @@ class DoctrineIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $transport->send(new Envelope(new DummyMessage($message)));
         }
+
         $dispatcher = new EventDispatcher();
         $dispatcher->addListener(WorkerMessageHandledEvent::class, static function (WorkerMessageHandledEvent $event) {
             if ('second' === $event->getEnvelope()->getMessage()->getMessage()) {
@@ -563,6 +568,7 @@ class DoctrineIntegrationTest extends TestCase
         for ($i = 0; $i < 250; ++$i) {
             $messages[] = ['{"message": "'.$i.'"}', []];
         }
+
         $messages[] = [str_repeat('a', 600000), []];
         $messages[] = [str_repeat('b', 600000), []];
         $connection->sendBatch($messages);

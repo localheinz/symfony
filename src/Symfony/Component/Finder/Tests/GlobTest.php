@@ -98,6 +98,7 @@ class GlobTest extends TestCase
                 $match[] = substr($k, 10 + \strlen(__DIR__));
             }
         }
+
         sort($match);
 
         $this->assertSame(['one/b/c.neon', 'one/b/d.neon'], $match);
@@ -115,6 +116,7 @@ class GlobTest extends TestCase
                 $match[] = substr($k, 10 + \strlen(__DIR__));
             }
         }
+
         sort($match);
 
         $this->assertSame(['.dot/b/c.neon', '.dot/b/d.neon', 'one/b/c.neon', 'one/b/d.neon'], $match);
@@ -132,6 +134,7 @@ class GlobTest extends TestCase
                 $match[] = substr($k, 10 + \strlen(__DIR__));
             }
         }
+
         sort($match);
 
         $this->assertSame(['one/a', 'one/b', 'one/b/c.neon', 'one/b/d.neon'], $match);
@@ -149,6 +152,7 @@ class GlobTest extends TestCase
                 $match[] = substr($k, 10 + \strlen(__DIR__));
             }
         }
+
         sort($match);
 
         $this->assertSame(['one/.dot', 'one/a', 'one/b', 'one/b/c.neon', 'one/b/d.neon'], $match);

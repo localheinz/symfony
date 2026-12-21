@@ -84,6 +84,7 @@ class GetAttrNode extends Node
                         ->compile($this->nodes['attribute'])->raw(']')
                     ;
                 }
+
                 break;
         }
     }
@@ -186,6 +187,7 @@ class GetAttrNode extends Node
 
                     return null;
                 }
+
                 if (null === $value && $isShortCircuited) {
                     return null;
                 }
@@ -208,6 +210,7 @@ class GetAttrNode extends Node
 
                     return null;
                 }
+
                 if (null === $value && $isShortCircuited) {
                     return null;
                 }
@@ -215,6 +218,7 @@ class GetAttrNode extends Node
                 if (!\is_object($value)) {
                     throw new RuntimeException(\sprintf('Unable to call method "%s" of non-object "%s".', $this->nodes['attribute']->dump(), $this->nodes['node']->dump()));
                 }
+
                 if (!\is_callable($toCall = [$value, $this->nodes['attribute']->attributes['value']])) {
                     throw new RuntimeException(\sprintf('Unable to call method "%s" of object "%s".', $this->nodes['attribute']->attributes['value'], get_debug_type($value)));
                 }

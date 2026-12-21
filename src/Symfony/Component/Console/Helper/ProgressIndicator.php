@@ -148,6 +148,7 @@ class ProgressIndicator
         if (!$this->output instanceof ConsoleSectionOutput) {
             $this->output->writeln('');
         }
+
         $this->started = false;
     }
 

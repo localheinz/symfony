@@ -65,6 +65,7 @@ class DebugRoleHierarchyTest extends TestCase
         foreach (['ROLE_FOO_*', 'ROLE_BAR_*', 'ROLE_BAZ_*'] as $placeholder) {
             $this->assertTrue($debugRoleHierarchy->isPlaceholder($placeholder));
         }
+
         $this->assertFalse($debugRoleHierarchy->isPlaceholder('ROLE_FOOBAR'));
 
         // Test full hierarchy tree

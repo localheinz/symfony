@@ -30,18 +30,22 @@ trait FilesystemCommonTrait
         } else {
             $directory = realpath($directory) ?: $directory;
         }
+
         if (isset($namespace[0])) {
             if (preg_match('#[^-+_.A-Za-z0-9]#', $namespace, $match)) {
                 throw new InvalidArgumentException(\sprintf('Namespace contains "%s" but only characters in [-+_.A-Za-z0-9] are allowed.', $match[0]));
             }
+
             $directory .= \DIRECTORY_SEPARATOR.$namespace;
         } else {
             $directory .= \DIRECTORY_SEPARATOR.'@';
         }
+
         // realpath() is served by the realpath cache while is_dir() hits the filesystem
         if (!realpath($directory)) {
             @mkdir($directory, 0o777, true);
         }
+
         $directory .= \DIRECTORY_SEPARATOR;
         // On Windows the whole path is limited to 258 chars
         if ('\\' === \DIRECTORY_SEPARATOR && \strlen($directory) > 234) {
@@ -99,6 +103,7 @@ trait FilesystemCommonTrait
                 $tmp = $this->directory.$this->tmpSuffix = str_replace('/', '-', base64_encode(random_bytes(6)));
                 $h = fopen($tmp, 'x');
             }
+
             fwrite($h, $data);
             fclose($h);
             $unlink = true;

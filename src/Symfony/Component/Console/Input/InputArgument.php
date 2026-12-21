@@ -149,6 +149,7 @@ class InputArgument
         if ($values instanceof \Closure && !\is_array($values = $values($input, $suggestions))) {
             throw new LogicException(\sprintf('Closure for argument "%s" must return an array. Got "%s".', $this->name, get_debug_type($values)));
         }
+
         if ($values) {
             $suggestions->suggestValues($values);
         }

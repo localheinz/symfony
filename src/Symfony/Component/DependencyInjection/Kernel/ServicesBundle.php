@@ -60,9 +60,11 @@ class ServicesBundle extends AbstractBundle
         if (class_exists(RegisterListenersPass::class)) {
             $container->addCompilerPass(new RegisterListenersPass(), PassConfig::TYPE_BEFORE_REMOVING);
         }
+
         if (class_exists(CompileListenersPass::class)) {
             $container->addCompilerPass(new CompileListenersPass(), PassConfig::TYPE_AFTER_REMOVING);
         }
+
         // Must run before ResolveInstanceofConditionalsPass which consumes and removes the parameter
         $container->addCompilerPass(new AddBehaviorDescribingTagsPass([
             'container.do_not_inline',
@@ -124,8 +126,10 @@ class ServicesBundle extends AbstractBundle
                 if (isset($tagAttributes['method'])) {
                     throw new LogicException(\sprintf('AsEventListener attribute cannot declare a method on "%s::%s()".', $reflector->class, $reflector->name));
                 }
+
                 $tagAttributes['method'] = $reflector->getName();
             }
+
             $definition->addTag('kernel.event_listener', $tagAttributes);
         });
 
@@ -140,6 +144,7 @@ class ServicesBundle extends AbstractBundle
         if (!interface_exists(ClockInterface::class)) {
             $container->removeDefinition('clock');
         }
+
         if (!$container::willBeAvailable('symfony/clock', ClockInterface::class, ['symfony/dependency-injection'])) {
             $container->removeAlias(ClockInterface::class);
             $container->removeAlias(PsrClockInterface::class);

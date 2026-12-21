@@ -107,6 +107,7 @@ class DebugCommand extends Command
             if (!isset($mapping[$bus])) {
                 throw new RuntimeException(\sprintf('Bus "%s" does not exist. Known buses are "%s".', $bus, implode('", "', array_keys($this->mapping))));
             }
+
             $mapping = [$bus => $mapping[$bus]];
         }
 
@@ -150,9 +151,11 @@ class DebugCommand extends Command
                 foreach ($transportNames as $transportName) {
                     $tableRows[] = [\sprintf('    routed to <info>%s</>', $transportName)];
                 }
+
                 if (!$transportNames && null !== $messageClass) {
                     $tableRows[] = ['    <comment>not routed</>'];
                 }
+
                 $tableRows[] = [''];
             }
 
@@ -293,6 +296,7 @@ class DebugCommand extends Command
             if (null !== $class && $class !== $id) {
                 $tableRows[] = [\sprintf('    <info>%s</>', $class)];
             }
+
             if (null !== $class && $description = self::getClassDescription($class)) {
                 $tableRows[] = [\sprintf('    <comment>%s</>', $description)];
             }
@@ -328,9 +332,11 @@ class DebugCommand extends Command
                     $io->writeln('    '.$this->formatRoutingRule($rule, $source));
                 }
             }
+
             if ($failureTransport = $this->getFailureTransportName($transportName)) {
                 $io->writeln(\sprintf('    failed messages are routed to <info>%s</>', $failureTransport));
             }
+
             $io->newLine();
         }
     }
@@ -381,6 +387,7 @@ class DebugCommand extends Command
         foreach ($rulesByTransport as &$rules) {
             usort($rules, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
         }
+
         unset($rules);
 
         return $rulesByTransport;

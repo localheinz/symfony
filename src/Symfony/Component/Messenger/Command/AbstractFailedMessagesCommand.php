@@ -109,6 +109,7 @@ abstract class AbstractFailedMessagesCommand extends Command
         foreach ($redeliveryStamps as $redeliveryStamp) {
             $io->writeln(\sprintf('  * Message failed at <info>%s</info> and was redelivered', $redeliveryStamp->getRedeliveredAt()->format('Y-m-d H:i:s')));
         }
+
         $io->newLine();
 
         if ($io->isVeryVerbose()) {
@@ -116,6 +117,7 @@ abstract class AbstractFailedMessagesCommand extends Command
             if ($lastMessageDecodingFailed) {
                 $errorIo->error('The message could not be decoded. See below an APPROXIMATIVE representation of the class.');
             }
+
             $dump = new Dumper($io, null, $this->createCloner());
             $io->writeln($dump($envelope->getMessage()), OutputInterface::OUTPUT_RAW);
             $io->title('Stamps:');
@@ -128,6 +130,7 @@ abstract class AbstractFailedMessagesCommand extends Command
             if ($lastMessageDecodingFailed) {
                 $errorIo->error('The message could not be decoded.');
             }
+
             $io->writeln(' Re-run command with <info>-vv</info> to see more message & error details.');
         }
     }
@@ -242,6 +245,7 @@ abstract class AbstractFailedMessagesCommand extends Command
             foreach ($this->repository->all($transport, limit: 50) as $envelope) {
                 $ids[] = FailedMessageRepository::getMessageId($envelope);
             }
+
             $suggestions->suggestValues($ids);
         }
     }

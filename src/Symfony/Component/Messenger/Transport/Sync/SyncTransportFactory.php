@@ -48,6 +48,7 @@ class SyncTransportFactory implements TransportFactoryInterface
         if ($queryAsString = strstr($dsn, '?')) {
             parse_str(ltrim($queryAsString, '?'), $query);
         }
+
         $options += $query;
         $name = $options['transport_name'] ?? 'sync';
 
@@ -56,6 +57,7 @@ class SyncTransportFactory implements TransportFactoryInterface
             if (!$this->retryStrategyLocator?->has($name)) {
                 throw new InvalidArgumentException(\sprintf('The "retry" option is enabled on the "%s" transport but no retry strategy is configured for it.', $name));
             }
+
             $retryStrategy = $this->retryStrategyLocator->get($name);
         }
 
@@ -64,6 +66,7 @@ class SyncTransportFactory implements TransportFactoryInterface
             if (!$this->failureSenderLocator?->has($name)) {
                 throw new InvalidArgumentException(\sprintf('The "failure_transport" option is enabled on the "%s" transport but no failure transport is configured for it.', $name));
             }
+
             $failureSender = $this->failureSenderLocator->get($name);
         }
 

@@ -322,6 +322,7 @@ final class AccessTokenFactory extends AbstractFactory implements StatelessAuthe
         if (1 === \count($extractors)) {
             return current($extractors);
         }
+
         $extractorId = \sprintf('security.authenticator.access_token.chain_extractor.%s', $firewallName);
         $container
             ->setDefinition($extractorId, new ChildDefinition('security.authenticator.access_token.chain_extractor'))

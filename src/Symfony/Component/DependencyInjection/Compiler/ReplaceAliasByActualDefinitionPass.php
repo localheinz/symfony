@@ -53,6 +53,7 @@ class ReplaceAliasByActualDefinitionPass extends AbstractRecursivePass
             if ('service_container' === $targetId) {
                 continue;
             }
+
             // Check if target needs to be replaced
             if (isset($replacements[$targetId])) {
                 $container->setAlias($definitionId, $replacements[$targetId])->setPublic($target->isPublic());
@@ -61,10 +62,12 @@ class ReplaceAliasByActualDefinitionPass extends AbstractRecursivePass
                     $container->getAlias($definitionId)->setDeprecated(...array_values($target->getDeprecation('%alias_id%')));
                 }
             }
+
             // No need to process the same target twice
             if (isset($seenAliasTargets[$targetId])) {
                 continue;
             }
+
             // Process new target
             $seenAliasTargets[$targetId] = true;
             try {
@@ -76,9 +79,11 @@ class ReplaceAliasByActualDefinitionPass extends AbstractRecursivePass
 
                 throw $e;
             }
+
             if ($definition->isPublic()) {
                 continue;
             }
+
             // Remove private definition and schedule for replacement
             $definition->setPublic($target->isPublic());
             $container->setDefinition($definitionId, $definition);
@@ -89,6 +94,7 @@ class ReplaceAliasByActualDefinitionPass extends AbstractRecursivePass
                 $definition->addTag('container.private', $target->getDeprecation('%service_id%'));
             }
         }
+
         $this->replacements = $replacements;
 
         parent::process($container);

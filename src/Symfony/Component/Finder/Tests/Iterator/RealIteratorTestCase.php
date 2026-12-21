@@ -59,6 +59,7 @@ abstract class RealIteratorTestCase extends IteratorTestCase
         if (is_dir(self::$tmpDir)) {
             self::tearDownAfterClass();
         }
+
         mkdir(self::$tmpDir);
 
         foreach (self::$files as $file) {

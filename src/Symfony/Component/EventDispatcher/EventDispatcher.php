@@ -112,6 +112,7 @@ class EventDispatcher implements EventDispatcherInterface
                     $v[0] = $v[0]();
                     $v[1] ??= '__invoke';
                 }
+
                 if ($v === $listener || ($listener instanceof \Closure && $v == $listener)) {
                     return $priority;
                 }
@@ -170,6 +171,7 @@ class EventDispatcher implements EventDispatcherInterface
                     $lazy = true;
                     continue;
                 }
+
                 if ($v === $listener || ($listener instanceof \Closure && $v == $listener)) {
                     unset($listeners[$k], $this->sorted[$eventName], $this->optimized[$eventName]);
                 }
@@ -238,6 +240,7 @@ class EventDispatcher implements EventDispatcherInterface
             if ($stoppable && $event->isPropagationStopped()) {
                 break;
             }
+
             $listener($event, $eventName, $this);
         }
     }
@@ -280,6 +283,7 @@ class EventDispatcher implements EventDispatcherInterface
                             continue;
                         }
                     }
+
                     $sorted[] = $listener;
                 }
 
@@ -287,6 +291,7 @@ class EventDispatcher implements EventDispatcherInterface
                     unset($this->listeners[$eventName][$priority]);
                 }
             }
+
             unset($listeners, $listener);
         } while (!isset($this->sorted[$eventName]));
 
@@ -314,6 +319,7 @@ class EventDispatcher implements EventDispatcherInterface
                             $listener[0] = $listener[0]();
                             $listener[1] ??= '__invoke';
                         }
+
                         ($closure = $listener(...))(...$args);
                     };
                 } else {

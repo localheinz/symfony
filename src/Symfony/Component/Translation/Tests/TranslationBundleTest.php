@@ -195,6 +195,7 @@ class TranslationBundleTest extends TestCase
             if ($renameOver) {
                 rename($file.'~', $file);
             }
+
             // the catalogue was dumped in the same second
             touch($file, time() + 10);
 

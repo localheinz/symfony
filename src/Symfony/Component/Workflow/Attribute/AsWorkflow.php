@@ -76,9 +76,11 @@ class AsWorkflow
         if ($supports && null !== $supportStrategy) {
             throw new LogicException(\sprintf('The "supports" and "supportStrategy" arguments of "#[%s]" cannot be used together.', self::class));
         }
+
         if (null !== $markingProperty && null !== $markingStore) {
             throw new LogicException(\sprintf('The "markingProperty" and "markingStore" arguments of "#[%s]" cannot be used together.', self::class));
         }
+
         $this->metadata = self::buildMetadata($metadata, $description);
     }
 }

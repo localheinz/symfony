@@ -152,6 +152,7 @@ class TwigExtension extends Extension
         if (file_exists($defaultTwigPath)) {
             $twigFilesystemLoaderDefinition->addMethodCall('addPath', [$parameterBag->escapeValue($defaultTwigPath), FilesystemLoader::MAIN_NAMESPACE, false]);
         }
+
         $container->addResource(new FileExistenceResource($defaultTwigPath));
 
         if (!empty($config['globals'])) {
@@ -228,11 +229,13 @@ class TwigExtension extends Extension
             if (file_exists($defaultOverrideBundlePath)) {
                 $bundleHierarchy[$name][] = $parameterBag->escapeValue($defaultOverrideBundlePath);
             }
+
             $container->addResource(new FileExistenceResource($defaultOverrideBundlePath));
 
             if (file_exists($dir = $bundlePath.'/Resources/views') || file_exists($dir = $bundlePath.'/templates')) {
                 $bundleHierarchy[$name][] = $parameterBag->escapeValue($dir);
             }
+
             $container->addResource(new FileExistenceResource($dir));
         }
 

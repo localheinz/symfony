@@ -80,9 +80,11 @@ class PasswordHasherFactory implements PasswordHasherFactoryInterface
             $rawConfig = $config;
             $config = $this->getHasherConfigFromAlgorithm($config, $isExtra);
         }
+
         if (!isset($config['class'])) {
             throw new \InvalidArgumentException('"class" must be set in '.json_encode($config));
         }
+
         if (!isset($config['arguments'])) {
             throw new \InvalidArgumentException('"arguments" must be set in '.json_encode($config));
         }

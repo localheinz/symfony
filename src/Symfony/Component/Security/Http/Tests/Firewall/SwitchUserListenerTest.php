@@ -337,6 +337,7 @@ class SwitchUserListenerTest extends TestCase
                     if ('kuba' !== $event->getTargetUser()->getUserIdentifier()) {
                         return false;
                     }
+
                     $event->setToken($replacedToken);
 
                     return true;

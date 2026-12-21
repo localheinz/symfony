@@ -542,6 +542,7 @@ class GitignoreTest extends TestCase
                     $lines[] = $line;
                 }
             }
+
             $cases[] = [
                 array_merge(['!never', '!**/never2', '!never3/**'], $lines),
                 $case[1],

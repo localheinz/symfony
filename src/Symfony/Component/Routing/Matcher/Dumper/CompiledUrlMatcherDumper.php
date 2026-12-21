@@ -74,6 +74,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                     if ('/' !== $m[1] || '' !== $m[3] && '/' !== $m[3]) {
                         return '(.*)';
                     }
+
                     $requirement = $route->getRequirement(strrev($m[2]));
 
                     return null === $requirement || preg_match('#^(?:[\w|?*+{},:)-]|\((?!\?)|\(\?[:|]|\\\\[dw]|\[(?:\w|\\\\[dw]|(?<=\w)-(?=\w)|(?<=\[)-|-(?=\]))++\])++$#', $requirement) ? $m[0] : '(.*)';
@@ -108,6 +109,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                     $chunkLimit = 1 + ($chunkLimit >> 1);
                     continue;
                 }
+
                 throw $e;
             }
         }
@@ -115,6 +117,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
         if ($forDump) {
             $compiledRoutes[2] = $compiledRoutes[4];
         }
+
         unset($conditions['']);
 
         if ($conditions) {
@@ -149,8 +152,10 @@ class CompiledUrlMatcherDumper extends MatcherDumper
             foreach ($routes as $route) {
                 $code .= vsprintf("        [%s, %s, %s, %s, %s, %s, %s],\n", array_map([__CLASS__, 'export'], $route));
             }
+
             $code .= "    ],\n";
         }
+
         $code .= "],\n";
 
         $code .= \sprintf("[ // \$regexpList%s\n],\n", $regexpCode);
@@ -161,8 +166,10 @@ class CompiledUrlMatcherDumper extends MatcherDumper
             foreach ($routes as $route) {
                 $code .= vsprintf("        [%s, %s, %s, %s, %s, %s, %s],\n", array_map([__CLASS__, 'export'], $route));
             }
+
             $code .= "    ],\n";
         }
+
         $code .= "],\n";
         $code = preg_replace('/ => \[\n        (\[.+?),\n    \],/', ' => [$1],', $code);
 
@@ -194,6 +201,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                 if ($hasTrailingSlash) {
                     $url = substr($url, 0, -1);
                 }
+
                 foreach ($dynamicRegex as [$hostRx, $rx, $prefix]) {
                     if (('' === $prefix || str_starts_with($url, $prefix)) && (preg_match($rx, $url) || preg_match($rx, $url.'/')) && (!$host || !$hostRx || preg_match($hostRx, $host))) {
                         $dynamicRegex[] = [$hostRegex, $regex, $staticPrefix];
@@ -225,6 +233,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
         if (!$staticRoutes) {
             return [];
         }
+
         $compiledRoutes = [];
 
         foreach ($staticRoutes as $url => $routes) {
@@ -235,6 +244,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                 } elseif ($host = $route->getHost()) {
                     $host = strtolower($host);
                 }
+
                 $compiledRoutes[$url][] = $this->compileRoute($route, $name, $host ?: null, $hasTrailingSlash, false, $conditions);
             }
         }
@@ -265,6 +275,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
         if (!$collection->all()) {
             return [[], [], ''];
         }
+
         $regexpList = [];
         $code = '';
         $state = (object) [
@@ -293,6 +304,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                 $perModifiers[] = [$rx[0], $routes];
                 $prev = $rx[0];
             }
+
             $routes->add($name, $route);
         }
 
@@ -306,8 +318,10 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                     $perHost[] = [$regex, $routes];
                     $prev = $regex;
                 }
+
                 $routes->add($name, $route);
             }
+
             $prev = false;
             $rx = '{^(?';
             $code .= "\n    {$state->mark} => ".self::export($rx);
@@ -335,6 +349,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                         $hostRegex = '(?:(?:[^./]*+\.)++)';
                         $state->hostVars = [];
                     }
+
                     $state->mark += \strlen($rx = ($prev ? ')' : '')."|{$hostRegex}(?");
                     $code .= "\n        .".self::export($rx);
                     $state->regex .= $rx;
@@ -350,6 +365,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                     if ($hasTrailingSlash = '/' !== $regex && '/' === $regex[-1]) {
                         $regex = substr($regex, 0, -1);
                     }
+
                     $hasTrailingVar = (bool) preg_match('#\{[\w\x80-\xFF]+\}/?$#', $route->getPath());
 
                     $tree->addRoute($regex, [$name, $regex, $state->vars, $route, $hasTrailingSlash, $hasTrailingVar]);
@@ -357,10 +373,12 @@ class CompiledUrlMatcherDumper extends MatcherDumper
 
                 $code .= $this->compileStaticPrefixCollection($tree, $state, 0, $conditions);
             }
+
             if ($matchHost) {
                 $code .= "\n        .')'";
                 $state->regex .= ')';
             }
+
             $rx = ")/?$}{$modifiers}";
             $code .= "\n        .'{$rx}',";
             $state->regex .= $rx;
@@ -417,6 +435,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
                     $vars[$i] = '_route';
                 }
             }
+
             $vars = array_merge($state->hostVars, $vars);
 
             if ($compiledRoute->getRegex() === $prevRegex) {
@@ -473,6 +492,7 @@ class CompiledUrlMatcherDumper extends MatcherDumper
             if (!class_exists(ExpressionLanguage::class)) {
                 throw new \LogicException('Unable to use expressions as the Symfony ExpressionLanguage component is not installed. Try running "composer require symfony/expression-language".');
             }
+
             $this->expressionLanguage = new ExpressionLanguage(null, class_exists(ConstantFunctionProvider::class) ? [new ConstantFunctionProvider(['*', '*::*']), ...$this->expressionLanguageProviders] : $this->expressionLanguageProviders);
         }
 
@@ -492,12 +512,15 @@ class CompiledUrlMatcherDumper extends MatcherDumper
         if (null === $value) {
             return 'null';
         }
+
         if (\is_object($value)) {
             throw new \InvalidArgumentException(\sprintf('Symfony\Component\Routing\Route cannot contain objects, but "%s" given.', get_debug_type($value)));
         }
+
         if (!\is_array($value)) {
             return str_replace("\n", '\'."\n".\'', var_export($value, true));
         }
+
         if (!$value) {
             return '[]';
         }

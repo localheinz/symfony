@@ -59,6 +59,7 @@ class FunctionNode extends Node
             $array[] = ', ';
             $array[] = $node;
         }
+
         $array[1] = '(';
         $array[] = ')';
 

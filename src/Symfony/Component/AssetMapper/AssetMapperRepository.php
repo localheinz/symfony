@@ -151,6 +151,7 @@ class AssetMapperRepository
                 if (!file_exists($path) && $this->debug) {
                     throw new \InvalidArgumentException(\sprintf('The asset mapper directory "%s" does not exist.', $path));
                 }
+
                 $this->absolutePaths[realpath($path)] = $namespace;
 
                 continue;

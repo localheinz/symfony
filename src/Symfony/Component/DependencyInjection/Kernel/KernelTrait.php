@@ -72,6 +72,7 @@ trait KernelTrait
             if (false === $dir = filter_var($dir, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? $dir) {
                 return null;
             }
+
             if (\is_string($dir)) {
                 return $this->getEnvDir($dir);
             }
@@ -86,6 +87,7 @@ trait KernelTrait
             if (false === $dir = filter_var($dir, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? $dir) {
                 return null;
             }
+
             if (\is_string($dir)) {
                 return $this->getEnvDir($dir);
             }
@@ -195,10 +197,12 @@ trait KernelTrait
                             break;
                         }
                     }
+
                     for ($i = 0; isset($backtrace[$i]); ++$i) {
                         if (!isset($backtrace[$i]['file'], $backtrace[$i]['line'], $backtrace[$i]['function'])) {
                             continue;
                         }
+
                         if (!isset($backtrace[$i]['class']) && 'trigger_deprecation' === $backtrace[$i]['function']) {
                             $file = $backtrace[$i]['file'];
                             $line = $backtrace[$i]['line'];
@@ -333,9 +337,11 @@ trait KernelTrait
             if ($extension = $bundle->getContainerExtension()) {
                 $container->registerExtension($extension);
             }
+
             if ($this->debug) {
                 $container->addObjectResource($bundle);
             }
+
             if ($bundle instanceof CompilerPassInterface) {
                 $container->addCompilerPass($bundle, PassConfig::TYPE_BEFORE_OPTIMIZATION, -10000);
             }
@@ -364,6 +370,7 @@ trait KernelTrait
         if ($this instanceof ExtensionInterface) {
             $container->registerExtension($this);
         }
+
         if ($this instanceof CompilerPassInterface) {
             $container->addCompilerPass($this, PassConfig::TYPE_BEFORE_OPTIMIZATION, -10000);
         }
@@ -451,6 +458,7 @@ trait KernelTrait
                 $runtimeBundles .= \sprintf("    %s => new \\%s(),\n", var_export($name, true), $bundleClass);
             }
         }
+
         $code .= "], [\n".$runtimeBundles."]];\n";
         $fs->dumpFile($this->getEffectiveBuildDir().'/'.$class.'.bundles.php', $code);
     }
@@ -659,6 +667,7 @@ trait KernelTrait
             foreach ($this->getBundlesDefinition() as $envs) {
                 $knownEnvs += $envs;
             }
+
             $knownEnvs += [$this->environment => true];
             unset($knownEnvs['all']);
         } elseif (!isset($knownEnvs[$this->environment])) {
@@ -694,6 +703,7 @@ trait KernelTrait
         if ('' !== $dir && \in_array($dir[0], ['/', '\\'], true)) {
             return $dir.'/'.$this->environment;
         }
+
         if ('\\' === \DIRECTORY_SEPARATOR && ':' === ($dir[1] ?? '') && 65 <= \ord($dir[0]) && \ord($dir[0]) <= 122 && !\in_array($dir[0], ['[', ']', '^', '_', '`'], true)) {
             return $dir.'/'.$this->environment;
         }
@@ -720,6 +730,7 @@ trait KernelTrait
             if ($required->ignoreOnInvalid && !class_exists($required->class)) {
                 continue;
             }
+
             if (!isset($bundles[$required->class])) {
                 $this->resolveRequiredBundles($required->class, $envs, $bundles, $resolved, $visiting);
             }
@@ -735,6 +746,7 @@ trait KernelTrait
         if (isset($registered[$class])) {
             return;
         }
+
         $registered[$class] = true;
 
         foreach ((new \ReflectionClass($class))->getAttributes(RequiredBundle::class) as $attribute) {
@@ -742,9 +754,11 @@ trait KernelTrait
             if (isset($registered[$required->class])) {
                 continue;
             }
+
             if ($required->ignoreOnInvalid && !class_exists($required->class)) {
                 continue;
             }
+
             $this->registerBundle(new $required->class(), $registered);
         }
 
@@ -752,6 +766,7 @@ trait KernelTrait
         if (isset($this->bundles[$name])) {
             throw new \LogicException(\sprintf('Trying to register two bundles with the same name "%s".', $name));
         }
+
         $this->bundles[$name] = $bundle;
     }
 

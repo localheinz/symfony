@@ -53,6 +53,7 @@ final class EntityValueResolver implements ValueResolverInterface
             if (!$inputAttribute = Option::tryFrom($member->getMember())) {
                 return [];
             }
+
             $isOption = true;
         }
 

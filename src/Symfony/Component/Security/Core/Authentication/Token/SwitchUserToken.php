@@ -67,6 +67,7 @@ class SwitchUserToken extends UsernamePasswordToken
         } else {
             [$this->originalToken, $this->originatedFromUri, $parentData] = $data;
         }
+
         parent::__unserialize($parentData);
     }
 }

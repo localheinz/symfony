@@ -70,6 +70,7 @@ final class TransitKmsFactory implements KmsFactoryInterface
         if (null === $dsn->host || '' === $dsn->host) {
             throw new InvalidArgumentException('The "hashicorp-vault-transit://" DSN must include the Vault host (e.g. "hashicorp-vault-transit://<token>@vault.example.com:8200/v1/").');
         }
+
         if (null === $dsn->user || '' === $dsn->user) {
             throw new InvalidArgumentException('The "hashicorp-vault-transit://" DSN must include the Vault token in the user component.');
         }
@@ -100,6 +101,7 @@ final class TransitKmsFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }
@@ -116,9 +118,11 @@ final class TransitKmsFactory implements KmsFactoryInterface
             if (null === $value = $dsn->getOption($option)) {
                 continue;
             }
+
             if (!is_numeric($value) || !is_finite((float) $value) || (float) $value <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be positive.', $option, $dsn->scheme));
             }
+
             $options[$option] = (float) $value;
         }
 

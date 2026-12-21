@@ -244,6 +244,7 @@ class XliffFileLoader implements LoaderInterface
                         foreach ($noteNode->attributes() as $key => $value) {
                             $note[$key] = (string) $value;
                         }
+
                         $note['content'] = (string) $noteNode;
                         $metadata['notes'][] = $note;
                     }
@@ -282,6 +283,7 @@ class XliffFileLoader implements LoaderInterface
                 foreach ($noteNode->attributes() as $key => $value) {
                     $note[$key] = (string) $value;
                 }
+
                 $note['content'] = (string) $noteNode;
                 $metadata['notes'][] = $note;
             }
@@ -303,6 +305,7 @@ class XliffFileLoader implements LoaderInterface
             if (2 !== \count($parts) || '' === $parts[0] || '' === $parts[1]) {
                 throw new InvalidResourceException(\sprintf('The pgs:switch token "%s" must use the "type:variable" form.', $item));
             }
+
             $switches[] = ['type' => $parts[0], 'variable' => $parts[1]];
         }
 
@@ -341,6 +344,7 @@ class XliffFileLoader implements LoaderInterface
                 } elseif ('' !== $disp) {
                     $text .= '{'.$disp.'}';
                 }
+
                 continue;
             }
 
@@ -357,6 +361,7 @@ class XliffFileLoader implements LoaderInterface
                         $text .= mb_chr($codepoint, 'UTF-8');
                     }
                 }
+
                 continue;
             }
 

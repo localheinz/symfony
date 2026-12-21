@@ -66,6 +66,7 @@ final class Hydrator
                     $mangledVars[$isOwnScope ? $name : "\0$scope\0$name"] = &$value;
                 }
             }
+
             unset($value);
         }
 

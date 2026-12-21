@@ -28,6 +28,7 @@ class RequestFunctionalTest extends TestCase
         if (!self::$server = @proc_open('exec '.\PHP_BINARY.' -S localhost:8054', $spec, $pipes, __DIR__.'/Fixtures/request-functional')) {
             self::markTestSkipped('PHP server unable to start.');
         }
+
         sleep(1);
     }
 

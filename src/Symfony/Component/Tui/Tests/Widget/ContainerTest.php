@@ -334,6 +334,7 @@ class ContainerTest extends TestCase
         } else {
             $hiddenWidget->setStyle(new Style(hidden: true));
         }
+
         $container->add($hiddenWidget);
         $container->add(new TextWidget('Also Visible'));
 
@@ -564,6 +565,7 @@ class ContainerTest extends TestCase
             if (str_contains($stripped[$i], 'First')) {
                 $firstIdx = $i;
             }
+
             if (str_contains($stripped[$i], 'updated by beforeRender')) {
                 $updatedIdx = $i;
             }

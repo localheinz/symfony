@@ -928,6 +928,7 @@ class AccessTokenTest extends AbstractWebTestCase
         if (!\extension_loaded('openssl')) {
             return [];
         }
+
         $time = time();
         $claims = [
             'iat' => $time,
@@ -950,6 +951,7 @@ class AccessTokenTest extends AbstractWebTestCase
         if (!\extension_loaded('openssl')) {
             return [];
         }
+
         $time = time();
         $claims = [
             'iat' => $time,

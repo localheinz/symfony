@@ -52,6 +52,7 @@ trait HttpClientTrait
             if (\strlen($method) !== strspn($method, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')) {
                 throw new InvalidArgumentException(\sprintf('Invalid HTTP method "%s", only uppercase letters are accepted.', $method));
             }
+
             if (!$method) {
                 throw new InvalidArgumentException('The HTTP method cannot be empty.');
             }
@@ -89,6 +90,7 @@ trait HttpClientTrait
             if (isset($options['body']) && '' !== $options['body']) {
                 throw new InvalidArgumentException('Define either the "json" or the "body" option, setting both is not supported.');
             }
+
             $options['body'] = self::jsonEncode($options['json']);
             unset($options['json']);
 
@@ -152,6 +154,7 @@ trait HttpClientTrait
             if (!\is_string($options['auth_bearer'])) {
                 throw new InvalidArgumentException(\sprintf('Option "auth_bearer" must be a string, "%s" given.', get_debug_type($options['auth_bearer'])));
             }
+
             if (preg_match('{[^\x21-\x7E]}', $options['auth_bearer'])) {
                 throw new InvalidArgumentException('Invalid character found in option "auth_bearer".');
             }
@@ -166,6 +169,7 @@ trait HttpClientTrait
             if (($options['auth_basic'] ?? false) && !($options['normalized_headers']['authorization'] ?? false)) {
                 $options['normalized_headers']['authorization'] = ['Authorization: Basic '.base64_encode($options['auth_basic'])];
             }
+
             // Merge bearer with headers
             if (($options['auth_bearer'] ?? false) && !($options['normalized_headers']['authorization'] ?? false)) {
                 $options['normalized_headers']['authorization'] = ['Authorization: Bearer '.$options['auth_bearer']];
@@ -177,6 +181,7 @@ trait HttpClientTrait
             if (\is_string($baseUri = $options['base_uri'] ?? null)) {
                 $baseUri = self::parseUrl($baseUri);
             }
+
             unset($options['base_uri']);
 
             // Validate and resolve URL
@@ -346,6 +351,7 @@ trait HttpClientTrait
                 if (!\is_string($values)) {
                     throw new InvalidArgumentException(\sprintf('Invalid value for header "%s": expected string, "%s" given.', $name, get_debug_type($values)));
                 }
+
                 [$name, $values] = explode(':', $values, 2);
                 $values = [ltrim($values)];
             } elseif (!is_iterable($values)) {
@@ -362,6 +368,7 @@ trait HttpClientTrait
             if (!$isLine || !($lines[$lcName] ?? false)) {
                 $normalizedHeaders[$lcName] = [];
             }
+
             $lines[$lcName] = $isLine;
 
             foreach ($values as $value) {
@@ -435,11 +442,13 @@ trait HttpClientTrait
                     $body[$i] = [$k, $part, null];
                     continue;
                 }
+
                 $v = $streams[$v];
 
                 if (!\is_array($m = @stream_get_meta_data($v))) {
                     throw new TransportException(\sprintf('Invalid "%s" resource found in body part "%s".', get_resource_type($v), $k));
                 }
+
                 if (feof($v)) {
                     throw new TransportException(\sprintf('Uploaded stream ended for body part "%s".', $k));
                 }
@@ -461,6 +470,7 @@ trait HttpClientTrait
                     if (\is_string($h) && str_starts_with($h, 'HTTP/')) {
                         break;
                     }
+
                     if (\is_string($h) && 0 === stripos($h, 'Content-Type: ')) {
                         $contentType ??= substr($h, 14);
                     } elseif (\is_string($h) && 0 === stripos($h, 'Content-Length: ')) {
@@ -473,10 +483,12 @@ trait HttpClientTrait
                 if (null === $length || 0 > $length) {
                     $contentLength = -1;
                 }
+
                 if (null === $contentType && 'plainfile' === ($m['wrapper_type'] ?? null) && isset($m['uri'])) {
                     $mimeTypes = class_exists(MimeTypes::class) ? MimeTypes::getDefault() : false;
                     $contentType = $mimeTypes ? $mimeTypes->guessMimeType($m['uri']) : null;
                 }
+
                 $contentType ??= 'application/octet-stream';
 
                 $part .= "Content-Disposition: form-data; name=\"{$k}\"; filename=\"{$filename}\"\r\n";
@@ -506,6 +518,7 @@ trait HttpClientTrait
                         if (false === $part = fread($h, $size)) {
                             throw new TransportException(\sprintf('Error while reading uploaded stream for body part "%s".', $k));
                         }
+
                         if (null !== $length && 0 > $length -= \strlen($part)) {
                             throw new TransportException(\sprintf('Uploaded stream is longer than expected for body part "%s".', $k));
                         }
@@ -517,6 +530,7 @@ trait HttpClientTrait
                         throw new TransportException(\sprintf('Uploaded stream is shorter than expected for body part "%s".', $k));
                     }
                 }
+
                 $h = null;
             };
         }
@@ -704,9 +718,11 @@ trait HttpClientTrait
         if (false !== ($i = strpos($url, '\\')) && $i < strcspn($url, '?#')) {
             throw new InvalidArgumentException(\sprintf('Malformed URL%s: backslashes are not allowed.', self::quoteUrlForMessage($url)));
         }
+
         if (\strlen($url) !== strcspn($url, "\r\n\t")) {
             throw new InvalidArgumentException(\sprintf('Malformed URL%s: CR/LF/TAB characters are not allowed.', self::quoteUrlForMessage($url)));
         }
+
         if ('' !== $url && (\ord($url[0]) <= 32 || \ord($url[-1]) <= 32)) {
             throw new InvalidArgumentException(\sprintf('Malformed URL%s: leading/trailing ASCII control characters or spaces are not allowed.', self::quoteUrlForMessage($url)));
         }

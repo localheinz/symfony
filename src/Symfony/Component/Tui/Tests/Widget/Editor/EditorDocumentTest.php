@@ -101,6 +101,7 @@ class EditorDocumentTest extends TestCase
         for ($i = 0; $i < 5; ++$i) {
             $doc->moveCursorRight();
         }
+
         $doc->insertNewLine();
 
         $this->assertSame("Hello\nWorld", $doc->getText());

@@ -278,6 +278,7 @@ class Connection implements ResetInterface
 
                 return null;
             }
+
             // Postgres can "group" notifications having the same channel and payload
             // We need to be sure to empty the queue before blocking again
             $this->queueEmptiedAt = null;

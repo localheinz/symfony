@@ -152,6 +152,7 @@ class AnsiCodeTrackerTest extends TestCase
         foreach ($sequences as $seq) {
             $this->tracker->process($seq);
         }
+
         $this->assertSame($expected, $this->tracker->getActiveCodes());
     }
 
@@ -230,6 +231,7 @@ class AnsiCodeTrackerTest extends TestCase
         foreach ($sequences as $seq) {
             $this->tracker->process($seq);
         }
+
         $this->assertSame($expected, $this->tracker->getActiveCodes());
     }
 

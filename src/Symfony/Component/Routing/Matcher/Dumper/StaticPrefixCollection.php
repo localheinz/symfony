@@ -155,6 +155,7 @@ class StaticPrefixCollection
                         if ($prefix[$j] !== $anotherPrefix[$j]) {
                             break 2;
                         }
+
                         if ('(' === $prefix[$j]) {
                             ++$n;
                         } elseif (')' === $prefix[$j]) {
@@ -164,17 +165,21 @@ class StaticPrefixCollection
                             break;
                         }
                     }
+
                     if (0 < $n) {
                         break;
                     }
+
                     if (('?' === ($prefix[$j] ?? '') || '?' === ($anotherPrefix[$j] ?? '')) && ($prefix[$j] ?? '') !== ($anotherPrefix[$j] ?? '')) {
                         break;
                     }
+
                     $subPattern = substr($prefix, $i, $j - $i);
                     if ($prefix !== $anotherPrefix && !preg_match('/^\(\[[^\]]++\]\+\+\)$/', $subPattern) && !self::isFixedLength($subPattern)) {
                         // sub-patterns of variable length are not considered as common prefixes because their greediness would break in-order matching
                         break;
                     }
+
                     $i = $j - 1;
                 } elseif ('\\' === $prefix[$i] && (++$i === $end || $prefix[$i] !== $anotherPrefix[$i])) {
                     --$i;
@@ -184,6 +189,7 @@ class StaticPrefixCollection
         } finally {
             restore_error_handler();
         }
+
         if ($i < $end && 0b10 === (\ord($prefix[$i]) >> 6) && preg_match('//u', $prefix.' '.$anotherPrefix)) {
             do {
                 // Prevent cutting in the middle of an UTF-8 characters

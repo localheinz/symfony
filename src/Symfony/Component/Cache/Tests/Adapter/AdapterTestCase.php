@@ -279,10 +279,12 @@ abstract class AdapterTestCase extends CachePoolTest
 
         foreach ($cache->getItems(['foo']) as $item) {
         }
+
         $cache->save($item->set(new NotUnserializable()));
 
         foreach ($cache->getItems(['foo']) as $item) {
         }
+
         $this->assertFalse($item->isHit());
     }
 
@@ -520,6 +522,7 @@ abstract class AdapterTestCase extends CachePoolTest
         if (!$cache instanceof PdoAdapter && !$cache instanceof PdoTagAwareAdapter && !$cache instanceof DoctrineDbalAdapter) {
             $this->markTestSkipped('Only SQL adapters are tested.');
         }
+
         $cache->clear();
 
         $derived = $cache->withSubNamespace("derived' OR 1=1 -- ");

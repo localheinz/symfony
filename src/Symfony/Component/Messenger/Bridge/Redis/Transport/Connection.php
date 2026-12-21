@@ -285,9 +285,11 @@ class Connection
                 if (!isset($hostParams['host'])) {
                     throw new InvalidArgumentException('Missing host in DSN, it must be defined when using Redis Cluster.');
                 }
+
                 if ($hostParams['scheme'] !== $params['scheme']) {
                     throw new InvalidArgumentException('All the URLs of a Redis Cluster DSN must use the same scheme.');
                 }
+
                 if ($tls) {
                     $hostParams['host'] = 'tls://'.$hostParams['host'];
                 }
@@ -314,6 +316,7 @@ class Connection
         if ($invalidOptions = array_diff(array_keys($options), array_keys(self::DEFAULT_OPTIONS), ['host', 'port'])) {
             throw new LogicException(\sprintf('Invalid option(s) "%s" passed to the Redis Messenger transport.', implode('", "', $invalidOptions)));
         }
+
         foreach (self::DEFAULT_OPTIONS as $k => $v) {
             $options[$k] = match (\gettype($v)) {
                 'integer' => filter_var($options[$k] ?? $v, \FILTER_VALIDATE_INT, \FILTER_NULL_ON_FAILURE) ?? throw new InvalidArgumentException(\sprintf('Option "%s" of the Redis Messenger transport must be an integer.', $k)),
@@ -344,13 +347,16 @@ class Connection
                 if (!\is_array($hosts = $query['host'])) {
                     throw new InvalidArgumentException('Invalid Redis DSN: query parameter "host" must be an array.');
                 }
+
                 foreach ($hosts as $host => $parameters) {
                     if (\is_int($host)) {
                         throw new InvalidArgumentException('Invalid Redis DSN: query parameter "host" must list hosts as keys, like "host[hostname:port]".');
                     }
+
                     if (\is_string($parameters)) {
                         parse_str($parameters, $parameters);
                     }
+
                     if (false === $i = strrpos($host, ':')) {
                         $hosts[$host] = ['scheme' => $tcpScheme, 'host' => $host, 'port' => 6379] + $parameters;
                     } elseif (str_starts_with($host, '/') && !(int) substr($host, 1 + $i)) {
@@ -361,6 +367,7 @@ class Connection
                         throw new InvalidArgumentException(\sprintf('Invalid Redis DSN: query parameter "host[%s]" must be like "host[hostname:port]" or "host[/path/to/socket:]".', $host));
                     }
                 }
+
                 $params['host'] = array_values($hosts);
             }
         }
@@ -423,6 +430,7 @@ class Connection
             parse_str($params['query'], $dsnOptions);
             $options = array_merge($options, $dsnOptions);
         }
+
         $params['scheme'] = $scheme;
 
         return $params;
@@ -517,6 +525,7 @@ class Connection
             foreach ($messages as $message) {
                 unset($this->inflightIds[$message['id']]);
             }
+
             $this->lastPendingMessageId = '0';
 
             throw $e;
@@ -670,6 +679,7 @@ class Connection
             if ($error = $redis->getLastError() ?: null) {
                 $redis->clearLastError();
             }
+
             throw new TransportException($error ?? \sprintf('Could not acknowledge redis message "%s".', $id));
         }
 
@@ -702,6 +712,7 @@ class Connection
             if ($error = $redis->getLastError() ?: null) {
                 $redis->clearLastError();
             }
+
             throw new TransportException($error ?? \sprintf('Could not reject redis message "%s".', $id));
         }
 
@@ -713,6 +724,7 @@ class Connection
         if ($this->autoSetup) {
             $this->setup();
         }
+
         $redis = $this->getRedis();
         [$id, $message, $score] = $this->encodeMessage($body, $headers, $delayInMs);
 
@@ -734,6 +746,7 @@ class Connection
             if ($error = $redis->getLastError() ?: null) {
                 $redis->clearLastError();
             }
+
             throw new TransportException($error ?? $e->getMessage(), 0, $e);
         }
 
@@ -741,6 +754,7 @@ class Connection
             if ($error = $redis->getLastError() ?: null) {
                 $redis->clearLastError();
             }
+
             throw new TransportException($error ?? 'Could not add a message to the redis stream.');
         }
 
@@ -759,6 +773,7 @@ class Connection
         if ($this->autoSetup) {
             $this->setup();
         }
+
         $redis = $this->getRedis();
         // phpredis cannot pipeline commands sent to a cluster
         $maxCommands = $redis instanceof \RedisCluster ? 1 : self::MAX_PIPELINE_COMMANDS;
@@ -966,6 +981,7 @@ class Connection
             if ($error = $redis->getLastError() ?: null) {
                 $redis->clearLastError();
             }
+
             throw new TransportException($error ?? \sprintf('Could not run "%s" on Redis queue.', $command));
         }
 

@@ -82,6 +82,7 @@ class ContainerWidget extends AbstractWidget implements WidgetContainerInterface
         foreach ($this->children as $child) {
             $this->detachChild($child);
         }
+
         if ($this->children) {
             $this->children = [];
             $this->invalidate();

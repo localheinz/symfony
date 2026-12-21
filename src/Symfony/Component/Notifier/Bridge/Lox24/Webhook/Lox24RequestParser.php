@@ -63,9 +63,11 @@ final class Lox24RequestParser extends AbstractRequestParser
         if (!$id) {
             $missingFields[] = 'id';
         }
+
         if (!$name) {
             $missingFields[] = 'name';
         }
+
         if (!$data) {
             $missingFields[] = 'data';
         }
@@ -101,6 +103,7 @@ final class Lox24RequestParser extends AbstractRequestParser
         if (null !== $dlrCode) {
             return $this->createEventFromDlrCode($dlrCode, $data, $payload);
         }
+
         if (null !== $statusCode) {
             return $this->createEventFromStatusCode($statusCode, $data, $payload);
         }

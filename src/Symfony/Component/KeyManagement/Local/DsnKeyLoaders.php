@@ -45,14 +45,17 @@ trait DsnKeyLoaders
             if (!\is_string($value)) {
                 throw new InvalidArgumentException(\sprintf('Key "%s" in the DSN must be a string.', $id));
             }
+
             // parse_str() reads "+" as a space, and the decoder would then skip it and lose bytes without a word
             if (preg_match('/\s/', $value)) {
                 throw new InvalidArgumentException(\sprintf('Key "%s" in the DSN contains whitespace: inline keys must be base64url-encoded or percent-encoded ("+" as "%%2B").', $id));
             }
+
             $bytes = Base64UrlSafe::decode($value);
             if (false === $bytes) {
                 throw new InvalidArgumentException(\sprintf('Key "%s" in the DSN must be base64- or base64url-encoded.', $id));
             }
+
             $decoded[$id] = $bytes;
         }
 

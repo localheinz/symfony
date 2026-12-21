@@ -58,6 +58,7 @@ final class IsCsrfTokenValid
         if (\in_array('GET', $methods, true)) {
             $methods[] = 'HEAD';
         }
+
         $this->methods = $methods;
     }
 }

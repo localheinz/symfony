@@ -72,6 +72,7 @@ class Exporter
         if (!\is_array($value)) {
             throw new \UnexpectedValueException(\sprintf('Cannot export value of type "%s".', get_debug_type($value)));
         }
+
         if ('' !== $indent) {
             $isFlat = true;
             $size = \count($value);
@@ -85,6 +86,7 @@ class Exporter
                 if (!\is_int($k) || 0 > $k || 1 !== $k - ($j ?? -1)) {
                     ++$size;
                 }
+
                 if (\is_int($k) && (null === $j || $k > $j)) {
                     $j = $k;
                 }
@@ -102,9 +104,11 @@ class Exporter
             if (!\is_int($k) || 0 > $k || 1 !== $k - ($j ?? -1)) {
                 $code .= self::export($k, $subIndent).' => ';
             }
+
             if (\is_int($k) && (null === $j || $k > $j)) {
                 $j = $k;
             }
+
             $code .= self::export($v, $subIndent).",\n";
         }
 
@@ -119,12 +123,15 @@ class Exporter
             if ('[' !== $code) {
                 $code .= ', ';
             }
+
             if (!\is_int($k) || 0 > $k || 1 !== $k - ($j ?? -1)) {
                 $code .= self::export($k, $indent).' => ';
             }
+
             if (\is_int($k) && (null === $j || $k > $j)) {
                 $j = $k;
             }
+
             $code .= self::export($v, $indent);
         }
 
@@ -147,9 +154,11 @@ class Exporter
                 $part .= self::export($k, $subIndent).' => ';
                 ++$partSize;
             }
+
             if (\is_int($k) && (null === $j || $k > $j)) {
                 $j = $k;
             }
+
             $part .= self::export($v, $subIndent).',';
 
             if ('' !== $line && $lineSize + $partSize > 20) {
@@ -161,6 +170,7 @@ class Exporter
                 $lineSize += $partSize;
             }
         }
+
         if ('' !== $line) {
             $code .= $subIndent.$line."\n";
         }

@@ -218,6 +218,7 @@ class AttributeMetadataTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         AttributeMetadataTestToStringGadget::$fired = false;
 

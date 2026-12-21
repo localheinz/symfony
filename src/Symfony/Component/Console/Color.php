@@ -80,12 +80,15 @@ final class Color
         if ('' !== $this->foreground) {
             $setCodes[] = $this->foreground;
         }
+
         if ('' !== $this->background) {
             $setCodes[] = $this->background;
         }
+
         foreach ($this->options as $option) {
             $setCodes[] = $option['set'];
         }
+
         if (!$setCodes) {
             return '';
         }
@@ -99,12 +102,15 @@ final class Color
         if ('' !== $this->foreground) {
             $unsetCodes[] = 39;
         }
+
         if ('' !== $this->background) {
             $unsetCodes[] = 49;
         }
+
         foreach ($this->options as $option) {
             $unsetCodes[] = $option['unset'];
         }
+
         if (!$unsetCodes) {
             return '';
         }

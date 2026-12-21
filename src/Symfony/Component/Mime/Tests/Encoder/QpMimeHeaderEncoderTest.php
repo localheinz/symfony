@@ -130,6 +130,7 @@ class QpMimeHeaderEncoderTest extends TestCase
             if (18 * 4 === $seq) {
                 $output .= "\r\n"; // =\r\n
             }
+
             $output .= 'a';
         }
 

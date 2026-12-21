@@ -185,6 +185,7 @@ final class ParameterizedHeader extends UnstructuredHeader
         if ($forceHttpQuoting || !preg_match('/^'.self::TOKEN_REGEX.'$/D', $value)) {
             $value = '"'.addcslashes($value, '"\\').'"';
         }
+
         $prepend = '=';
         if ($encoded) {
             $prepend = '*=';

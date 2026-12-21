@@ -74,6 +74,7 @@ class ResolveInvalidReferencesPass implements CompilerPassInterface
             if ($value->isSynthetic() || $value->isAbstract() || $value->hasTag('container.excluded')) {
                 return $value;
             }
+
             $value->setArguments($this->processValue($value->getArguments(), 0));
             $value->setProperties($this->processValue($value->getProperties(), 1));
             $value->setMethodCalls($this->processValue($value->getMethodCalls(), 2));
@@ -85,6 +86,7 @@ class ResolveInvalidReferencesPass implements CompilerPassInterface
                     if (false !== $i && $k !== $i++) {
                         $i = false;
                     }
+
                     if ($v !== $processedValue = $this->processValue($v, $rootLevel, 1 + $level)) {
                         $value[$k] = $processedValue;
                     }
@@ -134,6 +136,7 @@ class ResolveInvalidReferencesPass implements CompilerPassInterface
                 if (0 < $level || $rootLevel) {
                     throw $this->signalingException;
                 }
+
                 $value = null;
             }
         }

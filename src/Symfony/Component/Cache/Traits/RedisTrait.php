@@ -148,24 +148,29 @@ trait RedisTrait
                 if (!\is_array($hosts = $query['host'])) {
                     throw new InvalidArgumentException('Invalid Redis DSN: query parameter "host" must be an array.');
                 }
+
                 if (preg_grep('#^(?:tls|ssl)://#i', array_keys($hosts))) {
                     // a host written as "tls://host:port" asks for TLS on all connections, like "rediss:"
                     $tls = true;
                     $tcpScheme = 'tls';
                     $hosts = array_combine(preg_replace('#^(?:tls|ssl)://#i', '', array_keys($hosts)), $hosts);
                 }
+
                 foreach ($hosts as $host => $parameters) {
                     if (\is_int($host)) {
                         throw new InvalidArgumentException('Invalid Redis DSN: query parameter "host" must list hosts as keys, like "host[hostname:port]".');
                     }
+
                     if (\is_string($parameters)) {
                         parse_str($parameters, $parameters);
                     }
+
                     foreach ($parameters['ssl'] ?? [] as $streamOption => $value) {
                         if (\in_array($streamOption, $booleanStreamOptions, true) && \is_string($value)) {
                             $parameters['ssl'][$streamOption] = filter_var($value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? throw new InvalidArgumentException(\sprintf('Invalid Redis DSN: parameter "host[%s][ssl][%s]" must be a boolean.', $host, $streamOption));
                         }
                     }
+
                     if (false === $i = strrpos($host, ':')) {
                         $hosts[$host] = ['scheme' => $tcpScheme, 'host' => $host, 'port' => 6379] + $parameters;
                     } elseif (str_starts_with($host, '/') && !(int) substr($host, 1 + $i)) {
@@ -176,6 +181,7 @@ trait RedisTrait
                         throw new InvalidArgumentException(\sprintf('Invalid Redis DSN: query parameter "host[%s]" must be like "host[hostname:port]" or "host[/path/to/socket:]".', $host));
                     }
                 }
+
                 $hosts = array_values($hosts);
             }
         }
@@ -348,6 +354,7 @@ trait RedisTrait
                     if (null !== $params['auth']) {
                         $extra['auth'] = $params['auth'];
                     }
+
                     @$redis->{$connect}($host, $port, (float) $params['timeout'], (string) $params['persistent_id'], $params['retry_interval'], $params['read_timeout'], ...\defined('Redis::SCAN_PREFIX') || !$isRedisExt ? [$extra] : []);
 
                     set_error_handler(static function ($type, $msg) use (&$error) { $error = $msg; });
@@ -356,6 +363,7 @@ trait RedisTrait
                     } finally {
                         restore_error_handler();
                     }
+
                     if (!$isConnected) {
                         $error = preg_match('/^Redis::p?connect\(\): (.*)/', $error ?? $redis->getLastError() ?? '', $error) ? \sprintf(' (%s)', $error[1]) : '';
                         throw new InvalidArgumentException('Redis connection failed: '.$error.'.');
@@ -389,6 +397,7 @@ trait RedisTrait
                     default => $host['path'],
                 };
             }
+
             $params['lazy_connect'] = $params['lazy'] ?? true;
             $params['connect_timeout'] = $params['timeout'];
 
@@ -476,6 +485,7 @@ trait RedisTrait
                 if (0 < $params['tcp_keepalive']) {
                     $redis->setOption(\Redis::OPT_TCP_KEEPALIVE, $params['tcp_keepalive']);
                 }
+
                 $redis->setOption(\RedisCluster::OPT_SLAVE_FAILOVER, match ($params['failover']) {
                     'error' => \RedisCluster::FAILOVER_ERROR,
                     'distribute' => \RedisCluster::FAILOVER_DISTRIBUTE,
@@ -493,10 +503,12 @@ trait RedisTrait
             } else {
                 unset($params['cluster']);
             }
+
             if (isset($params['sentinel'])) {
                 $params['replication'] = 'sentinel';
                 $params['service'] = $params['sentinel'];
             }
+
             $params += ['parameters' => []];
             $params['parameters'] += [
                 'persistent' => $params['persistent'],
@@ -507,6 +519,7 @@ trait RedisTrait
             if ($params['dbindex']) {
                 $params['parameters']['database'] = $params['dbindex'];
             }
+
             if (\is_array($params['auth'])) {
                 // ACL
                 $params['parameters']['username'] = $params['auth'][0];
@@ -532,6 +545,7 @@ trait RedisTrait
                     }
                 }
             }
+
             if ($tls) {
                 $params['parameters'] += ['scheme' => 'tls'];
 
@@ -552,6 +566,7 @@ trait RedisTrait
                 $params['replication'] = true;
                 $hosts[0] += ['alias' => 'master'];
             }
+
             $params['exceptions'] = false;
 
             $redis = new $class($hosts, array_diff_key($params, array_diff_key(self::$defaultConnectionOptions, ['cluster' => null])));
@@ -652,6 +667,7 @@ trait RedisTrait
                                 $keys[$i] = substr($key, $prefixLen);
                             }
                         }
+
                         $this->doDelete($keys);
                     }
                 } while ($cursor);
@@ -690,6 +706,7 @@ trait RedisTrait
                 $prefix = \defined('Redis::SCAN_PREFIX') && (\Redis::SCAN_PREFIX & $host->getOption(\Redis::OPT_SCAN)) ? '' : $host->getOption(\Redis::OPT_PREFIX);
                 $prefixLen = \strlen($host->getOption(\Redis::OPT_PREFIX) ?? '');
             }
+
             $pattern = addcslashes($prefix.$namespace, '*?[]\\').'*';
 
             if (!version_compare($info['redis_version'], '2.8', '>=')) {
@@ -709,12 +726,14 @@ trait RedisTrait
                     $cursor = $keys[0];
                     $keys = $keys[1];
                 }
+
                 if ($keys) {
                     if ($prefixLen) {
                         foreach ($keys as $i => $key) {
                             $keys[$i] = substr($key, $prefixLen);
                         }
                     }
+
                     $this->doDelete($keys);
                 }
             } while ($cursor);
@@ -824,13 +843,16 @@ trait RedisTrait
                     $connections[$h] = [$redis->_instance($h), -1];
                     $connections[$h][0]->multi(\Redis::PIPELINE);
                 }
+
                 $connections[$h][0]->{$command}(...$args);
                 $results[] = [$h, ++$connections[$h][1]];
                 $ids[] = $id;
             }
+
             foreach ($connections as $h => $c) {
                 $connections[$h] = $c[0]->exec();
             }
+
             foreach ($results as $k => [$h, $c]) {
                 $results[$k] = $connections[$h][$c];
             }
@@ -840,6 +862,7 @@ trait RedisTrait
                 $redis->{$command}(...$args);
                 $ids[] = 'eval' === $command ? $args[1][0] : $args[0];
             }
+
             $results = $redis->exec();
         }
 

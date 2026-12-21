@@ -62,6 +62,7 @@ final class OidcTokenGenerateCommand extends Command
             $this->algorithms[$algorithm] ??= [];
             $this->algorithms[$algorithm][] = $firewall;
         }
+
         foreach ($issuers as $issuer) {
             $this->issuers[$issuer] ??= [];
             $this->issuers[$issuer][] = $firewall;

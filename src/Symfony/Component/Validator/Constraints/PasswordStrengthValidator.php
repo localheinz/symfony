@@ -39,6 +39,7 @@ final class PasswordStrengthValidator extends ConstraintValidator
         if (!\is_string($value) && !$value instanceof \Stringable) {
             throw new UnexpectedValueException($value, 'string');
         }
+
         $passwordStrengthEstimator = $this->passwordStrengthEstimator ?? self::estimateStrength(...);
         $strength = $passwordStrengthEstimator((string) $value);
 
@@ -62,6 +63,7 @@ final class PasswordStrengthValidator extends ConstraintValidator
         if (!$length = \strlen($password)) {
             return PasswordStrength::STRENGTH_VERY_WEAK;
         }
+
         $password = count_chars($password, 1);
         $chars = \count($password);
 

@@ -124,6 +124,7 @@ final class NamedSerializerNestedNormalizersPass implements CompilerPassInterfac
             if (null !== $config['circular_reference_handler']) {
                 $context += ['circular_reference_handler' => new Reference($this->resolveAlias($container, $config['circular_reference_handler']))];
             }
+
             if (null !== $config['max_depth_handler']) {
                 $context += ['max_depth_handler' => new Reference($this->resolveAlias($container, $config['max_depth_handler']))];
             }

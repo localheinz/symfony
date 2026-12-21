@@ -101,6 +101,7 @@ class LintCommand extends Command
                 foreach ($loader->getNamespaces() as $namespace) {
                     $paths[] = $loader->getPaths($namespace);
                 }
+
                 $filenames = array_merge(...$paths);
             }
 

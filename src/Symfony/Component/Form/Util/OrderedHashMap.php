@@ -98,6 +98,7 @@ class OrderedHashMap implements \ArrayAccess, \IteratorAggregate, \Countable
         foreach ($elements as $key => $value) {
             $keys[] = (string) $key;
         }
+
         $this->orderedKeys = $keys;
     }
 

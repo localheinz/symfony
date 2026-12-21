@@ -96,9 +96,11 @@ final class ServiceAccountTokenProvider implements TokenProviderInterface
         } catch (\JsonException $e) {
             throw new InvalidArgumentException('Service-account JSON is not valid JSON.', 0, $e);
         }
+
         if (!\is_array($payload)) {
             throw new InvalidArgumentException('Service-account JSON must decode to an object.');
         }
+
         foreach (['client_email', 'private_key'] as $required) {
             if (!isset($payload[$required]) || !\is_string($payload[$required]) || '' === $payload[$required]) {
                 throw new InvalidArgumentException(\sprintf('Service-account JSON is missing the "%s" field.', $required));
@@ -191,9 +193,11 @@ final class ServiceAccountTokenProvider implements TokenProviderInterface
         if (false === $key) {
             throw new InvalidArgumentException('The service-account private key is not a valid PEM-encoded RSA key.');
         }
+
         if (\OPENSSL_KEYTYPE_RSA !== (openssl_pkey_get_details($key)['type'] ?? null)) {
             throw new InvalidArgumentException('The service-account private key must be an RSA private key.');
         }
+
         if (!openssl_sign($signingInput, $signature, $key, \OPENSSL_ALGO_SHA256)) {
             throw new RuntimeException('Failed to RS256-sign the JWT assertion: '.(openssl_error_string() ?: 'unknown error'));
         }

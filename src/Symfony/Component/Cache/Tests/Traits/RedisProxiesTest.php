@@ -37,6 +37,7 @@ class RedisProxiesTest extends TestCase
             if ('reset' === $method->name || method_exists(RedisProxyTrait::class, $method->name) || $method->isInternal()) {
                 continue;
             }
+
             $return = '__construct' === $method->name || $method->getReturnType() instanceof \ReflectionNamedType && 'void' === (string) $method->getReturnType() ? '' : 'return ';
             $methods[$method->name] = "\n    ".ProxyHelper::exportSignature($method, true, $args)."\n".<<<EOPHP
                     {
@@ -55,6 +56,7 @@ class RedisProxiesTest extends TestCase
             if ('__destruct' === $method->name || 'reset' === $method->name) {
                 continue;
             }
+
             $return = '__construct' === $method->name || $method->getReturnType() instanceof \ReflectionNamedType && 'void' === (string) $method->getReturnType() ? '' : 'return ';
             $methods[$method->name] = "\n    ".ProxyHelper::exportSignature($method, false, $args)."\n".<<<EOPHP
                     {
@@ -101,6 +103,7 @@ class RedisProxiesTest extends TestCase
             if ('__destruct' === $method->name || 'reset' === $method->name || $method->isStatic()) {
                 continue;
             }
+
             $return = '__construct' === $method->name || $method->getReturnType() instanceof \ReflectionNamedType && 'void' === (string) $method->getReturnType() ? '' : 'return ';
             $methods[$method->name] = "\n    ".ProxyHelper::exportSignature($method, false, $args)."\n".<<<EOPHP
                     {
@@ -146,6 +149,7 @@ class RedisProxiesTest extends TestCase
             if ('__destruct' === $method->name || 'reset' === $method->name || $method->isStatic()) {
                 continue;
             }
+
             $return = '__construct' === $method->name || $method->getReturnType() instanceof \ReflectionNamedType && 'void' === (string) $method->getReturnType() ? '' : 'return ';
             $methods[$method->name] = "\n    ".ProxyHelper::exportSignature($method, false, $args)."\n".<<<EOPHP
                     {

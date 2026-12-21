@@ -117,15 +117,19 @@ class SendgridApiTransport extends AbstractApiTransport implements RemoteTemplat
         if (null === $template || null !== $email->getSubject()) {
             $personalization['subject'] = $email->getSubject();
         }
+
         if (null !== $template && $template->getVariables()) {
             $personalization['dynamic_template_data'] = $template->getVariables();
         }
+
         if ($emails = array_map($addressStringifier, $email->getCc())) {
             $personalization['cc'] = $emails;
         }
+
         if ($emails = array_map($addressStringifier, $email->getBcc())) {
             $personalization['bcc'] = $emails;
         }
+
         if ($emails = array_map($addressStringifier, $email->getReplyTo())) {
             // Email class supports an array of reply-to addresses,
             // but SendGrid only supports a single address
@@ -139,6 +143,7 @@ class SendgridApiTransport extends AbstractApiTransport implements RemoteTemplat
             if (null !== $tracking->getOpens()) {
                 $payload['tracking_settings']['open_tracking'] = ['enable' => $tracking->getOpens()];
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['tracking_settings']['click_tracking'] = ['enable' => $tracking->getClicks(), 'enable_text' => $tracking->getClicks()];
             }
@@ -155,11 +160,13 @@ class SendgridApiTransport extends AbstractApiTransport implements RemoteTemplat
                 if (!$header instanceof DateHeader) {
                     throw new TransportException(\sprintf('The "Send-At" header must be a "%s" instance.', DateHeader::class));
                 }
+
                 $payload['send_at'] = $header->getDateTime()->getTimestamp();
             } elseif ($header instanceof TagHeader) {
                 if (10 === \count($categories)) {
                     throw new TransportException(\sprintf('Too many "%s" instances present in the email headers. Sendgrid does not accept more than 10 categories on an email.', TagHeader::class));
                 }
+
                 $categories[] = mb_substr($header->getValue(), 0, 255);
             } elseif ($header instanceof MetadataHeader) {
                 $customArguments[$header->getKey()] = $header->getValue();
@@ -194,6 +201,7 @@ class SendgridApiTransport extends AbstractApiTransport implements RemoteTemplat
         if (null !== $text = $email->getTextBody()) {
             $content[] = ['type' => 'text/plain', 'value' => $text];
         }
+
         if (null !== $html = $email->getHtmlBody()) {
             $content[] = ['type' => 'text/html', 'value' => $html];
         }

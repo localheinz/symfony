@@ -153,9 +153,11 @@ class XmlEncoder implements EncoderInterface, DecoderInterface, NormalizationAwa
             if (\in_array($child->nodeType, $decoderIgnoredNodeTypes, true)) {
                 continue;
             }
+
             if (\XML_DOCUMENT_TYPE_NODE === $child->nodeType) {
                 throw new NotEncodableValueException('Document types are not allowed.');
             }
+
             if (!$rootNode) {
                 $rootNode = $child;
             }
@@ -407,6 +409,7 @@ class XmlEncoder implements EncoderInterface, DecoderInterface, NormalizationAwa
 
                         $data = $this->serializer->normalize($data, $format, $context);
                     }
+
                     if (\is_bool($data)) {
                         $data = null !== ($booleanRepr = $this->getBooleanRepr($context)) ? $booleanRepr[$data ? 0 : 1] : (int) $data;
                     }
@@ -482,6 +485,7 @@ class XmlEncoder implements EncoderInterface, DecoderInterface, NormalizationAwa
         if (null !== $key) {
             $node->setAttribute('key', $key);
         }
+
         $appendNode = $this->selectNodeType($node, $data, $format, $context);
         // we may have decided not to append this node, either in error or if its $nodeName is not valid
         if ($appendNode) {
@@ -584,6 +588,7 @@ class XmlEncoder implements EncoderInterface, DecoderInterface, NormalizationAwa
             if (!preg_match('/^<\?xml[ \t\r\n]++version[ \t\r\n]*+=[ \t\r\n]*+(["\'])1\.\d++\1(?:[ \t\r\n]++encoding[ \t\r\n]*+=[ \t\r\n]*+(["\'])([A-Za-z][A-Za-z0-9._-]*+)\2)?(?:[ \t\r\n]*+standalone[ \t\r\n]*+=[ \t\r\n]*+(["\'])(?:yes|no)\4)?[ \t\r\n]*+\?>/', $text, $m)) {
                 return true;
             }
+
             $offset = \strlen($m[0]);
 
             if ('' !== ($m[3] ?? '') && !preg_match('/^(?:utf-?(?:8|16(?:[bl]e)?)|(?:us-)?ascii|iso-8859-\d++|windows-125\d)$/i', $m[3])) {
@@ -591,6 +596,7 @@ class XmlEncoder implements EncoderInterface, DecoderInterface, NormalizationAwa
                 if ($wide || !\function_exists('iconv') || false === $decoded = @iconv($m[3], 'UTF-8', $text)) {
                     return true;
                 }
+
                 $text .= "\n".$decoded;
                 $wide = true;
             }

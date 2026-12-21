@@ -707,6 +707,7 @@ class Finder implements \IteratorAggregate, \Countable
                         if (!$file instanceof \SplFileInfo) {
                             $file = new \SplFileInfo($file);
                         }
+
                         $key = $file->getPathname();
                         if (!$file instanceof SplFileInfo) {
                             $file = new SplFileInfo($key, $file->getPath(), $key);

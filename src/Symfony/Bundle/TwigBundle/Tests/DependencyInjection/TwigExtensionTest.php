@@ -295,6 +295,7 @@ class TwigExtensionTest extends TestCase
         if ($stopwatchEnabled) {
             $container->register('debug.stopwatch', Stopwatch::class);
         }
+
         $container->registerExtension(new TwigExtension());
         $container->loadFromExtension('twig');
         $container->setAlias('test.twig.extension.debug.stopwatch', 'twig.extension.debug.stopwatch')->setPublic(true);

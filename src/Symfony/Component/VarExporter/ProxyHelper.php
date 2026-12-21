@@ -32,6 +32,7 @@ final class ProxyHelper
         if (!class_exists($class?->name ?? \stdClass::class, false)) {
             throw new LogicException(\sprintf('Cannot generate lazy proxy: "%s" is not a class.', $class->name));
         }
+
         if ($class?->isFinal()) {
             throw new LogicException(\sprintf('Cannot generate lazy proxy: class "%s" is final.', $class->name));
         }
@@ -62,6 +63,7 @@ final class ProxyHelper
                 $abstractProperties[$name] = $propertyScopes[$k][4] ?? LazyObjectRegistry::$propertyScopes[$class->name][$k][4] = new \ReflectionProperty($scope, $name);
                 continue;
             }
+
             $abstractProperties[$name] = false;
 
             if (!($access & LazyObjectRegistry::PROPERTY_HAS_HOOKS)) {
@@ -81,6 +83,7 @@ final class ProxyHelper
             if (!$interface->isInterface()) {
                 throw new LogicException(\sprintf('Cannot generate lazy proxy: "%s" is not an interface.', $interface->name));
             }
+
             $methodReflectors[] = $interface->getMethods();
 
             foreach ($interface->getProperties() as $p) {
@@ -104,6 +107,7 @@ final class ProxyHelper
             if ($abstractProperties[$p->name] ?? false) {
                 continue;
             }
+
             $type = self::exportType($p);
             $hooks .= "\n    "
                 .($p->isProtected() ? 'protected' : 'public')
@@ -143,6 +147,7 @@ final class ProxyHelper
             if ('__get' !== strtolower($method->name) || 'mixed' === ($type = self::exportType($method) ?? 'mixed')) {
                 continue;
             }
+
             $trait = new \ReflectionMethod(LazyDecoratorTrait::class, '__get');
             $body = \array_slice(file($trait->getFileName()), $trait->getStartLine() - 1, $trait->getEndLine() - $trait->getStartLine());
             $body[0] = str_replace('): mixed', '): '.$type, $body[0]);
@@ -156,9 +161,11 @@ final class ProxyHelper
             if (($method->isStatic() && !$method->isAbstract()) || isset($methods[$lcName = strtolower($method->name)])) {
                 continue;
             }
+
             if ($method->isFinal()) {
                 throw new LogicException(\sprintf('Cannot generate lazy proxy: method "%s::%s()" is final.', $class->name, $method->name));
             }
+
             if (method_exists(LazyDecoratorTrait::class, $method->name)) {
                 continue;
             }
@@ -178,6 +185,7 @@ final class ProxyHelper
                         $mayReturnThis = true;
                         break;
                     }
+
                     foreach ([$class, ...$interfaces] as $r) {
                         if ($r && is_a($r->name, $type, true)) {
                             $mayReturnThis = true;
@@ -203,6 +211,7 @@ final class ProxyHelper
                         EOPHP;
                 }
             }
+
             $methods[$lcName] = "    {$signature}\n    {\n{$body}\n    }";
         }
 
@@ -219,6 +228,7 @@ final class ProxyHelper
             $body[0] = str_replace('): parent', '): '.$type, $body[0]);
             $methods = ['initializeLazyObject' => implode('', $body).'    }'] + $methods;
         }
+
         $body = $methods ? "\n".implode("\n\n", $methods)."\n" : '';
         $propertyScopes = $class ? self::exportPropertyScopes($class->name, $propertyScopes) : '[]';
         $lazyProxyTraitStatement = [];
@@ -284,6 +294,7 @@ final class ProxyHelper
             if ($param->isPassedByReference()) {
                 $byRefIndex = 1 + $param->getPosition();
             }
+
             $args .= ($param->isVariadic() ? '...$' : '$').$param->name.', ';
         }
 
@@ -313,6 +324,7 @@ final class ProxyHelper
             $signature = ($function->isPublic() ? 'public ' : ($function->isProtected() ? 'protected ' : 'private '))
                 .($function->isStatic() ? 'static ' : '').$signature;
         }
+
         if ($function->hasReturnType()) {
             $signature .= ': '.self::exportType($function);
         }
@@ -340,6 +352,7 @@ final class ProxyHelper
         if (!$type ??= $owner instanceof \ReflectionFunctionAbstract ? $owner->getReturnType() : $owner->getType()) {
             return null;
         }
+
         $class = null;
         $types = [];
         if ($type instanceof \ReflectionUnionType) {
@@ -358,13 +371,16 @@ final class ProxyHelper
                 if ('' !== $name = '('.self::exportType($owner, $noBuiltin, $type).')') {
                     $types[] = $name;
                 }
+
                 continue;
             }
+
             $name = $type->getName();
 
             if ($noBuiltin && $type->isBuiltin()) {
                 continue;
             }
+
             if (\in_array($name, ['parent', 'self'], true) && $class ??= $owner->getDeclaringClass()) {
                 $name = 'parent' === $name ? ($class->getParentClass() ?: null)?->name ?? 'parent' : $class->name;
             }
@@ -375,11 +391,13 @@ final class ProxyHelper
         if (!$types) {
             return '';
         }
+
         if (null === $glue) {
             $defaultNull = $owner instanceof \ReflectionParameter && 'NULL' === rtrim(substr(explode('$'.$owner->name.' = ', (string) $owner, 2)[1] ?? '', 0, -2));
 
             return (!$noBuiltin && ($type->allowsNull() || $defaultNull) && !\in_array($name, ['mixed', 'null'], true) ? '?' : '').$types[0];
         }
+
         sort($types);
 
         return implode($glue, $types);
@@ -391,6 +409,7 @@ final class ProxyHelper
         foreach ($propertyScopes as $k => $v) {
             unset($propertyScopes[$k][4]);
         }
+
         $propertyScopes = VarExporter::export($propertyScopes);
         $propertyScopes = str_replace(VarExporter::export($parent), 'parent::class', $propertyScopes);
         $propertyScopes = preg_replace("/(?|(,)\n( )       |\n        |,\n    (\]))/", '$1$2', $propertyScopes);
@@ -405,9 +424,11 @@ final class ProxyHelper
         if (\in_array($default, ['<default>', 'NULL'], true)) {
             return 'null';
         }
+
         if (str_ends_with($default, "...'") && preg_match("/^'(?:[^'\\\\]*+(?:\\\\.)*+)*+'$/", $default)) {
             return VarExporter::export($param->getDefaultValue());
         }
+
         if ((str_starts_with($default, "'") && str_ends_with($default, "'"))
             || (str_starts_with($default, '[') && str_ends_with($default, ']'))
         ) {
@@ -487,20 +508,25 @@ final class ProxyHelper
         if (\is_string($value)) {
             return self::renderString($value);
         }
+
         if (\is_int($value)) {
             return (string) $value;
         }
+
         if (\is_float($value)) {
             $repr = (string) $value;
 
             return is_finite($value) && !str_contains($repr, '.') && !str_contains($repr, 'E') ? $repr.'.0' : $repr;
         }
+
         if (\is_bool($value)) {
             return $value ? 'true' : 'false';
         }
+
         if (null === $value) {
             return 'NULL';
         }
+
         if (!\is_array($value)) {
             return null;
         }

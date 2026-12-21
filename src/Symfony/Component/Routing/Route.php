@@ -93,6 +93,7 @@ class Route
         if (isset($data['condition'])) {
             $this->condition = $data['condition'];
         }
+
         if (isset($data['compiled'])) {
             $this->compiled = $data['compiled'];
         }
@@ -221,6 +222,7 @@ class Route
         foreach ($options as $name => $option) {
             $this->options[$name] = $option;
         }
+
         $this->compiled = null;
 
         return $this;
@@ -279,6 +281,7 @@ class Route
         foreach ($defaults as $name => $default) {
             $this->defaults[$name] = $default;
         }
+
         $this->compiled = null;
 
         return $this;
@@ -336,6 +339,7 @@ class Route
         foreach ($requirements as $key => $regex) {
             $this->requirements[$key] = $this->sanitizeRequirement($key, $regex);
         }
+
         $this->compiled = null;
 
         return $this;
@@ -440,9 +444,11 @@ class Route
                 if (isset($m[7][0])) {
                     $this->setDefault($m[2], '?' !== $m[7] ? substr($m[7], 1) : null);
                 }
+
                 if (isset($m[6][0])) {
                     $this->setRequirement($m[2], substr($m[6], 1, -1));
                 }
+
                 if (isset($m[4][0])) {
                     $mapping[$m[2]] = isset($m[5][0]) ? [$m[4], substr($m[5], 1)] : $m[4];
                 }

@@ -98,6 +98,7 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
                 } catch (\Exception) {
                     // swallow exception to not hide the original issue
                 }
+
                 throw new LockExpiredException(\sprintf('Failed to store the "%s" lock.', $this->key));
             }
 
@@ -125,6 +126,7 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
 
                 return $this->acquire($blocking);
             }
+
             if ($blocking) {
                 if (!$this->store instanceof BlockingSharedLockStoreInterface) {
                     while (true) {
@@ -155,6 +157,7 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
                 } catch (\Exception) {
                     // swallow exception to not hide the original issue
                 }
+
                 throw new LockExpiredException(\sprintf('Failed to store the "%s" lock.', $this->key));
             }
 
@@ -190,6 +193,7 @@ final class Lock implements SharedLockInterface, LoggerAwareInterface
                 } catch (\Exception) {
                     // swallow exception to not hide the original issue
                 }
+
                 throw new LockExpiredException(\sprintf('Failed to put off the expiration of the "%s" lock within the specified time.', $this->key));
             }
 

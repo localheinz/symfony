@@ -39,6 +39,7 @@ final class IdnAddressEncoder implements AddressEncoderInterface
             if (false === $domainAscii) {
                 throw new AddressEncoderException(\sprintf('The domain "%s" contains invalid characters and cannot be converted to an ASCII representation.', $domain));
             }
+
             $address = \sprintf('%s@%s', substr($address, 0, $i), $domainAscii);
         }
 

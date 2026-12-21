@@ -63,9 +63,11 @@ class StoreTest extends TestCase
             if (true === $this->store->lock($this->request) || $this->store->unlock($this->request)) {
                 exit(1);
             }
+
             if (true !== $this->store->lock($childRequest) || !$observer->isLocked($childRequest)) {
                 exit(2);
             }
+
             $this->store->cleanup();
 
             exit(!$observer->isLocked($childRequest) && $observer->isLocked($this->request) ? 0 : 3);

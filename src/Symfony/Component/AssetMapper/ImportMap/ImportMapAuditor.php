@@ -46,6 +46,7 @@ class ImportMapAuditor
             if (!$entry->isRemotePackage()) {
                 continue;
             }
+
             $version = $entry->version;
 
             $packageName = $entry->getPackageName();
@@ -88,10 +89,12 @@ class ImportMapAuditor
                 ) {
                     continue;
                 }
+
                 foreach ($installed[$package] as $version) {
                     if (!$version || !$this->versionMatches($version, $vulnerability['vulnerable_version_range'] ?? '>= *')) {
                         continue;
                     }
+
                     $packageAudits[$package.'@'.$version] = $packageAudits[$package.'@'.$version]->withVulnerability(
                         new ImportMapPackageAuditVulnerability(
                             $advisory['ghsa_id'],

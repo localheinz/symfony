@@ -115,6 +115,7 @@ class SendmailTransport extends AbstractTransport
         if ($recipients) {
             $command .= ' --';
         }
+
         foreach ($recipients as $recipient) {
             $command .= ' '.escapeshellarg($recipient->getEncodedAddress());
         }
@@ -124,6 +125,7 @@ class SendmailTransport extends AbstractTransport
         foreach ($chunks as $chunk) {
             $this->stream->write($chunk, false);
         }
+
         $this->stream->flush();
         $this->stream->terminate();
 

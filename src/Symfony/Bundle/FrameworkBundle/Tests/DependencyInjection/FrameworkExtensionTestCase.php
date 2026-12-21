@@ -276,6 +276,7 @@ abstract class FrameworkExtensionTestCase extends TestCase
         if (class_exists(FullStack::class)) {
             $this->markTestSkipped('testing with the FullStack prevents verifying default values');
         }
+
         $container = $this->createContainerFromFile('form_default_csrf');
 
         $this->assertTrue($container->hasDefinition('security.csrf.token_manager'));
@@ -601,6 +602,7 @@ abstract class FrameworkExtensionTestCase extends TestCase
                 $loader->replaceArgument(0, strtr($arg, '/', \DIRECTORY_SEPARATOR));
             }
         }
+
         $this->assertEquals($expectedLoaders, $loaders);
     }
 
@@ -1324,8 +1326,10 @@ abstract class FrameworkExtensionTestCase extends TestCase
                 // Testing symfony/framework-bundle with deps=high
                 $this->assertStringEndsWith('symfony'.\DIRECTORY_SEPARATOR.'form/Resources/config/validation.xml', $xmlMappings[0]);
             }
+
             array_shift($xmlMappings);
         }
+
         $this->assertCount(2, $xmlMappings);
         $this->assertStringEndsWith('TestBundle/Resources/config/validation.xml', $xmlMappings[0]);
 
@@ -1354,8 +1358,10 @@ abstract class FrameworkExtensionTestCase extends TestCase
                 // Testing symfony/framework-bundle with deps=high
                 $this->assertStringEndsWith('symfony'.\DIRECTORY_SEPARATOR.'form/Resources/config/validation.xml', $xmlMappings[0]);
             }
+
             array_shift($xmlMappings);
         }
+
         $this->assertCount(2, $xmlMappings);
         $this->assertStringEndsWith('CustomPathBundle/Resources/config/validation.xml', $xmlMappings[0]);
 
@@ -2628,6 +2634,7 @@ abstract class FrameworkExtensionTestCase extends TestCase
         if ($compile && isset(self::$containerCache[$cacheKey])) {
             return self::$containerCache[$cacheKey];
         }
+
         $container = $this->createContainer($data);
         $container->registerExtension($extension ?: new FrameworkExtension());
 
@@ -2642,12 +2649,14 @@ abstract class FrameworkExtensionTestCase extends TestCase
             $container->getCompilerPassConfig()->setRemovingPasses([]);
             $container->getCompilerPassConfig()->setAfterRemovingPasses([]);
         }
+
         $container->getCompilerPassConfig()->setBeforeOptimizationPasses([new AddBehaviorDescribingTagsPass(), new LoggerPass(), ...self::bundlePasses()]);
         $container->getCompilerPassConfig()->setBeforeRemovingPasses([new AddConstraintValidatorsPass(), new TranslatorPass()]);
 
         if (!$compile) {
             return $container;
         }
+
         $container->compile();
 
         return self::$containerCache[$cacheKey] = $container;
@@ -2685,6 +2694,7 @@ abstract class FrameworkExtensionTestCase extends TestCase
         foreach (self::bundlePasses() as $pass) {
             $container->addCompilerPass($pass);
         }
+
         $container->getCompilerPassConfig()->setOptimizationPasses([]);
         $container->getCompilerPassConfig()->setRemovingPasses([]);
         $container->getCompilerPassConfig()->setAfterRemovingPasses([]);

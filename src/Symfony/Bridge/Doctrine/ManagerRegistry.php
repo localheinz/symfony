@@ -34,6 +34,7 @@ abstract class ManagerRegistry extends AbstractManagerRegistry
         if (!$this->container->initialized($name)) {
             return;
         }
+
         $manager = $this->container->get($name);
 
         if ($manager instanceof LazyObjectInterface) {

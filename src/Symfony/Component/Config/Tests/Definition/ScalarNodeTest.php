@@ -73,6 +73,7 @@ class ScalarNodeTest extends TestCase
         } finally {
             restore_error_handler();
         }
+
         $this->assertSame(0, $deprecationTriggered, '->finalize() should not trigger if the deprecated node is not set');
 
         $prevErrorHandler = set_error_handler($deprecationHandler);
@@ -81,6 +82,7 @@ class ScalarNodeTest extends TestCase
         } finally {
             restore_error_handler();
         }
+
         $this->assertSame(1, $deprecationTriggered, '->finalize() should trigger if the deprecated node is set');
     }
 

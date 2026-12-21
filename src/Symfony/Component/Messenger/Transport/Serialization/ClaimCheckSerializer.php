@@ -217,6 +217,7 @@ final class ClaimCheckSerializer implements SerializerInterface, MessageTypeAwar
         if (!\is_array($encodedEnvelope) || !\is_string($encodedEnvelope['body'] ?? null)) {
             throw new ClaimCheckStorageException('The claimed envelope is invalid.');
         }
+
         if (isset($encodedEnvelope['headers']) && !\is_array($encodedEnvelope['headers'])) {
             throw new ClaimCheckStorageException('The claimed envelope is invalid.');
         }

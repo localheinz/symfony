@@ -286,15 +286,19 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
         if ($resource instanceof GlobResource && $this->inVendors($resource->getPrefix())) {
             return $this;
         }
+
         if ($resource instanceof FileExistenceResource && $this->inVendors($resource->getResource())) {
             return $this;
         }
+
         if ($resource instanceof FileResource && $this->inVendors($resource->getResource())) {
             return $this;
         }
+
         if ($resource instanceof DirectoryResource && $this->inVendors($resource->getResource())) {
             return $this;
         }
+
         if (!$resource instanceof ClassExistenceResource) {
             $this->resources[(string) $resource] = $resource;
 
@@ -382,6 +386,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             if (\is_object($object)) {
                 $object = $object::class;
             }
+
             $class = $this->classReflectors[$object] ??= new \ReflectionClass($object);
 
             foreach ($class->getInterfaceNames() as $name) {
@@ -390,11 +395,13 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                     $this->fileExists($file);
                 }
             }
+
             do {
                 $file = $class->getFileName();
                 if (false !== $file && file_exists($file)) {
                     $this->fileExists($file);
                 }
+
                 foreach ($class->getTraitNames() as $name) {
                     $this->addObjectResource($name);
                 }
@@ -448,6 +455,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                     $this->addResource(new ReflectionClassResource($classReflector, $this->vendors));
                 }
             }
+
             $this->classReflectors[$class] = $classReflector;
         }
 
@@ -605,14 +613,17 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
         if (isset($inlineServices[$id])) {
             return $inlineServices[$id];
         }
+
         if (null === $inlineServices) {
             $isConstructorArgument = true;
             $inlineServices = [];
         }
+
         try {
             if (ContainerInterface::IGNORE_ON_UNINITIALIZED_REFERENCE === $invalidBehavior) {
                 return $this->privates[$id] ?? parent::get($id, $invalidBehavior);
             }
+
             if (null !== $service = $this->privates[$id] ?? parent::get($id, ContainerInterface::NULL_ON_INVALID_REFERENCE)) {
                 return $service;
             }
@@ -691,6 +702,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                 $this->setDefinition($id, $definition);
             }
         }
+
         $this->addAliases($container->getAliases());
         $parameterBag = $this->getParameterBag();
         $otherBag = $container->getParameterBag();
@@ -734,6 +746,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             if (!$count && !isset($envPlaceholders[$env])) {
                 continue;
             }
+
             if (!isset($this->envCounters[$env])) {
                 $this->envCounters[$env] = $count;
             } else {
@@ -887,6 +900,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                 $this->addObjectResource($pass);
             }
         }
+
         $bag = $this->getParameterBag();
 
         if ($resolveEnvPlaceholders && $bag instanceof EnvPlaceholderParameterBag) {
@@ -918,6 +932,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             if ('.' === ($id[0] ?? '-')) {
                 continue;
             }
+
             if ($definition->isPrivate()) {
                 $this->removedIds[$id] = true;
             }
@@ -1376,6 +1391,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                             continue 2;
                         }
                     }
+
                     foreach (self::getInitializedConditionals($v) as $s) {
                         if (!$this->doGet($s, ContainerInterface::IGNORE_ON_UNINITIALIZED_REFERENCE, $inlineServices)) {
                             continue 2;
@@ -1392,6 +1408,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                             continue 2;
                         }
                     }
+
                     foreach (self::getInitializedConditionals($v) as $s) {
                         if (!$this->doGet($s, ContainerInterface::IGNORE_ON_UNINITIALIZED_REFERENCE)) {
                             continue 2;
@@ -1411,6 +1428,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                 $refs[$k] = [$v, null];
                 $types[$k] = $v instanceof TypedReference ? $v->getType() : '?';
             }
+
             $value = new ServiceLocator($this->resolveServices(...), $refs, $types);
         } elseif ($value instanceof LazyProxyArgument) {
             [$reference, $interfaces, $resolvedReference] = $value->getValues();
@@ -1460,6 +1478,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                 if ($throwOnAbstract && $definition->isAbstract()) {
                     throw new InvalidArgumentException(\sprintf('The service "%s" tagged "%s" must not be abstract.', $id, $name));
                 }
+
                 $tags[$id] = $definition->getTag($name);
             }
         }
@@ -1491,21 +1510,26 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             if (!$definition->hasTag($tagName)) {
                 continue;
             }
+
             if (!$definition->hasTag('container.excluded')) {
                 throw new InvalidArgumentException(\sprintf('The resource "%s" tagged "%s" is missing the "container.excluded" tag; did you mean to use "resource_tags" instead of "tags"?', $id, $tagName));
             }
+
             $class = $this->parameterBag->resolveValue($definition->getClass());
             if ($class && $throwOnAbstract && $definition->isAbstract() && ($r = $this->getReflectionClass($class, false)) && ($r->isAbstract() || $r->isInterface())) {
                 // an abstract class or interface matches autoconfiguration rules on behalf
                 // of its subtypes but is not a resource itself: skip it, don't throw
                 continue;
             }
+
             if (!$class || $throwOnAbstract && $definition->isAbstract()) {
                 throw new InvalidArgumentException(\sprintf('The resource "%s" tagged "%s" must have a class and not be abstract.', $id, $tagName));
             }
+
             if ($definition->getClass() !== $class) {
                 $definition->setClass($class);
             }
+
             $tags[$id] = $definition->getTag($tagName);
         }
 
@@ -1660,6 +1684,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
         if (!\is_string($value) || 38 > \strlen($value) || false === stripos($value, 'env_')) {
             return $value;
         }
+
         $envPlaceholders = $bag instanceof EnvPlaceholderParameterBag ? $bag->getEnvPlaceholders() : $this->envPlaceholders;
 
         $completed = false;
@@ -1675,6 +1700,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                     } else {
                         $resolved = \sprintf($format, $env);
                     }
+
                     if ($placeholder === $value) {
                         $value = $resolved;
                         $completed = true;
@@ -1682,6 +1708,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                         if (!\is_string($resolved) && !is_numeric($resolved)) {
                             throw new RuntimeException(\sprintf('A string value must be composed of strings and/or numbers, but found parameter "env(%s)" of type "%s" inside string value "%s".', $env, get_debug_type($resolved), $this->resolveEnvPlaceholders($value)));
                         }
+
                         if (true === $format) {
                             // an empty value can leave another placeholder alone in the string, which is then replaced by its raw value
                             $value = str_ireplace($placeholder, $resolved, $value);
@@ -1689,6 +1716,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                             $replacements[strtolower($placeholder)] = (string) $resolved;
                         }
                     }
+
                     $usedEnvs[$env] = $env;
                     $this->envCounters[$env] = isset($this->envCounters[$env]) ? 1 + $this->envCounters[$env] : 1;
 
@@ -1894,6 +1922,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
 
             return $bag->unescapeValue($bag->get("env($name)"));
         }
+
         foreach ($envPlaceholders as $env => $placeholders) {
             if (isset($placeholders[$value])) {
                 return $this->getEnv($env);
@@ -1915,6 +1944,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
                 return $service;
             }
         }
+
         foreach (self::getInitializedConditionals($call[1]) as $s) {
             if (!$this->doGet($s, ContainerInterface::IGNORE_ON_UNINITIALIZED_REFERENCE, $inlineServices)) {
                 return $service;
@@ -1936,6 +1966,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             } else {
                 $this->services[$id] = $service;
             }
+
             unset($this->loading[$id]);
         }
     }
@@ -1946,6 +1977,7 @@ class ContainerBuilder extends Container implements TaggedContainerInterface
             if (!class_exists(Expression::class)) {
                 throw new LogicException('Expressions cannot be used without the ExpressionLanguage component. Try running "composer require symfony/expression-language".');
             }
+
             $this->expressionLanguage = new ExpressionLanguage(null, $this->expressionLanguageProviders, null, $this->getEnv(...));
         }
 

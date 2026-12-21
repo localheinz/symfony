@@ -40,6 +40,7 @@ final class ServiceLocatorTagPass extends AbstractRecursivePass
                 if ($taggedIterator->excludeSelf()) {
                     $exclude[] = $this->currentId;
                 }
+
                 $value->setValues($this->findAndSortTaggedServices($taggedIterator, $this->container, $exclude));
             }
 
@@ -80,6 +81,7 @@ final class ServiceLocatorTagPass extends AbstractRecursivePass
                     if ($v instanceof Reference) {
                         $k = (string) $v;
                     }
+
                     ++$i;
                 } elseif (\is_int($k)) {
                     $i = null;
@@ -87,6 +89,7 @@ final class ServiceLocatorTagPass extends AbstractRecursivePass
 
                 $services[$k] = new ServiceClosureArgument($this->processValue($v));
             }
+
             if (\count($services) === $i) {
                 ksort($services);
             }

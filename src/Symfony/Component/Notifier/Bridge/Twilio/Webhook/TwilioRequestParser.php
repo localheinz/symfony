@@ -62,6 +62,7 @@ final class TwilioRequestParser extends AbstractRequestParser
         if (!$name) {
             return null;
         }
+
         $event = new SmsEvent($name, $payload['MessageSid'], $payload);
         $event->setRecipientPhone($payload['To']);
 
@@ -87,6 +88,7 @@ final class TwilioRequestParser extends AbstractRequestParser
         if ('' !== $qs = (string) $request->server->get('QUERY_STRING')) {
             $data .= '?'.$qs;
         }
+
         foreach ($payload as $key => $value) {
             $data .= $key.$value;
         }

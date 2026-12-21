@@ -133,6 +133,7 @@ class UserPasswordHashCommand extends Command
 
                 return 1;
             }
+
             $passwordQuestion = $this->createPasswordQuestion();
             $password = $errorIo->askQuestion($passwordQuestion);
         }
@@ -161,6 +162,7 @@ class UserPasswordHashCommand extends Command
         if (!$emptySalt) {
             $rows[] = ['Generated salt', $salt];
         }
+
         $io->table(['Key', 'Value'], $rows);
 
         if (!$emptySalt) {

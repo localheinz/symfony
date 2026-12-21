@@ -205,6 +205,7 @@ class AbstractKernelTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
         AbstractKernelTestToStringGadget::$fired = false;
 
@@ -991,6 +992,7 @@ class BundleTestKernel extends AbstractKernel
             if (isset($this->bundles[$name])) {
                 throw new \LogicException(\sprintf('Trying to register two bundles with the same name "%s".', $name));
             }
+
             $this->bundles[$name] = $bundle;
         }
     }

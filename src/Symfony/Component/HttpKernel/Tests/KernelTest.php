@@ -214,6 +214,7 @@ class KernelTest extends TestCase
                 } else {
                     $container->setParameter('built_by', $name);
                 }
+
                 $container->addResource(new ConcurrentlyRebuiltResource($resourceId));
             });
         };
@@ -309,11 +310,13 @@ class KernelTest extends TestCase
             } else {
                 $_ENV['SHELL_VERBOSITY'] = $envBackup;
             }
+
             if (null === $serverBackup) {
                 unset($_SERVER['SHELL_VERBOSITY']);
             } else {
                 $_SERVER['SHELL_VERBOSITY'] = $serverBackup;
             }
+
             if (false === $getenvBackup) {
                 putenv('SHELL_VERBOSITY');
             } else {

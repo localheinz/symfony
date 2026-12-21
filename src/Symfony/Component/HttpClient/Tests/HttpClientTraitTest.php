@@ -748,9 +748,11 @@ b'])]
             foreach ($server as $name => $value) {
                 $_SERVER[$name] = $value;
             }
+
             foreach ($env as $name => $value) {
                 $_ENV[$name] = $value;
             }
+
             foreach ($getenv as $name => $value) {
                 putenv($name.'='.$value);
             }
@@ -763,6 +765,7 @@ b'])]
                 if (null !== $serverValue) {
                     $_SERVER[$name] = $serverValue;
                 }
+
                 if (null !== $envValue) {
                     $_ENV[$name] = $envValue;
                 }

@@ -104,6 +104,7 @@ final class DebugCommand extends Command
 
                 continue;
             }
+
             $effectiveDate = $date;
             if ('now' === $dateOption && null !== $checkpoint = self::getStatefulCheckpointTime($schedule, $name)) {
                 $effectiveDate = $checkpoint;

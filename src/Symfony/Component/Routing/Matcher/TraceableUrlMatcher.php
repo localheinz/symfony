@@ -56,6 +56,7 @@ class TraceableUrlMatcher extends UrlMatcher
         if ('HEAD' === $method = $requestMethod = $this->context->getMethod()) {
             $method = 'GET';
         }
+
         $supportsTrailingSlash = 'GET' === $method && $this instanceof RedirectableUrlMatcherInterface;
         $trimmedPathinfo = '' === ($trimmedPathinfo = rtrim($pathinfo, '/')) ? '/' : $trimmedPathinfo;
 
@@ -69,6 +70,7 @@ class TraceableUrlMatcher extends UrlMatcher
                 $this->addTrace(\sprintf('Path "%s" does not match', $route->getPath()), self::ROUTE_DOES_NOT_MATCH, $name, $route);
                 continue;
             }
+
             $regex = $compiledRoute->getRegex();
 
             $pos = strrpos($regex, '$');
@@ -132,6 +134,7 @@ class TraceableUrlMatcher extends UrlMatcher
 
                     return $this->allow = $this->allowSchemes = [];
                 }
+
                 $this->addTrace(\sprintf('Path "%s" does not match', $route->getPath()), self::ROUTE_DOES_NOT_MATCH, $name, $route);
                 continue;
             }

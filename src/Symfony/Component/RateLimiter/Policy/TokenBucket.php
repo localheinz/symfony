@@ -117,6 +117,7 @@ final class TokenBucket implements LimiterStateInterface
             if ($data[0] instanceof \Stringable || $data[4] instanceof \Stringable) {
                 throw new \BadMethodCallException('Cannot unserialize '.self::class);
             }
+
             $this->id = $data[0];
             $this->tokens = $data[1];
             $this->timer = $data[2];

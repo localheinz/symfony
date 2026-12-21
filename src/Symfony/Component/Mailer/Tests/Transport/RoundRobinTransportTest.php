@@ -246,6 +246,7 @@ class RoundRobinTransportTest extends TestCase
         for ($i = 0; $i < 4; ++$i) {
             $transport->send(new RawMessage('Message'), $envelope);
         }
+
         $this->assertFalse($stream->isClosed());
         $this->assertFalse($nestedStream->isClosed());
 
@@ -256,6 +257,7 @@ class RoundRobinTransportTest extends TestCase
         for ($i = 0; $i < 4; ++$i) {
             $transport->send(new RawMessage('Message'), $envelope);
         }
+
         $this->assertFalse($stream->isClosed());
         $this->assertFalse($nestedStream->isClosed());
     }
@@ -266,6 +268,7 @@ class RoundRobinTransportTest extends TestCase
         if (-1 !== $cursor) {
             $this->assertSame($cursor, $p->getValue($transport));
         }
+
         $cursor = $p->getValue($transport);
 
         $p = new \ReflectionProperty($transport, 'deadTransports');

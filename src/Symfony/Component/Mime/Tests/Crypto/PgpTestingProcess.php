@@ -75,6 +75,7 @@ final class PgpTestingProcess
             $command[] = '--passphrase';
             $command[] = $passphrase;
         }
+
         $command[] = '--decrypt';
         $command[] = $this->convertToMsysPath($temporaryData);
 
@@ -99,6 +100,7 @@ final class PgpTestingProcess
         if ($input) {
             $process->setInput($input);
         }
+
         try {
             $process->mustRun();
         } catch (ProcessFailedException $e) {
@@ -121,6 +123,7 @@ final class PgpTestingProcess
                 $command[] = '--passphrase';
                 $command[] = $passphrase;
             }
+
             $command[] = '--import';
             $command[] = $this->convertToMsysPath($filePath);
             $this->execute($command, null, $gnupgHome);

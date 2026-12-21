@@ -1407,6 +1407,7 @@ class RendererTest extends TestCase
             $cell->add(new TextWidget('x'));
             $row->add($cell);
         }
+
         $root->add($row);
 
         $result = $renderer->renderFrame($root, 40, 6)->toArray();
@@ -1421,6 +1422,7 @@ class RendererTest extends TestCase
         if ($buffer === $expected) {
             return true;
         }
+
         if (!$buffer instanceof ConcatenatedLineBuffer) {
             return false;
         }

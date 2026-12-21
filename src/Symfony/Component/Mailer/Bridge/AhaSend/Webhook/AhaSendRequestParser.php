@@ -54,16 +54,20 @@ final class AhaSendRequestParser extends AbstractRequestParser
         if (empty($eventID) || empty($signature) || empty($timestamp)) {
             throw new RejectWebhookException(406, 'Signature is required.');
         }
+
         if (!is_numeric($timestamp) || \is_float($timestamp + 0) || (int) $timestamp != $timestamp || (int) $timestamp <= 0) {
             throw new RejectWebhookException(406, 'Invalid timestamp.');
         }
+
         if (abs(($this->clock?->now()->getTimestamp() ?? time()) - (int) $timestamp) > self::TIMESTAMP_TOLERANCE) {
             throw new RejectWebhookException(406, 'Timestamp is outside the allowed time window.');
         }
+
         $expectedSignature = $this->sign($eventID, $timestamp, $request->getContent(), $secret);
         if (!hash_equals($expectedSignature, $signature)) {
             throw new RejectWebhookException(406, 'Invalid signature');
         }
+
         $payload = $request->toArray();
         if (!isset($payload['type']) || !isset($payload['timestamp']) || !(isset($payload['data']))) {
             throw new RejectWebhookException(406, 'Payload is malformed.');

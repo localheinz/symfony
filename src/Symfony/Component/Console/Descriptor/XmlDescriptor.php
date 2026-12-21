@@ -198,6 +198,7 @@ class XmlDescriptor extends Descriptor
         } else {
             $objectXML->setAttribute('shortcut', null !== $option->getShortcut() ? '-'.$option->getShortcut() : '');
         }
+
         $objectXML->setAttribute('accept_value', $option->acceptValue() ? 1 : 0);
         $objectXML->setAttribute('is_value_required', $option->isValueRequired() ? 1 : 0);
         $objectXML->setAttribute('is_multiple', $option->isArray() ? 1 : 0);

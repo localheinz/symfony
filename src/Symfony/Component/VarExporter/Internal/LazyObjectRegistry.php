@@ -61,6 +61,7 @@ class LazyObjectRegistry
             if (\ReflectionProperty::IS_STATIC & $flags) {
                 continue;
             }
+
             $name = $property->name;
             $access = ($flags << 2) | ($flags & \ReflectionProperty::IS_READONLY ? self::PROPERTY_NOT_BY_REF : 0);
 
@@ -94,6 +95,7 @@ class LazyObjectRegistry
                 if (\ReflectionProperty::IS_STATIC & $flags) {
                     continue;
                 }
+
                 $name = $property->name;
                 $access = ($flags << 2) | ($flags & \ReflectionProperty::IS_READONLY ? self::PROPERTY_NOT_BY_REF : 0);
 

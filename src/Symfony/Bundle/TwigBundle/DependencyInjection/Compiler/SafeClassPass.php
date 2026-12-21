@@ -53,6 +53,7 @@ final class SafeClassPass implements CompilerPassInterface
             if (\in_array($strategy, self::BUILTIN_STRATEGIES, true)) {
                 continue;
             }
+
             if (!preg_match('/^[a-z][a-z0-9_]*$/D', $strategy)) {
                 throw new InvalidArgumentException(\sprintf('The "strategy" attribute of the "twig.safe_class" tag on "%s" contains the invalid strategy "%s"; expected one of "%s" or a custom name matching "[a-z][a-z0-9_]*".', $id, $strategy, implode('", "', self::BUILTIN_STRATEGIES)));
             }

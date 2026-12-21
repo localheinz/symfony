@@ -63,9 +63,11 @@ final class DateTimeValueResolver implements ValueResolverInterface
             if ($member->isNullable()) {
                 return [null];
             }
+
             if (!$this->clock) {
                 return [new $class()];
             }
+
             $value = $this->clock->now();
         }
 
@@ -95,6 +97,7 @@ final class DateTimeValueResolver implements ValueResolverInterface
             if (false !== filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])) {
                 $value = '@'.$value;
             }
+
             try {
                 $date = new $class($value, $this->clock?->now()->getTimeZone());
             } catch (\Exception) {
@@ -107,6 +110,7 @@ final class DateTimeValueResolver implements ValueResolverInterface
             if ($format) {
                 $message .= \sprintf(' Expected format: "%s".', $format);
             }
+
             $message .= ' Use #[MapDateTime(format: \'your-format\')] to specify a custom format.';
 
             throw new \RuntimeException($message);

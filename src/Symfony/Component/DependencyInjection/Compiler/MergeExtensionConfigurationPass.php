@@ -54,6 +54,7 @@ class MergeExtensionConfigurationPass implements CompilerPassInterface
                 $container->loadFromExtension($extension, []);
             }
         }
+
         $parameters = $container->getParameterBag()->all();
         $definitions = $container->getDefinitions();
         $aliases = $container->getAliases();
@@ -73,6 +74,7 @@ class MergeExtensionConfigurationPass implements CompilerPassInterface
                 // this extension was not called
                 continue;
             }
+
             $resolvingBag = $container->getParameterBag();
             if ($resolvingBag instanceof EnvPlaceholderParameterBag && $extension instanceof Extension) {
                 // create a dedicated bag so that we can track env vars per-extension
@@ -81,6 +83,7 @@ class MergeExtensionConfigurationPass implements CompilerPassInterface
                     BaseNode::setPlaceholderUniquePrefix($resolvingBag->getEnvPlaceholderUniquePrefix());
                 }
             }
+
             if (isset($forwardingBags[$name]) && $resolvingBag instanceof EnvPlaceholderParameterBag) {
                 $resolvingBag->mergeEnvPlaceholders($forwardingBags[$name]);
             }
@@ -142,6 +145,7 @@ class MergeExtensionConfigurationPass implements CompilerPassInterface
                     $container->log($this, \sprintf('Inlined env var "%%env(%s)%%" into option "%s".', $env, $path));
                 }
             }
+
             foreach (array_diff($tmpContainer->getInlinedEnvVars(), array_keys($inlinedOptions)) as $env) {
                 $container->log($this, \sprintf('Inlined env var "%%env(%s)%%" while loading extension "%s".', $env, $name));
             }
@@ -163,6 +167,7 @@ class MergeExtensionConfigurationPass implements CompilerPassInterface
                 } catch (\Throwable) {
                     $value = $definition;
                 }
+
                 $container->resolveEnvPlaceholders($value);
             }
         }
@@ -407,6 +412,7 @@ class MergeExtensionConfigurationContainerBuilder extends ContainerBuilder
             if (!str_contains($env, ':')) {
                 continue;
             }
+
             foreach ($placeholders as $placeholder) {
                 if (false !== stripos($value, $placeholder)) {
                     throw new RuntimeException(\sprintf('Using a cast in "env(%s)" is incompatible with resolution at compile time in "%s". The logic in the extension should be moved to a compiler pass, or an env parameter with no cast should be used instead.', $env, $this->extensionClass));

@@ -130,13 +130,16 @@ abstract class FileLoader extends BaseFileLoader
         if (!str_ends_with($namespace, '\\')) {
             throw new InvalidArgumentException(\sprintf('Namespace prefix must end with a "\\": "%s".', $namespace));
         }
+
         if (!preg_match('/^(?:[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*+\\\\)++$/', $namespace)) {
             throw new InvalidArgumentException(\sprintf('Namespace is not a valid PSR-4 prefix: "%s".', $namespace));
         }
+
         // This can happen with YAML files
         if (\is_array($exclude) && \in_array(null, $exclude, true)) {
             throw new InvalidArgumentException('The exclude list must not contain a "null" value.');
         }
+
         // This can happen with XML files
         if (\is_array($exclude) && \in_array('', $exclude, true)) {
             throw new InvalidArgumentException('The exclude list must not contain an empty value.');
@@ -166,6 +169,7 @@ abstract class FileLoader extends BaseFileLoader
                     $this->addContainerExcludedTag($class, $source);
                     continue;
                 }
+
                 if ($this->env) {
                     $excluded = true;
                     $whenAttributes = $r->getAttributes(When::class, \ReflectionAttribute::IS_INSTANCEOF);
@@ -214,6 +218,7 @@ abstract class FileLoader extends BaseFileLoader
                 if ($r->isInterface()) {
                     $this->interfaces[] = $class;
                 }
+
                 $definition->setAbstract(true)
                     ->addTag('container.excluded', ['source' => 'because the class is abstract']);
                 continue;
@@ -228,6 +233,7 @@ abstract class FileLoader extends BaseFileLoader
             if (!$autoconfigureAttributes) {
                 continue;
             }
+
             $r = $this->container->getReflectionClass($class);
             $defaultAlias = 1 === \count($interfaces) ? $interfaces[0] : null;
             foreach ($r->getAttributes(AsAlias::class, \ReflectionAttribute::IS_INSTANCEOF) as $attr) {
@@ -242,6 +248,7 @@ abstract class FileLoader extends BaseFileLoader
                 if ($attribute->when && !\in_array($this->env, $attribute->when, true)) {
                     continue;
                 }
+
                 if (!$attribute->target) {
                     if (isset($this->aliases[$alias])) {
                         throw new LogicException(\sprintf('The "%s" alias has already been defined with the #[AsAlias] attribute in "%s".', $alias, $this->aliases[$alias]));
@@ -250,15 +257,18 @@ abstract class FileLoader extends BaseFileLoader
                     $this->aliases[$alias] = new Alias($class, $public);
                     continue;
                 }
+
                 if ($public) {
                     throw new LogicException(\sprintf('#[AsAlias] attributes with a target cannot be public in "%s".', $class));
                 }
+
                 $this->container->registerAliasForArgument($class, $alias, $attribute->target);
                 $parsedName = (new Target($attribute->target))->getParsedName();
                 $alias = $alias.' $'.$parsedName;
                 if (isset($this->aliasedTargets[$alias])) {
                     throw new LogicException(\sprintf('The "%s" alias has already been defined with the #[AsAlias] attribute in "%s".', $alias, $class));
                 }
+
                 $this->aliasedTargets[$alias] = $class;
             }
         }
@@ -297,6 +307,7 @@ abstract class FileLoader extends BaseFileLoader
             if (!isset($this->extensionConfigs[$namespace])) {
                 $this->extensionConfigs[$namespace] = [];
             }
+
             array_unshift($this->extensionConfigs[$namespace], $config);
 
             return;
@@ -337,6 +348,7 @@ abstract class FileLoader extends BaseFileLoader
             if (!$definition instanceof ChildDefinition) {
                 throw new InvalidArgumentException(\sprintf('Invalid type definition "%s": ChildDefinition expected, "%s" given.', $id, get_debug_type($definition)));
             }
+
             $this->instanceof[$id] = $definition;
         } else {
             $this->container->setDefinition($id, $definition->setInstanceofConditionals($this->instanceof));
@@ -378,6 +390,7 @@ abstract class FileLoader extends BaseFileLoader
             if (!str_ends_with($path, '.php')) {
                 continue;
             }
+
             $class = $namespace.ltrim(str_replace('/', '\\', substr($path, $prefixLen, -4)), '\\');
 
             if (!preg_match('/^[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*+(?:\\\\[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*+)*+$/', $class)) {
@@ -390,6 +403,7 @@ abstract class FileLoader extends BaseFileLoader
                 $classes[$class] = $e->getMessage();
                 continue;
             }
+
             // check to make sure the expected class exists
             if (!$r) {
                 throw new InvalidArgumentException(\sprintf('Expected to find class "%s" in file "%s" while importing services from resource "%s", but it was not found! Check the namespace prefix used with the resource.', $class, $path, $pattern));

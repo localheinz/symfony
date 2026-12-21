@@ -93,6 +93,7 @@ class CompileListenersPass implements CompilerPassInterface
             foreach ($listeners as &$byPriority) {
                 krsort($byPriority);
             }
+
             unset($byPriority);
 
             $dispatcher->setClass(CompiledEventDispatcher::class);

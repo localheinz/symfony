@@ -269,6 +269,7 @@ class DebugCommandTest extends TestCase
         if ($useChainLoader) {
             $filesystemLoader = new ChainLoader([$filesystemLoader]);
         }
+
         $loader = $this->createStub(LoaderInterface::class);
         $loaders = (static function () use ($loader, $filesystemLoader) {
             yield $loader;
@@ -362,6 +363,7 @@ class DebugCommandTest extends TestCase
             if (!is_dir($dir.'/a<info>') || !is_dir($dir.'/b<info>')) {
                 $this->markTestSkipped('The filesystem does not support "<" and ">" in file names.');
             }
+
             touch($dir.'/a<info>/page.html.twig');
             touch($dir.'/b<info>/page.html.twig');
 

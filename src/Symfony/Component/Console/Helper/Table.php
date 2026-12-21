@@ -271,6 +271,7 @@ class Table
         if (\count($previous) > $common) {
             $output->clear(\count($previous) - $common);
         }
+
         $output->write(implode('', \array_slice($lines, $common)), false, OutputInterface::OUTPUT_RAW);
         $this->renderedLines = $lines;
 
@@ -365,6 +366,7 @@ class Table
                     if ($row instanceof TableSeparator) {
                         continue;
                     }
+
                     if (isset($row[$i])) {
                         $rows[$i][] = $this->closeStyles($row[$i]);
                     } elseif ($isCellWithColspan($rows[$i][0])) {
@@ -639,8 +641,10 @@ class Table
             } else {
                 $rowContent .= $this->renderCell($row, $column, $cellFormat);
             }
+
             $rowContent .= $this->renderColumnSeparator($last === $i ? self::BORDER_OUTSIDE : self::BORDER_INSIDE);
         }
+
         $this->output->writeln($rowContent);
     }
 
@@ -730,6 +734,7 @@ class Table
                         $widthApplied[] = ['type' => 'min', 'column' => $i];
                     }
                 }
+
                 if (1 === \count($widthApplied)) {
                     if ($colspan > 1) {
                         $minWrappedWidth *= $colspan;  // previous logic
@@ -744,6 +749,7 @@ class Table
                     // the wrapped cell is already formatted and gets formatted again when rendered
                     $cell = str_replace(['<', '>'], ['\\<', '\\>'], $formatter->formatAndWrap($cell, $minWrappedWidth));
                 }
+
                 // update minimal columnWidths for spanned columns
                 if ($colspan > 1 && $minWrappedWidth > 0) {
                     $columnsMinWidthProcessed = [];
@@ -760,14 +766,17 @@ class Table
                             $cellWidth -= $this->configuredColumnWidths[$item['column']] + $lengthColumnBorder;
                         }
                     }
+
                     for ($i = $firstColumn; $i < ($firstColumn + $colspan); ++$i) {
                         if (isset($columnsMinWidthProcessed[$i])) {
                             continue;
                         }
+
                         // a width set through setColumnWidth() is a minimum, unlike one computed for an earlier row
                         $this->columnWidths[$i] = max($this->configuredColumnWidths[$i] ?? 0, $cellWidth + $lengthColumnBorder);
                     }
                 }
+
                 if ($isMarkdown && !$cell instanceof TableSeparator) {
                     // double the backslashes before a <br> so that markdown does not escape it, and add one that the output formatter removes
                     $escaped = preg_replace(['/\\\\++(?=[\r\n])/', '/\r\n?|\n/'], ['$0$0\\\\', '<br>'], str_replace('|', '\|', $cell ?? ''));
@@ -775,9 +784,11 @@ class Table
 
                     continue;
                 }
+
                 if (!$wrapped && !str_contains($cell ?? '', "\n")) {
                     continue;
                 }
+
                 $escaped = implode("\n", array_map(OutputFormatter::escapeTrailingBackslash(...), preg_split('/\r?\n/', $wrapped ? $cell : $this->closeStyles(str_replace("\r\n", "\n", $cell), "\n"))));
                 $lines = explode("\n", str_replace("\n", '<fg=default;bg=default></>'."\n", $escaped));
                 foreach ($lines as $lineKey => $line) {
@@ -785,12 +796,14 @@ class Table
                         $line = new TableCell($line, ['colspan' => $colspan, 'style' => $cellStyle]);
                         $this->cellLines[$line] = true;
                     }
+
                     if (0 === $lineKey) {
                         $rows[$rowKey][$column] = $line;
                     } else {
                         if (!\array_key_exists($rowKey, $unmergedRows) || !\array_key_exists($lineKey, $unmergedRows[$rowKey])) {
                             $unmergedRows[$rowKey][$lineKey] = $this->copyRow($rows, $rowKey);
                         }
+
                         $unmergedRows[$rowKey][$lineKey][$column] = $line;
                     }
                 }
@@ -806,6 +819,7 @@ class Table
                         $rowGroup[] = $row instanceof TableSeparator ? $row : $this->fillCells($row);
                     }
                 }
+
                 yield $rowGroup;
             }
         });
@@ -825,6 +839,7 @@ class Table
             if (null !== $cell && !$cell instanceof TableCell && !\is_scalar($cell) && !$cell instanceof \Stringable) {
                 throw new InvalidArgumentException(\sprintf('A cell must be a TableCell, a scalar or an object implementing "__toString()", "%s" given.', get_debug_type($cell)));
             }
+
             if ($cell instanceof TableCell && $cell->getRowspan() > 1) {
                 $nbLines = $cell->getRowspan() - 1;
                 $value = '';
@@ -859,6 +874,7 @@ class Table
                 foreach ($unmergedRow as $column => $cell) {
                     array_splice($row, $this->getCellPosition($row, $column), 1, [$cell]);
                 }
+
                 array_splice($rows, $unmergedRowKey, 0, [$row]);
             }
         }
@@ -880,6 +896,7 @@ class Table
                     // markdown has no colspan and needs one cell per column, so the cell only fills the first column it spans
                     $newRow[array_key_last($newRow)] = new TableCell((string) $cell, ['style' => $cell->getStyle()]);
                 }
+
                 foreach (range($column + 1, $column + $cell->getColspan() - 1) as $position) {
                     // insert empty value at column position
                     $newRow[] = '';
@@ -965,6 +982,7 @@ class Table
             $line = $text.implode('', array_reverse(array_column($openTags[$i + 1], 2))).substr($line, \strlen($text));
             $lines[$i] = implode('', array_column($openTags[$i], 0)).$line;
         }
+
         $value = implode($eol ?? '', $lines);
 
         return $cell instanceof TableCell ? new TableCell($value, ['rowspan' => $cell->getRowspan(), 'colspan' => $cell->getColspan(), 'style' => $cell->getStyle()]) : $value;
@@ -993,6 +1011,7 @@ class Table
             if ($column <= 0) {
                 break;
             }
+
             $column -= $cell instanceof TableCell ? $cell->getColspan() : 1;
             ++$position;
         }

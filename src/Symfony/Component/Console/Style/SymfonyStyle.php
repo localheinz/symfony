@@ -245,14 +245,17 @@ class SymfonyStyle extends OutputStyle
                 $row[] = $value;
                 continue;
             }
+
             if (\is_string($value)) {
                 $headers[] = new TableCell($value, ['colspan' => 2]);
                 $row[] = null;
                 continue;
             }
+
             if (!\is_array($value)) {
                 throw new InvalidArgumentException('Value should be an array, string, or an instance of TableSeparator.');
             }
+
             $headers[] = key($value);
             $row[] = current($value);
         }
@@ -481,6 +484,7 @@ class SymfonyStyle extends OutputStyle
 
             return;
         }
+
         // Prepend new line for each non LF chars (This means no blank line was output before)
         $this->newLine(2 - substr_count($chars, "\n"));
     }
@@ -598,6 +602,7 @@ class SymfonyStyle extends OutputStyle
         } else {
             $line = ' ┌'.str_repeat('─', max(0, $this->lineLength - 3)).'┐';
         }
+
         $result[] = $style ? \sprintf('<%s>%s</>', $style, $line) : $line;
 
         foreach ($lines as $line) {

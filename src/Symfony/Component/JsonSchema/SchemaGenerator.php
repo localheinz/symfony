@@ -143,6 +143,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
         if (class_exists(Validation::class)) {
             $builtInEnrichers[] = new ValidatorPropertySchemaEnricher(Validation::createValidatorBuilder()->enableAttributeMapping()->getValidator());
         }
+
         $builtInEnrichers[] = new AttributePropertySchemaEnricher();
 
         return new self($propertyInfoExtractor, $definitionPolicy ?? new ShortNameDefinitionPolicy(), [...self::toList($classSchemaResolvers), new NativeClassSchemaResolver([], $classMetadataFactory)], self::toList($propertySchemaProviders), [...$builtInEnrichers, ...self::toList($propertySchemaEnrichers)], self::toList($definitionProcessors), $nameConverter, $classMetadataFactory);
@@ -524,6 +525,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
                 }
             }
         }
+
         $context = [...$config->context, 'serializer_groups' => $config->groups ?: null];
 
         $definition = ['type' => 'object'];
@@ -549,6 +551,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
                     throw new InvalidArgumentException(\sprintf('Cannot substitute template arguments for "%s::$%s": %s', $class, $property, $e->getMessage()), 0, $e);
                 }
             }
+
             $schema = $this->provideSchema($class, $property, $config, $document);
 
             if (null === $schema) {
@@ -878,6 +881,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
         if (isset($this->templateNames[$class])) {
             return $this->templateNames[$class];
         }
+
         if (!class_exists(PhpDocParser::class) || (!class_exists($class) && !interface_exists($class))) {
             return $this->templateNames[$class] = [];
         }
@@ -900,13 +904,16 @@ final class SchemaGenerator implements SchemaGeneratorInterface
             if ($depth > self::MAX_GENERIC_DEPTH) {
                 return true;
             }
+
             if (($visited[$type] ?? -1) >= $depth) {
                 continue;
             }
+
             $visited[$type] = $depth;
             if ($type instanceof TemplateType) {
                 return true;
             }
+
             foreach (self::getTypeChildren($type) as $child) {
                 $pending[] = [$child, $depth + 1];
             }
@@ -925,6 +932,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
         if (null !== $cached = $sizes[$type] ?? null) {
             return $cached;
         }
+
         $size = 1;
         foreach (self::getTypeChildren($type) as $child) {
             $size += self::getTypeSize($child, $sizes);
@@ -949,6 +957,7 @@ final class SchemaGenerator implements SchemaGeneratorInterface
 
             return $children;
         }
+
         if ($type instanceof GenericType) {
             return [$type->getWrappedType(), ...$type->getVariableTypes()];
         }

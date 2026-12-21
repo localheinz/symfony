@@ -43,6 +43,7 @@ class SchedulerTest extends AbstractWebTestCase
             if (0 < $sleep) {
                 $clock->sleep($sleep);
             }
+
             $messages = [];
             foreach ($cron->get() as $key => $envelope) {
                 $messages[$key] = $envelope->getMessage();

@@ -347,6 +347,7 @@ class XliffLintCommandTest extends TestCase
                 @unlink($file);
             }
         }
+
         @rmdir(sys_get_temp_dir().'/sf_translation_'.hash('xxh32', __FILE__));
     }
 

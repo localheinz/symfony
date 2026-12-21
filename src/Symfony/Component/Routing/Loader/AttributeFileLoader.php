@@ -95,6 +95,7 @@ class AttributeFileLoader extends FileLoader
                 while (isset($tokens[++$i][1], $nsTokens[$tokens[$i][0]])) {
                     $namespace .= $tokens[$i][1];
                 }
+
                 $token = $tokens[$i];
             }
 
@@ -106,6 +107,7 @@ class AttributeFileLoader extends FileLoader
                         if ('(' === $tokens[$j] || ',' === $tokens[$j]) {
                             $skipClassToken = true;
                         }
+
                         break;
                     }
 

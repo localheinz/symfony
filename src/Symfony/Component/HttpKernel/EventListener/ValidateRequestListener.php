@@ -32,6 +32,7 @@ class ValidateRequestListener implements EventSubscriberInterface
         if (!$event->isMainRequest()) {
             return;
         }
+
         $request = $event->getRequest();
 
         if ($request->isFromTrustedProxy()) {

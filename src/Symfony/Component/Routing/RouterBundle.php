@@ -143,6 +143,7 @@ class RouterBundle extends AbstractBundle
         if (isset($config['type'])) {
             $argument['resource_type'] = $config['type'];
         }
+
         $router->replaceArgument(2, $argument);
 
         $container->setParameter('request_listener.http_port', $config['http_port']);

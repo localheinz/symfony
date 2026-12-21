@@ -183,10 +183,12 @@ final class JsonSchemaDumper
                     $enumValues[] = $case;
                 }
             }
+
             if (null !== $node->getEnumFqcn() && !\in_array(null, $enumValues, true)) {
                 // a node bound to an enum FQCN accepts null and maps it to null
                 $enumValues[] = null;
             }
+
             $schema = ['enum' => $enumValues];
             if ($this->parameterSchemas) {
                 $schema = ['anyOf' => [$schema, ...$this->parameterSchemas]];
@@ -249,6 +251,7 @@ final class JsonSchemaDumper
                 if (str_starts_with($deprecationMessage, 'Since ')) {
                     $deprecationMessage = 'Deprecated since '.substr($deprecationMessage, 6);
                 }
+
                 $schema['description'] = isset($schema['description'])
                     ? $deprecationMessage."\n\n".$schema['description']
                     : $deprecationMessage;

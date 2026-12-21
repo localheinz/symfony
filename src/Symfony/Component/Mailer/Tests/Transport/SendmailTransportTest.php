@@ -44,6 +44,7 @@ class SendmailTransportTest extends TestCase
         if (file_exists($this->argsPath)) {
             @unlink($this->argsPath);
         }
+
         unset($this->argsPath);
     }
 

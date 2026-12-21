@@ -376,6 +376,7 @@ class RetryableHttpClientTest extends TestCase
         } catch (TransportExceptionInterface $e) {
             $this->assertSame('Could not resolve host "does.not.exists".', $e->getMessage());
         }
+
         $this->assertCount(2, $logger->logs);
         $this->assertSame('Try #1 after 0ms: Could not resolve host "does.not.exists".', $logger->logs[0]);
     }

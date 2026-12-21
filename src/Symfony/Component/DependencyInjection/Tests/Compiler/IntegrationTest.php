@@ -1839,6 +1839,7 @@ class IntegrationTest extends TestCase
         foreach (['callable', 'method', 'eager_callable'] as $id) {
             $container->register($id, AutowireCallableTarget::class)->setPublic(true);
         }
+
         $container->register(AutowireCallableConsumer::class)->setAutowired(true)->setPublic(true);
         $container->compile();
 

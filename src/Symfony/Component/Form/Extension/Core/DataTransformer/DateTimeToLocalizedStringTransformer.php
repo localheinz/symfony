@@ -138,6 +138,7 @@ class DateTimeToLocalizedStringTransformer extends BaseDateTimeTransformer
                 // read timestamp into DateTime object - the formatter delivers a timestamp
                 $dateTime = \PHP_INT_SIZE >= 8 ? \DateTime::createFromTimestamp($timestamp) : new \DateTime(\sprintf('@%s', $timestamp));
             }
+
             // set timezone separately, as it would be ignored if set via the constructor,
             // see https://php.net/datetime.construct
             $dateTime->setTimezone(new \DateTimeZone($this->outputTimezone));

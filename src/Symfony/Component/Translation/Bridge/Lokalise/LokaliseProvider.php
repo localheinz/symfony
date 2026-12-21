@@ -195,10 +195,12 @@ final class LokaliseProvider implements ProviderInterface
             if (\in_array($process['status'], self::FAILED_PROCESS_STATUS, true)) {
                 throw new ProviderException(\sprintf('Unable to export translations from Lokalise: "%s".', $response->getContent(false)), $response);
             }
+
             if (self::SUCESS_PROCESS_STATUS === $process['status']) {
                 $downloadUrl = $process['details']['download_url'];
                 break;
             }
+
             usleep(500000);
         }
 
@@ -206,15 +208,18 @@ final class LokaliseProvider implements ProviderInterface
         if (200 !== $response->getStatusCode()) {
             throw new ProviderException(\sprintf('Unable to download translations file from Lokalise: "%s".', $response->getContent(false)), $response);
         }
+
         $zipFile = tempnam(sys_get_temp_dir(), 'lokalise');
         $extractPath = $zipFile.'.dir';
         try {
             if (!$h = @fopen($zipFile, 'w')) {
                 throw new RuntimeException(error_get_last()['message'] ?? 'Failed to create temporary file.');
             }
+
             foreach ($this->client->stream($response) as $chunk) {
                 fwrite($h, $chunk->getContent());
             }
+
             fclose($h);
 
             $zip = new \ZipArchive();
@@ -235,6 +240,7 @@ final class LokaliseProvider implements ProviderInterface
             if (\is_resource($h)) {
                 fclose($h);
             }
+
             @unlink($zipFile);
             $this->removeDir($extractPath);
         }
@@ -247,6 +253,7 @@ final class LokaliseProvider implements ProviderInterface
             if (\in_array($lang, ['.', '..'], true)) {
                 continue;
             }
+
             $path = $dir.'/'.$lang;
             // Lokalise returns languages with "-" separator, we need to reformat them to "_" separator.
             $lang = str_replace('-', '_', $lang);
@@ -265,6 +272,7 @@ final class LokaliseProvider implements ProviderInterface
         if (!is_dir($dir)) {
             return;
         }
+
         $it = new \RecursiveDirectoryIterator($dir, \RecursiveDirectoryIterator::SKIP_DOTS);
         $files = new \RecursiveIteratorIterator($it, \RecursiveIteratorIterator::CHILD_FIRST);
         foreach ($files as $file) {
@@ -274,6 +282,7 @@ final class LokaliseProvider implements ProviderInterface
                 unlink($file->getPathname());
             }
         }
+
         rmdir($dir);
     }
 

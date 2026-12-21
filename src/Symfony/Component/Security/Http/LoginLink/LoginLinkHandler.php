@@ -107,6 +107,7 @@ final class LoginLinkHandler implements LoginLinkHandlerInterface
         if (null === $userIdentifier || '' === $userIdentifier) {
             throw new InvalidLoginLinkException('Missing "user" parameter.');
         }
+
         if (!\is_string($userIdentifier)) {
             throw new InvalidLoginLinkException('Invalid "user" parameter.');
         }
@@ -114,6 +115,7 @@ final class LoginLinkHandler implements LoginLinkHandlerInterface
         if (!$hash = ParameterBagUtils::getRequestParameterValue($request, 'hash')) {
             throw new InvalidLoginLinkException('Missing "hash" parameter.');
         }
+
         if (!\is_string($hash)) {
             throw new InvalidLoginLinkException('Invalid "hash" parameter.');
         }
@@ -121,9 +123,11 @@ final class LoginLinkHandler implements LoginLinkHandlerInterface
         if (!$expires = ParameterBagUtils::getRequestParameterValue($request, 'expires')) {
             throw new InvalidLoginLinkException('Missing "expires" parameter.');
         }
+
         if (!\is_string($expires) || !preg_match('/^\d+$/D', $expires) || false === filter_var($expires, \FILTER_VALIDATE_INT)) {
             throw new InvalidLoginLinkException('Invalid "expires" parameter.');
         }
+
         $expires = (int) $expires;
 
         $parameters = [];
@@ -140,6 +144,7 @@ final class LoginLinkHandler implements LoginLinkHandlerInterface
                 if (null === $value = ParameterBagUtils::getRequestParameterValue($request, $name)) {
                     throw new InvalidLoginLinkException(\sprintf('Missing "%s" parameter.', $name));
                 }
+
                 if (!\is_string($value)) {
                     throw new InvalidLoginLinkException(\sprintf('Invalid "%s" parameter.', $name));
                 }

@@ -159,6 +159,7 @@ class CompiledUrlGeneratorDumperTest extends TestCase
         for ($i = 0; $i < 32769; ++$i) {
             $this->routeCollection->add('route_'.$i, new Route('/route_'.$i));
         }
+
         $this->routeCollection->add('Test2', new Route('/testing2'));
 
         file_put_contents($this->largeTestTmpFilepath, $this->generatorDumper->dump());
@@ -285,6 +286,7 @@ class CompiledUrlGeneratorDumperTest extends TestCase
         foreach (['en' => '/{_locale}/about', 'fr' => '/{_locale}/a-propos'] as $routeLocale => $path) {
             $this->routeCollection->add('about.'.$routeLocale, new Route($path, ['_locale' => $routeLocale, '_canonical_route' => 'about'], ['_locale' => $routeLocale], [], '{_locale}.example.com'));
         }
+
         $this->routeCollection->add('plain', new Route('/{_locale}/plain', ['_locale' => 'en'], [], [], '{_locale}.example.com'));
 
         file_put_contents($this->testTmpFilepath, $this->generatorDumper->dump());

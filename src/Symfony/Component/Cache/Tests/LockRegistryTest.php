@@ -25,6 +25,7 @@ class LockRegistryTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('LockRegistry is disabled on Windows');
         }
+
         $lockFiles = LockRegistry::setFiles([]);
         LockRegistry::setFiles($lockFiles);
         $expected = array_map('realpath', glob(__DIR__.'/../Adapter/*.php'));
@@ -105,6 +106,7 @@ class LockRegistryTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('LockRegistry is disabled on Windows');
         }
+
         if (!\function_exists('proc_open')) {
             $this->markTestSkipped('proc_open() is required');
         }
@@ -136,6 +138,7 @@ class LockRegistryTest extends TestCase
             if (null === $process = $processes[$name] ?? null) {
                 return;
             }
+
             unset($processes[$name]);
             fclose($process[1][0]);
             fclose($process[1][1]);
@@ -181,6 +184,7 @@ class LockRegistryTest extends TestCase
             } else {
                 $_SERVER['REQUEST_TIME_FLOAT'] = $previousRequestTime;
             }
+
             LockRegistry::setFiles($previousFiles);
             $release('shared');
             $release('wedged');
@@ -199,6 +203,7 @@ class LockRegistryTest extends TestCase
         if ('\\' === \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('LockRegistry is disabled on Windows');
         }
+
         if (!\function_exists('proc_open')) {
             $this->markTestSkipped('proc_open() is required');
         }
@@ -245,6 +250,7 @@ class LockRegistryTest extends TestCase
             } else {
                 $_SERVER['REQUEST_TIME_FLOAT'] = $previousRequestTime;
             }
+
             LockRegistry::setFiles($previousFiles);
             fclose($pipes[0]);
             fclose($pipes[1]);

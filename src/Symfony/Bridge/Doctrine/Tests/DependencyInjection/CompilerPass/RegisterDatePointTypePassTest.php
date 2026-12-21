@@ -92,6 +92,7 @@ class RegisterDatePointTypePassTest extends TestCase
             $calls = array_filter($definition->getMethodCalls(), static fn (array $call) => 'setTypedFieldMapper' === $call[0]);
             $this->assertCount(1, $calls);
         }
+
         $this->assertSame([], $unrelated->getMethodCalls());
     }
 }

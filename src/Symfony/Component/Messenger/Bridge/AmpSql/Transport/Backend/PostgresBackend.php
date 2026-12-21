@@ -40,6 +40,7 @@ final class PostgresBackend implements BackendInterface
         if (!\is_int($version) && (!\is_string($version) || !ctype_digit($version))) {
             throw new TransportException('Could not determine the PostgreSQL server version.');
         }
+
         if (100000 > (int) $version) {
             throw new TransportException('AMPHP SQL requires PostgreSQL 10 or newer.');
         }

@@ -28,6 +28,7 @@ class AbstractSessionHandlerTest extends TestCase
         if (!self::$server = @proc_open('exec '.\PHP_BINARY.' -S localhost:8053', $spec, $pipes, __DIR__.'/Fixtures')) {
             self::markTestSkipped('PHP server unable to start.');
         }
+
         sleep(1);
     }
 

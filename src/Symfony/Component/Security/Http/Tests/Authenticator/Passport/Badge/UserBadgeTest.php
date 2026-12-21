@@ -58,6 +58,7 @@ class UserBadgeTest extends TestCase
         if (!\extension_loaded('intl')) {
             return;
         }
+
         $upperAndAscii = static fn (string $identifier) => u($identifier)->ascii()->upper()->toString();
         yield 'Greek to ASCII' => ['ΝιΚόΛΑος', 'NIKOLAOS', $upperAndAscii];
         yield 'Katakana to ASCII' => ['たなかそういち', 'TANAKASOUICHI', $upperAndAscii];

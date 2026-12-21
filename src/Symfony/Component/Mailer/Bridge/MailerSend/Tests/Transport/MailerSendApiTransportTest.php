@@ -293,6 +293,7 @@ class MailerSendApiTransportTest extends TestCase
         for ($i = 0; $i < 6; ++$i) {
             $email->getHeaders()->add(new TagHeader('tag'.$i));
         }
+
         $envelope = new Envelope(new Address('from@example.com'), [new Address('to@example.com')]);
 
         $transport = new MailerSendApiTransport('ACCESS_KEY');

@@ -283,6 +283,7 @@ class Parser implements ParserInterface
                         if ($insideRelativeSelector) {
                             $prevSeparators = [',', '(', '>', '+', '~'];
                         }
+
                         if (!(2 === $used
                            || 3 === $used && $stream->getUsed()[0]->isWhiteSpace()
                            || $used >= 3 && $stream->getUsed()[$used - 3]->isDelimiter($prevSeparators)
@@ -293,6 +294,7 @@ class Parser implements ParserInterface
                             throw SyntaxErrorException::notAtTheStartOfASelector('scope');
                         }
                     }
+
                     continue;
                 }
 

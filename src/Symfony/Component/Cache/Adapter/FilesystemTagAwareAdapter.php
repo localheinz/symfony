@@ -58,24 +58,30 @@ class FilesystemTagAwareAdapter extends AbstractTagAwareAdapter implements Prune
                     if (!is_dir($dir.$chars[$i])) {
                         continue;
                     }
+
                     for ($j = 0; $j < 38; ++$j) {
                         if (!is_dir($d = $dir.$chars[$i].\DIRECTORY_SEPARATOR.$chars[$j])) {
                             continue;
                         }
+
                         foreach (scandir($d, \SCANDIR_SORT_NONE) ?: [] as $link) {
                             if ('.' === $link || '..' === $link) {
                                 continue;
                             }
+
                             if ('_' !== $dir[-2] && realpath($d.\DIRECTORY_SEPARATOR.$link)) {
                                 $keepDir = true;
                             } else {
                                 unlink($d.\DIRECTORY_SEPARATOR.$link);
                             }
                         }
+
                         $keepDir ?: rmdir($d);
                     }
+
                     $keepDir ?: rmdir($dir.$chars[$i]);
                 }
+
                 $keepDir ?: rmdir($dir);
             }
         } finally {
@@ -111,19 +117,24 @@ class FilesystemTagAwareAdapter extends AbstractTagAwareAdapter implements Prune
                     if (!is_dir($dir.$chars[$i])) {
                         continue;
                     }
+
                     for ($j = 0; $j < 38; ++$j) {
                         if (!is_dir($d = $dir.$chars[$i].\DIRECTORY_SEPARATOR.$chars[$j])) {
                             continue;
                         }
+
                         foreach (scandir($d, \SCANDIR_SORT_NONE) ?: [] as $link) {
                             if ('.' !== $link && '..' !== $link && (null !== $renamed || !realpath($d.\DIRECTORY_SEPARATOR.$link))) {
                                 unlink($d.\DIRECTORY_SEPARATOR.$link);
                             }
                         }
+
                         null === $renamed ?: rmdir($d);
                     }
+
                     null === $renamed ?: rmdir($dir.$chars[$i]);
                 }
+
                 null === $renamed ?: rmdir($renamed);
             }
         } finally {
@@ -263,8 +274,10 @@ class FilesystemTagAwareAdapter extends AbstractTagAwareAdapter implements Prune
                     for ($j = 0; $j < 38; ++$j) {
                         rmdir($tagFolder.$chars[$i].\DIRECTORY_SEPARATOR.$chars[$j]);
                     }
+
                     rmdir($tagFolder.$chars[$i]);
                 }
+
                 rmdir($renamed);
             } finally {
                 restore_error_handler();

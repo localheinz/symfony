@@ -373,6 +373,7 @@ abstract class AbstractNormalizer implements NormalizerInterface, DenormalizerIn
 
             return $object;
         }
+
         // clean up even if no match
         unset($context[static::OBJECT_TO_POPULATE]);
 

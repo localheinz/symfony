@@ -108,6 +108,7 @@ class EventSourceHttpClientTest extends TestCase
         foreach ($es->stream($res) as $chunk) {
             $this->assertEquals(array_shift($expected), $chunk);
         }
+
         $this->assertSame([], $expected);
     }
 
@@ -284,6 +285,7 @@ class EventSourceHttpClientTest extends TestCase
                     $events[] = $chunk->getData();
                 }
             }
+
             $this->fail('A TransportException should have been thrown.');
         } catch (TransportException $e) {
             $this->assertSame('Connection dropped', $e->getMessage());

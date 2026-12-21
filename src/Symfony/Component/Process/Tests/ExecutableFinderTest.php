@@ -136,6 +136,7 @@ class ExecutableFinderTest extends TestCase
         if (\ini_get('open_basedir')) {
             $this->markTestSkipped('Cannot test when open_basedir is set');
         }
+
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('Can be only tested on windows');
         }

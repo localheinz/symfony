@@ -61,6 +61,7 @@ class SortableIteratorTest extends RealIteratorTestCase
             if ('\\' === \DIRECTORY_SEPARATOR && SortableIterator::SORT_BY_MODIFIED_TIME !== $mode) {
                 $this->markTestSkipped('Sorting by atime or ctime is not supported on Windows');
             }
+
             $this->assertOrderedIteratorForGroups($expected, $iterator);
         } else {
             $this->assertOrderedIterator($expected, $iterator);
@@ -75,6 +76,7 @@ class SortableIteratorTest extends RealIteratorTestCase
             foreach (['lower' => 'a.php', 'number10' => 'file10.txt', 'upper' => 'A.php', 'number2' => 'file2.txt', 'b' => 'b.php'] as $key => $path) {
                 $files[$key] = \SplFileInfo::class === $class ? new $class(self::toAbsolute($path)) : new $class(self::toAbsolute($path), '', $path);
             }
+
             $iterator = new SortableIterator(new \ArrayIterator($files), $mode, $reverse);
             $sorted = iterator_to_array($iterator);
             $this->assertSame($expectedKeys, array_keys($sorted));
@@ -111,6 +113,7 @@ class SortableIteratorTest extends RealIteratorTestCase
         foreach (new SortableIterator($files(), SortableIterator::SORT_BY_NAME) as $key => $file) {
             $sorted[] = [$key, $file];
         }
+
         $this->assertSame([['same', $a], ['same', $a], ['same', $b]], $sorted);
     }
 
@@ -141,6 +144,7 @@ class SortableIteratorTest extends RealIteratorTestCase
                 }
             };
         }
+
         $iterator = new SortableIterator(new \ArrayIterator($files), $mode);
 
         iterator_to_array($iterator);

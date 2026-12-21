@@ -192,6 +192,7 @@ class RegionDataGenerator extends AbstractDataGenerator
             // Add underscore prefix to force keys with leading zeros to remain as string keys.
             $numericToAlpha2['_'.$numeric] = $alpha2;
         }
+
         $userAssignedNumericToAlpha2 = [];
         foreach ($userAssignedAlpha2ToNumeric as $alpha2 => $numeric) {
             // Add underscore prefix to force keys with leading zeros to remain as string keys.

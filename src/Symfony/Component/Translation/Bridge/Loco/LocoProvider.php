@@ -106,6 +106,7 @@ final class LocoProvider implements ProviderInterface
             if ($chunk->isFirst() && 200 === $response->getStatusCode()) {
                 $response->cancel();
             }
+
             if (!$chunk->isLast()) {
                 continue;
             }
@@ -131,8 +132,10 @@ final class LocoProvider implements ProviderInterface
             foreach ($domains as $filter => $domain) {
                 $filters[\is_int($filter) ? $domain : $filter] = $domain;
             }
+
             $domains = $filters;
         }
+
         $locales = $locales ?: $this->getLocales();
 
         $translatorBag = new TranslatorBag();
@@ -189,6 +192,7 @@ final class LocoProvider implements ProviderInterface
                     if (!str_ends_with($domain, $catalogue::INTL_DOMAIN_SUFFIX)) {
                         $previousMessages = array_diff_key($previousMessages, $previousCatalogue->all($domain.$catalogue::INTL_DOMAIN_SUFFIX));
                     }
+
                     foreach ($previousMessages as $key => $message) {
                         $catalogue->set($this->retrieveKeyFromId($key, $domain), $message, $domain);
                     }
@@ -264,6 +268,7 @@ final class LocoProvider implements ProviderInterface
 
                     throw new ProviderException(\sprintf('Unable to delete translation key "%s" to Loco: forbidden.', $assetId), $response);
                 }
+
                 if (200 === $statusCode || 404 === $statusCode) {
                     $response->cancel();
                 }

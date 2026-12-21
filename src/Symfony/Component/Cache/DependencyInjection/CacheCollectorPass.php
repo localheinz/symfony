@@ -57,6 +57,7 @@ class CacheCollectorPass implements CompilerPassInterface
             if ('setCallbackWrapper' !== $method || !$args[0] instanceof Definition || !($args[0]->getArguments()[2] ?? null) instanceof Definition) {
                 continue;
             }
+
             if ([new Reference($id), 'setCallbackWrapper'] == $args[0]->getArguments()[2]->getFactory()) {
                 $args[0]->getArguments()[2]->setFactory([new Reference($innerId), 'setCallbackWrapper']);
             }

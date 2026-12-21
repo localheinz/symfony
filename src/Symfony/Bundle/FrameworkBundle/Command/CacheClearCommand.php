@@ -102,6 +102,7 @@ class CacheClearCommand extends Command
             } else {
                 $fs->rename($realCacheDir, $oldCacheDir);
             }
+
             $fs->mkdir($realCacheDir);
         }
 
@@ -109,6 +110,7 @@ class CacheClearCommand extends Command
         if ($useBuildDir) {
             $this->cacheClearer->clear($realBuildDir);
         }
+
         $this->cacheClearer->clear($realCacheDir);
 
         // The current event dispatcher is stale, let's not use it anymore
@@ -124,16 +126,19 @@ class CacheClearCommand extends Command
         if ($output->isVerbose() && $fs->exists($warmupDir)) {
             $io->comment('Clearing outdated warmup directory...');
         }
+
         $fs->remove($warmupDir);
 
         if ($_SERVER['REQUEST_TIME'] <= filemtime($containerFile) && filemtime($containerFile) <= time()) {
             if ($output->isVerbose()) {
                 $io->comment('Cache is fresh.');
             }
+
             if (!$input->getOption('no-warmup') && !$input->getOption('no-optional-warmers')) {
                 if ($output->isVerbose()) {
                     $io->comment('Warming up optional cache...');
                 }
+
                 $this->warmupOptionals($realCacheDir, $realBuildDir, $io);
             }
         } else {
@@ -143,12 +148,14 @@ class CacheClearCommand extends Command
                 if ($output->isVerbose()) {
                     $io->comment('Warming up cache...');
                 }
+
                 $this->warmup($warmupDir, $realBuildDir);
 
                 if (!$input->getOption('no-optional-warmers')) {
                     if ($output->isVerbose()) {
                         $io->comment('Warming up optional cache...');
                     }
+
                     $this->warmupOptionals($useBuildDir ? $realCacheDir : $warmupDir, $warmupDir, $io);
                 }
 
@@ -226,10 +233,12 @@ class CacheClearCommand extends Command
                     if (!\in_array(array_pop($mount), ['vboxsf', 'nfs'], true)) {
                         continue;
                     }
+
                     $mounts[] = implode(' ', $mount).'/';
                 }
             }
         }
+
         foreach ($mounts as $mount) {
             if (str_starts_with($dir, $mount)) {
                 return true;
@@ -246,6 +255,7 @@ class CacheClearCommand extends Command
         if (!$kernel instanceof RebootableInterface) {
             throw new \LogicException('Calling "cache:clear" with a kernel that does not implement "Symfony\Component\HttpKernel\RebootableInterface" is not supported.');
         }
+
         $kernel->reboot($warmupDir);
     }
 

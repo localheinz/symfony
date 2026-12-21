@@ -383,6 +383,7 @@ class ResolveChildDefinitionsPassTest extends TestCase
         foreach ($container->getDefinition('child')->getBindings() as $k => $v) {
             $bindings[$k] = $v->getValues()[0];
         }
+
         $this->assertEquals(['b' => 'B', 'c' => 'C', 'a' => '1'], $bindings);
     }
 

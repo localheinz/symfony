@@ -40,9 +40,11 @@ final class PgpMimeSignedMessageListener implements EventSubscriberInterface
         if (!$message instanceof Message) {
             return;
         }
+
         if (!$message->getHeaders()->has('X-Pgp-Sign')) {
             return;
         }
+
         $message->getHeaders()->remove('X-Pgp-Sign');
 
         $event->setMessage(($this->signer)($message));

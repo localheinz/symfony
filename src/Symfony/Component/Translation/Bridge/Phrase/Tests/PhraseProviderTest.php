@@ -920,6 +920,7 @@ class PhraseProviderTest extends TestCase
                         $this->assertSame('symfony_xliff', $options['body']());
                         $testedFileFormat = true;
                     }
+
                     if (preg_match('/filename="([^"]+)/', $part, $matches)) {
                         $this->assertStringEndsWith($domain.'-'.$locale.'.xlf', $matches[1]);
                         $testedFileName = true;

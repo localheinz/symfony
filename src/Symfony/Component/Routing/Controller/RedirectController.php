@@ -135,6 +135,7 @@ class RedirectController
             if (!\is_scalar($value) || '' === $value = (string) $value) {
                 continue;
             }
+
             if (false === stripos($host, $value)) {
                 continue;
             }

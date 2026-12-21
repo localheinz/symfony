@@ -162,18 +162,22 @@ class StoreFactoryTest extends TestCase
         if (class_exists(\Redis::class)) {
             yield [new \Redis(), RedisStore::class];
         }
+
         yield [new \Predis\Client(), RedisStore::class];
         if (class_exists(\Memcached::class)) {
             yield [new \Memcached(), MemcachedStore::class];
         }
+
         if (\extension_loaded('sysvsem')) {
             yield ['semaphore', SemaphoreStore::class];
             yield ['semaphore://project-id', SemaphoreStore::class];
         }
+
         if (class_exists(AbstractAdapter::class) && MemcachedAdapter::isSupported()) {
             yield ['memcached://server.com', MemcachedStore::class];
             yield ['memcached:?host[localhost]&host[localhost:12345]', MemcachedStore::class];
         }
+
         if (class_exists(\Redis::class) && class_exists(AbstractAdapter::class)) {
             yield ['redis://localhost', RedisStore::class];
             yield ['redis://localhost?lazy=1', RedisStore::class];
@@ -181,6 +185,7 @@ class StoreFactoryTest extends TestCase
             yield ['redis://localhost?redis_cluster=1&lazy=1', RedisStore::class];
             yield ['redis:?host[localhost]&host[localhost:6379]&redis_cluster=1', RedisStore::class];
         }
+
         if (class_exists(\PDO::class)) {
             yield ['sqlite:/tmp/sqlite.db', PdoStore::class];
             yield ['sqlite::memory:', PdoStore::class];
@@ -191,6 +196,7 @@ class StoreFactoryTest extends TestCase
             yield ['oci:host=localhost;dbname=test;', PdoStore::class];
             yield ['sqlsrv:server=localhost;Database=test', PdoStore::class];
         }
+
         if (class_exists(Connection::class)) {
             yield ['mysql://server.com/test', DoctrineDbalStore::class];
             yield ['mysql2://server.com/test', DoctrineDbalStore::class];
@@ -207,6 +213,7 @@ class StoreFactoryTest extends TestCase
             yield ['postgres+advisory://server.com/test', DoctrineDbalPostgreSqlStore::class];
             yield ['postgresql+advisory://server.com/test', DoctrineDbalPostgreSqlStore::class];
         }
+
         if (class_exists(DynamoDbClient::class)) {
             yield ['dynamodb://default', DynamoDbStore::class];
         }

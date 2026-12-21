@@ -25,9 +25,11 @@ trait ArgumentTrait
             if (null === $v) {
                 continue;
             }
+
             if (false !== $i = strrpos($k, "\0")) {
                 $k = substr($k, 1 + $i);
             }
+
             $data[$k] = $v;
         }
 

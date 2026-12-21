@@ -102,33 +102,42 @@ final class BrevoApiTransport extends AbstractApiTransport implements RemoteTemp
         if (null === $template || null !== $email->getSubject()) {
             $payload['subject'] = $email->getSubject();
         }
+
         if (null !== $template) {
             if (!ctype_digit($template->getReference())) {
                 throw new InvalidArgumentException(\sprintf('The Brevo API expects a numeric template id, "%s" given.', $template->getReference()));
             }
+
             $payload['templateId'] = (int) $template->getReference();
             if ($template->getVariables()) {
                 $payload['params'] = $template->getVariables();
             }
         }
+
         if ($attachments = $this->prepareAttachments($email)) {
             $payload['attachment'] = $attachments;
         }
+
         if ($emails = $email->getReplyTo()) {
             $payload['replyTo'] = current($this->formatAddresses($emails));
         }
+
         if ($emails = $email->getCc()) {
             $payload['cc'] = $this->formatAddresses($emails, $tracking);
         }
+
         if ($emails = $email->getBcc()) {
             $payload['bcc'] = $this->formatAddresses($emails, $tracking);
         }
+
         if ($email->getTextBody()) {
             $payload['textContent'] = $email->getTextBody();
         }
+
         if ($email->getHtmlBody()) {
             $payload['htmlContent'] = $email->getHtmlBody();
         }
+
         if ($headersAndTags = $this->prepareHeadersAndTags($email->getHeaders())) {
             $payload = array_merge($payload, $headersAndTags);
         }
@@ -161,22 +170,26 @@ final class BrevoApiTransport extends AbstractApiTransport implements RemoteTemp
             if (\in_array($name, ['from', 'sender', 'to', 'cc', 'bcc', 'subject', 'reply-to', 'content-type', 'accept', 'api-key'], true)) {
                 continue;
             }
+
             if ($header instanceof TagHeader) {
                 $headersAndTags['tags'][] = $header->getValue();
 
                 continue;
             }
+
             if ($header instanceof MetadataHeader) {
                 $headersAndTags['headers']['X-Mailin-'.ucfirst(strtolower($header->getKey()))] = $header->getValue();
 
                 continue;
             }
+
             if ('templateid' === $name) {
                 trigger_deprecation('symfony/brevo-mailer', '8.2', 'Using the "templateid" email header to select a Brevo template is deprecated, use a "%s" instead.', RemoteTemplateEmail::class);
                 $headersAndTags[$header->getName()] = (int) $header->getValue();
 
                 continue;
             }
+
             if ('params' === $name) {
                 trigger_deprecation('symfony/brevo-mailer', '8.2', 'Using the "params" email header to define the variables of a Brevo template is deprecated, use a "%s" instead.', RemoteTemplateEmail::class);
                 $headersAndTags[$header->getName()] = $header->getParameters();

@@ -84,6 +84,7 @@ final class PgpProcess
             if (null !== $passphraseFile) {
                 @unlink($passphraseFile);
             }
+
             $this->removeDirectory($temporaryGnupgHome);
         }
 
@@ -127,6 +128,7 @@ final class PgpProcess
                 $command[] = '--hidden-recipient-file';
                 $command[] = $this->convertToMsysPath($filePath);
             }
+
             foreach ($visibleKeyFiles as $filePath) {
                 $command[] = '--recipient-file';
                 $command[] = $this->convertToMsysPath($filePath);

@@ -86,6 +86,7 @@ class ServerLogCommand extends Command
             if (!class_exists(ExpressionLanguage::class)) {
                 throw new LogicException('Package "symfony/expression-language" is required to use the "filter" option. Try running "composer require symfony/expression-language".');
             }
+
             $this->el = new ExpressionLanguage(null, class_exists(ConstantFunctionProvider::class) ? [new ConstantFunctionProvider(['*', '*::*'])] : []);
         }
 
@@ -159,6 +160,7 @@ class ServerLogCommand extends Command
         if (isset($record['log_id'])) {
             $clientId = unpack('H*', $record['log_id'])[1];
         }
+
         $logBlock = \sprintf('<bg=%s> </>', self::BG_COLOR[$clientId % 8]);
         $output->write($logBlock);
 

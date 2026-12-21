@@ -56,13 +56,16 @@ abstract class RedirectableUrlMatcher extends UrlMatcher implements Redirectable
                     if ($this->allowSchemes) {
                         goto redirect_scheme;
                     }
+
                     if ($this->allowSchemes = $this->trailingSlashSchemes) {
                         goto redirect_scheme;
                     }
+
                     if ($this->allowSchemes = $fallbackSchemes) {
                         $pathinfo = $fallbackPathinfo;
                         goto redirect_scheme;
                     }
+
                     throw $e;
                 }
             }

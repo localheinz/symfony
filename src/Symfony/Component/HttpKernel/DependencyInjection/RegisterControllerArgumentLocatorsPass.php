@@ -69,6 +69,7 @@ class RegisterControllerArgumentLocatorsPass implements CompilerPassInterface
                 $class = $class ?: $def->getClass();
                 $bindings += $def->getBindings();
             }
+
             $class = $parameterBag->resolveValue($class);
 
             if (!$r = $container->getReflectionClass($class)) {
@@ -84,6 +85,7 @@ class RegisterControllerArgumentLocatorsPass implements CompilerPassInterface
                 if ('setContainer' === $r->name) {
                     continue;
                 }
+
                 if (!$r->isConstructor() && !$r->isDestructor() && !$r->isAbstract()) {
                     $methods[strtolower($r->name)] = [$r, $r->getParameters()];
                 }
@@ -95,14 +97,17 @@ class RegisterControllerArgumentLocatorsPass implements CompilerPassInterface
                     $autowire = true;
                     continue;
                 }
+
                 foreach (['action', 'argument', 'id'] as $k) {
                     if (!isset($attributes[$k][0])) {
                         throw new InvalidArgumentException(\sprintf('Missing "%s" attribute on tag "controller.service_arguments" %s for service "%s".', $k, json_encode($attributes, \JSON_UNESCAPED_UNICODE), $id));
                     }
                 }
+
                 if (!isset($methods[$action = strtolower($attributes['action'])])) {
                     throw new InvalidArgumentException(\sprintf('Invalid "action" attribute on tag "controller.service_arguments" for service "%s": no public "%s()" method found on class "%s".', $id, $attributes['action'], $class));
                 }
+
                 [$r, $parameters] = $methods[$action];
                 $found = false;
 
@@ -111,6 +116,7 @@ class RegisterControllerArgumentLocatorsPass implements CompilerPassInterface
                         if (!isset($arguments[$r->name][$p->name])) {
                             $arguments[$r->name][$p->name] = $attributes['id'];
                         }
+
                         $found = true;
                         break;
                     }
@@ -227,6 +233,7 @@ class RegisterControllerArgumentLocatorsPass implements CompilerPassInterface
                         $args[$p->name] = $type ? new TypedReference($target, $type, $invalidBehavior, $name, $targetAttribute ? [$targetAttribute] : []) : new Reference($target, $invalidBehavior);
                     }
                 }
+
                 // register the maps as a per-method service-locators
                 if ($args) {
                     $controllers[$id.'::'.$r->name] = ServiceLocatorTagPass::register($container, $args, \count($args) !== $erroredIds ? $id.'::'.$r->name.'()' : null);

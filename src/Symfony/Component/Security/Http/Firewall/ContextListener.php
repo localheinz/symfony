@@ -316,6 +316,7 @@ class ContextListener extends AbstractListener
             if (0x37313BC !== $e->getCode()) {
                 throw $e;
             }
+
             $this->logger?->warning('Failed to unserialize the security token from the session.', ['key' => $this->sessionKey, 'exception' => $e]);
         } finally {
             restore_error_handler();

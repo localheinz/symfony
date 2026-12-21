@@ -25,6 +25,7 @@ try {
     while (!str_contains($process->getOutput(), 'ready')) {
         usleep(1000);
     }
+
     $process->isRunning() && $process->signal(\SIGSTOP);
     $process->wait();
 

@@ -133,6 +133,7 @@ class TextDescriptor extends Descriptor
             if ($inputArguments) {
                 $this->writeText("\n");
             }
+
             $laterOptions = [];
 
             $this->writeText('<comment>Options:</comment>', $options);
@@ -141,9 +142,11 @@ class TextDescriptor extends Descriptor
                     $laterOptions[] = $option;
                     continue;
                 }
+
                 $this->writeText("\n");
                 $this->describeInputOption($option, array_merge($options, ['total_width' => $totalWidth]));
             }
+
             foreach ($laterOptions as $option) {
                 $this->writeText("\n");
                 $this->describeInputOption($option, array_merge($options, ['total_width' => $totalWidth]));
@@ -168,6 +171,7 @@ class TextDescriptor extends Descriptor
             $this->writeText("\n");
             $this->writeText('  '.OutputFormatter::escape($usage), $options);
         }
+
         $this->writeText("\n");
 
         $definition = $command->getDefinition();
@@ -194,6 +198,7 @@ class TextDescriptor extends Descriptor
                 $this->writeText("\n");
                 $this->writeText(\sprintf('  <info>%s</info>%s%s', $segment, str_repeat(' ', $width - Helper::width($segment) + 2), $childDescription), $options);
             }
+
             $this->writeText("\n");
         }
     }
@@ -209,6 +214,7 @@ class TextDescriptor extends Descriptor
             if ($name !== $child->getName() || $child->isHidden()) {
                 continue;
             }
+
             $segment = explode(':', substr($name, \strlen($prefix)))[0];
             if ($prefix.$segment === $name) {
                 $children[$segment] = $child->getDescription();
@@ -259,6 +265,7 @@ class TextDescriptor extends Descriptor
                             unset($commands[$name]);
                             break;
                         }
+
                         $prefix = '' === $prefix ? $segment : $prefix.':'.$segment;
                     }
                 }
@@ -397,6 +404,7 @@ class TextDescriptor extends Descriptor
 
                 $nameLength += $valueLength;
             }
+
             $totalWidth = max($totalWidth, $nameLength);
         }
 

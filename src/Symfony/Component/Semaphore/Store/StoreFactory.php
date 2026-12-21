@@ -63,6 +63,7 @@ class StoreFactory
                 if (!class_exists(AbstractAdapter::class)) {
                     throw new InvalidArgumentException('Unsupported Redis DSN. Try running "composer require symfony/cache".');
                 }
+
                 $connection = AbstractAdapter::createConnection($connection, ['lazy' => true]);
 
                 return new RedisStore($connection);

@@ -158,6 +158,7 @@ class CachedMappedAssetFactoryTest extends TestCase
             $this->filesystem->dumpFile($dir.'/'.$file, $file);
             touch($dir.'/'.$file, time() - 10);
         }
+
         touch($dir.'/dir', time() - 10);
 
         $mappedAsset = new MappedAsset('file1.css', $dir.'/file1.css', content: 'cached content');

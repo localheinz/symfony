@@ -78,6 +78,7 @@ class VariableNode extends BaseNode implements PrototypeNodeInterface
             if ($hint = $this->getInfo()) {
                 $e->addHint($hint);
             }
+
             $e->setPath($this->getPath());
 
             throw $e;
@@ -88,6 +89,7 @@ class VariableNode extends BaseNode implements PrototypeNodeInterface
             if ($hint = $this->getInfo()) {
                 $ex->addHint($hint);
             }
+
             $ex->setPath($this->getPath());
 
             throw $ex;

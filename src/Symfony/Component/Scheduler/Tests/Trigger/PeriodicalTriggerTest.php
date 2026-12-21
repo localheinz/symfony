@@ -311,6 +311,7 @@ class PeriodicalTriggerTest extends TestCase
         for ($i = 0; $i < 10; ++$i) {
             $run = $trigger->getNextRunDate($run);
         }
+
         $this->assertSame('10:00:01.000000', $run->format('H:i:s.u'));
     }
 

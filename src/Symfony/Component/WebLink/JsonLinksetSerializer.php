@@ -56,6 +56,7 @@ class JsonLinksetSerializer
             if (\is_array($anchor)) {
                 $anchor = [] === $anchor ? null : $anchor[array_key_first($anchor)];
             }
+
             $anchor = null === $anchor || false === $anchor ? null : self::stringify($anchor);
 
             $target = ['href' => $link->getHref()] + self::serializeAttributes($attributes);

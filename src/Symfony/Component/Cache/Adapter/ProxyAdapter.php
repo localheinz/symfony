@@ -48,6 +48,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
                 $this->namespace = $namespace;
             }
         }
+
         $this->pool = $pool;
         $this->poolHash = spl_object_id($pool);
         $this->namespaceLen = \strlen($namespace);
@@ -69,6 +70,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
                 if (!$item->unpack() && $innerItem instanceof CacheItem) {
                     $item->metadata = $innerItem->metadata;
                 }
+
                 $innerItem->set(null);
 
                 return $item;
@@ -187,6 +189,7 @@ class ProxyAdapter implements AdapterInterface, NamespacedPoolInterface, CacheIn
         if (!$item instanceof CacheItem) {
             return false;
         }
+
         $castItem = (array) $item;
 
         if (null === $castItem["\0*\0expiry"] && 0 < $this->defaultLifetime) {

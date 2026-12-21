@@ -234,6 +234,7 @@ class SyncTransportTest extends TestCase
                 throw $exception;
             }, ['alias' => $alias]);
         }
+
         $transport = new SyncTransport(self::createBus(...$handlers), new MultiplierRetryStrategy(1));
 
         $this->expectException(HandlerFailedException::class);
@@ -340,6 +341,7 @@ class SyncTransportTest extends TestCase
             $this->assertNotNull($attemptEnvelope->last(ReceivedStamp::class));
             $this->assertTrue($attemptEnvelope->last(TrustStamp::class)?->isTrusted());
         }
+
         $this->assertCount(1, $envelope->all(TrustStamp::class));
         $this->assertTrue($envelope->last(TrustStamp::class)->isTrusted());
     }
@@ -696,6 +698,7 @@ class SyncTransportTest extends TestCase
                 unset($handlers[$i]);
             }
         }
+
         $middleware[] = new HandleMessageMiddleware(new HandlersLocator([DummyMessage::class => array_values($handlers)]));
 
         return new MessageBus($middleware);

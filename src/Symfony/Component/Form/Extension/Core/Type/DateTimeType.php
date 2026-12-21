@@ -205,6 +205,7 @@ class DateTimeType extends AbstractType
             if (!class_exists(DatePoint::class)) {
                 throw new LogicException(\sprintf('The "symfony/clock" component is required to use "%s" with option "input=date_point". Try running "composer require symfony/clock".', self::class));
             }
+
             $builder->addModelTransformer(new DatePointToDateTimeTransformer());
         } elseif ('datetime_immutable' === $options['input']) {
             $builder->addModelTransformer(new DateTimeImmutableToDateTimeTransformer());
@@ -352,6 +353,7 @@ class DateTimeType extends AbstractType
                 if (null !== $options['date_widget']) {
                     throw new LogicException(\sprintf('Cannot use the "date_widget" option of the "%s" when the "widget" option is set to "single_text".', self::class));
                 }
+
                 if (null !== $options['time_widget']) {
                     throw new LogicException(\sprintf('Cannot use the "time_widget" option of the "%s" when the "widget" option is set to "single_text".', self::class));
                 }

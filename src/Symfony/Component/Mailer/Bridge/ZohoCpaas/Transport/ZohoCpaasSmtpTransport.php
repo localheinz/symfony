@@ -69,6 +69,7 @@ final class ZohoCpaasSmtpTransport extends EsmtpTransport
         if (null !== $tracking->getOpens() && !$headers->has('X-TM-OPEN-TRACK')) {
             $headers->addTextHeader('X-TM-OPEN-TRACK', $tracking->getOpens() ? 'true' : 'false');
         }
+
         if (null !== $tracking->getClicks() && !$headers->has('X-TM-CLICK-TRACK')) {
             $headers->addTextHeader('X-TM-CLICK-TRACK', $tracking->getClicks() ? 'true' : 'false');
         }

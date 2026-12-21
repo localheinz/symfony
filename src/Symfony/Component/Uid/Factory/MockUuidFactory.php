@@ -45,6 +45,7 @@ class MockUuidFactory extends UuidFactory
         if (!$this->sequence->valid()) {
             throw new LogicException('No more UUIDs in sequence.');
         }
+
         $uuid = $this->sequence->current();
         $this->sequence->next();
 

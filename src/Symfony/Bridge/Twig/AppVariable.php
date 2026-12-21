@@ -112,6 +112,7 @@ class AppVariable
         if (!isset($this->requestStack)) {
             throw new \RuntimeException('The "app.session" variable is not available.');
         }
+
         $request = $this->getRequest();
 
         return $request?->hasSession() ? $request->getSession() : null;

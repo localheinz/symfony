@@ -129,6 +129,7 @@ class EarlyExpirationHandlerTest extends TestCase
                 if (3 < ++$calls) {
                     throw new \LogicException('Too many callback calls.');
                 }
+
                 $callbackRetries[] = $currentRetry;
                 if (1 === $calls) {
                     $whileComputing();
@@ -190,10 +191,12 @@ class EarlyExpirationHandlerTest extends TestCase
                 if (3 < ++$calls) {
                     throw new \LogicException('Too many callback calls.');
                 }
+
                 if (1 === $calls) {
                     foreach ($otherMessages as $message) {
                         $handler($message);
                     }
+
                     $handler($replacement);
 
                     throw $failure;

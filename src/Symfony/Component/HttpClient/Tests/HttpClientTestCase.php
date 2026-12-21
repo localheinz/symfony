@@ -609,6 +609,7 @@ abstract class HttpClientTestCase extends BaseHttpClientTestCase
             $this->assertTrue($chunk->isTimeout());
             $response->cancel();
         }
+
         $response = null;
         $this->assertLessThan(30, (hrtime(true) - $time) / 1E9);
         $this->assertGreaterThanOrEqual(0.5, (hrtime(true) - $time) / 1E9);
@@ -1520,6 +1521,7 @@ abstract class HttpClientTestCase extends BaseHttpClientTestCase
         } catch (TransportException $e) {
             $this->fail('Caught '.$e::class.'('.$e->getMessage().') but destruct should not throw');
         }
+
         $this->expectNotToPerformAssertions();
     }
 
@@ -1536,6 +1538,7 @@ abstract class HttpClientTestCase extends BaseHttpClientTestCase
         try {
             foreach ($client->stream($response) as $chunk) {
             }
+
             $this->fail('TransportException expected');
         } catch (TransportException) {
         }
@@ -1545,6 +1548,7 @@ abstract class HttpClientTestCase extends BaseHttpClientTestCase
         } catch (TransportException $e) {
             $this->fail('Caught '.$e::class.'('.$e->getMessage().') but destruct should not throw');
         }
+
         $this->expectNotToPerformAssertions();
     }
 

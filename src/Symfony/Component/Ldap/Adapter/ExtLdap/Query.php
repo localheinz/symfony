@@ -52,6 +52,7 @@ class Query extends AbstractQuery
             if (false === $result || null === $result) {
                 continue;
             }
+
             if (!ldap_free_result($result)) {
                 throw new LdapException('Could not free results: '.ldap_error($con));
             }
@@ -86,16 +87,19 @@ class Query extends AbstractQuery
             } elseif (0 !== $maxItems) {
                 $pageSize = min($maxItems, $pageSize);
             }
+
             $pageControl = $this->options['scope'] != static::SCOPE_BASE && $pageSize > 0;
             $cookie = '';
             do {
                 if ($pageControl) {
                     $this->controlPagedResult($pageSize, true, $cookie);
                 }
+
                 $sizeLimit = $itemsLeft;
                 if ($pageSize > 0 && $sizeLimit >= $pageSize) {
                     $sizeLimit = 0;
                 }
+
                 $search = @$func($con, $this->dn, $this->query, $this->options['filter'], $this->options['attrsOnly'], $sizeLimit, $this->options['timeout'], $this->options['deref'], $this->serverctrls);
 
                 if (false === $search) {
@@ -103,6 +107,7 @@ class Query extends AbstractQuery
                     if ($errno = ldap_errno($con)) {
                         $ldapError = \sprintf(' LDAP error was [%d] %s', $errno, ldap_error($con));
                     }
+
                     if ($pageControl) {
                         $this->resetPagination();
                     }
@@ -116,6 +121,7 @@ class Query extends AbstractQuery
                 if (0 !== $maxItems && 0 === $itemsLeft) {
                     break;
                 }
+
                 if ($pageControl) {
                     ldap_parse_result($con, $search, $errcode, $matcheddn, $errmsg, $referrals, $controls);
 
@@ -181,6 +187,7 @@ class Query extends AbstractQuery
                     unset($ctl[$idx]);
                 }
             }
+
             ldap_set_option($con, \LDAP_OPT_SERVER_CONTROLS, $ctl);
         }
     }

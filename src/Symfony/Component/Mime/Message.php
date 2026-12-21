@@ -78,6 +78,7 @@ class Message extends RawMessage
             if (!$headers->has('Sender')) {
                 throw new LogicException('An email must have a "From" or a "Sender" header.');
             }
+
             $headers->addMailboxListHeader('From', [$headers->get('Sender')->getAddress()]);
         }
 
@@ -144,6 +145,7 @@ class Message extends RawMessage
             if (!$froms = $this->headers->get('From')->getAddresses()) {
                 throw new LogicException('A "From" header must have at least one email address.');
             }
+
             $sender = $froms[0];
         } else {
             throw new LogicException('An email must have a "From" or a "Sender" header.');

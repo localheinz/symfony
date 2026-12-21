@@ -29,9 +29,11 @@ final class PersistentToken implements PersistentTokenInterface
         if ('' === $userIdentifier) {
             throw new \InvalidArgumentException('$userIdentifier must not be empty.');
         }
+
         if (!$series) {
             throw new \InvalidArgumentException('$series must not be empty.');
         }
+
         if (!$tokenValue) {
             throw new \InvalidArgumentException('$tokenValue must not be empty.');
         }

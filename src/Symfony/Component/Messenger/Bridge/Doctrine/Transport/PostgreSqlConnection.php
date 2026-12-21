@@ -139,6 +139,7 @@ final class PostgreSqlConnection extends Connection
             $this->executeStatement(\sprintf('LISTEN "%s"', $this->configuration['table_name']));
             $this->listening = true;
         }
+
         $this->notifyHandledExternally = true;
     }
 

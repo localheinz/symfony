@@ -453,6 +453,7 @@ final class TypeContextFactory
             if (false !== $parentClassName) {
                 $untaggedParents = array_diff_key($untaggedParents, class_implements($parentClassName));
             }
+
             foreach ($untaggedParents as $interface) {
                 $untaggedParents = array_diff_key($untaggedParents, class_implements($interface));
             }
@@ -463,6 +464,7 @@ final class TypeContextFactory
         if (false !== $parentClassName) {
             $parents += [$parentClassName => null];
         }
+
         foreach ($untaggedParents as $untaggedParent) {
             $parents += [$untaggedParent => null];
         }

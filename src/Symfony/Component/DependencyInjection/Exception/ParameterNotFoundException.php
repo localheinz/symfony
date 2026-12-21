@@ -63,6 +63,7 @@ class ParameterNotFoundException extends InvalidArgumentException implements Not
             } else {
                 $this->message .= ' Did you mean one of these: "';
             }
+
             $this->message .= implode('", "', $this->alternatives).'"?';
         } elseif (null !== $this->nonNestedAlternative) {
             $this->message .= ' You cannot access nested array items, do you want to inject "'.$this->nonNestedAlternative.'" instead?';

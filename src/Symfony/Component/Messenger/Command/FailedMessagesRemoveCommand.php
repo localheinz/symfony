@@ -99,6 +99,7 @@ class FailedMessagesRemoveCommand extends AbstractFailedMessagesCommand
             foreach ($this->repository->all($failureTransportName, $filter) as $envelope) {
                 $ids[] = FailedMessageRepository::getMessageId($envelope);
             }
+
             $idsCount = \count($ids);
 
             if (!$idsCount) {

@@ -73,6 +73,7 @@ class Definition
         if (null !== $class) {
             $this->setClass($class);
         }
+
         $this->arguments = $arguments;
     }
 
@@ -336,6 +337,7 @@ class Definition
         if (!$method) {
             throw new InvalidArgumentException('Method name cannot be empty.');
         }
+
         $this->calls[] = $returnsClone ? [$method, $arguments, true] : [$method, $arguments];
 
         return $this;
@@ -780,6 +782,7 @@ class Definition
                 unset($bindings[$key]);
                 $bindings[$key = $k] = $binding;
             }
+
             if (!$binding instanceof BoundArgument) {
                 $bindings[$key] = new BoundArgument($binding);
             }
@@ -834,9 +837,11 @@ class Definition
             if (false !== $i = strrpos($k, "\0")) {
                 $k = substr($k, 1 + $i);
             }
+
             if (!$v xor 'shared' === $k) {
                 continue;
             }
+
             $data[$k] = $v;
         }
 

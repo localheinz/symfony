@@ -43,6 +43,7 @@ class EnvelopeListener implements EventSubscriberInterface
         if (null !== $sender) {
             $this->sender = Address::create($sender);
         }
+
         if (null !== $recipients) {
             $this->recipients = [];
             foreach ($recipients as $recipient) {
@@ -76,6 +77,7 @@ class EnvelopeListener implements EventSubscriberInterface
                         if (!preg_match('{\A'.$allowedRecipient.'\z}', $recipient->getAddress())) {
                             continue;
                         }
+
                         // dedup
                         foreach ($recipients as $r) {
                             if ($r->getName() === $recipient->getName() && $r->getAddress() === $recipient->getAddress()) {

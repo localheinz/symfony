@@ -96,6 +96,7 @@ class GenericRetryStrategyTest extends TestCase
             $min = min($min, $delay);
             $max = max($max, $delay);
         }
+
         $this->assertGreaterThanOrEqual(1000, $max - $min);
         $this->assertGreaterThanOrEqual(1000, $max);
         $this->assertLessThanOrEqual(1000, $min);

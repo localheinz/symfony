@@ -133,6 +133,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
             if (!\is_array($value)) {
                 continue;
             }
+
             if ('request_headers' === $key || 'response_headers' === $key) {
                 $this->data[$key] = array_map(static fn ($v) => isset($v[0]) && !isset($v[1]) ? $v[0] : $v, $value);
             }
@@ -483,6 +484,7 @@ class RequestDataCollector extends DataCollector implements EventSubscriberInter
             if ($r->isAnonymous()) {
                 return $controller;
             }
+
             $controller['method'] = $r->name;
 
             if ($class = $r->getClosureCalledClass()) {

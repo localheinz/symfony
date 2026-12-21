@@ -365,6 +365,7 @@ class DispatchAfterCurrentBusMiddlewareTest extends TestCase
                         $bus->dispatch(new DummyMessage('nested'));
                     } catch (\RuntimeException) {
                     }
+
                     $bus->dispatch(new DummyMessage('second'), $stamps);
                 } elseif ('nested' === $name) {
                     $bus->dispatch(new DummyMessage('discarded'), $stamps);

@@ -152,6 +152,7 @@ final class CalendarAlignedWindow implements LimiterStateInterface
             while (($previous = $next->sub($this->interval)) > $boundary) {
                 $next = $previous;
             }
+
             $boundary = $next;
         }
 

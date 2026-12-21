@@ -133,12 +133,14 @@ class ContainerDebugCommand extends Command
             foreach ($parameterBag->all() as $k => $v) {
                 $parameters[$k] = $object->resolveEnvPlaceholders($v);
             }
+
             $object = new ParameterBag($parameters);
             if ($parameterBag instanceof ParameterBag) {
                 foreach ($parameterBag->allDeprecated() as $k => $deprecation) {
                     $object->deprecate($k, ...$deprecation);
                 }
             }
+
             $options = [];
         } elseif ($parameter = $input->getOption('parameter')) {
             $options = ['parameter' => $parameter];
@@ -173,6 +175,7 @@ class ContainerDebugCommand extends Command
                         $errorIo->warning($definition->getDeprecation($options['id'])['message'] ?? \sprintf('The "%s" service is deprecated.', $options['id']));
                     }
                 }
+
                 if ($object->hasAlias($options['id'])) {
                     $alias = $object->getAlias($options['id']);
                     if ($alias->isDeprecated()) {
@@ -323,12 +326,15 @@ class ContainerDebugCommand extends Command
             if (!$showHidden && str_starts_with($serviceId, '.')) {
                 continue;
             }
+
             if (!$showHidden && $container->hasDefinition($serviceId) && $container->getDefinition($serviceId)->hasTag('container.excluded')) {
                 continue;
             }
+
             if (false !== stripos(str_replace('\\', '', $serviceId), $name)) {
                 $foundServiceIdsIgnoringBackslashes[] = $serviceId;
             }
+
             if ('' === $name || false !== stripos($serviceId, $name)) {
                 $foundServiceIds[] = $serviceId;
             }

@@ -32,6 +32,7 @@ class BasicErrorHandler
         if (0 <= \ini_get('zend.assertions')) {
             ini_set('zend.assertions', (int) $debug);
         }
+
         ini_set('assert.active', 1);
         ini_set('assert.exception', 1);
 

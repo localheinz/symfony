@@ -170,6 +170,7 @@ final class Transport
                         if (\strlen($dsn) === $offset) {
                             break;
                         }
+
                         ++$offset;
                         if (')' === $dsn[$offset - 1]) {
                             break;

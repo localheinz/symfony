@@ -79,6 +79,7 @@ final class AeadTest extends TestCase
             $this->assertSame($ivLength * 8, Ttlv::number($parameters[2], self::TAG_IV_LENGTH));
             $this->assertSame(self::TAG_LENGTH_BYTES, Ttlv::number($parameters[3], self::TAG_TAG_LENGTH));
         }
+
         $this->assertSame('plaintext', $requests[0][1][ProtocolClient::DATA]['value']);
         $this->assertSame('encrypted', $requests[1][1][ProtocolClient::DATA]['value']);
         $this->assertSame(str_repeat('t', self::TAG_LENGTH_BYTES), $requests[1][1][ProtocolClient::TAG]['value']);

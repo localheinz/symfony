@@ -553,9 +553,11 @@ class ProgressBarTest extends TestCase
         if (null !== $bar) {
             $widget->setBarCharacter($bar);
         }
+
         if (null !== $empty) {
             $widget->setEmptyBarCharacter($empty);
         }
+
         if (null !== $progress) {
             $widget->setProgressCharacter($progress);
         }

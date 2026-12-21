@@ -41,6 +41,7 @@ class SentMessage
             if (!$headers->has('Message-ID')) {
                 $headers->addIdHeader('Message-ID', $message->generateMessageId());
             }
+
             $this->messageId = $headers->get('Message-ID')->getId();
             $this->raw = new RawMessage($message->toIterable());
         } else {

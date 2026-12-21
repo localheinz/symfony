@@ -36,6 +36,7 @@ abstract class AbstractServiceConfigurator extends AbstractConfigurator
                 $this->definition->addTag($name, $attribute);
             }
         }
+
         $this->defaultTags = [];
     }
 

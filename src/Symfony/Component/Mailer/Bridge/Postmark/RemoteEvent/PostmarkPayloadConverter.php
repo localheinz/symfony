@@ -38,6 +38,7 @@ final class PostmarkPayloadConverter implements PayloadConverterInterface
             };
             $event = new MailerEngagementEvent($name, $payload['MessageID'], $payload);
         }
+
         $payloadDate = match ($payload['RecordType']) {
             'Delivery' => $payload['DeliveredAt'],
             'Bounce' => $payload['BouncedAt'],
@@ -57,12 +58,14 @@ final class PostmarkPayloadConverter implements PayloadConverterInterface
         if (!$date) {
             throw new ParseException(\sprintf('Invalid date "%s".', $payloadDate));
         }
+
         $event->setDate($date);
         $event->setRecipientEmail($payload['Recipient'] ?? $payload['Email']);
 
         if (isset($payload['Metadata'])) {
             $event->setMetadata($payload['Metadata']);
         }
+
         if (isset($payload['Tag'])) {
             $event->setTags([$payload['Tag']]);
         }

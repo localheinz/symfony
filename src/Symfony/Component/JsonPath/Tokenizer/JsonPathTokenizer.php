@@ -140,6 +140,7 @@ final class JsonPathTokenizer
                 if ($i === $length - 1 && $inQuote) {
                     throw new InvalidJsonPathException('unclosed string literal.', $position);
                 }
+
                 continue;
             }
 
@@ -235,6 +236,7 @@ final class JsonPathTokenizer
                     if (self::endsWithWordAndWhitespace($current)) {
                         throw new InvalidJsonPathException('whitespace is not allowed between function name and parenthesis.', $position);
                     }
+
                     if (++$filterParenthesisDepth > self::MAX_FILTER_EXPRESSION_DEPTH) {
                         throw new InvalidJsonPathException('filter expression is too deeply nested.', $position);
                     }
@@ -243,6 +245,7 @@ final class JsonPathTokenizer
                         throw new InvalidJsonPathException('unmatched closing parenthesis in filter.', $position);
                     }
                 }
+
                 $current .= $char;
 
                 continue;

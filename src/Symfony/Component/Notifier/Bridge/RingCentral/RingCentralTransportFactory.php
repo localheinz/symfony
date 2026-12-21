@@ -28,6 +28,7 @@ final class RingCentralTransportFactory extends AbstractTransportFactory
         if (self::TRANSPORT_SCHEME !== $scheme) {
             throw new UnsupportedSchemeException($dsn, self::TRANSPORT_SCHEME, $this->getSupportedSchemes());
         }
+
         $apiKey = $this->getUser($dsn);
         $from = $dsn->getRequiredOption('from');
         $host = 'default' === $dsn->getHost() ? null : $dsn->getHost();

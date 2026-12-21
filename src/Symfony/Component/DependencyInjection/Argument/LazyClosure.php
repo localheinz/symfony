@@ -42,6 +42,7 @@ class LazyClosure
             if (\is_string($service = ($this->initializer)())) {
                 $service = (new \ReflectionClass($service))->newInstanceWithoutConstructor();
             }
+
             $this->service = $service;
             unset($this->initializer);
         }
@@ -69,9 +70,11 @@ class LazyClosure
             if (!$r || !$r->isInterface()) {
                 throw new RuntimeException(\sprintf("Cannot create adapter{$id} because \"%s\" is not an interface.", $class));
             }
+
             if (1 !== \count($method = $r->getMethods())) {
                 throw new RuntimeException(\sprintf("Cannot create adapter{$id} because interface \"%s\" doesn't have exactly one method.", $class));
             }
+
             $method = $method[0]->name;
         } elseif (!$r) {
             throw new RuntimeException(\sprintf('Cannot create lazy closure%s because class "%s" cannot be found.', $id, $class));
@@ -88,9 +91,11 @@ class LazyClosure
             if ($methodReflector->isStatic()) {
                 $code = preg_replace('/ static /', ' ', $code, 1);
             }
+
             if (null !== $returnType = ProxyHelper::exportType($methodReflector)) {
                 $code = substr($code, 0, -\strlen($returnType)).preg_replace('/(?<![\w\\\\])static(?![\w\\\\])/', '\\'.$r->name, $returnType);
             }
+
             $code = ' { '.$code;
         } else {
             $code = ' implements \\'.$r->name.' { '.$code;

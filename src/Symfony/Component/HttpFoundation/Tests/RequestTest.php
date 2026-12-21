@@ -562,6 +562,7 @@ b'])]
         foreach ($mimeTypes as $mime) {
             $this->assertEquals($format, $request->getFormat($mime));
         }
+
         $request->setFormat($format, $mimeTypes);
         foreach ($mimeTypes as $mime) {
             $this->assertEquals($format, $request->getFormat($mime));
@@ -1872,6 +1873,7 @@ b'])]
         if ($acceptLanguage) {
             $request->headers->set('Accept-language', $acceptLanguage);
         }
+
         $this->assertSame($expectedLocale, $request->getPreferredLanguage($locales));
     }
 
@@ -1995,6 +1997,7 @@ b'])]
         if ($acceptLanguage) {
             $request->headers->set('Accept-language', $acceptLanguage);
         }
+
         $this->assertEquals($expectedLocales, $request->getLanguages());
     }
 
@@ -2790,6 +2793,7 @@ b'])]
         for ($i = 0; $i < 5000; ++$i) {
             $hostPatterns[] = '^customer-'.$i.'\.[a-z]+\.example\.com$';
         }
+
         Request::setTrustedHosts($hostPatterns);
 
         $request = Request::create('/');
@@ -2813,6 +2817,7 @@ b'])]
         for ($i = 0; $i < 5000; ++$i) {
             $hostPatterns[] = '^customer-'.$i.'\.example\.com$';
         }
+
         Request::setTrustedHosts($hostPatterns);
 
         $trustedHostsRegexps = new \ReflectionProperty(Request::class, 'trustedHostsRegexps');

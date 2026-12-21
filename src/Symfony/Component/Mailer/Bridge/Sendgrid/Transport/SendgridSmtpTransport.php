@@ -76,6 +76,7 @@ class SendgridSmtpTransport extends EsmtpTransport
             if (null !== $tracking->getOpens()) {
                 $payload['filters']['opentrack']['settings']['enable'] = (int) $tracking->getOpens();
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['filters']['clicktrack']['settings'] = ['enable' => (int) $tracking->getClicks(), 'enable_text' => $tracking->getClicks()];
             }

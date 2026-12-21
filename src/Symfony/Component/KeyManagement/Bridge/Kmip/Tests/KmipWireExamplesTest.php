@@ -123,6 +123,7 @@ final class KmipWireExamplesTest extends TestCase
         ] as [$label, $type, $value]) {
             $attributes .= Ttlv::structure(self::TAG_ATTRIBUTE, Ttlv::text(self::TAG_ATTRIBUTE_NAME, $label).Ttlv::integer(self::TAG_ATTRIBUTE_VALUE, $value, $type));
         }
+
         $attributes .= Ttlv::structure(self::TAG_ATTRIBUTE, Ttlv::text(self::TAG_ATTRIBUTE_NAME, 'Name').Ttlv::structure(self::TAG_ATTRIBUTE_VALUE, $name));
         $payload14 = Ttlv::integer(self::TAG_OBJECT_TYPE, self::OBJECT_TYPE_SYMMETRIC_KEY, Ttlv::ENUMERATION).Ttlv::structure(self::TAG_TEMPLATE_ATTRIBUTE, $attributes);
         $this->assertSame(KmipWireExamples::bytes(KmipWireExamples::CREATE_REQUEST_VERSION14), self::client(ProtocolVersion::Version14)->buildRequest(self::OPERATION_CREATE, $payload14));
@@ -190,6 +191,7 @@ final class KmipWireExamplesTest extends TestCase
         if (Ttlv::STRUCTURE !== $item['type']) {
             return;
         }
+
         foreach (Ttlv::children($item, $item['tag'], $version) as $child) {
             $this->assertWellFormedChildren($child, $version);
         }
@@ -200,6 +202,7 @@ final class KmipWireExamplesTest extends TestCase
         if ($tag === $item['tag']) {
             return $item;
         }
+
         if (Ttlv::STRUCTURE === $item['type']) {
             foreach (Ttlv::children($item, $item['tag'], $version) as $child) {
                 try {

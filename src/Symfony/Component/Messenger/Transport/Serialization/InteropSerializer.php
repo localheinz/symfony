@@ -136,6 +136,7 @@ final class InteropSerializer implements SerializerInterface, MessageTypeAwareSe
         if (null !== $type = \is_string($this->messageType) ? $this->messageType : ($this->messageType)(array_diff_key($encodedEnvelope, ['extra' => true]))) {
             $encodedEnvelope['headers']['type'] = $type;
         }
+
         $isTypeUnknown = null === $type;
 
         return $encodedEnvelope;

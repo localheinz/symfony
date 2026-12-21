@@ -75,11 +75,13 @@ class MessageBus implements MessageBusInterface
         while ($middlewareIterator instanceof \IteratorAggregate) {
             $middlewareIterator = $middlewareIterator->getIterator();
         }
+
         $middlewareIterator->rewind();
 
         if (!$middlewareIterator->valid()) {
             return $envelope;
         }
+
         $stack = new StackMiddleware($middlewareIterator);
 
         try {

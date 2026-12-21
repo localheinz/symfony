@@ -160,6 +160,7 @@ class GlobResource implements \IteratorAggregate, SelfCheckingResourceInterface
                     if (false !== $i = strpos($p, '/**/')) {
                         $p = substr_replace($p, '/*', $i);
                     }
+
                     $paths += array_fill_keys(glob($this->prefix.$p, \GLOB_NOSORT), false !== $i ? $regex : null);
                 }
             }
@@ -169,6 +170,7 @@ class GlobResource implements \IteratorAggregate, SelfCheckingResourceInterface
             if (!$forHash) {
                 uksort($paths, 'strnatcmp');
             }
+
             foreach ($paths as $path => $regex) {
                 if ($this->excludedPrefixes) {
                     $normalizedPath = str_replace('\\', '/', $path);
@@ -182,16 +184,20 @@ class GlobResource implements \IteratorAggregate, SelfCheckingResourceInterface
                 if ((null === $regex || preg_match($regex, substr(str_replace('\\', '/', $path), $prefixLen))) && is_file($path)) {
                     yield $path => new \SplFileInfo($path);
                 }
+
                 if (!is_dir($path)) {
                     continue;
                 }
+
                 if ($this->forExclusion && (null === $regex || preg_match($regex, substr(str_replace('\\', '/', $path), $prefixLen)))) {
                     yield $path => new \SplFileInfo($path);
                     continue;
                 }
+
                 if (!($this->recursive || null !== $regex) || isset($this->excludedPrefixes[str_replace('\\', '/', $path)])) {
                     continue;
                 }
+
                 $files = new \RecursiveIteratorIterator(
                     new \RecursiveCallbackFilterIterator(
                         new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS),
@@ -227,6 +233,7 @@ class GlobResource implements \IteratorAggregate, SelfCheckingResourceInterface
                 if (!preg_match($regex, substr($normalizedPath, $prefixLen)) || !$info->isFile()) {
                     return false;
                 }
+
                 if ($this->excludedPrefixes) {
                     do {
                         if (isset($this->excludedPrefixes[$dirPath = $normalizedPath])) {
@@ -344,6 +351,7 @@ class GlobResource implements \IteratorAggregate, SelfCheckingResourceInterface
                 if (isset($scanned[$dir])) {
                     continue;
                 }
+
                 $scanned[$dir] = true;
 
                 if (null === $children[$dir] ??= $this->snapshotDirectory($dir, $directories, $time)) {

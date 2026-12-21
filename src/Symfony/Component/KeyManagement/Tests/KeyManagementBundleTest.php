@@ -474,9 +474,11 @@ class TestKeyManagementKernel extends AbstractKernel
             if ('trusted_store_clients' === $this->environment) {
                 $config['store']['allowed_clients'] = ['legacy'];
             }
+
             if ('rotated_store_secret' === $this->environment) {
                 $config['store']['secret'] = ['new', 'old'];
             }
+
             $services->set('test.dbal', Connection::class)
                 ->factory([DriverManager::class, 'getConnection'])
                 ->args([['driver' => 'pdo_sqlite', 'memory' => true]])

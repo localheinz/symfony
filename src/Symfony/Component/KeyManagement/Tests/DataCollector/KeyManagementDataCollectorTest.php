@@ -60,9 +60,11 @@ class KeyManagementDataCollectorTest extends TestCase
                 $envelopes[] = $encrypter->encrypt('customer.field'.$field, 'value');
             }
         }
+
         foreach ($envelopes as $envelope) {
             $encrypter->decrypt($envelope);
         }
+
         $collector->lateCollect();
 
         $this->assertSame(2010, $collector->getOperationCount(), '2000 envelope and store operations, plus the ten data keys they needed.');

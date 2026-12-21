@@ -71,6 +71,7 @@ class IsinValidator extends ConstraintValidator
         foreach ($characters as $i => $char) {
             $characters[$i] = \intval($char, 36);
         }
+
         $number = implode('', $characters);
 
         return 0 === $this->context->getValidator()->validate($number, new Luhn())->count();

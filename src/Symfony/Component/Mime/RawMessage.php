@@ -90,6 +90,7 @@ class RawMessage
                 fwrite($message, $chunk);
                 yield $chunk;
             }
+
             $this->isGeneratorClosed = !$this->message->valid();
             $this->message = $message;
 

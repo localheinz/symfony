@@ -74,6 +74,7 @@ class DispatchAfterCurrentBusMiddleware implements MiddlewareInterface
                     } else {
                         $this->tail->next = $queued;
                     }
+
                     $this->tail = $queued;
 
                     return $envelope;
@@ -137,6 +138,7 @@ class DispatchAfterCurrentBusMiddleware implements MiddlewareInterface
             if (null === $this->head = $queueItem->next) {
                 $this->tail = null;
             }
+
             $queueItem->next = null;
             $tail = $this->tail;
             try {
@@ -167,6 +169,7 @@ class DispatchAfterCurrentBusMiddleware implements MiddlewareInterface
             $discarded = $tail->next;
             $tail->next = null;
         }
+
         $this->tail = $tail;
 
         // Unlink a long chain iteratively to avoid recursive destruction on failure.

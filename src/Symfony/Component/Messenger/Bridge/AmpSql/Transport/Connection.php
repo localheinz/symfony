@@ -158,6 +158,7 @@ final class Connection
                     array_column($rows, 'id'),
                 );
             }
+
             $transaction->commit();
         } catch (\Throwable $e) {
             $this->rollback($transaction);
@@ -225,6 +226,7 @@ final class Connection
             if (\is_int($count)) {
                 return $count;
             }
+
             if (\is_string($count) && $count === (string) ($normalized = (int) $count) && 0 <= $normalized) {
                 return $normalized;
             }
@@ -448,6 +450,7 @@ final class Connection
         if ($previous instanceof TransportException) {
             return $previous;
         }
+
         $previous = match (true) {
             $previous instanceof SqlQueryError => new SqlQueryError($previous->getMessage(), $previous->getQuery()),
             $previous instanceof SqlConnectionException => new SqlConnectionException($previous->getMessage(), $previous->getCode()),
@@ -470,6 +473,7 @@ final class Connection
         if (!\is_string($encodedBody) || false === $body = base64_decode($encodedBody, true)) {
             throw new \UnexpectedValueException('The AMPHP SQL message has invalid storage types.');
         }
+
         $encodedHeaders = $row['headers'] ?? null;
         if (!\is_string($encodedHeaders)) {
             throw new \UnexpectedValueException('The AMPHP SQL message has invalid storage types.');
@@ -479,11 +483,13 @@ final class Connection
         if (!\is_array($headers)) {
             throw new \UnexpectedValueException('The AMPHP SQL message headers are invalid.');
         }
+
         $normalizedHeaders = [];
         foreach ($headers as $name => $value) {
             if (!\is_string($value)) {
                 throw new \UnexpectedValueException('The AMPHP SQL message headers are invalid.');
             }
+
             $normalizedHeaders[(string) $name] = $value;
         }
 

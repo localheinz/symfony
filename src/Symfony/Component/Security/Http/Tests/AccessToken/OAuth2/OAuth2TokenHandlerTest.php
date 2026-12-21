@@ -316,6 +316,7 @@ class OAuth2TokenHandlerTest extends TestCase
         if (null !== $audience) {
             $claims['aud'] = $audience;
         }
+
         $client = new MockHttpClient([new JsonMockResponse($claims)]);
         $handler = self::createHandler($client, audiences: [self::AUDIENCE]);
 

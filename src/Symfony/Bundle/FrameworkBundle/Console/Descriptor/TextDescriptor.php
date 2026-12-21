@@ -244,10 +244,12 @@ class TextDescriptor extends Descriptor
             foreach (array_keys($container->findTaggedServiceIds($options['tag'])) as $serviceId) {
                 $services[$serviceId] = $this->resolvePriorityServiceTags($container, $container->getDefinition($serviceId), $options['tag']);
             }
+
             $serviceIds = $this->sortTaggedServicesByPriority($services);
         } else {
             $serviceIds = $this->sortServiceIds($container->getServiceIds());
         }
+
         $maxTags = [];
 
         if (isset($options['filter'])) {
@@ -268,6 +270,7 @@ class TextDescriptor extends Descriptor
                     unset($serviceIds[$key]);
                     continue;
                 }
+
                 if ($showTag) {
                     $tags = $services[$serviceId];
                     foreach ($tags as $tag) {
@@ -275,6 +278,7 @@ class TextDescriptor extends Descriptor
                             if (!isset($maxTags[$key])) {
                                 $maxTags[$key] = \strlen($key);
                             }
+
                             if (\is_array($value)) {
                                 $value = $this->formatParameter($value);
                             }
@@ -309,6 +313,7 @@ class TextDescriptor extends Descriptor
 
                             $tagValues[] = $tagValue;
                         }
+
                         if (0 === $key) {
                             $tableRows[] = array_merge([$serviceId], $tagValues, [$definition->getClass()]);
                         } else {
@@ -359,10 +364,12 @@ class TextDescriptor extends Descriptor
                     }
                 }
             }
+
             $tagInformation = implode("\n", $tagInformation);
         } else {
             $tagInformation = '-';
         }
+
         $tableRows[] = ['Tags', $tagInformation];
 
         $calls = $definition->getMethodCalls();
@@ -371,6 +378,7 @@ class TextDescriptor extends Descriptor
             foreach ($calls as $call) {
                 $callInformation[] = $call[0];
             }
+
             $tableRows[] = ['Calls', implode(', ', $callInformation)];
         }
 
@@ -395,6 +403,7 @@ class TextDescriptor extends Descriptor
                 } else {
                     $tableRows[] = ['Factory Class', $factory[0]];
                 }
+
                 $tableRows[] = ['Factory Method', $factory[1]];
             } else {
                 $tableRows[] = ['Factory Function', $factory];
@@ -407,6 +416,7 @@ class TextDescriptor extends Descriptor
                 if ($argument instanceof ServiceClosureArgument) {
                     $argument = $argument->getValues()[0];
                 }
+
                 if ($argument instanceof Reference) {
                     $argumentsInformation[] = \sprintf('Service(%s)', (string) $argument);
                 } elseif ($argument instanceof IteratorArgument) {
@@ -482,6 +492,7 @@ class TextDescriptor extends Descriptor
             $formattedLogs[] = \sprintf("%sx: %s\n      in %s:%s", $log['count'], $log['message'], $log['file'], $log['line']);
             $remainingCount += $log['count'];
         }
+
         $options['output']->title(\sprintf('Remaining deprecations (%s)', $remainingCount));
         $options['output']->listing($formattedLogs);
     }
@@ -758,6 +769,7 @@ class TextDescriptor extends Descriptor
             if ($r->isAnonymous()) {
                 return 'Closure()';
             }
+
             if ($class = $r->getClosureCalledClass()) {
                 return \sprintf('%s::%s()', $class->name, $r->name);
             }

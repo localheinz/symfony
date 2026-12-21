@@ -67,6 +67,7 @@ class ConstantNode extends Node
                 $array[] = ': ';
                 $array[] = new self($v);
             }
+
             $array[0] = '{';
             $array[] = '}';
         } else {
@@ -74,6 +75,7 @@ class ConstantNode extends Node
                 $array[] = ', ';
                 $array[] = new self($v);
             }
+
             $array[0] = '[';
             $array[] = ']';
         }

@@ -242,6 +242,7 @@ class RegisterCallableServicesPassTest extends TestCase
         foreach ($interfaces as $interface) {
             $this->registerInterface($container, $interface);
         }
+
         $container->register('app.sub_rule', SubRule::class)->setAutoconfigured(true);
 
         $this->process($container);

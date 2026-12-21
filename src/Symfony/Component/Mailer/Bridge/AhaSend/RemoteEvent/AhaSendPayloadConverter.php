@@ -61,6 +61,7 @@ final class AhaSendPayloadConverter implements PayloadConverterInterface
         if (!$date) {
             throw new ParseException(\sprintf('Invalid date "%s".', $payload['timestamp']));
         }
+
         $event->setDate($date);
         $event->setRecipientEmail($payload['data']['recipient']);
 

@@ -103,6 +103,7 @@ class Connection
         if (isset($options['database']) && '' === $options['database']) {
             throw new InvalidArgumentException('The "database" option must not be empty.');
         }
+
         if (isset($options['collection']) && '' === $options['collection']) {
             throw new InvalidArgumentException('The "collection" option must not be empty.');
         }
@@ -116,6 +117,7 @@ class Connection
         if (!is_numeric($configuration['redeliver_timeout'])) {
             throw new InvalidArgumentException(\sprintf('The "redeliver_timeout" option must be an integer, "%s" given.', get_debug_type($configuration['redeliver_timeout'])));
         }
+
         $configuration['redeliver_timeout'] = (int) $configuration['redeliver_timeout'];
 
         return [$configuration, $uri];

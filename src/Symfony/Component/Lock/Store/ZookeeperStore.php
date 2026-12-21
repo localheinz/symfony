@@ -74,6 +74,7 @@ class ZookeeperStore implements PersistingStoreInterface
         if (!$this->exists($key)) {
             return;
         }
+
         $resource = $this->getKeyResource($key);
         try {
             $this->zookeeper->delete($resource);

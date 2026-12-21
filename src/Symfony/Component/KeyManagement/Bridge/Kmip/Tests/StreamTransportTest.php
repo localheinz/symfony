@@ -98,6 +98,7 @@ final class StreamTransportTest extends TestCase
         if (!\function_exists('stream_socket_pair') || false === $streams = @stream_socket_pair(\STREAM_PF_UNIX, \STREAM_SOCK_STREAM, 0)) {
             $this->markTestSkipped('Unix socket pairs are unavailable.');
         }
+
         stream_set_timeout($streams[0], 0, 10_000);
 
         $this->expectException(RuntimeException::class);
@@ -309,6 +310,7 @@ final class ChunkedResponseStream
         if ($this->offset >= 8 && self::$bodyDelayMicroseconds > 0) {
             usleep(self::$bodyDelayMicroseconds);
         }
+
         $chunk = substr(self::$data, $this->offset, min($count, self::$maxChunkLength));
         $this->offset += \strlen($chunk);
 
@@ -349,6 +351,7 @@ final class ChunkedRequestStream
         if (self::$writeDelayMicroseconds > 0) {
             usleep(self::$writeDelayMicroseconds);
         }
+
         $chunk = substr($data, 0, self::MAX_CHUNK_LENGTH);
         self::$data .= $chunk;
 

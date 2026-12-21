@@ -133,6 +133,7 @@ class KeyBindingWidget extends AbstractWidget
             $rightParts[] = $this->applyElement('global-key', $badge).' '.$this->applyElement('global-action', $label);
             $rightWidth += $width;
         }
+
         $right = $rightParts ? implode($gapStr, $rightParts) : '';
         if ($right) {
             $rightWidth += $separatorWidth;

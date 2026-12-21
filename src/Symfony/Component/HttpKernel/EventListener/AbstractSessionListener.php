@@ -111,6 +111,7 @@ abstract class AbstractSessionListener implements EventSubscriberInterface, Rese
         if (!$event->getRequest()->hasSession(true)) {
             return;
         }
+
         $session = $event->getRequest()->getSession();
 
         if ($session->isStarted()) {
@@ -322,6 +323,7 @@ abstract class AbstractSessionListener implements EventSubscriberInterface, Rese
             if ('cookie_secure' === $key && 'auto' === $value) {
                 continue;
             }
+
             $mergedSessionOptions[$key] = $value;
         }
 

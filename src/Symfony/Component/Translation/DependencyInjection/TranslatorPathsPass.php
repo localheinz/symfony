@@ -68,11 +68,13 @@ class TranslatorPathsPass extends AbstractRecursivePass
                     }
                 }
             }
+
             if ($paths) {
                 if ($container->hasDefinition('console.command.translation_debug')) {
                     $definition = $container->getDefinition('console.command.translation_debug');
                     $definition->replaceArgument(7, array_merge($definition->getArgument(7), $paths));
                 }
+
                 if ($container->hasDefinition('console.command.translation_extract')) {
                     $definition = $container->getDefinition('console.command.translation_extract');
                     $definition->replaceArgument(8, array_merge($definition->getArgument(8), $paths));
@@ -96,6 +98,7 @@ class TranslatorPathsPass extends AbstractRecursivePass
                         if (!isset($this->controllers[$this->currentId ?? ''])) {
                             continue;
                         }
+
                         foreach ($this->controllers[$this->currentId ?? ''] as $class => $_) {
                             $this->paths[$class] = true;
                         }
@@ -126,6 +129,7 @@ class TranslatorPathsPass extends AbstractRecursivePass
         if (!$container->has('argument_resolver.service')) {
             return [];
         }
+
         $resolverDef = $container->findDefinition('argument_resolver.service');
 
         if (TraceableValueResolver::class === $resolverDef->getClass()) {

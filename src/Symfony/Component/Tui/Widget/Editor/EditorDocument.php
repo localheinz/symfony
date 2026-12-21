@@ -363,6 +363,7 @@ final class EditorDocument
         while (isset($chunks[$row + 1]) && $this->cursorCol >= $chunks[$row]['end_index']) {
             ++$row;
         }
+
         $column = AnsiUtils::visibleWidth(substr($chunks[$row]['text'], 0, $this->cursorCol - $chunks[$row]['start_index']));
 
         $startRow = $row;
@@ -371,10 +372,12 @@ final class EditorDocument
             $chunks = TextWrapper::wrapLineIntoChunks($this->lines[--$line], $columns);
             $row += \count($chunks);
         }
+
         while ($row >= \count($chunks) && $line < \count($this->lines) - 1) {
             $row -= \count($chunks);
             $chunks = TextWrapper::wrapLineIntoChunks($this->lines[++$line], $columns);
         }
+
         $row = max(0, min($row, \count($chunks) - 1));
 
         if ($line === $this->cursorLine && $row === $startRow) {
@@ -388,10 +391,12 @@ final class EditorDocument
             // The end of a row that wraps is the start of the next one
             array_pop($graphemes);
         }
+
         foreach ($graphemes as $grapheme) {
             if (0 > $column -= AnsiUtils::visibleWidth($grapheme)) {
                 break;
             }
+
             $col += \strlen($grapheme);
         }
 
@@ -720,6 +725,7 @@ final class EditorDocument
             if ($offset + \strlen($grapheme) > $col) {
                 break;
             }
+
             $offset += \strlen($grapheme);
         }
 

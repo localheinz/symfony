@@ -44,9 +44,11 @@ class Reference
             if (false !== $i = strrpos($k, "\0")) {
                 $k = substr($k, 1 + $i);
             }
+
             if ('invalidBehavior' === $k && ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE === $v) {
                 continue;
             }
+
             $data[$k] = $v;
         }
 

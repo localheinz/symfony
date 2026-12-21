@@ -89,6 +89,7 @@ final class CharacterStream
                 default => 1,
             };
         }
+
         if (\is_resource($input)) {
             $blocks = 16372;
             while (false !== $read = fread($input, $blocks)) {
@@ -104,6 +105,7 @@ final class CharacterStream
         if ($this->currentPos >= $this->charCount) {
             return null;
         }
+
         $length = ($this->currentPos + $length > $this->charCount) ? $this->charCount - $this->currentPos : $length;
         if ($this->fixedWidth > 0) {
             $len = $length * $this->fixedWidth;
@@ -117,6 +119,7 @@ final class CharacterStream
             if ($this->currentPos > 0) {
                 $start = $this->map['p'][$this->currentPos - 1];
             }
+
             $to = $start;
             for (; $this->currentPos < $end; ++$this->currentPos) {
                 if (isset($this->map['i'][$this->currentPos])) {
@@ -126,6 +129,7 @@ final class CharacterStream
                     $to = $this->map['p'][$this->currentPos];
                 }
             }
+
             $ret .= substr($this->data, $start, $to - $start);
         }
 
@@ -146,6 +150,7 @@ final class CharacterStream
         if ($this->charCount < $charOffset) {
             $charOffset = $this->charCount;
         }
+
         $this->currentPos = $charOffset;
     }
 
@@ -161,6 +166,7 @@ final class CharacterStream
         } else {
             $this->charCount += $this->getUtf8CharPositions($chars, $this->dataSize, $ignored);
         }
+
         $this->dataSize = \strlen($this->data) - \strlen($ignored);
     }
 
@@ -186,10 +192,12 @@ final class CharacterStream
                 ++$foundChars;
                 $invalid = false;
             }
+
             if (($i + $size) > $strlen) {
                 $ignoredChars = substr($string, $i);
                 break;
             }
+
             for ($j = 1; $j < $size; ++$j) {
                 $char = $string[$i + $j];
                 if ($char > "\x7F" && $char < "\xC0") {
@@ -200,6 +208,7 @@ final class CharacterStream
                     continue 2;
                 }
             }
+
             /* Ok we got a complete char here */
             $this->map['p'][$charPos + $foundChars] = $startOffset + $i + $size;
             $i += $j - 1;

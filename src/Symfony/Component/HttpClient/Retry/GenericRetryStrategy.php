@@ -73,9 +73,11 @@ class GenericRetryStrategy implements RetryStrategyInterface
         if (\in_array($statusCode, $this->statusCodes, true)) {
             return true;
         }
+
         if (isset($this->statusCodes[$statusCode]) && \is_array($this->statusCodes[$statusCode])) {
             return \in_array($context->getInfo('http_method'), $this->statusCodes[$statusCode], true);
         }
+
         if (null === $exception) {
             return false;
         }
@@ -83,6 +85,7 @@ class GenericRetryStrategy implements RetryStrategyInterface
         if (\in_array(0, $this->statusCodes, true)) {
             return true;
         }
+
         if (isset($this->statusCodes[0]) && \is_array($this->statusCodes[0])) {
             return \in_array($context->getInfo('http_method'), $this->statusCodes[0], true);
         }

@@ -28,6 +28,7 @@ final class DeprecationNotice
         if (!isset($this->countsByCaller["$class::$method"])) {
             $this->countsByCaller["$class::$method"] = 0;
         }
+
         ++$this->countsByCaller["$class::$method"];
         ++$this->count;
     }

@@ -55,6 +55,7 @@ class VideoValidator extends FileValidator
             if (!class_exists(Process::class)) {
                 throw new LogicException('The Process component is required to use the Video constraint. Try running "composer require symfony/process".');
             }
+
             if (!$ffprobe ??= (new ExecutableFinder())->find('ffprobe')) {
                 throw new LogicException('The ffprobe binary is required to use the Video constraint.');
             }

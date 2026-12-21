@@ -212,6 +212,7 @@ class ArrayNode extends BaseNode implements PrototypeNodeInterface
         if ('' === $name) {
             throw new \InvalidArgumentException('Child nodes must be named.');
         }
+
         if (isset($this->children[$name])) {
             throw new \InvalidArgumentException(\sprintf('A child node named "%s" already exists.', $name));
         }
@@ -238,6 +239,7 @@ class ArrayNode extends BaseNode implements PrototypeNodeInterface
                     } else {
                         $message .= '.';
                     }
+
                     $ex = new InvalidConfigurationException($message);
                     $ex->setPath($this->getPath());
 
@@ -273,6 +275,7 @@ class ArrayNode extends BaseNode implements PrototypeNodeInterface
             if ($hint = $this->getInfo()) {
                 $ex->addHint($hint);
             }
+
             $ex->setPath($this->getPath());
 
             throw $ex;
@@ -297,6 +300,7 @@ class ArrayNode extends BaseNode implements PrototypeNodeInterface
                     $normalized[$name] = $this->children[$name]->normalize($val);
                 } catch (UnsetKeyException) {
                 }
+
                 unset($value[$name]);
             } elseif (!$this->removeExtraKeys) {
                 $normalized[$name] = $val;
@@ -394,6 +398,7 @@ class ArrayNode extends BaseNode implements PrototypeNodeInterface
                 } else {
                     $leftSide[$k] = $v;
                 }
+
                 continue;
             }
 

@@ -72,6 +72,7 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if ('amp-sqlite://' === $dsn) {
             throw new InvalidArgumentException('The AMPHP SQL Messenger DSN must contain a file database path.');
         }
+
         if (!class_exists(SqliteConnectionPool::class)) {
             throw new InvalidArgumentException('The "fabpot/amphp-sqlite3" package is required to use the amp-sqlite transport.');
         }
@@ -82,6 +83,7 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (isset($params['user']) || isset($params['port'])) {
             throw new InvalidArgumentException('The given AMPHP SQL Messenger DSN is invalid.');
         }
+
         $configuration = $this->configure($params, $options, ['busy_timeout']);
         $path = $params['path'] ?? '';
         if (($params['host'] ?? '') === 'localhost') {
@@ -91,13 +93,16 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         } elseif (isset($params['host'])) {
             $path = $params['host'].$path;
         }
+
         $path = rawurldecode($path);
         if ('\\' === \DIRECTORY_SEPARATOR && preg_match('#^/[A-Za-z]:/#', $path)) {
             $path = substr($path, 1);
         }
+
         if ('' === $path || ':memory:' === ltrim($path, '/')) {
             throw new InvalidArgumentException('The AMPHP SQL Messenger DSN must contain a file database path.');
         }
+
         $busyTimeout = self::nonNegativeInteger($configuration['busy_timeout'] ?? 5000, 'busy_timeout');
         $config = (new SqliteConfig($path))->withBusyTimeout($busyTimeout)->withTransactionMode(SqliteTransactionMode::Immediate);
         $poolFactory = static fn () => new SqliteConnectionPool($config, $configuration['max_connections'], $configuration['idle_timeout'], transactionIsolation: SqliteTransactionMode::Immediate);
@@ -111,6 +116,7 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (!class_exists(MysqlConnectionPool::class)) {
             throw new InvalidArgumentException('The "amphp/mysql" package is required to use the amp-mysql transport.');
         }
+
         $params = $this->parseDsn($dsn, 'amp-mysql', true);
         $configuration = $this->configure($params, $options, ['tls_ca', 'tls_cert', 'tls_key']);
         $context = (new ConnectContext())->withTcpNoDelay();
@@ -119,13 +125,16 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
             if (isset($configuration['tls_ca'])) {
                 $tls = $tls->withCaFile(self::nonEmptyString($configuration['tls_ca'], 'tls_ca'));
             }
+
             if (isset($configuration['tls_cert'])) {
                 $tls = $tls->withCertificate(new Certificate(self::nonEmptyString($configuration['tls_cert'], 'tls_cert'), isset($configuration['tls_key']) ? self::nonEmptyString($configuration['tls_key'], 'tls_key') : null));
             } elseif (isset($configuration['tls_key'])) {
                 throw new InvalidArgumentException('The "tls_key" option requires "tls_cert".');
             }
+
             $context = $context->withTlsContext($tls);
         }
+
         $config = new MysqlConfig($params['host'], $params['port'] ?? MysqlConfig::DEFAULT_PORT, $params['user'] ?? null, $params['pass'] ?? null, $params['database'], $context);
         $poolFactory = static fn () => new MysqlConnectionPool($config, $configuration['max_connections'], $configuration['idle_timeout'], transactionIsolation: SqlTransactionIsolationLevel::Committed);
 
@@ -138,6 +147,7 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (!class_exists(PostgresConnectionPool::class)) {
             throw new InvalidArgumentException('The "amphp/postgres" package is required to use the amp-postgres transport.');
         }
+
         $params = $this->parseDsn($dsn, 'amp-postgres', true);
         $configuration = $this->configure($params, $options, ['sslmode']);
         $sslmode = isset($configuration['sslmode']) ? self::nonEmptyString($configuration['sslmode'], 'sslmode') : null;
@@ -157,21 +167,26 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (false === $params || ($params['scheme'] ?? null) !== $scheme || isset($params['fragment']) || !isset($params['host'])) {
             throw new InvalidArgumentException('The given AMPHP SQL Messenger DSN is invalid.');
         }
+
         if (isset($params['port']) && $params['port'] < 1) {
             throw new InvalidArgumentException('The given AMPHP SQL Messenger DSN has an invalid port.');
         }
+
         if ($databaseRequired) {
             $database = rawurldecode(ltrim($params['path'] ?? '', '/'));
             if ('' === $database) {
                 throw new InvalidArgumentException('The AMPHP SQL Messenger DSN must contain a database name.');
             }
+
             $params['database'] = $database;
             if (!str_starts_with($params['host'], '[')) {
                 $params['host'] = rawurldecode($params['host']);
             }
+
             if (isset($params['user'])) {
                 $params['user'] = rawurldecode($params['user']);
             }
+
             if (isset($params['pass'])) {
                 $params['pass'] = rawurldecode($params['pass']);
             }
@@ -204,12 +219,14 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (isset($params['query'])) {
             parse_str($params['query'], $query);
         }
+
         $allowed = [...array_keys(self::DEFAULT_OPTIONS), ...$backendOptions];
         foreach ([['options' => $options, 'location' => ''], ['options' => $query, 'location' => ' in DSN']] as $set) {
             if ($extra = array_diff(array_keys($set['options']), $allowed)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option found%s: [%s]. Allowed options are [%s].', $set['location'], implode(', ', $extra), implode(', ', $allowed)));
             }
         }
+
         $configuration = $query + $options + self::DEFAULT_OPTIONS;
         $configuration['auto_setup'] = self::boolean($configuration['auto_setup'], 'auto_setup');
         $configuration['redeliver_timeout'] = self::nonNegativeInteger($configuration['redeliver_timeout'], 'redeliver_timeout');
@@ -219,6 +236,7 @@ final class AmpSqlTransportFactory implements TransportFactoryInterface
         if (190 < \strlen($configuration['queue_name'])) {
             throw new InvalidArgumentException('The "queue_name" option must be at most 190 bytes long.');
         }
+
         $configuration['table_name'] = self::nonEmptyString($configuration['table_name'], 'table_name');
         if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]{0,37}$/D', $configuration['table_name'])) {
             throw new InvalidArgumentException('The "table_name" option must be a valid unquoted SQL identifier of at most 38 characters.');

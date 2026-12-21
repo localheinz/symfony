@@ -299,6 +299,7 @@ class Parser
                             $node = new Node\NameNode($name);
                         }
                 }
+
                 break;
 
             case Token::NUMBER_TYPE:
@@ -335,10 +336,12 @@ class Parser
                     break;
                 }
             }
+
             $first = false;
 
             $node->addElement($this->parseExpression());
         }
+
         $this->stream->expect(Token::PUNCTUATION_TYPE, ']', 'An opened array is not properly closed');
         $this->checkDepth($node);
 
@@ -360,6 +363,7 @@ class Parser
                     break;
                 }
             }
+
             $first = false;
 
             // a hash key can be:
@@ -384,6 +388,7 @@ class Parser
 
             $node->addElement($value, $key);
         }
+
         $this->stream->expect(Token::PUNCTUATION_TYPE, '}', 'An opened hash is not properly closed');
         $this->checkDepth($node);
 
@@ -475,6 +480,7 @@ class Parser
 
             $args[] = $this->parseExpression();
         }
+
         $this->stream->expect(Token::PUNCTUATION_TYPE, ')', 'A list of arguments must be closed by a parenthesis');
 
         return new Node\Node($args);

@@ -526,6 +526,7 @@ class JavaScriptImportPathCompilerTest extends TestCase
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             $this->markTestSkipped('Must be on windows where dirname() understands backslashes');
         }
+
         $inputAsset = new MappedAsset('app.js', 'C:\\project\\assets\\app.js', publicPathWithoutDigest: '/assets/app.js');
 
         $assetMapper = $this->createStub(AssetMapperInterface::class);

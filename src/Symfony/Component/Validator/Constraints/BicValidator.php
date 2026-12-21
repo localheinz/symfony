@@ -101,6 +101,7 @@ class BicValidator extends ConstraintValidator
         if (Bic::VALIDATION_MODE_CASE_INSENSITIVE === $constraint->mode) {
             $bicCountryCode = strtoupper($bicCountryCode);
         }
+
         if (!isset(self::BIC_COUNTRY_TO_IBAN_COUNTRY_MAP[$bicCountryCode]) && !Countries::exists($bicCountryCode)) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $this->formatValue($value))
@@ -132,9 +133,11 @@ class BicValidator extends ConstraintValidator
                 $iban = null;
             }
         }
+
         if (!$iban) {
             return;
         }
+
         $ibanCountryCode = substr($iban, 0, 2);
         if (ctype_alpha($ibanCountryCode) && !$this->bicAndIbanCountriesMatch($bicCountryCode, $ibanCountryCode)) {
             $this->context->buildViolation($constraint->ibanMessage)
@@ -151,6 +154,7 @@ class BicValidator extends ConstraintValidator
             if (!class_exists(PropertyAccess::class)) {
                 throw new LogicException('Unable to use property path as the Symfony PropertyAccess component is not installed. Try running "composer require symfony/property-access".');
             }
+
             $this->propertyAccessor = PropertyAccess::createPropertyAccessor();
         }
 

@@ -1138,6 +1138,7 @@ class DateTypeTest extends BaseTypeTestCase
         if ($emptyData instanceof \Closure) {
             $emptyData = $emptyData($form);
         }
+
         $this->assertSame($emptyData, $form->getViewData());
         $this->assertEquals($expectedData, $form->getNormData());
         $this->assertEquals($expectedData, $form->getData());

@@ -134,6 +134,7 @@ class HttpClientTest extends AbstractWebTestCase
                     if ($property->isStatic() || !$property->isInitialized($client)) {
                         continue;
                     }
+
                     $value = $property->getValue($client);
                     if ($value instanceof HttpClientInterface) {
                         $inner = $value;
@@ -145,6 +146,7 @@ class HttpClientTest extends AbstractWebTestCase
             if (null === $inner) {
                 return $chain;
             }
+
             $client = $inner;
         }
     }

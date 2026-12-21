@@ -91,6 +91,7 @@ final class AdaptativeTicker
                 EventLoop::cancel($this->callbackId);
                 $this->callbackId = null;
             }
+
             $this->interval = null;
 
             return;

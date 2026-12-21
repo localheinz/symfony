@@ -52,6 +52,7 @@ abstract class Extension implements ExtensionInterface, ConfigurationExtensionIn
         if (!str_ends_with($className, 'Extension')) {
             throw new BadMethodCallException('This extension does not follow the naming convention; you must overwrite the getAlias() method.');
         }
+
         $classBaseName = substr(strrchr($className, '\\'), 1, -9);
 
         return Container::underscore($classBaseName);

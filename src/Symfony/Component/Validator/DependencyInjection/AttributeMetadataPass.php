@@ -35,6 +35,7 @@ final class AttributeMetadataPass implements CompilerPassInterface
             if (!$definition->hasTag('validator.attribute_metadata')) {
                 continue;
             }
+
             $class = $resolve($definition->getClass());
             foreach ($definition->getTag('validator.attribute_metadata') as $attributes) {
                 if ($class !== $for = $attributes['for'] ?? $class) {

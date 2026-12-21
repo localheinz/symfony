@@ -41,6 +41,7 @@ class DataPart extends TextPart
             $this->filename = $filename;
             $this->setName($filename);
         }
+
         $this->setDisposition('attachment');
     }
 

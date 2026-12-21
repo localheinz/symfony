@@ -45,6 +45,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
         if (null !== $keybindings) {
             $this->setKeybindings($keybindings);
         }
+
         $this->line = new Line();
     }
 
@@ -321,6 +322,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
                 $cursorGraphemeIndex = $i;
                 break;
             }
+
             $bytePos += \strlen($g);
         }
 
@@ -408,6 +410,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
             if ($width + $gw > $maxWidth) {
                 break;
             }
+
             $result[] = $graphemes[$i];
             $width += $gw;
         }
@@ -431,6 +434,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
             if ($width + $gw > $maxWidth) {
                 break;
             }
+
             array_unshift($result, $graphemes[$i]);
             $width += $gw;
         }
@@ -457,6 +461,7 @@ class InputWidget extends AbstractWidget implements FocusableInterface
             if ($leftWidth + $gw > $halfWidth) {
                 break;
             }
+
             --$startIndex;
             $leftWidth += $gw;
         }

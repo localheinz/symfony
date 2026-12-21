@@ -37,6 +37,7 @@ class KernelUnserializeTrampolineTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
 
         KernelUnserializeTrampolineGadget::$fired = false;

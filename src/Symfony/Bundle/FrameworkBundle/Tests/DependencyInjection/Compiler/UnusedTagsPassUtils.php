@@ -34,6 +34,7 @@ class UnusedTagsPassUtils
                     $tags[$match] = true;
                 }
             }
+
             if (preg_match_all('{<argument type="tagged_.+?" tag="([^"]+)"}', $contents, $matches)) {
                 foreach ($matches[1] as $match) {
                     $tags[$match] = true;
@@ -50,6 +51,7 @@ class UnusedTagsPassUtils
                     $tags[$match] = true;
                 }
             }
+
             if (preg_match_all("{tagged_(?:locator|iterator)\('([^']+)'}", $contents, $matches)) {
                 foreach ($matches[1] as $match) {
                     $tags[$match] = true;
@@ -66,9 +68,11 @@ class UnusedTagsPassUtils
                     if ('my.tag' === $match) {
                         continue;
                     }
+
                     $tags[$match] = true;
                 }
             }
+
             if (preg_match_all('{findTaggedServiceIds\(\$this->([^,\)]+)}', $contents, $matches)) {
                 foreach ($matches[1] as $var) {
                     if (preg_match_all('{\$'.$var.' = \'([^\']+)\'}', $contents, $matches)) {

@@ -67,9 +67,11 @@ class Ssi extends AbstractSurrogate
             if (isset($options['virtual'])) {
                 $chunks[$i] = $boundary.$options['virtual']."\n\n\n";
             }
+
             $chunks[$i + 1] = '';
             $i += 3;
         }
+
         $content = $boundary.strtr(implode('', $chunks), $cdata).$boundary;
 
         $response->setContent($content);

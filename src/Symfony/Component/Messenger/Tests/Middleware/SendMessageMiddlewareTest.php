@@ -264,6 +264,7 @@ class SendMessageMiddlewareTest extends MiddlewareTestCase
         if (null !== $originalReceiverName) {
             $envelope = $envelope->with(new SentToFailureTransportStamp($originalReceiverName));
         }
+
         $target = $this->createMock(SenderInterface::class);
         $target->expects($forwarded ? $this->once() : $this->never())->method('send')->willReturnArgument(0);
         $sender = new OutboxSender($target, $this->createStub(SenderInterface::class), 'orders', 'outbox', 'failed');

@@ -81,6 +81,7 @@ abstract class AbstractKernel implements KernelInterface
             if (\function_exists('putenv')) {
                 putenv('SHELL_VERBOSITY=3');
             }
+
             $_ENV['SHELL_VERBOSITY'] = 3;
             $_SERVER['SHELL_VERBOSITY'] = 3;
         }
@@ -205,8 +206,10 @@ abstract class AbstractKernel implements KernelInterface
                 if ($dir === \dirname($dir)) {
                     return $this->projectDir = $rootDir;
                 }
+
                 $dir = \dirname($dir);
             }
+
             $this->projectDir = $dir;
         }
 

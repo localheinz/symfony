@@ -578,6 +578,7 @@ class CommandTest extends TestCase
             if (null === @cli_get_process_title() && 'Darwin' === \PHP_OS) {
                 $this->markTestSkipped('Running "cli_get_process_title" as an unprivileged user is not supported on MacOS.');
             }
+
             $this->assertEquals('foo', cli_get_process_title());
         }
     }

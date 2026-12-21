@@ -117,6 +117,7 @@ class PgSqlCaster
         if (isset(self::RESULT_STATUS[$a['status']])) {
             $a['status'] = new ConstStub(self::RESULT_STATUS[$a['status']], $a['status']);
         }
+
         $a['command-completion tag'] = pg_result_status($result, \PGSQL_STATUS_STRING);
 
         if (-1 === $a['num rows']) {
@@ -142,14 +143,17 @@ class PgSqlCaster
             if (' (OID: )' === $field['table']) {
                 $field['table'] = null;
             }
+
             if ('-1 bytes' === $field['storage']) {
                 $field['storage'] = 'variable size';
             } elseif ('1 bytes' === $field['storage']) {
                 $field['storage'] = '1 byte';
             }
+
             if ('1 chars' === $field['display']) {
                 $field['display'] = '1 char';
             }
+
             $a['fields'][] = new EnumStub($field);
         }
 

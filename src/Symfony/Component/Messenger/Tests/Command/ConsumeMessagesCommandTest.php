@@ -195,6 +195,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
 
         $tester->execute(['receivers' => ['dummy-receiver'], '--limit' => 1]);
@@ -349,6 +350,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
 
         $this->expectException(RuntimeException::class);
@@ -440,6 +442,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
 
         $this->assertFalse($command->handleSignal(\SIGTERM));
@@ -584,6 +587,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
         $tester->execute([
             'receivers' => ['dummy-receiver'],
@@ -621,6 +625,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
         $tester->execute([
             'receivers' => ['dummy-receiver'],
@@ -671,6 +676,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
         $tester->execute([
             '--all' => true,
@@ -723,6 +729,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
         $tester->execute([
             '--all' => true,
@@ -747,6 +754,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
 
         $this->expectException(InvalidOptionException::class);
@@ -776,6 +784,7 @@ class ConsumeMessagesCommandTest extends TestCase
         } else {
             $application->add($command);
         }
+
         $tester = new CommandTester($application->get('messenger:consume'));
 
         $this->expectException(RuntimeException::class);

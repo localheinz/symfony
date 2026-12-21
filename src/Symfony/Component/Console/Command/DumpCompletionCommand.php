@@ -97,6 +97,7 @@ final class DumpCompletionCommand extends Command
             if ($output instanceof ConsoleOutputInterface) {
                 $output = $output->getErrorOutput();
             }
+
             if ($shell) {
                 $output->writeln(\sprintf('<error>Detected shell "%s", which is not supported by Symfony shell completion (supported shells: "%s").</>', $shell, implode('", "', $supportedShells)));
             } else {
@@ -122,6 +123,7 @@ final class DumpCompletionCommand extends Command
         if (!file_exists($debugFile)) {
             touch($debugFile);
         }
+
         $process = new Process(['tail', '-f', $debugFile], null, null, null, 0);
         $process->run(static function (string $type, string $line) use ($output): void {
             $output->write($line);
@@ -144,6 +146,7 @@ final class DumpCompletionCommand extends Command
                 $shells[] = $file->getExtension();
             }
         }
+
         sort($shells);
 
         return $this->supportedShells = $shells;

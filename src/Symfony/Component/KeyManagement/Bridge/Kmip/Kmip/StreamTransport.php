@@ -84,6 +84,7 @@ final class StreamTransport
         if (null !== $this->certificateAuthorityFile) {
             $tlsOptions['cafile'] = $this->certificateAuthorityFile;
         }
+
         if ($this->hasMaterial()) {
             $tlsOptions['passphrase'] = $this->material();
         }
@@ -101,6 +102,7 @@ final class StreamTransport
         } finally {
             restore_error_handler();
         }
+
         unset($tlsOptions);
         if (false === $stream) {
             $detail = $warning ?? ('' !== $error ? $error : (0 === $errno ? 'TLS handshake or certificate verification failed' : \sprintf('socket error %d', $errno)));
@@ -132,6 +134,7 @@ final class StreamTransport
         if (self::RESPONSE_FRAME_PREFIX !== substr($header, 0, \strlen(self::RESPONSE_FRAME_PREFIX))) {
             throw new RuntimeException('Invalid KMIP response frame.');
         }
+
         $length = unpack(self::UINT32_BIG_ENDIAN_FORMAT, substr($header, \strlen(self::RESPONSE_FRAME_PREFIX), self::ITEM_HEADER_LENGTH - \strlen(self::RESPONSE_FRAME_PREFIX)))[self::UNPACKED_NUMBER_INDEX];
         if ($length <= 0 || $length > Ttlv::MAX_FRAME - self::ITEM_HEADER_LENGTH || 0 !== $length % self::ITEM_ALIGNMENT) {
             throw new RuntimeException('Invalid KMIP response frame length.');
@@ -151,6 +154,7 @@ final class StreamTransport
             if (false === $written || 0 === $written || self::timedOut($stream)) {
                 throw new RuntimeException('Could not write the KMIP request. Its outcome is unknown.');
             }
+
             self::assertDeadline($deadline, true);
         }
     }
@@ -167,6 +171,7 @@ final class StreamTransport
             if (false === $part || '' === $part) {
                 throw new RuntimeException(self::timedOut($stream) ? 'KMIP response timed out.' : 'KMIP response ended early.');
             }
+
             self::assertDeadline($deadline, false);
             $data .= $part;
         }
@@ -182,6 +187,7 @@ final class StreamTransport
         if (null === $deadline) {
             return;
         }
+
         self::assertDeadline($deadline, $writing);
         $remaining = $deadline - microtime(true);
         $seconds = (int) $remaining;

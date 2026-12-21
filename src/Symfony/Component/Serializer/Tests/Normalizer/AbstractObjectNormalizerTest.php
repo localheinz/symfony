@@ -4386,6 +4386,7 @@ class DummyCollectionDenormalizer implements DenormalizerInterface, Denormalizer
         while ($valueType instanceof Type\WrappingTypeInterface) {
             $valueType = $valueType->getWrappedType();
         }
+
         $elementClass = $valueType instanceof Type\ObjectType ? $valueType->getClassName() : null;
 
         $collection = new DummyDtoCollection();

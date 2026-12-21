@@ -66,6 +66,7 @@ class CliDescriptor implements DumpDescriptorInterface
             if ($fileLink = $source['file_link'] ?? null) {
                 $sourceInfo = \sprintf('<href=%s>%s</>', self::escape($fileLink), $sourceInfo);
             }
+
             $rows[] = ['source', $sourceInfo];
             $file = $source['file_relative'] ?? $source['file'];
             $rows[] = ['file', self::escape($file)];

@@ -175,6 +175,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
         if ($classMetadataFactory) {
             $classDiscriminatorResolver ??= new ClassDiscriminatorFromClassMetadata($classMetadataFactory);
         }
+
         $this->classDiscriminatorResolver = $classDiscriminatorResolver;
         $this->objectClassResolver = ($objectClassResolver ?? 'get_class')(...);
     }
@@ -212,6 +213,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
         } else {
             $maxDepthHandler = $this->defaultContext[self::MAX_DEPTH_HANDLER] ?? null;
         }
+
         $maxDepthEnabled = null !== $attributesMetadata && ($context[self::ENABLE_MAX_DEPTH] ?? $this->defaultContext[self::ENABLE_MAX_DEPTH] ?? false);
         $discriminatorTypes = $this->getDiscriminatorTypes($data);
 
@@ -231,6 +233,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                 if ($context[self::SKIP_UNINITIALIZED_VALUES] ?? $this->defaultContext[self::SKIP_UNINITIALIZED_VALUES] ?? true) {
                     continue;
                 }
+
                 throw $e;
             }
 
@@ -253,6 +256,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                     $this->updateData($normalizedData, $attribute, $attributeValue, $class, $format, $context, $attributeContext, $attributesMetadata, $groups);
                     continue;
                 }
+
                 throw new LogicException(\sprintf('Cannot normalize attribute "%s" because the injected serializer is not a normalizer.', $attribute));
             }
 
@@ -602,10 +606,12 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                         if ($skipInvalidAttributes) {
                             continue;
                         }
+
                         if (isset($context['not_normalizable_value_exceptions'])) {
                             $context['not_normalizable_value_exceptions'][] = $exception;
                             continue;
                         }
+
                         throw $exception;
                     }
                 }
@@ -619,10 +625,12 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                 if ($skipInvalidAttributes) {
                     continue;
                 }
+
                 if (isset($context['not_normalizable_value_exceptions'])) {
                     $context['not_normalizable_value_exceptions'][] = $exception;
                     continue;
                 }
+
                 throw $exception;
             }
         }
@@ -632,6 +640,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
             if (!isset($context['extra_attributes_exceptions'])) {
                 throw $extraAttributeException;
             }
+
             $context['extra_attributes_exceptions'][] = $extraAttributeException;
         }
 
@@ -701,6 +710,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
             $work = &$context['_union_work'];
             $start = $work = $work ?? [0, 0, 0, 0];
         }
+
         foreach ($types as $t) {
             // each type of a union gets the data as given, not as changed for the previous type
             $data = $originalData;
@@ -789,6 +799,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                             } elseif ($enforceTypes) {
                                 throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be bool ("%s" given).', $attribute, $currentClass, $data), $data, [Type::bool()], $context['deserialization_path'] ?? null);
                             }
+
                             break;
                         case TypeIdentifier::INT:
                             if (ctype_digit(isset($data[0]) && '-' === $data[0] ? substr($data, 1) : $data)) {
@@ -796,6 +807,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                             } elseif ($enforceTypes) {
                                 throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The type of the "%s" attribute for class "%s" must be int ("%s" given).', $attribute, $currentClass, $data), $data, [Type::int()], $context['deserialization_path'] ?? null);
                             }
+
                             break;
                         case TypeIdentifier::FLOAT:
                             if (is_numeric($data)) {
@@ -1008,10 +1020,12 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                     if ($genericType) {
                         $childContext['generic_type'] = $genericType;
                     }
+
                     if ($type instanceof UnionType && !\is_array($data) && !\is_object($data)) {
                         // object normalizers leave a scalar to the other types of the union instead of building an empty object from it
                         $childContext['_union_member'] = true;
                     }
+
                     if ($skip) {
                         ++$work[3];
                     } elseif ($this->serializer->supportsDenormalization($data, $class, $format, $childContext)) {
@@ -1521,6 +1535,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
             if ($propertyAccessor->isReadable($data, $serializedPath) && null !== $propertyAccessor->getValue($data, $serializedPath)) {
                 throw new LogicException(\sprintf('The element you are trying to set is already populated: "%s".', (string) $serializedPath));
             }
+
             $propertyAccessor->setValue($data, $serializedPath, $attributeValue);
 
             return;
@@ -1535,6 +1550,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                     unset($nameContext[self::GROUPS]);
                 }
             }
+
             $attribute = $this->nameConverter->normalize($attribute, $class, $format, $nameContext);
         }
 
@@ -1559,6 +1575,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
                 if (($parentAttributes[$attribute] ?? null)?->getMaxDepth() !== $maxDepth) {
                     break;
                 }
+
                 $keyClass = $parent;
             }
         }
@@ -1654,6 +1671,7 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
         foreach ($context[self::EXCLUDE_FROM_CACHE_KEY] ?? $this->defaultContext[self::EXCLUDE_FROM_CACHE_KEY] as $key) {
             unset($context[$key]);
         }
+
         unset($context[self::EXCLUDE_FROM_CACHE_KEY]);
         unset($context[self::OBJECT_TO_POPULATE]);
         unset($context['cache_key']); // avoid artificially different keys
@@ -1690,10 +1708,12 @@ abstract class AbstractObjectNormalizer extends AbstractNormalizer
             if (!$serializedPath = $metadata->getSerializedPath($this->getGroups($context))) {
                 continue;
             }
+
             $pathIdentifier = implode(',', $serializedPath->getElements());
             if (isset($serializedPaths[$pathIdentifier])) {
                 throw new LogicException(\sprintf('Duplicate serialized path: "%s" used for properties "%s" and "%s".', $pathIdentifier, $serializedPaths[$pathIdentifier], $name));
             }
+
             $serializedPaths[$pathIdentifier] = $name;
             $properties[$name] = $serializedPath;
         }

@@ -112,6 +112,7 @@ class CacheAttributeListener implements EventSubscriberInterface
             if (null !== $variables ??= $this->getVariables($cache, $request, $event)) {
                 $cache->variables = $variables;
             }
+
             $response = $this->processAttributeBeforeController($cache, $request);
             $notModifiedResponse ??= $response;
             $this->evaluatedAttributes[$cache] = true;
@@ -168,6 +169,7 @@ class CacheAttributeListener implements EventSubscriberInterface
         if (!\is_array($attributes = $request->attributes->get('_cache'))) {
             return;
         }
+
         $response = $event->getResponse();
 
         // http://tools.ietf.org/html/draft-ietf-httpbis-p4-conditional-12#section-3.1

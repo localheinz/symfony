@@ -40,6 +40,7 @@ trait ExtensionTrait
         if (!$bundleLoader instanceof PhpFileLoader) {
             throw new \LogicException('Unable to create the ContainerConfigurator.');
         }
+
         $bundleLoader->setCurrentDir(\dirname($file));
         $instanceof = &\Closure::bind(fn &() => $this->instanceof, $bundleLoader, $bundleLoader)();
 

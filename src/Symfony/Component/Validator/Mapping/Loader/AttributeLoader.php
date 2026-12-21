@@ -127,9 +127,11 @@ class AttributeLoader implements LoaderInterface
         foreach ($reflection->getAttributes(GroupSequence::class) as $attribute) {
             yield $attribute->newInstance();
         }
+
         foreach ($reflection->getAttributes(GroupSequenceProvider::class) as $attribute) {
             yield $attribute->newInstance();
         }
+
         foreach ($reflection->getAttributes(Constraint::class, \ReflectionAttribute::IS_INSTANCEOF) as $attribute) {
             yield $attribute->newInstance();
         }

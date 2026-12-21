@@ -251,6 +251,7 @@ final class AzureApiTransport extends AbstractApiTransport
             if (\in_array($name, $headersToBypass, true)) {
                 continue;
             }
+
             $headers[$header->getName()] = $header->getBodyAsString();
         }
 

@@ -164,6 +164,7 @@ final class CompiledExpressionLanguage extends ExpressionLanguage
                     while (\array_key_exists($thisVariable, $variables)) {
                         $thisVariable .= '_';
                     }
+
                     self::renameVariable($nodes, 'this', $thisVariable);
                 }
 
@@ -190,6 +191,7 @@ final class CompiledExpressionLanguage extends ExpressionLanguage
             while (isset($phpVariables[$param])) {
                 $param .= '_';
             }
+
             $params = 'array $'.$param;
             $source = str_replace('$'.$valuesPlaceholder, '$'.$param, $source);
 
@@ -198,6 +200,7 @@ final class CompiledExpressionLanguage extends ExpressionLanguage
                 while (isset($phpVariables[$functionsParam])) {
                     $functionsParam .= '_';
                 }
+
                 $params .= ', array $'.$functionsParam;
                 $source = str_replace('$'.$functionsPlaceholder, '$'.$functionsParam, $source);
             }
@@ -269,6 +272,7 @@ final class CompiledExpressionLanguage extends ExpressionLanguage
         if (isset($visited[$node])) {
             return;
         }
+
         $visited[$node] = true;
 
         if ($node instanceof Node\NameNode && $from === $node->attributes['name']) {
@@ -286,6 +290,7 @@ final class CompiledExpressionLanguage extends ExpressionLanguage
         if (isset($visited[$node])) {
             return false;
         }
+
         $visited[$node] = true;
 
         if ($node instanceof Node\FunctionNode || ($node instanceof Node\GetAttrNode && Node\GetAttrNode::METHOD_CALL === $node->attributes['type'])) {

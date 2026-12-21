@@ -33,6 +33,7 @@ class ArgumentsNode extends ArrayNode
             $array[] = $pair['value'];
             $array[] = ', ';
         }
+
         array_pop($array);
 
         return $array;

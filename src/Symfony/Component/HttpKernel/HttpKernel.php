@@ -86,6 +86,7 @@ class HttpKernel implements HttpKernelInterface, TerminableInterface
             if ($e instanceof RequestExceptionInterface) {
                 $e = new BadRequestHttpException($e->getMessage(), $e);
             }
+
             if (!$catch) {
                 $this->finishRequest($request, $type, $controllerMetadata);
 
@@ -154,6 +155,7 @@ class HttpKernel implements HttpKernelInterface, TerminableInterface
         if (!headers_sent()) {
             $response->sendHeaders();
         }
+
         $response->sendContent();
 
         $this->terminate($request, $response);

@@ -405,6 +405,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when a method call fails');
 
         $second = null;
@@ -412,6 +413,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, FailingSetupService::$attempts);
@@ -427,6 +429,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\TypeError $first) {
         }
+
         $this->assertNotNull($first, '->get() should throw when injecting a property fails');
 
         $second = null;
@@ -434,6 +437,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\TypeError $second) {
         }
+
         $this->assertNotNull($second, '->get() should throw again instead of returning a partially-configured service');
     }
 
@@ -448,6 +452,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Configuration failed.', $first?->getMessage(), '->get() should throw when the configurator fails');
 
         $second = null;
@@ -455,6 +460,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Configuration failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, FailingSetupService::$attempts);
@@ -470,6 +476,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (InvalidArgumentException $first) {
         }
+
         $this->assertNotNull($first, '->get() should throw when the configurator is not a callable');
 
         $second = null;
@@ -477,6 +484,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('foo');
         } catch (InvalidArgumentException $second) {
         }
+
         $this->assertNotNull($second, '->get() should throw again instead of returning a partially-configured service');
     }
 
@@ -492,6 +500,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('wither');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when a method call fails after the last wither');
 
         $second = null;
@@ -499,6 +508,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('wither');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
     }
 
@@ -516,6 +526,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('consumer1');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('Setup failed.', $first?->getMessage(), '->get() should throw when building a private dependency fails');
 
         $second = null;
@@ -523,6 +534,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('consumer1');
         } catch (\RuntimeException $second) {
         }
+
         $this->assertSame('Setup failed.', $second?->getMessage(), '->get() should throw again instead of returning a partially-configured service');
 
         $this->assertSame(2, FailingSetupService::$attempts);
@@ -540,6 +552,7 @@ class ContainerBuilderTest extends TestCase
             $builder->get('a');
         } catch (\RuntimeException $first) {
         }
+
         $this->assertSame('First attempt fails.', $first?->getMessage(), '->get() should throw when configuring a service of the circular graph fails');
 
         $a = $builder->get('a');
@@ -1233,6 +1246,7 @@ class ContainerBuilderTest extends TestCase
         } finally {
             unset($_ENV['INLINED_FOO']);
         }
+
         $this->assertSame('%env(INLINED_BAR)%', $extensionContainer->resolveEnvPlaceholders($bar));
 
         $container = new ContainerBuilder();
@@ -1686,6 +1700,7 @@ class ContainerBuilderTest extends TestCase
                 $resources[] = $resource;
             }
         }
+
         $this->assertEquals([$a, $b], $resources, '->getResources() returns an array of resources read for the current configuration');
         $this->assertSame($container, $container->setResources([]));
         $this->assertEquals([], $container->getResources());

@@ -28,6 +28,7 @@ class ClassNotFoundErrorEnhancer implements ErrorEnhancerInterface
         if (!preg_match('/^(Class|Interface|Trait) [\'"]([^\'"]+)[\'"] not found$/', $message, $matches)) {
             return null;
         }
+
         $typeName = strtolower($matches[1]);
         $fullyQualifiedClassName = $matches[2];
 
@@ -50,6 +51,7 @@ class ClassNotFoundErrorEnhancer implements ErrorEnhancerInterface
                 $tail = ' for "'.$tail;
             }
         }
+
         $message .= "\nDid you forget a \"use\" statement".$tail;
 
         return new ClassNotFoundError($message, $error);
@@ -78,6 +80,7 @@ class ClassNotFoundErrorEnhancer implements ErrorEnhancerInterface
             if (!\is_array($function)) {
                 continue;
             }
+
             // get class loaders wrapped by DebugClassLoader
             if ($function[0] instanceof DebugClassLoader) {
                 $function = $function[0]->getClassLoader();

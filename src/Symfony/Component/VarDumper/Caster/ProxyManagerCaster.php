@@ -28,6 +28,7 @@ class ProxyManagerCaster
         if ($parent = get_parent_class($c)) {
             $stub->class .= ' - '.$parent;
         }
+
         $stub->class .= '@proxy';
 
         return $a;

@@ -58,6 +58,7 @@ class HttpBasicLdapFactory extends HttpBasicFactory
             if ('' === $config['search_dn'] || '' === $config['search_password']) {
                 throw new LogicException('Using the "query_string" config without using a "search_dn" and a "search_password" is not supported.');
             }
+
             $definition->addMethodCall('setQueryString', [$config['query_string']]);
         }
 

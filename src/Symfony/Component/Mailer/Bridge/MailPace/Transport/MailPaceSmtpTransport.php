@@ -57,6 +57,7 @@ final class MailPaceSmtpTransport extends EsmtpTransport
                 } else {
                     $headers->addTextHeader('X-MailPace-Tags', $header->getValue());
                 }
+
                 $headers->remove($name);
             }
         }

@@ -234,6 +234,7 @@ final class TranslationNodeVisitor implements NodeVisitorInterface
                     if (null === $nextValue) {
                         return null;
                     }
+
                     $value .= $nextValue;
                 } elseif ($nextNode instanceof ConstantExpression) {
                     $value .= $nextNode->getAttribute('value');

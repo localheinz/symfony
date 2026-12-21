@@ -90,13 +90,16 @@ final class KmipIntegrationTest extends TestCase
             if ('1' === getenv('KMIP_TEST_REQUIRED')) {
                 $this->fail('KMIP_TEST_HOST is required.');
             }
+
             $this->markTestSkipped('KMIP fixture is not running.');
         }
+
         if ('1' === getenv('KMIP_TEST_REQUIRED')) {
             foreach (['KMIP_TEST_CERT', 'KMIP_TEST_KEY', 'KMIP_TEST_CA', 'KMIP_TEST_PEER_NAME'] as $name) {
                 $this->assertNotEmpty(getenv($name), $name.' is required.');
             }
         }
+
         $this->host = $host;
         $this->port = (int) (getenv('KMIP_TEST_PORT') ?: self::DEFAULT_PORT);
         $this->tlsOptions = [
@@ -113,6 +116,7 @@ final class KmipIntegrationTest extends TestCase
             if ($active) {
                 $this->revokeKey($protocol, $keyId);
             }
+
             $protocol->request(self::OPERATION_DESTROY, Ttlv::text(ProtocolClient::UNIQUE_IDENTIFIER, $keyId));
         }
     }
@@ -193,12 +197,14 @@ final class KmipIntegrationTest extends TestCase
 
             $this->expectAuthenticationFailure(static fn () => $kms->decrypt(new Ciphertext($blob, $keyId), 'context'));
         }
+
         foreach (['format' => 0, 'algorithm' => 4, 'block cipher mode' => 8] as $offset) {
             $blob = $encrypted->blob;
             $blob[$offset] = \chr(\ord($blob[$offset]) ^ 1);
 
             $this->expectDecryptionFailure(static fn () => $kms->decrypt(new Ciphertext($blob, $keyId), 'context'));
         }
+
         $blob = $encrypted->blob;
         $blob[self::CIPHERTEXT_HEADER_LENGTH] = "\0";
         $this->expectDecryptionFailure(static fn () => $kms->decrypt(new Ciphertext($blob, $keyId), 'context'));
@@ -233,6 +239,7 @@ final class KmipIntegrationTest extends TestCase
                 $this->expectAuthenticationFailure(static fn () => $kms->unwrapDataKey($wrapped, 'wrong context'));
             }
         }
+
         $ordinaryWrapped = $kms->encrypt($keyId, random_bytes(32), 'rewrap');
         $this->assertSame($kms->decrypt($ordinaryWrapped, 'rewrap'), $kms->unwrapDataKey($ordinaryWrapped, 'rewrap')->use(static fn (string $bytes): string => $bytes));
     }
@@ -290,6 +297,7 @@ final class KmipIntegrationTest extends TestCase
 
             return;
         }
+
         try {
             $otherOwner->decrypt($encrypted, 'context');
             $this->fail('Another client identity must be denied.');
@@ -310,6 +318,7 @@ final class KmipIntegrationTest extends TestCase
         } else {
             $this->expectOperationalFailure(static fn () => $kms->decrypt($restrictedCiphertext));
         }
+
         $preActiveKeyId = $this->provisionKey($protocol, $version, self::USAGE_ENCRYPT_AND_DECRYPT, false, $algorithm);
         $this->expectOperationalFailure(static fn () => $kms->encrypt($preActiveKeyId, 'inactive'));
         $revokedKeyId = $this->provisionKey($protocol, $version, self::USAGE_ENCRYPT_AND_DECRYPT, true, $algorithm);
@@ -352,6 +361,7 @@ final class KmipIntegrationTest extends TestCase
 
             return;
         }
+
         try {
             $kms->encrypt($keyId, 'tls');
             $this->fail('A client without clientAuth EKU must be denied.');
@@ -367,6 +377,7 @@ final class KmipIntegrationTest extends TestCase
         if (isset($options['ca'])) {
             $options['ca'] = $this->tlsOptions['cert'];
         }
+
         $kms = $this->kms(ProtocolVersion::Version20, 'aes-gcm', self::DEFAULT_IV_LENGTH_BYTES, $options);
 
         $this->expectException(RuntimeException::class);
@@ -397,6 +408,7 @@ final class KmipIntegrationTest extends TestCase
         if (self::isEviden()) {
             $this->markTestSkipped('Only the PyKMIP fixture is expected to reject KMIP 2.1.');
         }
+
         [, $keyId, $version20Kms] = $this->createKms(ProtocolVersion::Version20, 'aes-gcm', self::DEFAULT_IV_LENGTH_BYTES);
         $version21Kms = $this->kms(ProtocolVersion::Version21);
 
@@ -418,6 +430,7 @@ final class KmipIntegrationTest extends TestCase
                 yield $version->value.' '.$cipher => [$version, $cipher, self::DEFAULT_IV_LENGTH_BYTES];
             }
         }
+
         yield '2.0 aes-gcm with a 16-byte IV' => [ProtocolVersion::Version20, 'aes-gcm', self::LONG_IV_LENGTH_BYTES];
     }
 
@@ -426,6 +439,7 @@ final class KmipIntegrationTest extends TestCase
         if (!self::isEviden() && (ProtocolVersion::Version21 === $version || 'aes-gcm' !== $cipher)) {
             $this->markTestSkipped('KMIP 2.1, ChaCha20-Poly1305 and AES-GCM-SIV require the Eviden fixture.');
         }
+
         $protocol = $this->protocol($version);
         $keyId = $this->provisionKey($protocol, $version, self::USAGE_ENCRYPT_AND_DECRYPT, true, self::algorithm($cipher));
 
@@ -450,9 +464,11 @@ final class KmipIntegrationTest extends TestCase
         if ('aes-gcm' === $cipher) {
             $options += ['iv_length' => $ivLength];
         }
+
         if (self::isEviden()) {
             $options += ['mode' => self::EVIDEN_GCM_SIV_MODE];
         }
+
         $options = array_filter($options, static fn ($value) => null !== $value);
         $host = str_contains($this->host, ':') ? '['.$this->host.']' : $this->host;
 
@@ -470,6 +486,7 @@ final class KmipIntegrationTest extends TestCase
             ] as [$name, $type, $value]) {
                 $attributes .= Ttlv::structure(self::TAG_ATTRIBUTE, Ttlv::text(self::TAG_ATTRIBUTE_NAME, $name).Ttlv::integer(self::TAG_ATTRIBUTE_VALUE, $value, $type));
             }
+
             $attributes = Ttlv::structure(self::TAG_TEMPLATE_ATTRIBUTE, $attributes);
         } else {
             $attributes = Ttlv::structure(self::TAG_ATTRIBUTES,
@@ -478,6 +495,7 @@ final class KmipIntegrationTest extends TestCase
                 .Ttlv::integer(self::TAG_CRYPTOGRAPHIC_USAGE_MASK, $usageMask)
             );
         }
+
         $created = $protocol->request(self::OPERATION_CREATE, Ttlv::integer(self::TAG_OBJECT_TYPE, self::OBJECT_TYPE_SYMMETRIC_KEY, Ttlv::ENUMERATION).$attributes);
         $keyId = Ttlv::requireType($created[ProtocolClient::UNIQUE_IDENTIFIER], ProtocolClient::UNIQUE_IDENTIFIER, Ttlv::TEXT);
         $this->keys[$keyId] = [$protocol, false];
@@ -504,9 +522,11 @@ final class KmipIntegrationTest extends TestCase
         foreach ($batch as $item) {
             $fields[$item['tag']] = $item;
         }
+
         if (!isset($fields[self::TAG_OPERATION], $fields[self::TAG_RESULT_STATUS], $fields[self::TAG_RESPONSE_PAYLOAD]) || self::OPERATION_DISCOVER_VERSIONS !== Ttlv::number($fields[self::TAG_OPERATION], self::TAG_OPERATION, Ttlv::ENUMERATION) || self::STATUS_SUCCESS !== Ttlv::number($fields[self::TAG_RESULT_STATUS], self::TAG_RESULT_STATUS, Ttlv::ENUMERATION)) {
             throw new RuntimeException('KMIP DiscoverVersions did not succeed.');
         }
+
         $payload = Ttlv::children($fields[self::TAG_RESPONSE_PAYLOAD], self::TAG_RESPONSE_PAYLOAD, $version);
         $versions = [];
         foreach ($payload as $item) {
@@ -534,6 +554,7 @@ final class KmipIntegrationTest extends TestCase
 
             return;
         }
+
         try {
             $call();
             $this->fail('Expected authentication to fail.');
@@ -560,6 +581,7 @@ final class KmipIntegrationTest extends TestCase
             if ('1' === getenv('KMIP_TEST_REQUIRED')) {
                 $this->fail($name.' is required.');
             }
+
             $this->markTestSkipped($name.' is not configured.');
         }
 

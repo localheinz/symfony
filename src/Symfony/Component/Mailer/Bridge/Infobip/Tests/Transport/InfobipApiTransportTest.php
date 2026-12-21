@@ -45,6 +45,7 @@ class InfobipApiTransportTest extends TestCase
                     foreach ($options['body'] as $data) {
                         $body .= $data;
                     }
+
                     $options['body'] = $body;
                 }
 

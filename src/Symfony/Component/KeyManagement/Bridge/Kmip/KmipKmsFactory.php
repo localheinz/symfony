@@ -76,55 +76,68 @@ final class KmipKmsFactory implements KmsFactoryInterface
         if (!$this->supports($dsn)) {
             throw new UnsupportedSchemeException($dsn, [self::DSN_SCHEME]);
         }
+
         foreach ($dsn->options as $option => $value) {
             if (!\in_array($option, self::SUPPORTED_OPTIONS, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "kmip://" DSN.', $option));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "kmip://" DSN must be scalar.', $option));
             }
         }
+
         if (null === $dsn->host || '' === $dsn->host || '' !== $dsn->path) {
             throw new InvalidArgumentException('The "kmip://" DSN requires a host and no path.');
         }
+
         $host = $dsn->host;
         if (str_starts_with($host, '[')) {
             if (!str_ends_with($host, ']') || false === filter_var(substr($host, 1, -1), \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6)) {
                 throw new InvalidArgumentException('The KMIP host is invalid.');
             }
+
             $host = substr($host, 1, -1);
         } elseif (preg_match(self::HOST_CHARACTERS_REQUIRING_IP_VALIDATION_PATTERN, $host) && !filter_var($host, \FILTER_VALIDATE_IP)) {
             throw new InvalidArgumentException('The KMIP host is invalid.');
         }
+
         $port = $dsn->port ?? self::DEFAULT_PORT;
         if ($port < 1 || $port > self::MAX_PORT) {
             throw new InvalidArgumentException(\sprintf('The KMIP port must be between 1 and %d.', self::MAX_PORT));
         }
+
         $clientCertificateFile = $dsn->getOption('cert');
         $clientPrivateKeyFile = $dsn->getOption('key');
         if (!\is_string($clientCertificateFile) || '' === $clientCertificateFile || !\is_string($clientPrivateKeyFile) || '' === $clientPrivateKeyFile) {
             throw new InvalidArgumentException('The "kmip://" DSN requires nonempty "cert" and "key" options.');
         }
+
         if (!\array_key_exists('version', $dsn->options)) {
             throw new InvalidArgumentException('The "kmip://" DSN requires a "version" option.');
         }
+
         foreach (self::STRING_OPTIONS as $option) {
             if (\array_key_exists($option, $dsn->options) && !\is_string($dsn->options[$option])) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "kmip://" DSN must be a string.', $option));
             }
         }
+
         $certificateAuthorityFile = $dsn->getOption('ca');
         $peerName = $dsn->getOption('peer_name');
         if ('' === $certificateAuthorityFile || '' === $peerName) {
             throw new InvalidArgumentException('The "ca" and "peer_name" options of the "kmip://" DSN must be nonempty when set.');
         }
+
         $timeout = $dsn->getOption('timeout', self::DEFAULT_TIMEOUT);
         if (!is_numeric($timeout) || !is_finite((float) $timeout) || (float) $timeout <= 0) {
             throw new InvalidArgumentException('The "timeout" option of the "kmip://" DSN must be positive.');
         }
+
         if ((null === $dsn->user) !== (null === $dsn->password) || null !== $dsn->user && ('' === $dsn->user || '' === $dsn->password || !preg_match(self::UTF8_VALIDATION_PATTERN, $dsn->user) || !preg_match(self::UTF8_VALIDATION_PATTERN, $dsn->password))) {
             throw new InvalidArgumentException('The "kmip://" DSN requires both a nonempty UTF-8 username and password when either is set.');
         }
+
         $versionName = $dsn->getOption('version');
         $version = \is_string($versionName) ? ProtocolVersion::tryFrom($versionName) : null;
         if (null === $version) {
@@ -134,10 +147,12 @@ final class KmipKmsFactory implements KmsFactoryInterface
 
             throw new InvalidArgumentException('Supported KMIP versions are '.$versionList.'.');
         }
+
         $cipher = $dsn->getOption('cipher', 'aes-gcm');
         if ('aes-gcm' !== $cipher && \array_key_exists('iv_length', $dsn->options)) {
             throw new InvalidArgumentException('The "iv_length" option is only supported with "aes-gcm".');
         }
+
         $ivLength = $dsn->getOption('iv_length', (string) Aead::DEFAULT_IV_LENGTH);
         if (!ctype_digit($ivLength)) {
             throw new InvalidArgumentException('The "iv_length" option of the "kmip://" DSN must be an integer between 12 and 255 bytes.');

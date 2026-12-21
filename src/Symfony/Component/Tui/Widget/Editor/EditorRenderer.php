@@ -65,6 +65,7 @@ final class EditorRenderer
             if (null !== $rendered['cursor_row']) {
                 $cursorRow = \count($contentRows) + $rendered['cursor_row'];
             }
+
             foreach ($rendered['lines'] as $renderedLine) {
                 $contentRows[] = $renderedLine;
             }
@@ -80,6 +81,7 @@ final class EditorRenderer
             if (null !== $cursorRow && $cursorRow >= $maxDisplayRows) {
                 $start = min($cursorRow - $maxDisplayRows + 1, \count($contentRows) - $maxDisplayRows);
             }
+
             $contentRows = \array_slice($contentRows, $start, $maxDisplayRows);
         }
 
@@ -208,13 +210,16 @@ final class EditorRenderer
                     $found = true;
                     break;
                 }
+
                 if ($cursorPosInChunk < $bytePos + $graphemeBytes) {
                     $cursorCharIndex = $index;
                     $found = true;
                     break;
                 }
+
                 $bytePos += $graphemeBytes;
             }
+
             if (!$found || !isset($graphemes[$cursorCharIndex])) {
                 $cursorCharIndex = \count($graphemes);
             }

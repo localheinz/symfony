@@ -76,6 +76,7 @@ class DoctrinePostgreSqlPgbouncerIntegrationTest extends TestCase
         if (!isset($this->driverConnection)) {
             return;
         }
+
         $this->driverConnection->createSchemaManager()->dropTable('queue_table');
         $this->driverConnection->close();
     }

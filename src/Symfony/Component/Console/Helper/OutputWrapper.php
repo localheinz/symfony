@@ -85,6 +85,7 @@ final class OutputWrapper
                 }
             }
         }
+
         if ($wideChars) {
             $text = strtr($text, $wideChars);
         }
@@ -99,6 +100,7 @@ final class OutputWrapper
         do {
             $marker = mb_chr(0xF0000 + $i++, 'UTF-8');
         } while (str_contains($text, $marker));
+
         $tags = [];
         $text = preg_replace_callback('#'.$tagPattern.'#iux', static function ($m) use (&$tags, $marker) {
             $tags[] = $m[0];
@@ -123,17 +125,20 @@ final class OutputWrapper
             $rowPattern = "$char{1,$width}";
             $cutPattern = $hasUrls ? "(?:$charPattern){1,$width}" : $rowPattern;
         }
+
         // a URL longer than the width gets a line of its own, together with the start of its word when that fits
         $urlPattern = $hasUrls ? "|$marker*+[^\\s<$marker]{0,$width}?$marker*+".self::URL_PATTERN.'[^\S\r\n]?' : '';
         if ($wideChars) {
             $rowPattern .= '(?!'.self::WIDE_CHAR_FILLER.')';
             $cutPattern .= '(?!'.self::WIDE_CHAR_FILLER.')';
         }
+
         if (str_contains($text, "\r\n")) {
             // a line never ends between the "\r" and the "\n" of a line break, or the "\r" would stay at the end of the line
             $rowPattern .= '(?!(?<=\r)\n)';
             $cutPattern .= '(?!(?<=\r)\n)';
         }
+
         $pattern = \sprintf('#(?:((?>(%1$s)((?<=[^\S\r\n])[^\S\r\n]?|(?=\r?\n)|$|[^\S\r\n]))%3$s|(%2$s))(?:\r?\n)?|(?:\r?\n|$))(?(DEFINE)(?<url>%4$s)(?<char>(?>\\\\[<>]|%5$s)))#imux', $rowPattern, $cutPattern, $urlPattern, self::URL_PATTERN, $hasClusters ? '(?:\r|(?!\n)\X)' : '.');
         $output = rtrim(preg_replace($pattern, "\\1\n", $text), "\n");
         if ($tags) {

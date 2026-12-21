@@ -106,6 +106,7 @@ class Psr16CacheTest extends SimpleCacheTest
 
         foreach ($cache->getMultiple(['foo']) as $value) {
         }
+
         $this->assertNull($value);
 
         $cache->clear();

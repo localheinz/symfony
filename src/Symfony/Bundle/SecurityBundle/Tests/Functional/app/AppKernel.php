@@ -31,6 +31,7 @@ class AppKernel extends Kernel
         if (!is_dir(__DIR__.'/'.$testCase)) {
             throw new \InvalidArgumentException(\sprintf('The test case "%s" does not exist.', $testCase));
         }
+
         $this->varDir = $varDir;
         $this->testCase = $testCase;
 

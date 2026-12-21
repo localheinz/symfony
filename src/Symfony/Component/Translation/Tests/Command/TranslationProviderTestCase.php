@@ -60,6 +60,7 @@ abstract class TranslationProviderTestCase extends TestCase
         foreach ($messages as $key => $value) {
             $yamlContent .= "$key: $value\n";
         }
+
         $yamlContent .= "\n";
 
         $filename = \sprintf('%s/%s', $this->translationAppDir.'/translations', str_replace('%locale%', $targetLanguage, $fileNamePattern));
@@ -82,6 +83,7 @@ abstract class TranslationProviderTestCase extends TestCase
                     </trans-unit>
                     XLIFF;
             }
+
             $xliffContent = <<<XLIFF
                 <?xml version="1.0"?>
                 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
@@ -104,6 +106,7 @@ abstract class TranslationProviderTestCase extends TestCase
                     </unit>
                     XLIFF;
             }
+
             $xliffContent = <<<XLIFF
                 <?xml version="1.0" encoding="utf-8"?>
                 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="$targetLanguage">

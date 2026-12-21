@@ -109,12 +109,15 @@ final class RateLimiterFactory implements RateLimiterFactoryInterface
                     if (null === $value) {
                         return null;
                     }
+
                     if ('fixed_window' !== $options['policy']) {
                         throw new \LogicException('The "anchor_at" option is only supported with the "fixed_window" policy.');
                     }
+
                     if ($value instanceof \DateTimeInterface) {
                         return $value instanceof \DateTimeImmutable ? $value : \DateTimeImmutable::createFromInterface($value);
                     }
+
                     try {
                         // parse as UTC so timezone-less strings produce a stable timestamp across servers
                         return new \DateTimeImmutable($value, new \DateTimeZone('UTC'));

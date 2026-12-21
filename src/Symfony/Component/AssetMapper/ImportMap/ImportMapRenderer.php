@@ -91,6 +91,7 @@ class ImportMapRenderer
                 if (isset($data['integrity'])) {
                     $integrity[$path] = $data['integrity'];
                 }
+
                 if ($preload) {
                     $modulePreloads[$path] = $data['integrity'] ?? null;
                 }
@@ -135,6 +136,7 @@ class ImportMapRenderer
         if ($integrity) {
             $importMapConfig['integrity'] = $integrity;
         }
+
         $importMapJson = json_encode($importMapConfig, \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_HEX_TAG);
         $output .= <<<HTML
 
@@ -202,6 +204,7 @@ class ImportMapRenderer
 
                 $output .= "import '".str_replace("'", "\\'", $entryPointName)."';";
             }
+
             $output .= '</script>';
         }
 
@@ -238,9 +241,11 @@ class ImportMapRenderer
             if ('' !== $attributeString) {
                 $attributeString .= $glue;
             }
+
             if (true === $value) {
                 $value = $name;
             }
+
             $attributeString .= \sprintf($pattern, $this->escapeAttributeValue($name, $flags), $this->escapeAttributeValue($value, $flags));
         }
 

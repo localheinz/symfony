@@ -222,6 +222,7 @@ final class ChaCha20Poly1305Test extends TestCase
             if (RequestClientInterface::DECRYPT === $operation && null !== $expectedDecryptionParameters) {
                 self::assertSame($expectedDecryptionParameters, bin2hex($fields[RequestClientInterface::CRYPTOGRAPHIC_PARAMETERS]['value']));
             }
+
             $data = $fields[RequestClientInterface::DATA]['value'];
             $iv = $fields[RequestClientInterface::IV]['value'];
             $aad = $fields[RequestClientInterface::AAD]['value'];
@@ -234,6 +235,7 @@ final class ChaCha20Poly1305Test extends TestCase
             } else {
                 $data = strrev($data);
             }
+
             $response[RequestClientInterface::DATA] = self::field(Ttlv::BYTES, $data);
 
             return $response;

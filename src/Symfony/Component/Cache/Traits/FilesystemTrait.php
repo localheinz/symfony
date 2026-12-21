@@ -57,6 +57,7 @@ trait FilesystemTrait
             if (!is_file($file) || !$h = @fopen($file, 'r')) {
                 continue;
             }
+
             if (($expiresAt = (int) fgets($h)) && $now >= $expiresAt) {
                 fclose($h);
                 @unlink($file);

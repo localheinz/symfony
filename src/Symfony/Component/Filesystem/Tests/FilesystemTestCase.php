@@ -69,6 +69,7 @@ class FilesystemTestCase extends TestCase
             foreach ($this->longPathNamesWindows as $path) {
                 exec('DEL '.$path);
             }
+
             $this->longPathNamesWindows = [];
         }
 

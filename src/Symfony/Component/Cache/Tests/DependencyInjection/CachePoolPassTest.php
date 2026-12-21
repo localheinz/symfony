@@ -205,6 +205,7 @@ class CachePoolPassTest extends TestCase
         foreach ($pools as $id => $adapter) {
             $container->setDefinition($id, new ChildDefinition($adapter))->setPublic(true)->addTag('cache.pool', ['provider' => 'app.provider', 'default_lifetime' => 30]);
         }
+
         $container->register('chain.pool', ChainAdapter::class)->setPublic(true)->setArguments([['app.provider' => 'cache.adapter.filesystem'], 0])->addTag('cache.pool', ['default_lifetime' => 30]);
 
         $container->addCompilerPass($this->cachePoolPass);

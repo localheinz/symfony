@@ -131,8 +131,10 @@ class SchedulerBundle extends AbstractBundle
                         if (isset($tagAttributes['method'])) {
                             throw new LogicException(\sprintf('"%s" attribute cannot declare a method on "%s::%s()".', $attribute::class, $reflector->class, $reflector->name));
                         }
+
                         $tagAttributes['method'] = $reflector->getName();
                     }
+
                     $definition->addTag('scheduler.task', $tagAttributes);
                 }
             );

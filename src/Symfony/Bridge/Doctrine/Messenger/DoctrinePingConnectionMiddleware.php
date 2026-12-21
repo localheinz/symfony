@@ -38,6 +38,7 @@ class DoctrinePingConnectionMiddleware extends AbstractDoctrineMiddleware
                     if (null !== $this->entityManagerName) {
                         throw $e;
                     }
+
                     $firstFailure ??= $e;
                 }
             }

@@ -112,6 +112,7 @@ class HtmlTranslator
 
                 $open .= ' '.$attribute.'="'.htmlspecialchars((string) $value, \ENT_QUOTES | \ENT_SUBSTITUTE, $this->charset).'"';
             }
+
             $open .= '>';
 
             if (!\in_array(strtolower($element['tag']), self::VOID_ELEMENTS, true)) {

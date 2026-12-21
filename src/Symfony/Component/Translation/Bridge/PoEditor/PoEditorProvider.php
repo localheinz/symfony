@@ -64,6 +64,7 @@ final class PoEditorProvider implements ProviderInterface
                 ];
             }
         }
+
         $this->addTerms($terms);
 
         foreach ($translatorBag->getCatalogues() as $catalogue) {

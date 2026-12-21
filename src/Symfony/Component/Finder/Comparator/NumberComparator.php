@@ -49,6 +49,7 @@ class NumberComparator extends Comparator
         if (!is_numeric($target)) {
             throw new \InvalidArgumentException(\sprintf('Invalid number "%s".', $target));
         }
+
         if (isset($matches[3])) {
             // magnitude
             switch (strtolower($matches[3])) {

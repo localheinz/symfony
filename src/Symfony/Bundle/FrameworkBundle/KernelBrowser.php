@@ -210,6 +210,7 @@ class KernelBrowser extends HttpKernelBrowser
 
             throw new \LogicException(\sprintf('Cannot store the security token in the session: the user object of class "%s" (or one of its referenced objects) is not serializable. %s (e.g. Doctrine relations). See https://symfony.com/doc/current/security.html#understanding-how-users-are-refreshed-from-the-session for details.', $user::class, $hint), 0, $e);
         }
+
         $session->save();
 
         return $this;

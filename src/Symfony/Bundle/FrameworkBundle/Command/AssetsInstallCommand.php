@@ -160,6 +160,7 @@ class AssetsInstallCommand extends Command
                 $rows[] = [\sprintf('<fg=red;options=bold>%s</>', '\\' === \DIRECTORY_SEPARATOR ? 'ERROR' : "\xE2\x9C\x98" /* HEAVY BALLOT X (U+2718) */), $message, $e->getMessage()];
             }
         }
+
         // remove the assets of the bundles that no longer exist
         if (!$input->getOption('no-cleanup') && is_dir($bundlesDir)) {
             $dirsToRemove = Finder::create()->depth(0)->directories()->exclude($validAssetDirs)->in($bundlesDir);
@@ -176,6 +177,7 @@ class AssetsInstallCommand extends Command
             if ($copyUsed) {
                 $io->note('Some assets were installed via copy. If you make changes to these assets you have to run this command again.');
             }
+
             $io->success($rows ? 'All assets were successfully installed.' : 'No assets were provided by any bundle.');
         }
 
@@ -235,6 +237,7 @@ class AssetsInstallCommand extends Command
             $this->filesystem->mkdir(\dirname($targetDir));
             $originDir = $this->filesystem->makePathRelative($originDir, realpath(\dirname($targetDir)));
         }
+
         $this->filesystem->symlink($originDir, $targetDir);
         if (!file_exists($targetDir)) {
             throw new IOException(\sprintf('Symbolic link "%s" was created but appears to be broken.', $targetDir), 0, null, $targetDir);

@@ -330,11 +330,13 @@ class ConnectionTest extends TestCase
             unlink($socket);
             $this->markTestSkipped('Cannot fork the fake Redis Sentinel server.');
         }
+
         if (0 === $pid) {
             $client = stream_socket_accept($server, 5);
             if (false === $client) {
                 exit(1);
             }
+
             fgets($client);
             fwrite($client, "*2\r\n$9\r\n127.0.0.1\r\n$4\r\n6379\r\n");
             fclose($client);

@@ -96,6 +96,7 @@ abstract class AttributeClassLoader implements LoaderInterface
         if ($globals['env'] && !\in_array($this->env, $globals['env'], true)) {
             return $collection;
         }
+
         $fqcnAlias = false;
         $redirectRoutes = [];
 
@@ -127,6 +128,7 @@ abstract class AttributeClassLoader implements LoaderInterface
 
             $this->addRedirectRoutes($redirectRoutes, $collection, $routesBefore, $method, $globals['name']);
         }
+
         if (0 === $collection->count() && $class->hasMethod('__invoke')) {
             $globals = $this->resetGlobals();
             foreach ($this->getAttributes($class) as $attr) {
@@ -138,6 +140,7 @@ abstract class AttributeClassLoader implements LoaderInterface
         } elseif ($class->getAttributes(RedirectFrom::class)) {
             throw new InvalidArgumentException(\sprintf('The #[RedirectFrom] attribute of class "%s" must be moved to the method that defines the route to redirect to.', $class->name));
         }
+
         if ($fqcnAlias && 1 === $collection->count() - \count($redirectRoutes)) {
             $invokeRouteName = key(array_diff_key($collection->all(), array_flip(array_column($redirectRoutes, 0))));
             if ($invokeRouteName !== $class->name) {
@@ -218,6 +221,7 @@ abstract class AttributeClassLoader implements LoaderInterface
             if (isset($defaults[$param->name]) || !$param->isDefaultValueAvailable()) {
                 continue;
             }
+
             foreach ($paths as $locale => $path) {
                 if (preg_match(\sprintf('/\{(?|([^\}:<]++):%s(?:\.[^\}<]++)?|(%1$s))(?:<.*?>)?\}/', preg_quote($param->name)), $path, $matches)) {
                     if (\is_scalar($defaultValue = $param->getDefaultValue()) || null === $defaultValue) {
@@ -225,6 +229,7 @@ abstract class AttributeClassLoader implements LoaderInterface
                     } elseif ($defaultValue instanceof \BackedEnum) {
                         $defaults[$matches[1]] = $defaultValue->value;
                     }
+
                     break;
                 }
             }
@@ -285,6 +290,7 @@ abstract class AttributeClassLoader implements LoaderInterface
         if ($this->defaultRouteIndex > 0) {
             $name .= '_'.$this->defaultRouteIndex;
         }
+
         ++$this->defaultRouteIndex;
 
         return $name;
@@ -427,6 +433,7 @@ abstract class AttributeClassLoader implements LoaderInterface
         if (!$targets) {
             return;
         }
+
         $target = (string) key($targets);
         $targetRoutes = current($targets);
         $targetRoute = array_find($targetRoutes, static fn (Route $route) => null === $route->getDefault('_canonical_route')) ?? $targetRoutes[0];

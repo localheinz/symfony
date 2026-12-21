@@ -346,9 +346,11 @@ class KeyManagementDataCollector extends DataCollector implements LateDataCollec
         if (null !== $call['backend']) {
             $group['backends'][$call['backend']] = true;
         }
+
         if (self::KIND_SCOPE === $group['kind'] && null !== $call['reference']) {
             $group['data_keys'][self::printable($call['reference'])] = true;
         }
+
         if (null !== $call['aad'] && '' !== $call['aad']) {
             ++$group['aad'];
         }

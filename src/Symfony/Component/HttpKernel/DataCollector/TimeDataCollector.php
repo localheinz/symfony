@@ -59,6 +59,7 @@ class TimeDataCollector extends DataCollector implements LateDataCollectorInterf
         if (null !== $this->stopwatch && isset($this->data['token'])) {
             $this->setEvents($this->stopwatch->getSectionEvents($this->data['token']));
         }
+
         unset($this->data['token']);
     }
 

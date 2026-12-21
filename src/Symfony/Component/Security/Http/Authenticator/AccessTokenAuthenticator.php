@@ -172,6 +172,7 @@ class AccessTokenAuthenticator implements AuthenticatorInterface, FallbackAuthen
             if (\is_array($scope)) {
                 $scope = implode(' ', array_filter($scope, \is_string(...)));
             }
+
             if (!\is_string($scope) || '' === trim($scope)) {
                 continue;
             }
@@ -208,6 +209,7 @@ class AccessTokenAuthenticator implements AuthenticatorInterface, FallbackAuthen
             if (null === $v || '' === $v) {
                 continue;
             }
+
             $values[] = \sprintf('%s="%s"', $k, $v);
         }
 

@@ -48,6 +48,7 @@ class GuardListener
                 if ($guard->getTransition() !== $event->getTransition()) {
                     continue;
                 }
+
                 $this->validateGuardExpression($event, $guard->getExpression());
             } else {
                 $this->validateGuardExpression($event, $guard);

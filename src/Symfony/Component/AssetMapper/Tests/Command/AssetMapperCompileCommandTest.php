@@ -46,6 +46,7 @@ class AssetMapperCompileCommandTest extends TestCase
         if (is_dir($targetBuildDir)) {
             $this->filesystem->remove($targetBuildDir);
         }
+
         // put old "built" versions to make sure the system skips using these
         $this->filesystem->dumpFile($targetBuildDir.'/manifest.json', '{}');
         $this->filesystem->dumpFile($targetBuildDir.'/importmap.json', '{}');

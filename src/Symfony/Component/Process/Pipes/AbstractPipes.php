@@ -108,6 +108,7 @@ abstract class AbstractPipes implements PipesInterface
         foreach ($this->pipes as $pipe) {
             stream_set_blocking($pipe, false);
         }
+
         if (\is_resource($this->input)) {
             stream_set_blocking($this->input, false);
         }
@@ -125,6 +126,7 @@ abstract class AbstractPipes implements PipesInterface
         if (!isset($this->pipes[0])) {
             return null;
         }
+
         $input = $this->input;
 
         if ($input instanceof \Iterator) {
@@ -137,8 +139,10 @@ abstract class AbstractPipes implements PipesInterface
                     if (!\is_scalar($input)) {
                         throw new InvalidArgumentException(\sprintf('"%s" yielded a value of type "%s", but only scalars and stream resources are supported.', get_debug_type($this->input), get_debug_type($input)));
                     }
+
                     $input = (string) $input;
                 }
+
                 $this->inputBuffer = $input;
                 $this->input->next();
                 $input = null;
@@ -160,6 +164,7 @@ abstract class AbstractPipes implements PipesInterface
                 if (false === $written = @fwrite($stdin, $this->inputBuffer)) {
                     return $this->closeBrokenInputPipe();
                 }
+
                 $this->inputBuffer = substr($this->inputBuffer, $written);
                 if (isset($this->inputBuffer[0]) && isset($this->pipes[0])) {
                     return [$this->pipes[0]];
@@ -172,9 +177,11 @@ abstract class AbstractPipes implements PipesInterface
                     if (!isset($data[0])) {
                         break;
                     }
+
                     if (false === $written = @fwrite($stdin, $data)) {
                         return $this->closeBrokenInputPipe();
                     }
+
                     $data = substr($data, $written);
                     if (isset($data[0])) {
                         $this->inputBuffer = $data;
@@ -182,6 +189,7 @@ abstract class AbstractPipes implements PipesInterface
                         return isset($this->pipes[0]) ? [$this->pipes[0]] : null;
                     }
                 }
+
                 if (feof($input)) {
                     if ($this->input instanceof \Iterator) {
                         $this->input->next();
@@ -208,6 +216,7 @@ abstract class AbstractPipes implements PipesInterface
         if (\is_resource($this->pipes[$type] ?? null)) {
             fclose($this->pipes[$type]);
         }
+
         unset($this->pipes[$type]);
     }
 

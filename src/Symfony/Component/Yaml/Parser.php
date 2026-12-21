@@ -210,6 +210,7 @@ class Parser
                 if ($context && 'mapping' == $context) {
                     throw new ParseException('You cannot define a sequence item when in a mapping.', $this->getRealCurrentLineNb() + 1, $this->currentLine, $this->filename);
                 }
+
                 $context = 'sequence';
 
                 if ($hasContentOnStartMarkerLine && 0 === $this->currentLineNb) {
@@ -275,6 +276,7 @@ class Parser
                         $data[] = $this->parseValue($values['value'], $flags, $context);
                     }
                 }
+
                 if (false !== $isRef) {
                     $this->refs[$isRef] = end($data);
                     $this->getState()->anchorNodeCounts[$isRef] = $this->getState()->nodeCount - $nodeCount;
@@ -287,6 +289,7 @@ class Parser
                 if ($context && 'sequence' == $context) {
                     throw new ParseException('You cannot define a mapping item when in a sequence.', $this->getRealCurrentLineNb() + 1, $this->currentLine, $this->filename);
                 }
+
                 $context = 'mapping';
 
                 if ($hasContentOnStartMarkerLine && 0 === $this->currentLineNb) {
@@ -479,6 +482,7 @@ class Parser
                         throw new ParseException(\sprintf('Duplicate key "%s" detected.', $key), $this->getRealCurrentLineNb() + 1, $this->currentLine);
                     }
                 }
+
                 if (false !== $isRef) {
                     $this->refs[$isRef] = $data[$key];
                     $this->getState()->anchorNodeCounts[$isRef] = $this->getState()->nodeCount - $nodeCount;
@@ -584,6 +588,7 @@ class Parser
                         if ('#' === ($trimmedLine[0] ?? '')) {
                             continue;
                         }
+
                         // at offset 0, an indented line can continue the string, but neither start it nor be a mapping key
                         if (0 === $this->offset && isset($line[0]) && ' ' === $line[0] && ('' === $value || str_ends_with($trimmedLine, ':'))) {
                             throw new ParseException('Unable to parse.', $this->getRealCurrentLineNb() + 1, $this->currentLine, $this->filename);

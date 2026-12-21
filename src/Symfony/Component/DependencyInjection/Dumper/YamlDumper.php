@@ -80,11 +80,13 @@ class YamlDumper extends Dumper
                 foreach ($attributes as $key => $value) {
                     $att[] = \sprintf('%s: %s', $this->dumper->dump($key), $this->dumper->dump($value));
                 }
+
                 $att = $att ? ': { '.implode(', ', $att).' }' : '';
 
                 $tagsCode .= \sprintf("            - %s%s\n", $this->dumper->dump($name), $att);
             }
         }
+
         if ($tagsCode) {
             $code .= "        tags:\n".$tagsCode;
         }
@@ -144,6 +146,7 @@ class YamlDumper extends Dumper
             if (null !== $renamedId) {
                 $code .= \sprintf("        decoration_inner_name: %s\n", $renamedId);
             }
+
             if (0 !== $priority) {
                 $code .= \sprintf("        decoration_priority: %s\n", $priority);
             }
@@ -211,6 +214,7 @@ class YamlDumper extends Dumper
             while (isset($aliases[(string) $id])) {
                 $id = $aliases[(string) $id];
             }
+
             $code .= $this->addServiceAlias($alias, $id);
         }
 
@@ -256,6 +260,7 @@ class YamlDumper extends Dumper
 
             return new TaggedValue('service_closure', $this->dumpValue($value));
         }
+
         if ($value instanceof LazyProxyArgument) {
             [$reference, $interfaces] = $value->getValues();
 
@@ -265,6 +270,7 @@ class YamlDumper extends Dumper
 
             return new TaggedValue('lazy_proxy', ['service' => $this->dumpValue($reference), 'interface' => $interfaces]);
         }
+
         if ($value instanceof EnvClosureArgument) {
             $envExpr = $this->container->resolveEnvPlaceholders($value->getValue());
             $default = $value->getDefault();
@@ -275,6 +281,7 @@ class YamlDumper extends Dumper
 
             return new TaggedValue('env_closure', [$envExpr, $default]);
         }
+
         if ($value instanceof ArgumentInterface) {
             $tag = $value;
 
@@ -289,6 +296,7 @@ class YamlDumper extends Dumper
                 if ($defaultIndexAttribute !== $value->getIndexAttribute()) {
                     $content['index_by'] = $value->getIndexAttribute();
                 }
+
                 if ($excludes = $value->getExclude()) {
                     $content['exclude'] = 1 === \count($excludes) ? $excludes[0] : $excludes;
                 }
@@ -310,16 +318,20 @@ class YamlDumper extends Dumper
                     if (!\in_array($tag->getDefaultIndexMethod(false), [null, $defaultPrefix.'Name'], true)) {
                         $content['default_index_method'] = $tag->getDefaultIndexMethod(false);
                     }
+
                     if (!\in_array($tag->getDefaultPriorityMethod(false), [null, $defaultPrefix.'Priority'], true)) {
                         $content['default_priority_method'] = $tag->getDefaultPriorityMethod(false);
                     }
                 }
+
                 if ($excludes = $tag->getExclude()) {
                     if (!\is_array($content)) {
                         $content = ['tag' => $content];
                     }
+
                     $content['exclude'] = 1 === \count($excludes) ? $excludes[0] : $excludes;
                 }
+
                 if (!$tag->excludeSelf()) {
                     $content['exclude_self'] = false;
                 }

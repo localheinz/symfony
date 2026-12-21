@@ -2356,10 +2356,12 @@ class ApplicationTest extends TestCase
             if ($class !== $name) {
                 return;
             }
+
             if ($commandRunning) {
                 // the async handler runs before this autoload completes
                 posix_kill(posix_getpid(), \SIGUSR1);
             }
+
             eval('namespace Symfony\\Component\\Console\\Tests; final class '.substr($class, strrpos($class, '\\') + 1).' {}');
         };
 
@@ -2397,6 +2399,7 @@ class ApplicationTest extends TestCase
         } finally {
             spl_autoload_unregister($autoloader);
         }
+
         $this->assertTrue($listener->called);
     }
 
@@ -2409,10 +2412,12 @@ class ApplicationTest extends TestCase
             if ($class !== $name) {
                 return;
             }
+
             if ($commandRunning) {
                 // the async handler runs before this autoload completes
                 posix_kill(posix_getpid(), \SIGALRM);
             }
+
             eval('namespace Symfony\\Component\\Console\\Tests; final class '.substr($class, strrpos($class, '\\') + 1).' {}');
         };
 
@@ -2450,6 +2455,7 @@ class ApplicationTest extends TestCase
         } finally {
             spl_autoload_unregister($autoloader);
         }
+
         $this->assertTrue($listener->called);
     }
 
@@ -2514,6 +2520,7 @@ class ApplicationTest extends TestCase
             spl_autoload_unregister([$autoloader, 'loadClass']);
             pcntl_alarm(0);
         }
+
         $this->assertSame(1, $command->handled);
     }
 
@@ -2544,6 +2551,7 @@ class ApplicationTest extends TestCase
                     new $this->autoloadedClass();
                     new $this->handlerClass();
                 }
+
                 $this->trace[] = $name.' end';
 
                 return false;
@@ -2577,6 +2585,7 @@ class ApplicationTest extends TestCase
                 } else {
                     return;
                 }
+
                 eval('namespace Symfony\\Component\\Console\\Tests; final class '.substr($name, strrpos($name, '\\') + 1).' {}');
             }
         };
@@ -2591,6 +2600,7 @@ class ApplicationTest extends TestCase
             spl_autoload_unregister([$autoloader, 'loadClass']);
             pcntl_alarm(0);
         }
+
         $this->assertSame(['loaded', 'alarm start', 'autoload', 'alarm end', 'usr1 start', 'usr1 end'], $command->trace);
     }
 
@@ -2791,6 +2801,7 @@ class ApplicationTest extends TestCase
             if ($dispatcher) {
                 $application->setDispatcher($dispatcher);
             }
+
             $application->addCommand($command);
             $application->run(new ArrayInput(['signal']));
 
@@ -3409,6 +3420,7 @@ class ApplicationTest extends TestCase
         if ($dispatcher) {
             $application->setDispatcher($dispatcher);
         }
+
         $application->addCommand(new LazyCommand($command->getName(), [], '', false, static fn () => $command, true));
 
         return $application;

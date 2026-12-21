@@ -28,6 +28,7 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
         if ($this->disabled?->__invoke()) {
             return;
         }
+
         switch ($eventName) {
             case KernelEvents::REQUEST:
                 $event->getRequest()->attributes->set('_stopwatch_token', bin2hex(random_bytes(3)));
@@ -39,12 +40,14 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
                 if ($this->stopwatch->isStarted('controller')) {
                     $this->stopwatch->stop('controller');
                 }
+
                 break;
             case KernelEvents::TERMINATE:
                 $sectionId = $event->getRequest()->attributes->get('_stopwatch_token');
                 if (null === $sectionId) {
                     break;
                 }
+
                 // There is a very special case when using built-in AppCache class as kernel wrapper, in the case
                 // of an ESI request leading to a `stale` response [B]  inside a `fresh` cached response [A].
                 // In this case, `$token` contains the [B] debug token, but the  open `stopwatch` section ID
@@ -54,6 +57,7 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
                     $this->stopwatch->openSection($sectionId);
                 } catch (\LogicException) {
                 }
+
                 break;
         }
     }
@@ -63,6 +67,7 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
         if ($this->disabled?->__invoke()) {
             return;
         }
+
         switch ($eventName) {
             case KernelEvents::CONTROLLER_ARGUMENTS:
                 $this->stopwatch->start('controller', 'section');
@@ -72,11 +77,13 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
                 if (null === $sectionId) {
                     break;
                 }
+
                 try {
                     $this->stopwatch->stopSection($sectionId);
                 } catch (\LogicException) {
                     // The stop watch service might have been reset in the meantime
                 }
+
                 break;
             case KernelEvents::TERMINATE:
                 // In the special case described in the `preDispatch` method above, the `$token` section
@@ -85,10 +92,12 @@ class TraceableEventDispatcher extends BaseTraceableEventDispatcher
                 if (null === $sectionId) {
                     break;
                 }
+
                 try {
                     $this->stopwatch->stopSection($sectionId);
                 } catch (\LogicException) {
                 }
+
                 break;
         }
     }

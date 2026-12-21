@@ -120,6 +120,7 @@ class AttributeDeclarationsTest extends TestCase
                 'preserves_safety' => $callable instanceof TwigFilter ? $callable->getPreservesSafety() : null,
             ];
         }
+
         ksort($descriptions);
 
         return $descriptions;

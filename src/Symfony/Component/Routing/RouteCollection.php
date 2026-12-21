@@ -223,6 +223,7 @@ class RouteCollection implements \IteratorAggregate, \Countable
                 $route->setDefault('_canonical_route', $prefix.$canonicalName);
                 $canonicalNames[$canonicalName] = true;
             }
+
             if (isset($this->priorities[$name])) {
                 $prefixedPriorities[$prefix.$name] = $this->priorities[$name];
             }

@@ -175,6 +175,7 @@ final class DeepCloner
         if (!\is_array($classes)) {
             $classes = '' !== $classes ? [$classes] : [];
         }
+
         $newCidx = \count($classes);
         $classes[] = $class;
         $payload['classes'] = $classes;
@@ -184,12 +185,14 @@ final class DeepCloner
         if (\is_int($meta)) {
             $meta = $meta > 0 ? array_fill(0, $meta, 0) : [];
         }
+
         $entry = $meta[$rootId] ?? null;
         if (\is_array($entry)) {
             $meta[$rootId] = [$newCidx, $entry[1]];
         } else {
             $meta[$rootId] = $newCidx;
         }
+
         $payload['objectMeta'] = $meta;
 
         try {

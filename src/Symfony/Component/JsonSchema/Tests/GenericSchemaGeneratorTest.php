@@ -178,6 +178,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 33; ++$i) {
             $argument = Type::list($argument);
         }
+
         $generator = self::generatorForProperty(Type::generic(Type::object(Envelope::class), $argument));
         $schema = $generator->generate(Type::object(Envelope::class));
 
@@ -191,6 +192,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 33; ++$i) {
             $argument = Type::list($argument);
         }
+
         $generator = SchemaGenerator::create();
         $document = new SchemaDocument();
         $generator->generate(Type::object(Customer::class), new Configuration(), $document);
@@ -209,6 +211,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 70; ++$i) {
             $properties['Acme\\Schema\\Level'.$i] = ['next' => 69 === $i ? Type::generic(Type::object(Envelope::class), Type::int()) : Type::object('Acme\\Schema\\Level'.($i + 1))];
         }
+
         $generator = self::generatorForPropertyMap($properties);
         $schema = $generator->generate(Type::object('Acme\\Schema\\Level0'), new Configuration(null, [], null, [], true, null, null, null, null, Direction::Output));
 
@@ -314,6 +317,7 @@ class GenericSchemaGeneratorTest extends TestCase
         foreach ([Type::object(Envelope::class), Type::generic(Type::object(Envelope::class)), Type::generic(Type::object(Envelope::class), Type::mixed())] as $type) {
             $generator->generate($type, new Configuration(), $document);
         }
+
         $this->assertSame(['Envelope-of.string', 'Envelope', 'Envelope-of.mixed'], array_keys($document->getDefinitions()));
         $this->assertEquals(new \ArrayObject(), $document->getDefinitions()['Envelope']['properties']['data']);
         $this->assertEquals(new \ArrayObject(), $document->getDefinitions()['Envelope-of.mixed']['properties']['data']);
@@ -341,12 +345,15 @@ class GenericSchemaGeneratorTest extends TestCase
             for ($i = 0; $i < $fields; ++$i) {
                 $shape['field'.$i] = Type::list(Type::object(Customer::class));
             }
+
             yield $fields.' lists' => [Type::arrayShape($shape), $fields, Type::list(Type::object(Customer::class))];
         }
+
         $shape = [];
         for ($i = 0; $i < 43; ++$i) {
             $shape['field'.$i] = Type::nullable(Type::string());
         }
+
         yield '43 nullable strings' => [Type::arrayShape($shape), 43, Type::nullable(Type::string())];
     }
 
@@ -356,6 +363,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 26; ++$i) {
             $shape['field'.$i] = Type::template('T');
         }
+
         $generator = self::generatorForProperty(Type::arrayShape($shape));
         $data = $generator->generate(Type::generic(Type::object(Envelope::class), Type::list(Type::object(Customer::class))))->flatten()->getRoot()['properties']['data'];
 
@@ -369,6 +377,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 63; ++$i) {
             $argument = Type::generic(Type::object(Envelope::class), $argument);
         }
+
         $schema = SchemaGenerator::create()->generate(Type::generic(Type::object(Envelope::class), $argument));
 
         $this->assertCount(64, $schema->getDefinitions());
@@ -381,6 +390,7 @@ class GenericSchemaGeneratorTest extends TestCase
         for ($i = 0; $i < 39; ++$i) {
             $argument = Type::generic(Type::object(Envelope::class), $argument);
         }
+
         $schema = SchemaGenerator::create()->generate(Type::generic(Type::object(Generic\Pair::class), $argument, $argument));
         $definitions = $schema->getDefinitions();
         $name = substr($schema->getRoot()['$ref'], \strlen('#/$defs/'));
@@ -530,6 +540,7 @@ class GenericSchemaGeneratorTest extends TestCase
             $this->assertEquals($type, $document->getDefinitionTypes()['Envelope-of.'.$label]);
             $this->assertSame($schema->getRoot(), $generator->generate($type, new Configuration(), $document)->getRoot());
         }
+
         $this->assertCount(6, $document->getDefinitions());
     }
 
@@ -545,6 +556,7 @@ class GenericSchemaGeneratorTest extends TestCase
             $generator->generate($type, new Configuration(), $document);
             $generator->generate($type, new Configuration(), $document);
         }
+
         $this->assertEquals(Type::generic(Type::object(Generic\Phantom::class), Type::string()), $processor->calls[0][0]);
         $this->assertEquals(Type::generic(Type::object(Generic\Phantom::class), Type::int()), $processor->calls[1][0]);
         $this->assertEquals($processor->calls[1][0], $policy->calls[2][0]);
@@ -602,6 +614,7 @@ class GenericSchemaGeneratorTest extends TestCase
         } catch (LogicException $e) {
             $this->assertStringContainsString('different type or configuration', $e->getMessage());
         }
+
         $this->assertEquals($before, $document->getDefinitions());
     }
 
@@ -696,6 +709,7 @@ class GenericSchemaGeneratorTest extends TestCase
             $generator->generate($type);
             $schema = $generator->generateForParameters($parameters);
         }
+
         $property = $schema->getRoot()['properties']['input'];
         $this->assertSame('#/$defs/Envelope-of.string', $property['$ref']);
         $this->assertSame(class_exists(ParserConfig::class) ? 'The input envelope.' : null, $property['description'] ?? null);
@@ -743,6 +757,7 @@ class GenericSchemaGeneratorTest extends TestCase
             $this->assertStringContainsString(Envelope::class.'::$data', $e->getMessage());
             $this->assertInstanceOf(\Symfony\Component\TypeInfo\Exception\InvalidArgumentException::class, $e->getPrevious());
         }
+
         $this->assertSame([], $document->getDefinitions());
     }
 
@@ -805,6 +820,7 @@ class GenericSchemaGeneratorTest extends TestCase
         } catch (\RuntimeException $e) {
             $this->assertSame('Failure from an extension.', $e->getMessage());
         }
+
         $this->assertSame(['Foo'], array_keys($document->getDefinitions()));
         $processor->fail = false;
         $suffix = $generator->generate($second, new Configuration(), $document)->getRoot()['$ref'];
@@ -834,10 +850,12 @@ class GenericSchemaGeneratorTest extends TestCase
             if ($dtoFirst) {
                 $generator->generate(Type::object(Generic\Dto\Status::class), new Configuration(), $document);
             }
+
             $schema = $generator->generate(Type::generic(Type::object(Envelope::class), Type::enum(Generic\Enum\Status::class)), $config, $document);
             if (!$dtoFirst) {
                 $generator->generate(Type::object(Generic\Dto\Status::class), new Configuration(), $document);
             }
+
             $this->assertSame(Generic\Dto\Status::class, $document->getDefinitionClasses()['Status']);
             $this->assertNotContains(Generic\Enum\Status::class, $document->getDefinitionClasses());
             $this->assertCount(1, $schema->getDefinitions());
@@ -862,10 +880,12 @@ class GenericSchemaGeneratorTest extends TestCase
         foreach ($loaders as $loader) {
             $loader->unregister();
         }
+
         spl_autoload_register(static function (string $class) use ($loaders): void {
             if (str_starts_with($class, 'PHPStan\\PhpDocParser\\') || str_starts_with($class, 'phpDocumentor\\')) {
                 return;
             }
+
             foreach ($loaders as $loader) {
                 if ($loader->loadClass($class)) {
                     return;
@@ -891,10 +911,12 @@ class GenericSchemaGeneratorTest extends TestCase
         if ($ordinaryFirst) {
             $generator->generate(Type::object($ordinaryClass), new Configuration(), $document);
         }
+
         $schema = $generator->generate(Type::generic(Type::object(Envelope::class), Type::object($inlineClass)), new Configuration(), $document);
         if (!$ordinaryFirst) {
             $generator->generate(Type::object($ordinaryClass), new Configuration(), $document);
         }
+
         $shortName = (new \ReflectionClass($ordinaryClass))->getShortName();
         $this->assertSame($ordinaryClass, $document->getDefinitionClasses()[$shortName]);
         $this->assertNotContains($inlineClass, $document->getDefinitionClasses());
@@ -952,6 +974,7 @@ class GenericSchemaGeneratorTest extends TestCase
             $expected = Type::arrayShape([Type::object(), Type::collection(Type::object(Generic\Bag::class), Type::int())])->getShape();
             yield 'positional shape '.($unsealed ? 'with extra values' : 'sealed') => [new Type\ArrayShapeType($shape, $unsealed ? Type::int() : null, $unsealed ? Type::bool() : null), Type::object(), new Type\ArrayShapeType($expected, $unsealed ? Type::int() : null, $unsealed ? Type::bool() : null)];
         }
+
         $objectT = Type::template('T', Type::object(Customer::class));
         yield 'object intersection' => [Type::intersection($objectT, Type::object(\Stringable::class)), Type::object(Generic\PromotedEnvelope::class), Type::intersection(Type::object(Generic\PromotedEnvelope::class), Type::object(\Stringable::class))];
         yield 'intersection duplicate' => [Type::intersection($objectT, Type::object(\Stringable::class)), Type::object(\Stringable::class), Type::object(\Stringable::class)];

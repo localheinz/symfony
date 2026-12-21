@@ -1048,8 +1048,10 @@ final class TelegramTransportTest extends TransportTestCase
                     if (!$value) {
                         continue;
                     }
+
                     $value = 1;
                 }
+
                 if ($key === $fileOption) {
                     $expectedBody .= <<<BODY
                         --{$matches['boundary']}
@@ -1061,6 +1063,7 @@ final class TelegramTransportTest extends TransportTestCase
                         BODY;
                     continue;
                 }
+
                 $expectedBody .= <<<BODY
                     --{$matches['boundary']}
                     Content-Disposition: form-data; name="$key"
@@ -1069,6 +1072,7 @@ final class TelegramTransportTest extends TransportTestCase
 
                     BODY;
             }
+
             $expectedBody .= <<<BODY
                 --{$matches['boundary']}--
 
@@ -1080,6 +1084,7 @@ final class TelegramTransportTest extends TransportTestCase
             do {
                 $body .= $chunk = $options['body']();
             } while ('' !== $chunk);
+
             $this->assertSame($expectedBody, $body);
 
             return $response;

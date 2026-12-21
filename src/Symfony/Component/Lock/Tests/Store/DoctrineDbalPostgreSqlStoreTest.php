@@ -126,6 +126,7 @@ class DoctrineDbalPostgreSqlStoreTest extends AbstractStoreTestCase
             $store2->waitAndSave(new Key(__METHOD__));
         } catch (DBALException $waitSaveError) {
         }
+
         $this->assertInstanceOf(DBALException::class, $waitSaveError, 'waitAndSave should have thrown');
         $conn->executeStatement('SET statement_timeout = 0');
 
@@ -162,6 +163,7 @@ class DoctrineDbalPostgreSqlStoreTest extends AbstractStoreTestCase
             $store2->waitAndSaveRead(new Key(__METHOD__));
         } catch (DBALException $waitSaveError) {
         }
+
         $this->assertInstanceOf(DBALException::class, $waitSaveError, 'waitAndSaveRead should have thrown');
 
         $store1->delete($store1Key);
@@ -222,6 +224,7 @@ class DoctrineDbalPostgreSqlStoreTest extends AbstractStoreTestCase
             $this->fail('The store shouldn\'t promote a read lock shared with another connection');
         } catch (DBALException) {
         }
+
         $conn->executeStatement('SET statement_timeout = 0');
 
         $this->assertTrue($store1->exists($key1));

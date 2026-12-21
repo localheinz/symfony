@@ -30,6 +30,7 @@ class StopWorkerOnCustomStopExceptionListener implements EventSubscriberInterfac
         if ($th instanceof StopWorkerExceptionInterface) {
             $this->stop = true;
         }
+
         if ($th instanceof HandlerFailedException) {
             foreach ($th->getWrappedExceptions() as $e) {
                 if ($e instanceof StopWorkerExceptionInterface) {

@@ -49,6 +49,7 @@ final class AnsiCodeTracker
 
             return;
         }
+
         // Fast direct parsing: skip regex, extract params between \x1b[ and m
         if (\strlen($ansiCode) < 3 || "\x1b" !== $ansiCode[0] || '[' !== $ansiCode[1] || 'm' !== $ansiCode[-1]) {
             return;
@@ -94,38 +95,49 @@ final class AnsiCodeTracker
         if ($this->bold) {
             $codes .= '1;';
         }
+
         if ($this->dim) {
             $codes .= '2;';
         }
+
         if ($this->italic) {
             $codes .= '3;';
         }
+
         if (null !== $this->underlineVariant) {
             $codes .= $this->underlineVariant.';';
         } elseif ($this->underline) {
             $codes .= '4;';
         }
+
         if ($this->doubleUnderline) {
             $codes .= '21;';
         }
+
         if ($this->blink) {
             $codes .= '5;';
         }
+
         if ($this->inverse) {
             $codes .= '7;';
         }
+
         if ($this->hidden) {
             $codes .= '8;';
         }
+
         if ($this->strikethrough) {
             $codes .= '9;';
         }
+
         if (null !== $this->fgColor) {
             $codes .= $this->fgColor.';';
         }
+
         if (null !== $this->bgColor) {
             $codes .= $this->bgColor.';';
         }
+
         if (null !== $this->underlineColor) {
             $codes .= $this->underlineColor.';';
         }
@@ -133,6 +145,7 @@ final class AnsiCodeTracker
         if ("\x1b[" === $codes) {
             return $this->link ?? '';
         }
+
         $codes[-1] = 'm';
 
         return $codes.$this->link;
@@ -180,6 +193,7 @@ final class AnsiCodeTracker
         if (!str_contains($text, "\x1b")) {
             return;
         }
+
         // The last hyperlink opened or closed
         if (str_contains($text, "\x1b]8;") && preg_match_all('/\x1b\]8;[^;\x07\x1b]*;[^\x07\x1b]*(?:\x07|\x1b\\\\)/', $text, $links)) {
             $this->link = self::linkOf(end($links[0]));
@@ -189,6 +203,7 @@ final class AnsiCodeTracker
         if (!preg_match_all('/\x1b\[([\d;:]*)m/', $text, $matches)) {
             return;
         }
+
         foreach ($matches[1] as $params) {
             if ('' === $params || '0' === $params) {
                 $this->reset();
@@ -224,6 +239,7 @@ final class AnsiCodeTracker
                 ++$i;
                 continue;
             }
+
             if (str_contains($parts[$i], ':')) {
                 // Other colon forms, like 38:2::R:G:B colors, are not tracked
                 ++$i;
@@ -243,6 +259,7 @@ final class AnsiCodeTracker
                         // Malformed: 38;5 / 48;5 / 58;5 without color number, skip both
                         $i += 2;
                     }
+
                     continue;
                 } elseif (isset($parts[$i + 1]) && '2' === $parts[$i + 1]) {
                     if (isset($parts[$i + 4])) {
@@ -253,8 +270,10 @@ final class AnsiCodeTracker
                         // Malformed: insufficient RGB components, skip all remaining parts
                         $i = $count;
                     }
+
                     continue;
                 }
+
                 // 38/48/58 not followed by 5 or 2, ignore and move on
                 ++$i;
                 continue;

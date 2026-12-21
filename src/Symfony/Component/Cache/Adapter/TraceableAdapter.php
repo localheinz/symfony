@@ -64,6 +64,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         } finally {
             $event->end = microtime(true);
         }
+
         if ($callback->isHit) {
             ++$event->hits;
         } else {
@@ -78,12 +79,14 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->getItem($key);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             $item = $this->pool->getItem($key);
         } finally {
             $event->end = microtime(true);
         }
+
         if ($event->result[$key] = $item->isHit()) {
             ++$event->hits;
         } else {
@@ -98,6 +101,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->hasItem($key);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result[$key] = $this->pool->hasItem($key);
@@ -111,6 +115,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->deleteItem($key);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result[$key] = $this->pool->deleteItem($key);
@@ -124,6 +129,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->save($item);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result[$item->getKey()] = $this->pool->save($item);
@@ -137,6 +143,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->saveDeferred($item);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result[$item->getKey()] = $this->pool->saveDeferred($item);
@@ -150,12 +157,14 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->getItems($keys);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             $result = $this->pool->getItems($keys);
         } finally {
             $event->end = microtime(true);
         }
+
         $f = static function () use ($result, $event) {
             $event->result = [];
             foreach ($result as $key => $item) {
@@ -164,6 +173,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
                 } else {
                     ++$event->misses;
                 }
+
                 yield $key => $item;
             }
         };
@@ -176,6 +186,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->clear($prefix);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             if ($this->pool instanceof AdapterInterface) {
@@ -193,6 +204,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->deleteItems($keys);
         }
+
         $event = $this->start(__FUNCTION__);
         $event->result['keys'] = $keys;
         try {
@@ -207,6 +219,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->commit();
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result = $this->pool->commit();
@@ -220,9 +233,11 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if (!$this->pool instanceof PruneableInterface) {
             return false;
         }
+
         if ($this->disabled?->__invoke()) {
             return $this->pool->prune();
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result = $this->pool->prune();
@@ -250,6 +265,7 @@ class TraceableAdapter implements AdapterInterface, CacheInterface, NamespacedPo
         if ($this->disabled?->__invoke()) {
             return $this->pool->deleteItem($key);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result[$key] = $this->pool->deleteItem($key);

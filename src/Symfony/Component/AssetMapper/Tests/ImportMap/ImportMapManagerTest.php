@@ -688,6 +688,7 @@ class ImportMapManagerTest extends TestCase
                 foreach ($packages as $package) {
                     $useEsmByName[$package->importName] = $package->useEsm;
                 }
+
                 $this->assertTrue($useEsmByName['esm_lib']);
                 $this->assertFalse($useEsmByName['raw_lib'], 'useEsm=false lost when rebuilding options for importmap:update');
 

@@ -48,6 +48,7 @@ trait LazyDecoratorTrait
         foreach (Registry::$classResetters[$class] ??= Registry::getClassResetters($class) as $reset) {
             $reset($instance, []);
         }
+
         $state->initializer = $initializer;
 
         return $instance;
@@ -78,6 +79,7 @@ trait LazyDecoratorTrait
         if (!isset($this->lazyObjectState->initializer)) {
             return false;
         }
+
         unset($this->lazyObjectState->realInstance);
 
         return true;

@@ -41,6 +41,7 @@ class ServiceNotFoundException extends InvalidArgumentException implements NotFo
             } else {
                 $msg .= ' Did you mean one of these: "';
             }
+
             $msg .= implode('", "', $alternatives).'"?';
         }
 

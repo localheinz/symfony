@@ -281,6 +281,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                 $lines[0] = substr($lines[0], 0, -1);
                 $eol = "\r\n";
             }
+
             $i = $width - $currentLineLength;
             if ($widths = $this->getWidths($lines[0])) {
                 $room = $i;
@@ -292,6 +293,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                     }
                 }
             }
+
             $prefix = ($i ? $this->substr($lines[0], 0, $i) : '')."\n";
             $text = $i ? $this->substr($lines[0], $i) : $lines[0];
 
@@ -318,10 +320,12 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                     break;
                 }
             }
+
             $text = implode('', \array_slice($parts, 0, $i + 1)).$sequences;
         } else {
             $text = rtrim($text, "\r\n");
         }
+
         $text .= $trailingNewlines;
 
         $lines = explode("\n", $text);
@@ -353,6 +357,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                 $pending .= $token;
                 continue;
             }
+
             $chars[] = [$pending, $token];
             $pending = '';
             $mask .= "\n" === $token || "\r\n" === $token ? '#' : (' ' === $token ? ' ' : '?');
@@ -373,6 +378,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                     $eol = ' ' === $chars[$j][1] ? "\n" : $chars[$j][1];
                     $result .= $chars[$j++][0];
                 }
+
                 $result .= $eol;
             } else {
                 $result .= implode('', $chars[$j++]);
@@ -397,6 +403,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
             ) {
                 $result .= $token;
             }
+
             if (!$isAnsi) {
                 ++$position;
             }
@@ -413,6 +420,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                 yield $part;
                 continue;
             }
+
             foreach (b($part)->toUnicodeString($encoding)->chunk() as $char) {
                 yield (string) $char->toByteString($encoding);
             }
@@ -469,6 +477,7 @@ class OutputFormatter implements WrappableOutputFormatterInterface
                 } else {
                     ++$lineWidth;
                 }
+
                 $lastSpace = $i;
 
                 continue;

@@ -163,6 +163,7 @@ final class ProtocolClientTest extends TestCase
             if (!str_starts_with($frame['class'] ?? '', 'Symfony\\Component\\KeyManagement\\Bridge\\Kmip\\')) {
                 continue;
             }
+
             $arguments = $frame['args'] ?? [];
             array_walk_recursive($arguments, static function (mixed $argument) use ($secret): void {
                 if (\is_string($argument)) {
@@ -277,6 +278,7 @@ final class ProtocolClientTest extends TestCase
             $this->assertFalse($e->hasOperation);
             $this->assertStringNotContainsString('server secret', $e->getMessage());
         }
+
         try {
             $client->parseResponse(self::response(ProtocolVersion::Version20, null, self::STATUS_OPERATION_FAILED, self::REASON_GENERAL_FAILURE), self::OPERATION_DECRYPT);
             $this->fail('Expected failure.');

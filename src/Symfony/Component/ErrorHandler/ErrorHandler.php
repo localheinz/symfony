@@ -131,12 +131,14 @@ class ErrorHandler
             $handler = $prev[0];
             $replace = false;
         }
+
         if (!$replace && $prev) {
             restore_error_handler();
             $handlerIsRegistered = \is_array($prev) && $handler === $prev[0];
         } else {
             $handlerIsRegistered = true;
         }
+
         if (\is_array($prev = set_exception_handler([$handler, 'handleException'])) && $prev[0] instanceof self) {
             restore_exception_handler();
             if (!$handlerIsRegistered) {
@@ -195,6 +197,7 @@ class ErrorHandler
             $this->bootstrappingLogger = $bootstrappingLogger;
             $this->doSetDefaultLogger($bootstrappingLogger);
         }
+
         $traceReflector = new \ReflectionProperty(\Exception::class, 'trace');
         $this->configureException = \Closure::bind(static function ($e, $trace, $file = null, $line = null) use ($traceReflector) {
             $traceReflector->setValue($e, $trace);
@@ -222,6 +225,7 @@ class ErrorHandler
                     $releasedLoggers[$type] = [null];
                 }
             }
+
             if ($releasedLoggers) {
                 $this->doSetLoggers($releasedLoggers);
             }
@@ -249,6 +253,7 @@ class ErrorHandler
                 $this->doSetDefaultLogger($deprecationLogger, $deprecatedLevels);
                 $levels = $otherLevels;
             }
+
             if ($logger && $levels) {
                 $this->doSetDefaultLogger($logger, $levels);
             }
@@ -323,6 +328,7 @@ class ErrorHandler
                     $loggers[$type] = [null, $logger[1]];
                 }
             }
+
             $this->doSetLoggers($loggers);
         }
 
@@ -478,9 +484,11 @@ class ErrorHandler
                 self::$silencedErrorCache = $lightTrace = [];
                 self::$silencedErrorCount = 1;
             }
+
             if ($errorAsException) {
                 self::$silencedErrorCache[$id][$message] = $errorAsException;
             }
+
             if (null === $lightTrace) {
                 return true;
             }
@@ -599,9 +607,11 @@ class ErrorHandler
 
                 return;
             }
+
             $handlerException ??= $exception;
         } catch (\Throwable $handlerException) {
         }
+
         if ($exception === $handlerException && null === $this->exceptionHandler) {
             self::$reservedMemory = null; // Disable the fatal error handler
             throw $exception; // Give back $exception to the native handler
@@ -644,6 +654,7 @@ class ErrorHandler
             if (!$handler) {
                 break;
             }
+
             restore_exception_handler();
 
             if ($handler !== $previousHandler) {
@@ -654,9 +665,11 @@ class ErrorHandler
                 break;
             }
         }
+
         foreach ($handlers as $h) {
             set_exception_handler($h);
         }
+
         if (!$handler) {
             if (null === $error && $exitCode = self::$exitCode) {
                 register_shutdown_function('register_shutdown_function', static function () use ($exitCode) { exit($exitCode); });
@@ -664,9 +677,11 @@ class ErrorHandler
 
             return;
         }
+
         if ($handler !== $h) {
             $handler[0]->setExceptionHandler($h);
         }
+
         $handler = $handler[0];
         $handlers = [];
 
@@ -772,11 +787,13 @@ class ErrorHandler
                 break;
             }
         }
+
         if (\E_USER_DEPRECATED === $type) {
             for ($i = 0; isset($lightTrace[$i]); ++$i) {
                 if (!isset($lightTrace[$i]['file'], $lightTrace[$i]['line'], $lightTrace[$i]['function'])) {
                     continue;
                 }
+
                 if (!isset($lightTrace[$i]['class']) && 'trigger_deprecation' === $lightTrace[$i]['function']) {
                     $file = $lightTrace[$i]['file'];
                     $line = $lightTrace[$i]['line'];
@@ -785,6 +802,7 @@ class ErrorHandler
                 }
             }
         }
+
         if (class_exists(DebugClassLoader::class, false)) {
             for ($i = \count($lightTrace) - 2; 0 < $i; --$i) {
                 if (DebugClassLoader::class === ($lightTrace[$i]['class'] ?? null)) {
@@ -792,6 +810,7 @@ class ErrorHandler
                 }
             }
         }
+
         if (!($throw || $this->scopedErrors & $type)) {
             for ($i = 0; isset($lightTrace[$i]); ++$i) {
                 unset($lightTrace[$i]['args'], $lightTrace[$i]['object']);
@@ -843,11 +862,13 @@ class ErrorHandler
             if (!isset($prev[$type])) {
                 throw new \InvalidArgumentException('Unknown error type: '.$type);
             }
+
             if (!\is_array($log)) {
                 $log = [$log];
             } elseif (!\array_key_exists(0, $log)) {
                 throw new \InvalidArgumentException('No logger provided.');
             }
+
             if (null === $log[0]) {
                 $this->loggedErrors &= ~$type;
             } elseif ($log[0] instanceof LoggerInterface) {
@@ -855,12 +876,14 @@ class ErrorHandler
             } else {
                 throw new \InvalidArgumentException('Invalid logger provided.');
             }
+
             $this->loggers[$type] = $log + $prev[$type];
 
             if ($this->bootstrappingLogger && $prev[$type][0] === $this->bootstrappingLogger) {
                 $flush[$type] = $type;
             }
         }
+
         $this->reRegister($prevLogged | $this->thrownErrors);
 
         if ($flush) {
@@ -884,6 +907,7 @@ class ErrorHandler
         if (!$replace) {
             $this->thrownErrors |= $prev;
         }
+
         $this->reRegister($prev | $this->loggedErrors);
 
         return $prev;

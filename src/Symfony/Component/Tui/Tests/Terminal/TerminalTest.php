@@ -302,9 +302,11 @@ class TerminalTest extends TestCase
         while (($status = proc_get_status($process))['running'] && hrtime(true) < $deadline) {
             usleep(10_000);
         }
+
         if ($status['running']) {
             proc_terminate($process, 9);
         }
+
         $errors = stream_get_contents($pipes[2]);
         fclose($pipes[2]);
         proc_close($process);
@@ -399,6 +401,7 @@ class TerminalTest extends TestCase
             if (hrtime(true) > $deadline || !stream_select($read, $write, $except, 10) || false === ($char = fgetc($stream))) {
                 $this->fail(\sprintf('Expected "%s", got "%s".', addcslashes($end, "\x1b"), addcslashes($output, "\x1b")));
             }
+
             $output .= $char;
         }
     }

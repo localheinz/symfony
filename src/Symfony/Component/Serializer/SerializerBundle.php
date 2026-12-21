@@ -307,6 +307,7 @@ class SerializerBundle extends AbstractBundle
                 if (!preg_match(self::MAPPING_FILE_PATTERN, $path, $matches)) {
                     throw new \RuntimeException(\sprintf('Unsupported mapping type in "%s", supported types are XML & Yaml.', $path));
                 }
+
                 $fileRecorder($matches[1], $path);
             } else {
                 throw new \RuntimeException(\sprintf('Could not open file or directory "%s".', $path));

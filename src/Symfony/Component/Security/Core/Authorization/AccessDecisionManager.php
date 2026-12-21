@@ -132,6 +132,7 @@ final class AccessDecisionManager implements AccessDecisionManagerInterface
                 $keyAttributes[] = \is_string($attribute) ? $attribute : null;
             }
         }
+
         // use `get_class` to handle anonymous classes
         $keyObject = \is_object($object) ? $object::class : get_debug_type($object);
         foreach ($this->voters as $key => $voter) {
@@ -152,6 +153,7 @@ final class AccessDecisionManager implements AccessDecisionManagerInterface
                     }
                 }
             }
+
             if (!$supports) {
                 continue;
             }
@@ -160,6 +162,7 @@ final class AccessDecisionManager implements AccessDecisionManagerInterface
             if (!$supports) {
                 continue;
             }
+
             yield $voter;
         }
     }

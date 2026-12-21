@@ -40,6 +40,7 @@ class CallbackValidator extends ConstraintValidator
                 if (isset($method[0]) && \is_object($method[0])) {
                     $method[0] = $method[0]::class;
                 }
+
                 throw new ConstraintDefinitionException(json_encode($method).' targeted by Callback constraint is not a valid callable.');
             }
 

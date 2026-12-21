@@ -104,6 +104,7 @@ class TraceableWorkflow implements WorkflowInterface
         if ($this->disabled?->__invoke()) {
             return $this->workflow->{$method}(...$args);
         }
+
         $sMethod = $this->workflow::class.'::'.$method;
         $this->stopwatch->start($sMethod, 'workflow');
 

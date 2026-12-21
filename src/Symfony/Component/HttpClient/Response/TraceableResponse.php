@@ -92,6 +92,7 @@ class TraceableResponse implements ResponseInterface, StreamableInterface
             if ($this->event?->isStarted()) {
                 $this->event->stop();
             }
+
             if ($throw) {
                 $this->checkStatusCode($this->response->getStatusCode());
             }
@@ -110,6 +111,7 @@ class TraceableResponse implements ResponseInterface, StreamableInterface
             if ($this->event?->isStarted()) {
                 $this->event->stop();
             }
+
             if ($throw) {
                 $this->checkStatusCode($this->response->getStatusCode());
             }
@@ -191,6 +193,7 @@ class TraceableResponse implements ResponseInterface, StreamableInterface
                     }
                 }
             }
+
             yield $traceableMap[$r] => $chunk;
         }
     }

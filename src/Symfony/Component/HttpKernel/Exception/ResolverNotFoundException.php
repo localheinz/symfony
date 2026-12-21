@@ -25,6 +25,7 @@ class ResolverNotFoundException extends \RuntimeException
             } else {
                 $msg .= ' Did you mean one of these: "';
             }
+
             $msg .= implode('", "', $alternatives).'"?';
         }
 

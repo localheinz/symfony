@@ -123,6 +123,7 @@ final class Translator extends BaseTranslator implements WarmableInterface
         if ($this->resourceFiles) {
             $this->addResourceFiles();
         }
+
         $this->resources[] = [$format, $resource, $locale, $domain];
     }
 
@@ -163,10 +164,12 @@ final class Translator extends BaseTranslator implements WarmableInterface
         if ($this->resourceFiles) {
             $this->addResourceFiles();
         }
+
         foreach ($this->resources as $params) {
             [$format, $resource, $locale, $domain] = $params;
             parent::addResource($format, $resource, $locale, $domain);
         }
+
         $this->resources = [];
 
         foreach ($this->loaderIds as $id => $aliases) {

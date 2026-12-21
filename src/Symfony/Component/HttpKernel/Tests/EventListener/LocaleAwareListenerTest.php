@@ -417,6 +417,7 @@ class LocaleAwareListenerTest extends TestCase
         do {
             $requests[] = $request = $this->createRequest('de');
         } while ($subRequestId !== spl_object_id($request) && \count($requests) < 100);
+
         $this->assertSame($subRequestId, spl_object_id($request));
 
         $this->requestStack->push($request);

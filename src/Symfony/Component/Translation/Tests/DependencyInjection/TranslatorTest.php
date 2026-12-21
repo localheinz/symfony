@@ -294,6 +294,7 @@ class TranslatorTest extends TestCase
         foreach ($messages as $key => $translation) {
             $catalogue->set($key, $translation);
         }
+
         foreach ($resources as $resource) {
             $catalogue->addResource($resource);
         }

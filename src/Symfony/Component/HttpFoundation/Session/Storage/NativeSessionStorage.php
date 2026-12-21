@@ -210,6 +210,7 @@ class NativeSessionStorage implements SessionStorageInterface
                 unset($_SESSION[$key]);
             }
         }
+
         if ($_SESSION && [$key = $this->metadataBag->getStorageKey()] === array_keys($_SESSION)) {
             unset($_SESSION[$key]);
         }
@@ -324,6 +325,7 @@ class NativeSessionStorage implements SessionStorageInterface
                 if ('cookie_secure' === $key && 'auto' === $value) {
                     continue;
                 }
+
                 ini_set('session.'.$key, $value);
             }
         }
@@ -355,6 +357,7 @@ class NativeSessionStorage implements SessionStorageInterface
         } elseif (!$saveHandler instanceof AbstractProxy) {
             $saveHandler = new SessionHandlerProxy(new StrictSessionHandler(new \SessionHandler()));
         }
+
         $this->saveHandler = $saveHandler;
 
         if (headers_sent() || \PHP_SESSION_ACTIVE === session_status()) {

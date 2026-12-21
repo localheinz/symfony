@@ -47,29 +47,37 @@ class RegisterServiceSubscribersPass extends AbstractRecursivePass
                 $autowire = true;
                 continue;
             }
+
             ksort($attributes);
             if (array_diff(array_keys($attributes), ['id', 'key'])) {
                 throw new InvalidArgumentException(\sprintf('The "container.service_subscriber" tag accepts only the "key" and "id" attributes, "%s" given for service "%s".', implode('", "', array_keys($attributes)), $this->currentId));
             }
+
             if (!\array_key_exists('id', $attributes)) {
                 throw new InvalidArgumentException(\sprintf('Missing "id" attribute on "container.service_subscriber" tag with key="%s" for service "%s".', $attributes['key'], $this->currentId));
             }
+
             if (!\array_key_exists('key', $attributes)) {
                 $attributes['key'] = $attributes['id'];
             }
+
             if (isset($serviceMap[$attributes['key']])) {
                 continue;
             }
+
             $serviceMap[$attributes['key']] = new Reference($attributes['id']);
         }
+
         $class = $value->getClass();
 
         if (!$r = $this->container->getReflectionClass($class)) {
             throw new InvalidArgumentException(\sprintf('Class "%s" used for service "%s" cannot be found.', $class, $this->currentId));
         }
+
         if (!$r->isSubclassOf(ServiceSubscriberInterface::class)) {
             throw new InvalidArgumentException(\sprintf('Service "%s" must implement interface "%s".', $this->currentId, ServiceSubscriberInterface::class));
         }
+
         $class = $r->name;
         $subscriberMap = [];
 
@@ -90,19 +98,23 @@ class RegisterServiceSubscribersPass extends AbstractRecursivePass
             if (!\is_string($type) || !preg_match('/(?(DEFINE)(?<cn>[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*+))(?(DEFINE)(?<fqcn>(?&cn)(?:\\\\(?&cn))*+))^\??(?&fqcn)(?:(?:\|(?&fqcn))*+|(?:&(?&fqcn))*+)$/', $type)) {
                 throw new InvalidArgumentException(\sprintf('"%s::getSubscribedServices()" must return valid PHP types for service "%s" key "%s", "%s" returned.', $class, $this->currentId, $key, \is_string($type) ? $type : get_debug_type($type)));
             }
+
             $optionalBehavior = ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE;
             if ('?' === $type[0]) {
                 $type = substr($type, 1);
                 $optionalBehavior = ContainerInterface::IGNORE_ON_INVALID_REFERENCE;
             }
+
             if (\is_int($name = $key)) {
                 $key = $type;
                 $name = null;
             }
+
             if (!isset($serviceMap[$key])) {
                 if (!$autowire) {
                     throw new InvalidArgumentException(\sprintf('Service "%s" misses a "container.service_subscriber" tag with "key"/"id" attributes corresponding to entry "%s" as returned by "%s::getSubscribedServices()".', $this->currentId, $key, $class));
                 }
+
                 $serviceMap[$key] = new Reference($type);
             }
 

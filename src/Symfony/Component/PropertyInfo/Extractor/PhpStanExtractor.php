@@ -90,6 +90,7 @@ final class PhpStanExtractor implements PropertyDescriptionExtractorInterface, P
             $this->phpDocParser = new PhpDocParser(new TypeParser($constExprParser = new ConstExprParser(true, true), true), $constExprParser);
             $this->lexer = new Lexer();
         }
+
         $this->stringTypeResolver = $stringTypeResolver ?? new StringTypeResolver();
         $this->typeContextFactory = $typeContextFactory ?? new TypeContextFactory($this->stringTypeResolver);
     }
@@ -335,6 +336,7 @@ final class PhpStanExtractor implements PropertyDescriptionExtractorInterface, P
         if (!$parameter || !$inheritedDocBlock = $this->getInheritedDocBlock($parameter)) {
             return null;
         }
+
         [$phpDocNode, , , $declaringTrait, $class] = $inheritedDocBlock;
 
         return $this->filterDocBlockParams($phpDocNode, $property);

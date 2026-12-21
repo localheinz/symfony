@@ -74,6 +74,7 @@ final class Cas2Handler implements AccessTokenHandlerInterface
         if (!isset($query['ticket'])) {
             throw new AuthenticationException('No ticket found in request.');
         }
+
         unset($query['ticket']);
         $queryString = $query ? '?'.http_build_query($query) : '';
 

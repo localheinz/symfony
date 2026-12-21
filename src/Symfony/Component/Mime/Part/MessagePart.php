@@ -29,6 +29,7 @@ class MessagePart extends DataPart
         } else {
             $name = 'email.eml';
         }
+
         parent::__construct('', $name);
     }
 

@@ -124,6 +124,7 @@ class LockBundle extends AbstractBundle
                     $container->getDefinition($storeDefinitionId)->addTag('lock.store');
                     continue;
                 }
+
                 $usedEnvs = [];
                 $storeDsn = $container->resolveEnvPlaceholders($resourceStore, null, $usedEnvs);
                 $advisory = false;
@@ -133,6 +134,7 @@ class LockBundle extends AbstractBundle
                 } elseif (!$usedEnvs && !str_contains($resourceStore, ':') && !\in_array($resourceStore, ['flock', 'semaphore', 'in-memory', 'null'], true)) {
                     $resourceStore = new Reference($resourceStore);
                 }
+
                 $storeDefinition = new Definition(PersistingStoreInterface::class);
                 $storeDefinition
                     ->setFactory([StoreFactory::class, 'createStore'])

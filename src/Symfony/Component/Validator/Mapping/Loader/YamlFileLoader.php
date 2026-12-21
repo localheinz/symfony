@@ -149,6 +149,7 @@ class YamlFileLoader extends FileLoader
             if (\is_string($classDescription['group_sequence_provider'])) {
                 $metadata->setGroupProvider($classDescription['group_sequence_provider']);
             }
+
             $metadata->setGroupSequenceProvider(
                 (bool) $classDescription['group_sequence_provider']
             );

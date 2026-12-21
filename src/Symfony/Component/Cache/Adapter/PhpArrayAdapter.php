@@ -84,6 +84,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
         if (!isset($this->values)) {
             $this->initialize();
         }
+
         if (!isset($this->keys[$key])) {
             get_from_pool:
             if ($this->pool instanceof CacheInterface) {
@@ -92,14 +93,17 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
 
             return $this->doGet($this->pool, $key, $callback, $beta, $metadata);
         }
+
         $value = $this->values[$this->keys[$key]];
 
         if ('N;' === $value) {
             return null;
         }
+
         if (!$value instanceof CachedValueInterface) {
             return $value;
         }
+
         try {
             return $value->getValue();
         } catch (\Throwable) {
@@ -113,9 +117,11 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
         if (!\is_string($key)) {
             throw new InvalidArgumentException(\sprintf('Cache key must be string, "%s" given.', get_debug_type($key)));
         }
+
         if (!isset($this->values)) {
             $this->initialize();
         }
+
         if (!isset($this->keys[$key])) {
             return $this->pool->getItem($key);
         }
@@ -144,6 +150,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
                 throw new InvalidArgumentException(\sprintf('Cache key must be string, "%s" given.', get_debug_type($key)));
             }
         }
+
         if (!isset($this->values)) {
             $this->initialize();
         }
@@ -156,6 +163,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
         if (!\is_string($key)) {
             throw new InvalidArgumentException(\sprintf('Cache key must be string, "%s" given.', get_debug_type($key)));
         }
+
         if (!isset($this->values)) {
             $this->initialize();
         }
@@ -168,6 +176,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
         if (!\is_string($key)) {
             throw new InvalidArgumentException(\sprintf('Cache key must be string, "%s" given.', get_debug_type($key)));
         }
+
         if (!isset($this->values)) {
             $this->initialize();
         }
@@ -182,6 +191,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
                 throw new InvalidArgumentException(\sprintf('Cache key must be string, "%s" given.', get_debug_type($key)));
             }
         }
+
         if (!isset($this->values)) {
             $this->initialize();
         }
@@ -300,6 +310,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
                 if ('N;' === $value) {
                     $isStaticValue = false;
                 }
+
                 $value = var_export($value, true);
             } elseif (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('Cache key "%s" has non-serializable "%s" value.', $key, get_debug_type($value)));
@@ -310,6 +321,7 @@ class PhpArrayAdapter implements AdapterInterface, CacheInterface, PruneableInte
             if (!$isStaticValue) {
                 $value = 'new class() implements \\'.CachedValueInterface::class." { public function getValue(): mixed { return {$value}; } }";
             }
+
             $hash = hash('xxh128', $value);
 
             if (null === $id = $dumpedMap[$hash] ?? null) {

@@ -76,6 +76,7 @@ class Logger extends AbstractLogger implements DebugLoggerInterface
         if ($output && false === $this->handle = \is_string($output) ? @fopen($output, 'a') : $output) {
             throw new InvalidArgumentException(\sprintf('Unable to open "%s".', $output));
         }
+
         $this->debug = $debug;
     }
 

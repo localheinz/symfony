@@ -48,6 +48,7 @@ class AssetMapper implements AssetMapperInterface
             if (null === $asset) {
                 throw new \LogicException(\sprintf('Asset "%s" could not be found.', $logicalPath));
             }
+
             yield $asset;
         }
     }

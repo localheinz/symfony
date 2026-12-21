@@ -105,6 +105,7 @@ class UniqueValidator extends ConstraintValidator
                 if (null === $v = self::getIdentityKey($v)) {
                     return null;
                 }
+
                 $key .= serialize($k).$v;
             }
 

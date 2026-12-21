@@ -159,6 +159,7 @@ class FormRenderer implements FormRendererInterface
                 unset($blockNameHierarchy[$blockNamePrefix]);
                 $blockNameHierarchy[$blockNamePrefix] = $blockNamePrefix.'_'.$blockNameSuffix;
             }
+
             $blockNameHierarchy = array_values($blockNameHierarchy);
             $hierarchyLevel = \count($blockNameHierarchy) - 1;
 

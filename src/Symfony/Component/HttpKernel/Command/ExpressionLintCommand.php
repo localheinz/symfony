@@ -93,6 +93,7 @@ final class ExpressionLintCommand extends Command
                     $result['valid'] = false;
                     $result['message'] = $e->getMessage();
                 }
+
                 $results[] = $result;
             }
         }

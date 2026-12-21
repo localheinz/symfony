@@ -103,6 +103,7 @@ class ManagerRegistryTest extends TestCase
         foreach (array_reverse($dumps) as $dump) {
             eval('?>'.$dump);
         }
+
         eval('?>'.$lastDump);
 
         yield ['NonLazyServiceDoctrineBridgeContainerAsFiles'];
@@ -156,6 +157,7 @@ class ManagerRegistryTest extends TestCase
         foreach (array_reverse($dumps) as $dump) {
             eval('?>'.$dump);
         }
+
         eval('?>'.$lastDump);
 
         yield ['NativeLazyServiceDoctrineBridgeContainerAsFiles'];

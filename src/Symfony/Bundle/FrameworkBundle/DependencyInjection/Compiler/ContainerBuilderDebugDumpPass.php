@@ -47,6 +47,7 @@ class ContainerBuilderDebugDumpPass implements CompilerPassInterface
         if ($cache->isFresh()) {
             return;
         }
+
         $cache->write((new XmlDumper($container))->dump(), $container->getResources());
 
         if (!str_ends_with($file, '.xml')) {
@@ -66,6 +67,7 @@ class ContainerBuilderDebugDumpPass implements CompilerPassInterface
                     $dump = DeepCloner::deepClone($dump);
                     (new ResolveEnvPlaceholdersPass(null))->process($dump);
                 }
+
                 $dump->__construct(new EnvPlaceholderParameterBag($container->resolveEnvPlaceholders($this->escapeParameters($bag->all()))));
             }
 
@@ -136,6 +138,7 @@ class ContainerBuilderDebugDumpPass implements CompilerPassInterface
                     if ($value instanceof Definition && ($value->getBindings() || $value->getInstanceofConditionals())) {
                         $this->unprocessed[] = [$value->getBindings(), $value->getInstanceofConditionals()];
                     }
+
                     $resolved = parent::processValue($clone = clone $value, $isRoot);
                     $this->resolved[$value] = $resolved === $clone && (array) $clone === (array) $value ? $value : $resolved;
                 }
@@ -191,6 +194,7 @@ class ContainerBuilderDebugDumpPass implements CompilerPassInterface
         if ((!$value instanceof Definition && !$value instanceof ArgumentInterface) || isset($seen[$value])) {
             return false;
         }
+
         $seen[$value] = true;
 
         if (($resolved[$value] ?? $value) !== $value) {

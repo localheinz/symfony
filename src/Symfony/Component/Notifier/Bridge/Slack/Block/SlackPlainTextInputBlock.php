@@ -30,6 +30,7 @@ final class SlackPlainTextInputBlock extends AbstractSlackBlock
         if ($placeholderText && \strlen($placeholderText) > self::PLACEHOLDER_LIMIT) {
             throw new \LengthException(\sprintf('Maximum length for the placeholder text is %d characters.', self::PLACEHOLDER_LIMIT));
         }
+
         $this->options = [
             'type' => 'input',
             'element' => [

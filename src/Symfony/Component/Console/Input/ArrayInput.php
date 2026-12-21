@@ -127,6 +127,7 @@ class ArrayInput extends Input
             if ('--' === $key) {
                 return;
             }
+
             if (\is_string($key) && str_starts_with($key, '--')) {
                 $this->addLongOption(substr($key, 2), $value);
             } elseif (\is_string($key) && str_starts_with($key, '-')) {
@@ -140,6 +141,7 @@ class ArrayInput extends Input
                 // a positional "--" is the argv separator, it binds to nothing
                 $this->addArgument($key, $value);
             }
+
             unset($remaining[$key]);
         }
     }

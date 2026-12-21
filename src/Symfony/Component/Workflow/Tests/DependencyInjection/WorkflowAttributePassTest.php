@@ -187,6 +187,7 @@ class WorkflowAttributePassTest extends TestCase
         foreach (['security.token_storage', 'security.authorization_checker', 'security.authentication.trust_resolver', 'security.role_hierarchy'] as $id) {
             $container->register($id)->setSynthetic(true);
         }
+
         $container->compile();
 
         $this->assertSame([['expressions' => ['subject.ready'], 'variables' => ['subject', 'auth_checker', 'trust_resolver', 'validator', 'token', 'user', 'role_names'], 'source' => 'the guards of the "pass_guarded" workflow']], $container->getDefinition('workflow.security.expression_language')->getTag('expression_language.compiled'));
@@ -298,6 +299,7 @@ class WorkflowAttributePassTest extends TestCase
             if ($reflector instanceof \ReflectionMethod) {
                 $tagAttributes['method'] = $reflector->getName();
             }
+
             $definition->addTag('kernel.event_listener', $tagAttributes);
         });
 

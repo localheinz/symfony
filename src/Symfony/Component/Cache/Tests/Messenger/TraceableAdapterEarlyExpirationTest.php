@@ -68,6 +68,7 @@ class TraceableAdapterEarlyExpirationTest extends TestCase
         if ($async) {
             $middlewares[] = new SendMessageMiddleware(new SendersLocator([EarlyExpirationMessage::class => ['async']], $container));
         }
+
         $middlewares[] = new HandleMessageMiddleware(new HandlersLocator([EarlyExpirationMessage::class => [new EarlyExpirationHandler($reverseContainer)]]));
         $bus = new MessageBus($middlewares);
         $dispatcherBus = $this->createMock(MessageBusInterface::class);
@@ -91,6 +92,7 @@ class TraceableAdapterEarlyExpirationTest extends TestCase
                 $this->assertSame(1, $adapter->getItem('key')->get());
                 $this->assertArrayHasKey(CacheItem::METADATA_EXPIRY, $adapter->getItem('key')->getMetadata());
             }
+
             $bus->dispatch($envelope->with(new ReceivedStamp('async')));
         }
 
@@ -100,6 +102,7 @@ class TraceableAdapterEarlyExpirationTest extends TestCase
             $this->assertSame($save ? 2 : 1, $item->get());
             $this->assertArrayHasKey(CacheItem::METADATA_EXPIRY, $item->getMetadata());
         }
+
         $this->assertSame($save ? 2 : 1, $pool->get('key', $callback, 0));
         if ($disabled) {
             $this->assertSame([], $pool->getCalls());

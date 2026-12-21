@@ -92,10 +92,12 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
                         break;
                     }
                 }
+
                 if ($file) {
                     $this->files[$file] = null;
                 }
             }
+
             foreach ($class->getTraits() as $v) {
                 $this->loadFiles($v);
             }
@@ -110,6 +112,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
             // the class does not exist anymore
             return '';
         }
+
         $hash = hash_init('xxh128');
 
         foreach ($this->generateSignature($this->classReflector) as $info) {
@@ -125,6 +128,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
         foreach ($class->getAttributes() as $a) {
             $attributes[] = [$a->getName(), (string) $a];
         }
+
         yield print_r($attributes, true);
         $attributes = [];
 
@@ -144,6 +148,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
             foreach ($constant->getAttributes() as $a) {
                 $attributes[] = [$a->getName(), (string) $a];
             }
+
             yield $constant->name.print_r($attributes, true);
             $attributes = [];
         }
@@ -155,6 +160,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
                 foreach ($p->getAttributes() as $a) {
                     $attributes[] = [$a->getName(), (string) $a];
                 }
+
                 yield print_r($attributes, true);
                 $attributes = [];
 
@@ -178,6 +184,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
             foreach ($m->getAttributes() as $a) {
                 $attributes[] = [$a->getName(), (string) $a];
             }
+
             yield print_r($attributes, true);
             $attributes = [];
 
@@ -186,6 +193,7 @@ class ReflectionClassResource implements SelfCheckingResourceInterface
                 foreach ($p->getAttributes() as $a) {
                     $attributes[] = [$a->getName(), (string) $a];
                 }
+
                 yield print_r($attributes, true);
                 $attributes = [];
 

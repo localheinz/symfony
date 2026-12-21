@@ -43,6 +43,7 @@ class CachePoolPass implements CompilerPassInterface
             foreach ($container->getDefinition('.cache.configured_pools')->getArgument(0) as $id => $definition) {
                 $container->setDefinition($id, $definition);
             }
+
             $container->removeDefinition('.cache.configured_pools');
         }
 
@@ -70,6 +71,7 @@ class CachePoolPass implements CompilerPassInterface
             if ($pool->isAbstract()) {
                 continue;
             }
+
             $class = $adapter->getClass();
             $factory = $adapter->getFactory();
             $providers = $adapter->getArguments();
@@ -82,6 +84,7 @@ class CachePoolPass implements CompilerPassInterface
                     $tags[0] += $t[0];
                 }
             }
+
             $name = $tags[0]['name'] ?? $id;
             if (!isset($tags[0]['namespace'])) {
                 $namespaceSeed = $seed;
@@ -91,6 +94,7 @@ class CachePoolPass implements CompilerPassInterface
 
                 $tags[0]['namespace'] = $this->getNamespace($namespaceSeed, $name);
             }
+
             if (isset($tags[0]['clearer'])) {
                 $clearer = $tags[0]['clearer'];
                 while ($container->hasAlias($clearer)) {
@@ -99,6 +103,7 @@ class CachePoolPass implements CompilerPassInterface
             } else {
                 $clearer = null;
             }
+
             $marshallerServiceId = $tags[0]['marshaller'] ?? null;
             unset($tags[0]['clearer'], $tags[0]['name'], $tags[0]['marshaller']);
 
@@ -107,6 +112,7 @@ class CachePoolPass implements CompilerPassInterface
                 $container->resolveEnvPlaceholders($tags[0]['provider'] ?? null);
                 unset($tags[0]['provider']);
             }
+
             if (NullAdapter::class === $class) {
                 $container->resolveEnvPlaceholders($tags[0]['default_lifetime'] ?? null);
                 unset($tags[0]['default_lifetime']);
@@ -215,6 +221,7 @@ class CachePoolPass implements CompilerPassInterface
 
                     $pool->replaceArgument($i++, $argument);
                 }
+
                 unset($tags[0][$attr]);
             }
 
@@ -222,6 +229,7 @@ class CachePoolPass implements CompilerPassInterface
                 if (null === $marshallerIndex = $this->findDefaultMarshallerArgumentIndex($adapter)) {
                     throw new InvalidArgumentException(\sprintf('The "marshaller" attribute of the "cache.pool" tag for service "%s" is not supported by adapter "%s"; its service definition must wire "cache.default_marshaller" as one of its arguments.', $id, $class));
                 }
+
                 $pool->replaceArgument($marshallerIndex, new Reference($marshallerServiceId));
             }
 
@@ -248,6 +256,7 @@ class CachePoolPass implements CompilerPassInterface
         while ($container->hasAlias($notAliasedCacheClearerId)) {
             $notAliasedCacheClearerId = (string) $container->getAlias($notAliasedCacheClearerId);
         }
+
         if ($container->hasDefinition($notAliasedCacheClearerId)) {
             $clearers[$notAliasedCacheClearerId] = $allPools;
         }
@@ -259,6 +268,7 @@ class CachePoolPass implements CompilerPassInterface
             } else {
                 $clearer->setArgument(0, $pools);
             }
+
             $clearer->addTag('cache.pool.clearer');
         }
 

@@ -587,6 +587,7 @@ class PdoSessionHandler extends AbstractSessionHandler implements ClearableSessi
                         return $dsn;
                     }
                 }
+
                 // If "unix_socket" is not in the query, we continue with the same process as pgsql
                 // no break
             case 'pgsql':
@@ -665,8 +666,10 @@ class PdoSessionHandler extends AbstractSessionHandler implements ClearableSessi
                 if ('mysql' === $this->driver) {
                     $this->pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
                 }
+
                 $this->pdo->beginTransaction();
             }
+
             $this->inTransaction = true;
         }
     }
@@ -684,6 +687,7 @@ class PdoSessionHandler extends AbstractSessionHandler implements ClearableSessi
                 } else {
                     $this->pdo->commit();
                 }
+
                 $this->inTransaction = false;
             } catch (\PDOException $e) {
                 $this->rollback();
@@ -708,6 +712,7 @@ class PdoSessionHandler extends AbstractSessionHandler implements ClearableSessi
             } else {
                 $this->pdo->rollBack();
             }
+
             $this->inTransaction = false;
         }
     }

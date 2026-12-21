@@ -259,6 +259,7 @@ class InlineTest extends TestCase
         for ($i = 0; $i < 50000; ++$i) {
             $mapping['k'.$i] = 'v';
         }
+
         $this->assertSame($mapping, Inline::parse(json_encode($mapping)));
     }
 

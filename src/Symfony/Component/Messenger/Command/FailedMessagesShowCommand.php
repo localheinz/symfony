@@ -79,9 +79,11 @@ class FailedMessagesShowCommand extends AbstractFailedMessagesCommand
         if (self::DEFAULT_TRANSPORT_OPTION === $failureTransportName) {
             $this->printWarningAvailableFailureTransports($errorIo, $this->getGlobalFailureReceiverName());
         }
+
         if ('' === $failureTransportName || null === $failureTransportName) {
             $failureTransportName = $this->interactiveChooseFailureTransport($errorIo);
         }
+
         $failureTransportName = self::DEFAULT_TRANSPORT_OPTION === $failureTransportName ? $this->getGlobalFailureReceiverName() : $failureTransportName;
 
         $this->printPendingMessagesMessage($failureTransportName, $io);
@@ -109,9 +111,11 @@ class FailedMessagesShowCommand extends AbstractFailedMessagesCommand
         if ($filter->class) {
             $errorIo->comment(\sprintf('Displaying only \'%s\' messages', OutputFormatter::escape($filter->class)));
         }
+
         if ($filter->failedAfter) {
             $errorIo->comment(\sprintf('Displaying only messages that failed after %s', $filter->failedAfter->format('Y-m-d H:i:s')));
         }
+
         if ($filter->failedBefore) {
             $errorIo->comment(\sprintf('Displaying only messages that failed before %s', $filter->failedBefore->format('Y-m-d H:i:s')));
         }

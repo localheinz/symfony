@@ -75,6 +75,7 @@ final class EventSourceHttpClient implements HttpClientInterface, ResetInterface
                 $context->setInfo('reconnection_time', $state->reconnectionTime);
                 $isTimeout = false;
             }
+
             $lastError = $state->lastError;
             $state->lastError = null;
 

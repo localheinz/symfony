@@ -66,6 +66,7 @@ class SetupTransportsCommand extends Command
             if (!$this->transportLocator->has($transport)) {
                 throw new \RuntimeException(\sprintf('The "%s" transport does not exist.', $transport));
             }
+
             $transportNames = [$transport];
         }
 

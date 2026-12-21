@@ -116,6 +116,7 @@ final class TelegramTransport extends AbstractTransport
             foreach ($options['upload'] as $option => $path) {
                 $options[$option] = fopen($path, 'r');
             }
+
             $optionsContainer = 'body';
             unset($options['upload']);
         }
@@ -124,11 +125,13 @@ final class TelegramTransport extends AbstractTransport
         if (null !== $messageOption) {
             $options[$messageOption] = $text;
         }
+
         $this->ensureExclusiveOptionsNotDuplicated($options);
         $method = $this->getPath($options);
         if ('editMessageMedia' === $method) {
             $options = $this->buildInputMedia($options, $text);
         }
+
         unset($options['edit_caption']);
         $options = $this->expandOptions($options, 'contact', 'location', 'venue');
         $endpoint = \sprintf('%s://%s/bot%s/%s', $this->getHttpScheme(), $this->getEndpoint(), $this->token, $method);
@@ -209,9 +212,11 @@ final class TelegramTransport extends AbstractTransport
             if (null !== $text) {
                 $media['caption'] = $text;
             }
+
             if (isset($options['parse_mode'])) {
                 $media['parse_mode'] = $options['parse_mode'];
             }
+
             if (isset($options['has_spoiler']) && \in_array($type, self::SPOILER_MEDIA_TYPES, true)) {
                 $media['has_spoiler'] = $options['has_spoiler'];
             }
@@ -258,6 +263,7 @@ final class TelegramTransport extends AbstractTransport
                 if (\is_array($options[$optionForExpand])) {
                     $options = array_merge($options, $options[$optionForExpand]);
                 }
+
                 unset($options[$optionForExpand]);
             }
         }

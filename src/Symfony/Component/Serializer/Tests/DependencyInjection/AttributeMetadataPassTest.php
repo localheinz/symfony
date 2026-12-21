@@ -249,6 +249,7 @@ class AttributeMetadataPassTest extends TestCase
         foreach ([_AttrMeta_PublicProperty::class, _AttrMeta_PrivateProperty::class, _AttrMeta_PrivatePromotedProperty::class, _AttrMeta_ProtectedMethod::class, _AttrMeta_NoAttribute::class, _AttrMeta_DiscriminatorChildWithPrivateProperty::class] as $class) {
             $container->register($class, $class)->setAutoconfigured(true);
         }
+
         $container->register('not_autoconfigured', _AttrMeta_NotAutoconfigured::class);
         $container->register('ignored', _AttrMeta_IgnoredAttributes::class)
             ->setAutoconfigured(true)

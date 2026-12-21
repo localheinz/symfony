@@ -182,6 +182,7 @@ final class RewrapDataKeysCommand
                 if (!$dryRun) {
                     $this->store->rewrap($row, $this->rewrap($row, $target, $keyId, $this->store->wrappingContextOf($row), $acceptUnbound), $to, $acceptV1Bindings);
                 }
+
                 ++$moved;
                 $io->writeln(\sprintf('%s %s (scope "%s") from "%s" to "%s"', $dryRun ? 'Would move' : 'Moved', $reference, $row->scope, $row->client, $to), OutputInterface::VERBOSITY_VERBOSE);
             } catch (ExceptionInterface $e) {

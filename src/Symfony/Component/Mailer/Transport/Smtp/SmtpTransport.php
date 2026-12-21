@@ -229,6 +229,7 @@ class SmtpTransport extends AbstractTransport
                 foreach (self::encodeData($message->toIterable()) as $chunk) {
                     $this->stream->write($chunk, false);
                 }
+
                 $this->stream->flush();
             } catch (TransportExceptionInterface $e) {
                 throw $e;
@@ -238,6 +239,7 @@ class SmtpTransport extends AbstractTransport
                 $this->getLogger()->debug(\sprintf('Email transport "%s" stopped', __CLASS__));
                 throw $e;
             }
+
             $mtaResult = $this->executeCommand("\r\n.\r\n", [250]);
             $message->appendDebug($this->stream->getDebug());
             $this->lastMessageTime = microtime(true);
@@ -267,6 +269,7 @@ class SmtpTransport extends AbstractTransport
         if ($smtputf8 && !$this->serverSupportsSmtpUtf8()) {
             throw new InvalidArgumentException('The SMTP server does not support the SMTPUTF8 extension required to send to addresses with non-ASCII characters in their local-part.');
         }
+
         $this->executeCommand(\sprintf("MAIL FROM:<%s>%s\r\n", $address, $smtputf8 ? ' SMTPUTF8' : ''), [250]);
     }
 
@@ -428,6 +431,7 @@ class SmtpTransport extends AbstractTransport
 
             sleep($sleep);
         }
+
         $this->start();
         $this->restartCounter = 0;
     }

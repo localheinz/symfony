@@ -141,6 +141,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
         if (!preg_match('/^O:36:"Symfony\\\\Component\\\\Messenger\\\\Envelope":(\d+):\{/', $body, $m)) {
             return null;
         }
+
         $offset = \strlen($m[0]);
         $count = (int) $m[1];
 
@@ -177,6 +178,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                 if (!preg_match('/\G[OCE]:(\d+):"/A', $body, $m, 0, $offset)) {
                     return null;
                 }
+
                 $kind = $body[$offset];
                 $nameLen = (int) $m[1];
                 $nameOffset = $offset + \strlen($m[0]);
@@ -192,6 +194,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                     if (!$colon = strpos($name, ':')) {
                         return null;
                     }
+
                     $name = substr($name, 0, $colon);
                 }
 
@@ -238,6 +241,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
         } else {
             $prevUnserializeHandler = ini_set('unserialize_callback_func', self::class.'::handleUnserializeCallback');
         }
+
         $prevErrorHandler = set_error_handler(static function ($type, $msg, $file, $line, $context = []) use (&$prevErrorHandler) {
             if (__FILE__ === $file && !\in_array($type, [\E_DEPRECATED, \E_USER_DEPRECATED], true)) {
                 throw new \ErrorException($msg, 0, $type, $file, $line);
@@ -360,9 +364,11 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                 if (0 === $depth) {
                     return true;
                 }
+
                 if (($body[$offset] ?? '') !== '}') {
                     return false;
                 }
+
                 ++$offset;
                 unset($remaining[$depth--]);
             }
@@ -372,6 +378,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
             if (!isset($body[$offset])) {
                 return false;
             }
+
             $sep = null;
 
             switch ($kind = $body[$offset]) {
@@ -387,6 +394,7 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                             return false;
                         }
                     }
+
                     $remaining[$depth] -= substr_count($body, ';', $offset, $end - $offset) - 1;
                     $offset = $end;
                     break;
@@ -395,13 +403,16 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                     if (':' !== ($body[$offset + 1] ?? '')) {
                         return false;
                     }
+
                     $d = strspn($body, '0123456789', $offset + 2);
                     if (0 === $d || '{' !== ($body[$offset + 3 + $d] ?? '') || ':' !== $body[$offset + 2 + $d]) {
                         return false;
                     }
+
                     if (++$depth > $maxDepth) {
                         return false;
                     }
+
                     $remaining[$depth] = (int) substr($body, $offset + 2, $d) << 1;
                     $offset += 4 + $d;
                     break;
@@ -417,19 +428,23 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                     if (':' !== ($body[$offset + 1] ?? '')) {
                         return false;
                     }
+
                     $d = strspn($body, '0123456789', $offset + 2);
                     if (0 === $d || '"' !== ($body[$offset + 3 + $d] ?? '') || ':' !== $body[$offset + 2 + $d]) {
                         return false;
                     }
+
                     $offset += 4 + $d + (int) substr($body, $offset + 2, $d);
                     if (($body[$offset + 1] ?? '') !== $sep || '"' !== $body[$offset]) {
                         return false;
                     }
+
                     $offset += 2;
                     if (';' === $sep) {
                         if ('E' === $kind) {
                             $enumCasesAndSerializables[$start] = $offset;
                         }
+
                         break;
                     }
 
@@ -437,12 +452,14 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                     if (0 === $d || '{' !== ($body[$offset + 1 + $d] ?? '') || ':' !== $body[$offset + $d]) {
                         return false;
                     }
+
                     $count = (int) substr($body, $offset, $d);
                     $offset += 2 + $d;
                     if ('O' === $kind) {
                         if (++$depth > $maxDepth) {
                             return false;
                         }
+
                         $remaining[$depth] = $count << 1;
                     } else {
                         // C: opaque payload of $count bytes followed by `}`.
@@ -450,9 +467,11 @@ class PhpSerializer implements SerializerInterface, MessageTypeAwareSerializerIn
                         if (($body[$offset] ?? '') !== '}') {
                             return false;
                         }
+
                         ++$offset;
                         $enumCasesAndSerializables[$start] = $offset;
                     }
+
                     break;
 
                 default:

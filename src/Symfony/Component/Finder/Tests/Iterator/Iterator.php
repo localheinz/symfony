@@ -20,6 +20,7 @@ class Iterator implements \Iterator
         foreach ($values as $value) {
             $this->attach(new \SplFileInfo($value));
         }
+
         $this->rewind();
     }
 

@@ -452,6 +452,7 @@ final class ConstraintViolationAssertion
         foreach ($this->assertions as $assertion) {
             $expected[] = $assertion->getViolation();
         }
+
         $expected[] = $this->getViolation();
 
         $violations = iterator_to_array($this->context->getViolations());

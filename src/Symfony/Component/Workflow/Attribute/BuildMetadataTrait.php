@@ -32,6 +32,7 @@ trait BuildMetadataTrait
         if (null === $description) {
             return $metadata;
         }
+
         if (\array_key_exists('description', $metadata)) {
             throw new LogicException(\sprintf('The "description" argument of "#[%s]" cannot be used together with a "description" key in its "metadata" argument.', self::class));
         }

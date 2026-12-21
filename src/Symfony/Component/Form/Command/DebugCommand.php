@@ -101,6 +101,7 @@ class DebugCommand extends Command
                 $options['core_types'] = $this->filterTypesByDeprecated($options['core_types']);
                 $options['service_types'] = $this->filterTypesByDeprecated($options['service_types']);
             }
+
             $options['extensions'] = $this->extensions;
             $options['guessers'] = $this->guessers;
             foreach ($options as $k => $list) {
@@ -110,6 +111,7 @@ class DebugCommand extends Command
             if ((!class_exists($class) || !is_subclass_of($class, FormTypeInterface::class)) && !\in_array($class, $this->dataClassTypes, true)) {
                 $class = $this->getFqcnTypeClass($input, $io, $class);
             }
+
             $resolvedType = $this->formRegistry->getType($class);
 
             if ($option = $input->getArgument('option')) {
@@ -124,6 +126,7 @@ class DebugCommand extends Command
                         } else {
                             $message .= "\n\nDid you mean one of these?\n    ";
                         }
+
                         $message .= implode("\n    ", $alternatives);
                     }
 
@@ -159,14 +162,17 @@ class DebugCommand extends Command
                 } else {
                     $message .= "\n\nDid you mean one of these?\n    ";
                 }
+
                 $message .= implode("\n    ", $alternatives);
             }
 
             throw new InvalidArgumentException($message);
         }
+
         if (1 === $count) {
             return $classes[0];
         }
+
         if (!$input->isInteractive()) {
             throw new InvalidArgumentException(\sprintf("The type \"%s\" is ambiguous.\n\nDid you mean one of these?\n    %s.", $shortClassName, implode("\n    ", $classes)));
         }

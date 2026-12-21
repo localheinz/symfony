@@ -88,9 +88,11 @@ final class RegisterAutoconfigureAttributesPass implements CompilerPassInterface
                     }
                 }
             }
+
             if (isset($attribute['resourceTags'])) {
                 $attribute['resource_tags'] = $attribute['resourceTags'];
             }
+
             unset($attribute['resourceTags']);
 
             $parseDefinitions->invoke(

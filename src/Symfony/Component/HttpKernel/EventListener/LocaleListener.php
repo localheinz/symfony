@@ -66,6 +66,7 @@ class LocaleListener implements EventSubscriberInterface
             if ($request->getLanguages() && $preferredLanguage = $request->getPreferredLanguage($this->enabledLocales)) {
                 $request->setLocale($preferredLanguage);
             }
+
             $request->attributes->set('_vary_by_language', true);
         }
     }

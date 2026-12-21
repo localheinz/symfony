@@ -127,6 +127,7 @@ class JsonResponse extends Response
             if ('Exception' === $e::class && str_starts_with($e->getMessage(), 'Failed calling ')) {
                 throw $e->getPrevious() ?: $e;
             }
+
             throw $e;
         }
 

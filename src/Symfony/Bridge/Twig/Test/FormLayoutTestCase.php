@@ -68,6 +68,7 @@ abstract class FormLayoutTestCase extends FormIntegrationTestCase
         if (!$loaded) {
             $this->fail(\sprintf("Failed loading HTML:\n\n%s", $html));
         }
+
         $xpath = new \DOMXPath($dom);
         $nodeList = $xpath->evaluate('/root'.$expression);
 

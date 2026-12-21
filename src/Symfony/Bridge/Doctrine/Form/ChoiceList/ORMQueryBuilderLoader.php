@@ -96,11 +96,13 @@ class ORMQueryBuilderLoader implements EntityLoaderInterface
                         throw new TransformationFailedException(\sprintf('Failed to transform "%s" into "%s".', $value, $type), 0, $e);
                     }
                 }
+
                 unset($value);
             }
         } else {
             $parameterType = ArrayParameterType::STRING;
         }
+
         if (!$values) {
             return [];
         }

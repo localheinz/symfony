@@ -729,6 +729,7 @@ final class PhpGenerator
         if (isset($context['readers'][$node->getIdentifier()])) {
             return '';
         }
+
         $context['readers'][$node->getIdentifier()] = true;
         $php = $this->line('$readers['.$identifier.'] = static function ($stream, $offset, $length'.($this->isCyclic($node, $context) ? ', $nested, $decoded' : '').') use (&$providers, &$denormalizers, &$validators) {', $context)
             .$this->line('    $contents = \\'.Decoder::class.'::readStream($stream, $offset, $length);', $context)
@@ -762,6 +763,7 @@ final class PhpGenerator
         if (!$this->isStructured($node) || isset($context['validators'][$node->getIdentifier()])) {
             return '';
         }
+
         $context['validators'][$node->getIdentifier()] = true;
         $accessor = '$validators['.var_export($node->getIdentifier(), true).']';
         // $nested is what splitting the parent value returned about the value, so that splitting the value skips the nested collections read already
@@ -798,6 +800,7 @@ final class PhpGenerator
                 // json_decode() keeps the last value of a duplicated key, so the keys of the first value can be missing
                 $php .= $this->line('        $validators['.var_export($child->getIdentifier(), true).']($stream, $v[0], $v[1], \\is_array($data) ? ($data[$k] ?? null) : ($data->{$k} ?? null), $v[2]);', $context);
             }
+
             $php .= $this->line('    }', $context).$this->line('}', $context);
             $children[] = $child;
         } elseif ($node instanceof ObjectNode) {
@@ -809,14 +812,17 @@ final class PhpGenerator
                     $structured[$name] = $property['value'];
                 }
             }
+
             if ($structured) {
                 $php .= $this->line('        match ($k) {', $context);
                 foreach ($structured as $name => $child) {
                     $php .= $this->line('            '.var_export((string) $name, true).' => $validators['.var_export($child->getIdentifier(), true).']($stream, $v[0], $v[1], $data->{$k} ?? null, $v[2]),', $context);
                     $children[] = $child;
                 }
+
                 $php .= $this->line('            default => null,', $context).$this->line('        };', $context);
             }
+
             $php .= $this->line('    }', $context).$this->line('}', $context);
         }
 

@@ -65,8 +65,10 @@ final class TraceableFirewallListener extends FirewallListener implements ResetI
                         if ($listener instanceof TraceableAuthenticatorManagerListener) {
                             $contextAuthenticatorManagerListener ??= $listener;
                         }
+
                         $contextWrappedListeners[] = new WrappedLazyListener($listener);
                     }
+
                     $this->listeners = $contextWrappedListeners;
                 }, $listener, FirewallContext::class)();
 
@@ -79,6 +81,7 @@ final class TraceableFirewallListener extends FirewallListener implements ResetI
                 if ($listener instanceof TraceableAuthenticatorManagerListener) {
                     $this->authenticatorManagerListener ??= $listener;
                 }
+
                 $wrappedListener = new WrappedLazyListener($listener);
                 $this->wrappedListeners[] = $wrappedListener;
 

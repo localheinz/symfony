@@ -409,6 +409,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
         for ($i = $startIndex; $i < $endIndex; ++$i) {
             $maxLabelWidth = max($maxLabelWidth, AnsiUtils::visibleWidth($this->getFilteredItem($i)['label']));
         }
+
         $labelColumnWidth = min(30, $maxLabelWidth);
 
         $rowsByIndex = [];
@@ -425,6 +426,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
             if ($i === $start && $clamp > 0) {
                 $rows = \array_slice($rows, 0, \count($rows) - $clamp);
             }
+
             // The prefix is wider than very narrow widgets, so clamp every
             // physical row to the pane width.
             foreach ($rows as $row) {
@@ -454,6 +456,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
             if ($used + $additionalRows > $budget) {
                 break;
             }
+
             $used += $additionalRows;
             --$start;
         }
@@ -464,6 +467,7 @@ class SelectListWidget extends AbstractWidget implements FocusableInterface, Ver
             if ($used + $additionalRows > $budget) {
                 break;
             }
+
             $used += $additionalRows;
             ++$end;
         }

@@ -64,6 +64,7 @@ class CodePointString extends AbstractUnicodeString
             $rx .= '.{65535}';
             $length -= 65535;
         }
+
         $rx .= '.{'.$length.'})/us';
 
         $str = clone $this;

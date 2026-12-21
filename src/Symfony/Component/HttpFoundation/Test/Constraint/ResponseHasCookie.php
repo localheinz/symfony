@@ -30,6 +30,7 @@ final class ResponseHasCookie extends Constraint
         if ('/' !== $this->path) {
             $str .= \sprintf(' with path "%s"', $this->path);
         }
+
         if ($this->domain) {
             $str .= \sprintf(' for domain "%s"', $this->domain);
         }

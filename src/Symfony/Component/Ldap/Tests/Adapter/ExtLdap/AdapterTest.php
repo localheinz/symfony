@@ -219,6 +219,7 @@ class AdapterTest extends LdapTestCase
             } catch (LdapException $exc) {
                 // ignored
             }
+
             $entries[] = $entry;
         }
 

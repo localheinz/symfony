@@ -30,6 +30,7 @@ class ErrorLoggerCompilerPass implements CompilerPassInterface
         if ($container->hasDefinition('monolog.logger.php') && null !== $definition->getArgument(0)) {
             $definition->replaceArgument(0, new Reference('monolog.logger.php'));
         }
+
         if ($container->hasDefinition('monolog.logger.deprecation')) {
             $definition->replaceArgument(5, new Reference('monolog.logger.deprecation'));
         }

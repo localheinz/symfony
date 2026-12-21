@@ -268,12 +268,14 @@ class PhpDumper extends Dumper
                     $ids[$id] = true;
                 }
             }
+
             if ($ids = array_keys($ids)) {
                 sort($ids);
                 $c = "<?php\n\nreturn [\n";
                 foreach ($ids as $id) {
                     $c .= '    '.$this->doExport($id)." => true,\n";
                 }
+
                 $files['removed-ids.php'] = $c."];\n";
             }
 
@@ -285,6 +287,7 @@ class PhpDumper extends Dumper
                         $preloadedFiles[$file] = $file;
                     }
                 }
+
                 foreach ($proxyClasses as $file => $c) {
                     $files[$file] = "<?php\n".$c;
                     $preloadedFiles[$file] = $file;
@@ -312,6 +315,7 @@ class PhpDumper extends Dumper
                     $preloadedFiles[$file] = "Container{$hash}/{$file}";
                 }
             }
+
             $namespaceLine = $this->namespace ? "\nnamespace {$this->namespace};\n" : '';
             $time = $options['build_time'];
             $id = hash('crc32', $hash.$time);
@@ -348,6 +352,7 @@ class PhpDumper extends Dumper
                     if (!$class || str_contains($class, '$') || \in_array($class, ['int', 'float', 'string', 'bool', 'resource', 'object', 'array', 'null', 'callable', 'iterable', 'mixed', 'void', 'never'], true)) {
                         continue;
                     }
+
                     if (!(class_exists($class, false) || interface_exists($class, false) || trait_exists($class, false)) || (new \ReflectionClass($class))->isUserDefined()) {
                         $code[$options['class'].'.preload.php'] .= \sprintf("\$classes[] = '%s';\n", $class);
                     }
@@ -407,6 +412,7 @@ class PhpDumper extends Dumper
                 $unusedEnvs[] = $env;
             }
         }
+
         if ($unusedEnvs) {
             throw new EnvParameterException($unusedEnvs, null, 'Environment variables "%s" are never used. Please, check your container\'s configuration.');
         }
@@ -544,16 +550,20 @@ class PhpDumper extends Dumper
         if (isset($lineage[$class])) {
             return;
         }
+
         if (!$r = $this->container->getReflectionClass($class, false)) {
             return;
         }
+
         if (is_a($class, $this->baseClass, true)) {
             return;
         }
+
         $file = $r->getFileName();
         if ($file && str_ends_with($file, ') : eval()\'d code')) {
             $file = substr($file, 0, strrpos($file, '(', -17));
         }
+
         if (!$file || $this->doExport($file) === $exportedFile = $this->export($file)) {
             return;
         }
@@ -586,10 +596,12 @@ class PhpDumper extends Dumper
             if (!$definition = $this->isProxyCandidate($definition, $asGhostObject, $id)) {
                 continue;
             }
+
             // the proxy class name derives from the "proxy" tags too, so one class can need several proxies
             if (isset($alreadyGenerated[$asGhostObject][$class = $definition->getClass()][$tags = serialize($definition->getTag('proxy'))])) {
                 continue;
             }
+
             $alreadyGenerated[$asGhostObject][$class][$tags] = true;
 
             if ($this->container->isTrackingResources()) {
@@ -597,15 +609,18 @@ class PhpDumper extends Dumper
                     if (!$r = $this->container->getReflectionClass($r)) {
                         continue;
                     }
+
                     do {
                         if ($file = $r->getFileName()) {
                             if (str_ends_with($file, ') : eval()\'d code')) {
                                 $file = substr($file, 0, strrpos($file, '(', -17));
                             }
+
                             if (is_file($file)) {
                                 $this->container->addResource(new FileResource($file));
                             }
                         }
+
                         $r = $r->getParentClass() ?: null;
                     } while ($r?->isUserDefined());
                 }
@@ -624,6 +639,7 @@ class PhpDumper extends Dumper
                     if ($this->inlineFactories) {
                         $this->inlinedRequires[$file] = true;
                     }
+
                     $code .= \sprintf("include_once %s;\n", $file);
                 }
 
@@ -752,9 +768,11 @@ class PhpDumper extends Dumper
         if ($definition->hasErrors()) {
             return true;
         }
+
         if ($definition->isSynthetic() || $definition->getFile() || $definition->getMethodCalls() || $definition->getProperties() || $definition->getConfigurator()) {
             return false;
         }
+
         if ($definition->isDeprecated() || $definition->isLazy() || $definition->getFactory() || 3 < \count($definition->getArguments())) {
             return false;
         }
@@ -763,17 +781,21 @@ class PhpDumper extends Dumper
             if (!$arg || $arg instanceof Parameter) {
                 continue;
             }
+
             if (\is_array($arg) && 3 >= \count($arg)) {
                 foreach ($arg as $k => $v) {
                     if ($this->dumpValue($k) !== $this->dumpValue($k, false)) {
                         return false;
                     }
+
                     if (!$v || $v instanceof Parameter) {
                         continue;
                     }
+
                     if ($v instanceof Reference && $this->container->has($id = (string) $v) && $this->container->findDefinition($id)->isSynthetic()) {
                         continue;
                     }
+
                     if (!\is_scalar($v) || $this->dumpValue($v) !== $this->dumpValue($v, false)) {
                         return false;
                     }
@@ -825,6 +847,7 @@ class PhpDumper extends Dumper
                     $witherAssignation = \sprintf('$container->%s[%s] = ', $definition->isPublic() ? 'services' : 'privates', $this->doExport($sharedNonLazyId));
                     $this->sharesBeforeSetup = true;
                 }
+
                 $witherAssignation .= \sprintf('$%s = ', $variableName);
             }
 
@@ -975,6 +998,7 @@ class PhpDumper extends Dumper
                         $code .= \sprintf("self::%s(...);\n\n", $asFile ? 'do' : $methodName);
                     }
                 }
+
                 $lazyLoad = $asGhostObject ? '$proxy' : 'false';
 
                 $factoryCode = $asFile ? \sprintf('self::do($container, %s)', $lazyLoad) : \sprintf('self::%s($container, %s)', $methodName, $lazyLoad);
@@ -1180,6 +1204,7 @@ class PhpDumper extends Dumper
             if (!([$file, $code] = $services[$id]) || null !== $file) {
                 continue;
             }
+
             if ($definition->isPublic()) {
                 $publicServices .= $code;
             } elseif (!$this->isTrivialInstance($definition) || isset($this->locatedIds[$id])) {
@@ -1350,6 +1375,7 @@ class PhpDumper extends Dumper
         if ($this->container->getParameterBag()->all()) {
             $code .= "        \$this->parameters = \$this->getDefaultParameters();\n\n";
         }
+
         $code .= "        \$this->services = \$this->privates = [];\n";
 
         $code .= $this->addSyntheticIds();
@@ -1441,9 +1467,11 @@ class PhpDumper extends Dumper
                 $ids[$id] = true;
             }
         }
+
         if (!$ids) {
             return '';
         }
+
         if ($this->asFiles) {
             $code = "require \$this->containerDir.\\DIRECTORY_SEPARATOR.'removed-ids.php'";
         } else {
@@ -1454,6 +1482,7 @@ class PhpDumper extends Dumper
                 if (preg_match(ContainerBuilder::ANONYMOUS_ID_REGEXP, $id)) {
                     continue;
                 }
+
                 $code .= '            '.$this->doExport($id)." => true,\n";
             }
 
@@ -1479,6 +1508,7 @@ class PhpDumper extends Dumper
         if (!$deprecated = $bag->allDeprecated()) {
             return '';
         }
+
         $code = '';
         ksort($deprecated);
         foreach ($deprecated as $param => $deprecation) {
@@ -1497,6 +1527,7 @@ class PhpDumper extends Dumper
         if (!$nonEmpty = $bag->allNonEmpty()) {
             return '';
         }
+
         $code = '';
         ksort($nonEmpty);
         foreach ($nonEmpty as $param => $message) {
@@ -1520,6 +1551,7 @@ class PhpDumper extends Dumper
             if (!$id->isDeprecated()) {
                 continue;
             }
+
             $code .= '            '.$this->doExport($alias).' => '.$this->doExport($this->generateMethodName($alias)).",\n";
         }
 
@@ -1555,6 +1587,7 @@ class PhpDumper extends Dumper
             while (isset($aliases[$id])) {
                 $id = (string) $aliases[$id];
             }
+
             $code .= '            '.$this->doExport($alias).' => '.$this->doExport($id).",\n";
         }
 
@@ -1569,6 +1602,7 @@ class PhpDumper extends Dumper
             if (!$definition->isDeprecated()) {
                 continue;
             }
+
             $public = $definition->isPublic() ? 'public' : 'private';
             $id = (string) $definition;
             $methodNameAlias = $this->generateMethodName($alias);
@@ -1641,6 +1675,7 @@ class PhpDumper extends Dumper
         if (Container::class === $this->baseClass) {
             return false;
         }
+
         $r = $this->container->getReflectionClass($this->baseClass, false);
 
         return null !== $r
@@ -1664,6 +1699,7 @@ class PhpDumper extends Dumper
             if ($key !== $resolvedKey = $this->container->resolveEnvPlaceholders($key)) {
                 throw new InvalidArgumentException(\sprintf('Parameter name cannot use env parameters: "%s".', $resolvedKey));
             }
+
             $hasEnum = false;
             $export = $this->exportParameters([$value], '', 12, $hasEnum);
             $export = explode('0 => ', substr(rtrim($export, " ]\n"), 2, -1), 2);
@@ -1675,6 +1711,7 @@ class PhpDumper extends Dumper
                 $php[] = \sprintf('%s%s => %s,', $export[0], $this->export($key), $export[1]);
             }
         }
+
         $parameters = \sprintf("[\n%s\n%s]", implode("\n", $php), str_repeat(' ', 8));
 
         $code = <<<'EOF'
@@ -1846,8 +1883,10 @@ class PhpDumper extends Dumper
             if (!$this->container->hasDefinition($service)) {
                 return 'false';
             }
+
             $conditions[] = \sprintf('isset($container->%s[%s])', $this->container->getDefinition($service)->isPublic() ? 'services' : 'privates', $this->doExport($service));
         }
+
         foreach (ContainerBuilder::getServiceConditionals($value) as $service) {
             if ($this->container->hasDefinition($service) && !$this->container->getDefinition($service)->isPublic()) {
                 continue;
@@ -1927,6 +1966,7 @@ class PhpDumper extends Dumper
             if ($value && $interpolate && false !== $param = array_search($value, $this->container->getParameterBag()->all(), true)) {
                 return $this->dumpValue("%$param%");
             }
+
             $isList = array_is_list($value);
             $code = [];
             foreach ($value as $k => $v) {
@@ -2022,15 +2062,18 @@ class PhpDumper extends Dumper
                         if ($v instanceof LazyProxyArgument) {
                             $v = $v->getValues()[2] ?? $v;
                         }
+
                         if (!$v instanceof Reference) {
                             $serviceMap .= \sprintf("\n            %s => [%s],", $this->export($k), $this->dumpValue($v));
                             $serviceTypes .= \sprintf("\n            %s => '?',", $this->export($k));
                             continue;
                         }
+
                         $id = (string) $v;
                         while ($this->container->hasAlias($id)) {
                             $id = (string) $this->container->getAlias($id);
                         }
+
                         $definition = $this->container->getDefinition($id);
                         $load = !($definition->hasErrors() && $e = $definition->getErrors()) ? $this->asFiles && !$this->inlineFactories && !$this->isHotPath($definition) : reset($e);
                         $serviceMap .= \sprintf("\n            %s => [%s, %s, %s, %s],",
@@ -2043,6 +2086,7 @@ class PhpDumper extends Dumper
                         $serviceTypes .= \sprintf("\n            %s => %s,", $this->export($k), $this->export($v instanceof TypedReference ? $v->getType() : '?'));
                         $this->locatedIds[$id] = true;
                     }
+
                     $this->addGetService = true;
 
                     return \sprintf('new \%s($container->getService ??= $container->getService(...), [%s%s], [%s%s])', ServiceLocator::class, $serviceMap, $serviceMap ? "\n        " : '', $serviceTypes, $serviceTypes ? "\n        " : '');
@@ -2054,15 +2098,19 @@ class PhpDumper extends Dumper
             if ($value->hasErrors() && $e = $value->getErrors()) {
                 return \sprintf('throw new RuntimeException(%s)', $this->export(reset($e)));
             }
+
             if ($this->definitionVariables?->offsetExists($value)) {
                 return $this->dumpValue($this->definitionVariables[$value], $interpolate);
             }
+
             if ($value->getMethodCalls()) {
                 throw new RuntimeException('Cannot dump definitions which have method calls.');
             }
+
             if ($value->getProperties()) {
                 throw new RuntimeException('Cannot dump definitions which have properties.');
             }
+
             if (null !== $value->getConfigurator()) {
                 throw new RuntimeException('Cannot dump definitions which have a configurator.');
             }
@@ -2123,6 +2171,7 @@ class PhpDumper extends Dumper
         if (str_contains($class, '$')) {
             return \sprintf('${($_ = %s) && false ?: "_"}', $class);
         }
+
         if (!str_starts_with($class, "'") || !preg_match('/^\'(?:\\\{2})?[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*(?:\\\{2}[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*)*\'$/', $class)) {
             throw new RuntimeException(\sprintf('Cannot dump definition because of invalid class name (%s).', $class ?: 'n/a'));
         }
@@ -2170,10 +2219,12 @@ class PhpDumper extends Dumper
                 if ($definition->hasErrors() && $e = $definition->getErrors()) {
                     return \sprintf('throw new RuntimeException(%s)', $this->export(reset($e)));
                 }
+
                 $code = $this->addNewInstance($definition, '', $id);
                 if ($definition->isShared() && !isset($this->singleUsePrivateIds[$id])) {
                     return \sprintf('($container->%s[%s] ??= %s)', $definition->isPublic() ? 'services' : 'privates', $this->doExport($id), $code);
                 }
+
                 $code = "($code)";
             } else {
                 $code = $this->asFiles && !$this->inlineFactories && !$this->isHotPath($definition) ? "\$container->load('%s')" : 'self::%s($container)';
@@ -2184,15 +2235,18 @@ class PhpDumper extends Dumper
                     $code = \sprintf('(isset(%s) ? %1$s($container) : %s)', $factory, $code);
                 }
             }
+
             if ($definition->isShared() && !isset($this->singleUsePrivateIds[$id])) {
                 $code = \sprintf('($container->%s[%s] ?? %s)', $definition->isPublic() ? 'services' : 'privates', $this->doExport($id), $code);
             }
 
             return $code;
         }
+
         if (null !== $reference && ContainerInterface::IGNORE_ON_UNINITIALIZED_REFERENCE === $reference->getInvalidBehavior()) {
             return 'null';
         }
+
         if (null !== $reference && ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE < $reference->getInvalidBehavior()) {
             $code = \sprintf('$container->get(%s, ContainerInterface::NULL_ON_INVALID_REFERENCE)', $this->doExport($id));
         } else {
@@ -2279,6 +2333,7 @@ class PhpDumper extends Dumper
             if (!class_exists(\Symfony\Component\ExpressionLanguage\ExpressionLanguage::class)) {
                 throw new LogicException('Unable to use expressions as the Symfony ExpressionLanguage component is not installed. Try running "composer require symfony/expression-language".');
             }
+
             $providers = $this->container->getExpressionLanguageProviders();
             $this->expressionLanguage = new ExpressionLanguage(null, $providers, function ($arg) {
                 $id = '""' === substr_replace($arg, '', 1, -1) ? stripcslashes(substr($arg, 1, -1)) : null;
@@ -2310,11 +2365,13 @@ class PhpDumper extends Dumper
         if ($node->getValue()->isPublic()) {
             return false;
         }
+
         $ids = [];
         foreach ($node->getInEdges() as $edge) {
             if (!$value = $edge->getSourceNode()->getValue()) {
                 continue;
             }
+
             if ($edge->isLazy() || !$value instanceof Definition || !$value->isShared() || $edge->isFromMultiUseArgument()) {
                 return false;
             }
@@ -2324,6 +2381,7 @@ class PhpDumper extends Dumper
             if ($this->getProxyDumper()->isProxyCandidate($value)) {
                 return false;
             }
+
             $ids[$edge->getSourceNode()->getId()] = true;
         }
 
@@ -2370,6 +2428,7 @@ class PhpDumper extends Dumper
         if ($shouldCacheValue && isset($this->exportedVariables[$value])) {
             return $this->exportedVariables[$value];
         }
+
         if (\is_string($value) && str_contains($value, "\n")) {
             $cleanParts = explode("\n", $value);
             $cleanParts = array_map(static fn ($part) => var_export($part, true), $cleanParts);
@@ -2386,6 +2445,7 @@ class PhpDumper extends Dumper
                     $export = substr_replace($export, '', 23, 7);
                 }
             }
+
             if (str_starts_with($export, "''.")) {
                 $export = substr($export, 3);
             }
@@ -2445,6 +2505,7 @@ class PhpDumper extends Dumper
             if ($class = $definition->getClass()) {
                 $classes[] = trim($class, '\\');
             }
+
             $factory = $definition->getFactory();
 
             if (\is_string($factory) && !str_starts_with($factory, '@=') && str_contains($factory, '::')) {
@@ -2507,6 +2568,7 @@ class PhpDumper extends Dumper
                     $token = $tokens[++$i];
                     $output .= isset($token[1]) && 'b"' !== $token ? $token[1] : $token;
                 } while (\T_END_HEREDOC !== $token[0]);
+
                 $rawChunk = '';
             } elseif (\T_WHITESPACE === $token[0]) {
                 if ($ignoreSpace) {
@@ -2521,6 +2583,7 @@ class PhpDumper extends Dumper
                 if (!\in_array($rawChunk[\strlen($rawChunk) - 1], [' ', "\n", "\r", "\t"], true)) {
                     $rawChunk .= ' ';
                 }
+
                 $ignoreSpace = true;
             } else {
                 $rawChunk .= $token[1];

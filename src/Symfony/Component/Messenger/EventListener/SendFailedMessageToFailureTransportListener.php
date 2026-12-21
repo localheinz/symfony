@@ -54,6 +54,7 @@ class SendFailedMessageToFailureTransportListener implements EventSubscriberInte
         if (($stamp = $envelope->last(SentToFailureTransportStamp::class)) && $stamp->getOriginalReceiverName() === $event->getReceiverName()) {
             return;
         }
+
         if (($this->failureTransportsByName[$event->getReceiverName()] ?? null) === $event->getReceiverName()) {
             return;
         }

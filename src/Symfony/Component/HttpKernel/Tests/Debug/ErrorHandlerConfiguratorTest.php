@@ -234,6 +234,7 @@ class ErrorHandlerConfiguratorTest extends TestCase
         foreach ($types as $type => $level) {
             $handled[] = $handler->handleError($type, 'Error', __FILE__, __LINE__);
         }
+
         if (!$logger && !$deprecationLogger) {
             $this->assertSame([false, false, false, false], $handled);
 

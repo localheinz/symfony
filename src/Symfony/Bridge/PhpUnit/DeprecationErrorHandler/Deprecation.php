@@ -72,6 +72,7 @@ class Deprecation
                     $file = $trace[3]['file'];
                     array_splice($trace, 1, 2);
                 }
+
                 break;
         }
 
@@ -119,6 +120,7 @@ class Deprecation
         } finally {
             restore_error_handler();
         }
+
         if ($parsedMsg && isset($parsedMsg['deprecation'])) {
             $this->message = $parsedMsg['deprecation'];
             $this->originClass = $parsedMsg['class'];
@@ -126,6 +128,7 @@ class Deprecation
             if (isset($parsedMsg['files_stack'])) {
                 $this->originalFilesStack = $parsedMsg['files_stack'];
             }
+
             // If the deprecation has been triggered via
             // \Symfony\Bridge\PhpUnit\Legacy\SymfonyTestsListenerTrait::endTest()
             // then we need to use the serialized information to determine
@@ -157,6 +160,7 @@ class Deprecation
         if (!isset($line['class'])) {
             return true;
         }
+
         $class = $line['class'];
 
         return 'ReflectionMethod' === $class || str_starts_with($class, 'PHPUnit\\');
@@ -238,6 +242,7 @@ class Deprecation
         if ('Function ReflectionType::__toString() is deprecated' !== $this->message) {
             return false;
         }
+
         if (isset($this->trace[1]['class'])) {
             return str_starts_with($this->trace[1]['class'], 'PHPUnit\\');
         }
@@ -256,31 +261,39 @@ class Deprecation
             // the triggering file must be used for language deprecations
             return self::TYPE_INDIRECT;
         }
+
         if (self::PATH_TYPE_SELF === $pathType) {
             return self::TYPE_SELF;
         }
+
         if (self::PATH_TYPE_UNDETERMINED === $pathType) {
             return self::TYPE_UNDETERMINED;
         }
+
         $erroringFile = $erroringPackage = null;
 
         foreach ($this->getOriginalFilesStack() as $file) {
             if ('-' === $file || 'Standard input code' === $file || !realpath($file)) {
                 continue;
             }
+
             if (self::PATH_TYPE_SELF === $pathType = $this->getPathType($file)) {
                 return self::TYPE_DIRECT;
             }
+
             if (self::PATH_TYPE_UNDETERMINED === $pathType) {
                 return self::TYPE_UNDETERMINED;
             }
+
             if (null !== $erroringFile && null !== $erroringPackage) {
                 $package = $this->getPackage($file);
                 if ('composer' !== $package && $package !== $erroringPackage) {
                     return self::TYPE_INDIRECT;
                 }
+
                 continue;
             }
+
             $erroringFile = $file;
             $erroringPackage = $this->getPackage($file);
         }
@@ -336,6 +349,7 @@ class Deprecation
             if (class_exists(DebugClassLoader::class, false)) {
                 self::$vendors[] = \dirname((new \ReflectionClass(DebugClassLoader::class))->getFileName());
             }
+
             foreach (get_declared_classes() as $class) {
                 if ('C' === $class[0] && str_starts_with($class, 'ComposerAutoloaderInit')) {
                     $r = new \ReflectionClass($class);
@@ -354,6 +368,7 @@ class Deprecation
                     }
                 }
             }
+
             foreach ($paths as $path) {
                 foreach (self::$vendors as $vendor) {
                     if (!str_starts_with($path, $vendor)) {
@@ -385,6 +400,7 @@ class Deprecation
         if (false === $realPath && '-' !== $path && 'Standard input code' !== $path) {
             return self::PATH_TYPE_UNDETERMINED;
         }
+
         foreach (self::getVendors() as $vendor) {
             if (str_starts_with($realPath, $vendor) && false !== strpbrk(substr($realPath, \strlen($vendor), 1), '/'.\DIRECTORY_SEPARATOR)) {
                 return self::PATH_TYPE_VENDOR;

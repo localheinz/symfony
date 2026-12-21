@@ -225,6 +225,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
                             $changed[$key] = $key;
                         }
                     }
+
                     $globalParameters = $translated;
 
                     if (!$changed) {
@@ -306,6 +307,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
                 throw $e;
             }
         }
+
         $this->loadFallbackCatalogues($locale);
     }
 
@@ -406,6 +408,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
 
                     throw new RuntimeException(\sprintf('No loader is registered for the "%s" format.', $resource[0]));
                 }
+
                 $this->catalogues[$locale]->addCatalogue($this->loaders[$resource[0]]->load($resource[1], $locale, $resource[2]));
             }
         }
@@ -424,6 +427,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
             foreach ($this->catalogues[$fallback]->getResources() as $resource) {
                 $fallbackCatalogue->addResource($resource);
             }
+
             $current->addFallbackCatalogue($fallbackCatalogue);
             $current = $fallbackCatalogue;
         }
@@ -488,6 +492,7 @@ class Translator implements TranslatorInterface, TranslatorBagInterface, LocaleA
                 $allMessages[$domain.MessageCatalogue::INTL_DOMAIN_SUFFIX] = $intlMessages;
                 $messages = array_diff_key($messages, $intlMessages);
             }
+
             if ($messages) {
                 $allMessages[$domain] = $messages;
             }

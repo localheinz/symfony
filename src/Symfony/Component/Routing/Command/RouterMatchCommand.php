@@ -79,12 +79,15 @@ class RouterMatchCommand extends Command
         if (null !== $method = $input->getOption('method')) {
             $context->setMethod($method);
         }
+
         if (null !== $scheme = $input->getOption('scheme')) {
             $context->setScheme($scheme);
         }
+
         if (null !== $host = $input->getOption('host')) {
             $context->setHost($host);
         }
+
         if (null !== $query = $input->getOption('query')) {
             $context->setQueryString(ltrim($query, '?'));
         }

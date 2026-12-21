@@ -72,6 +72,7 @@ class ReStructuredTextDescriptor extends Descriptor
         if ($option->isNegatable()) {
             $name .= '|\-\-no-'.$option->getName();
         }
+
         if (null !== $option->getShortcut()) {
             $name .= '|-'.str_replace('|', '|-', $option->getShortcut());
         }
@@ -133,6 +134,7 @@ class ReStructuredTextDescriptor extends Descriptor
         foreach ($command->getAliases() as $alias) {
             $this->write('.. _'.$alias.":\n\n");
         }
+
         $this->write(
             $command->getName()."\n"
             .str_repeat($this->subsectionChar, Helper::width($command->getName()))."\n\n"
@@ -168,6 +170,7 @@ class ReStructuredTextDescriptor extends Descriptor
         if ('UNKNOWN' === $application->getName()) {
             return 'Console Tool';
         }
+
         if ('UNKNOWN' !== $application->getVersion()) {
             return \sprintf('%s %s', $application->getName(), $application->getVersion());
         }
@@ -208,6 +211,7 @@ class ReStructuredTextDescriptor extends Descriptor
                 $this->write("\n\n");
                 $this->write($namespace."\n".str_repeat($this->sectionChar, Helper::width($namespace))."\n\n");
             }
+
             $commands = $this->removeAliasesAndHiddenCommands($commands);
 
             $this->write("\n\n");
@@ -251,12 +255,14 @@ class ReStructuredTextDescriptor extends Descriptor
                         unset($namespaceCommands[$key]);
                     }
                 }
+
                 if (!$namespaceCommands) {
                     // If the namespace contained only aliases or hidden commands, skip the namespace.
                     continue;
                 }
             } catch (\Exception) {
             }
+
             $this->visibleNamespaces[] = $namespace['id'];
         }
     }
@@ -268,6 +274,7 @@ class ReStructuredTextDescriptor extends Descriptor
                 unset($commands[$key]);
             }
         }
+
         unset($commands['completion']);
 
         return $commands;

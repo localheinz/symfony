@@ -60,9 +60,11 @@ class DebugHandlersListener implements EventSubscriberInterface
         if ($event instanceof ConsoleEvent && ($this->webMode instanceof \Closure ? ($this->webMode)() : $this->webMode)) {
             return;
         }
+
         if (!$event instanceof KernelEvent ? !$this->firstCall : !$event->isMainRequest()) {
             return;
         }
+
         $this->firstCall = $this->hasTerminatedWithException = false;
         $hasRun = null;
 
@@ -85,11 +87,13 @@ class DebugHandlersListener implements EventSubscriberInterface
                 if ($output instanceof ConsoleOutputInterface) {
                     $output = $output->getErrorOutput();
                 }
+
                 $this->exceptionHandler = static function (\Throwable $e) use ($app, $output) {
                     $app->renderThrowable($e, $output);
                 };
             }
         }
+
         if ($this->exceptionHandler) {
             $handler = set_exception_handler('var_dump');
             $handler = \is_array($handler) ? $handler[0] : null;
@@ -107,11 +111,14 @@ class DebugHandlersListener implements EventSubscriberInterface
                     if (null !== $this->installedExceptionHandler && $previous === $this->installedExceptionHandler[1]) {
                         $previous = $this->installedExceptionHandler[2];
                     }
+
                     $this->installedExceptionHandler = [$handler, $this->exceptionHandler, $previous];
                 }
+
                 if ($configureLoggers) {
                     $this->configuredErrorHandler = \WeakReference::create($handler);
                 }
+
                 if ($configureLoggers && $legacy) {
                     $throwAt = $handler->throwAt(0) | \E_ERROR | \E_CORE_ERROR | \E_COMPILE_ERROR | \E_USER_ERROR | \E_RECOVERABLE_ERROR | \E_PARSE;
                     $loggers = [];
@@ -126,6 +133,7 @@ class DebugHandlersListener implements EventSubscriberInterface
                     $handler->setLoggers($loggers);
                 }
             }
+
             $this->exceptionHandler = null;
         }
     }

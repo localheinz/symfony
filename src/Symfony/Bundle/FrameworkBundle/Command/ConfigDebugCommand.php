@@ -171,6 +171,7 @@ class ConfigDebugCommand extends AbstractConfigCommand
         if ($this->envVarProcessors) {
             $container->set('container.env_var_processors_locator', $this->envVarProcessors);
         }
+
         $container->getCompiler()->compile($container);
 
         return $container;

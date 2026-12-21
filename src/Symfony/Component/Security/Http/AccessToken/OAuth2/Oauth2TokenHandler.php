@@ -410,9 +410,11 @@ final class Oauth2TokenHandler implements AccessTokenHandlerInterface, ResetInte
         if (null !== $this->issuer) {
             $checkers[] = new Checker\IssuerChecker([$this->issuer]);
         }
+
         if ($this->audiences) {
             $checkers[] = new Checker\CallableChecker('aud', fn ($value) => $this->matchesAudience($value));
         }
+
         (new ClaimCheckerManager($checkers))->check($payload, ['iss', 'aud', 'iat', 'token_introspection']);
 
         if (!\is_array($payload['token_introspection'])) {
@@ -541,6 +543,7 @@ final class Oauth2TokenHandler implements AccessTokenHandlerInterface, ResetInte
             if ('' === $value || null === $value) {
                 continue;
             }
+
             $claims[u($claim)->camel()->toString()] = $value;
         }
 

@@ -45,6 +45,7 @@ class TextPartTest extends TestCase
         foreach ($template as $k => $v) {
             $payload .= serialize($k).serialize($v);
         }
+
         $payload .= '}';
         TextPartTestToStringGadget::$fired = false;
 
@@ -293,6 +294,7 @@ class TextPartTest extends TestCase
                 while (!feof($stream)) {
                     yield fread($stream, 16372);
                 }
+
                 stream_filter_remove($filter);
             }
 

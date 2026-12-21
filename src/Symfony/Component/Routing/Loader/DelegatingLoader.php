@@ -60,6 +60,7 @@ class DelegatingLoader extends BaseDelegatingLoader
 
             throw new LoaderLoadException($resource, null, 0, null, $type);
         }
+
         $this->loading = true;
 
         try {
@@ -73,6 +74,7 @@ class DelegatingLoader extends BaseDelegatingLoader
                 if ($this->defaultOptions) {
                     $route->setOptions($route->getOptions() + $this->defaultOptions);
                 }
+
                 if ($this->defaultRequirements) {
                     $route->setRequirements($route->getRequirements() + $this->defaultRequirements);
                 }

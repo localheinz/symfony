@@ -112,6 +112,7 @@ abstract class AbstractHeader implements HeaderInterface
                 foreach (['\\', '"'] as $char) {
                     $phraseStr = str_replace($char, '\\'.$char, $phraseStr);
                 }
+
                 $phraseStr = '"'.$phraseStr.'"';
             } else {
                 // ... otherwise it needs encoding
@@ -121,12 +122,14 @@ abstract class AbstractHeader implements HeaderInterface
                 } else {
                     $usedLength = 0;
                 }
+
                 $phraseStr = $this->encodeWords($header, $string, $usedLength);
             }
         } elseif (str_contains($phraseStr, '(')) {
             foreach (['\\', '"'] as $char) {
                 $phraseStr = str_replace($char, '\\'.$char, $phraseStr);
             }
+
             $phraseStr = '"'.$phraseStr.'"';
         }
 
@@ -155,6 +158,7 @@ abstract class AbstractHeader implements HeaderInterface
                 if (-1 == $usedLength) {
                     $usedLength = \strlen($header->getName().': ') + \strlen($value);
                 }
+
                 $value .= $this->getTokenAsEncodedWord($token, $usedLength);
             } else {
                 $value .= $token;
@@ -187,9 +191,11 @@ abstract class AbstractHeader implements HeaderInterface
                     $tokens[] = $encodedToken;
                     $encodedToken = '';
                 }
+
                 $tokens[] = $token;
             }
         }
+
         if ('' !== $encodedToken) {
             $tokens[] = $encodedToken;
         }
@@ -204,6 +210,7 @@ abstract class AbstractHeader implements HeaderInterface
                 while (preg_match('~^[\t ]+$~', $tokens[$j] ?? '')) {
                     ++$j;
                 }
+
                 $runEndsEncoded = $j > $i && isset($tokens[$j]) && $this->tokenNeedsEncoding($tokens[$j]);
             }
 
@@ -230,6 +237,7 @@ abstract class AbstractHeader implements HeaderInterface
         if (null !== $this->lang) {
             $charsetDecl .= '*'.$this->lang;
         }
+
         $encodingWrapperLength = \strlen('=?'.$charsetDecl.'?'.self::$encoder->getName().'??=');
 
         if ($firstLineOffset >= 75) {

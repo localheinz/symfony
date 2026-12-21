@@ -97,29 +97,37 @@ trait ContentLoaderTrait
         if (isset($config['controller'])) {
             $defaults['_controller'] = $config['controller'];
         }
+
         if (isset($config['template'])) {
             $defaults['_template'] = $config['template'];
         }
+
         if (isset($config['redirect_to_route'])) {
             $defaults['_controller'] = RedirectController::class.'::redirectAction';
             $defaults['route'] = $config['redirect_to_route'];
         }
+
         if (isset($config['redirect_to'])) {
             $defaults['_controller'] = RedirectController::class.'::urlRedirectAction';
             $defaults['path'] = $config['redirect_to'];
         }
+
         if (isset($config['locale'])) {
             $defaults['_locale'] = $config['locale'];
         }
+
         if (isset($config['format'])) {
             $defaults['_format'] = $config['format'];
         }
+
         if (isset($config['utf8'])) {
             $options['utf8'] = $config['utf8'];
         }
+
         if (isset($config['stateless'])) {
             $defaults['_stateless'] = $config['stateless'];
         }
+
         if (isset($config['firewall'])) {
             $defaults['_firewall'] = $config['firewall'];
         }
@@ -162,18 +170,23 @@ trait ContentLoaderTrait
         if (isset($config['controller'])) {
             $defaults['_controller'] = $config['controller'];
         }
+
         if (isset($config['locale'])) {
             $defaults['_locale'] = $config['locale'];
         }
+
         if (isset($config['format'])) {
             $defaults['_format'] = $config['format'];
         }
+
         if (isset($config['utf8'])) {
             $options['utf8'] = $config['utf8'];
         }
+
         if (isset($config['stateless'])) {
             $defaults['_stateless'] = $config['stateless'];
         }
+
         if (isset($config['firewall'])) {
             $defaults['_firewall'] = $config['firewall'];
         }
@@ -194,21 +207,27 @@ trait ContentLoaderTrait
             if (null !== $host) {
                 $this->addHost($subCollection, $host);
             }
+
             if (null !== $condition) {
                 $subCollection->setCondition($condition);
             }
+
             if (null !== $addCondition) {
                 $subCollection->addCondition($addCondition);
             }
+
             if (null !== $schemes) {
                 $subCollection->setSchemes($schemes);
             }
+
             if (null !== $methods) {
                 $subCollection->setMethods($methods);
             }
+
             if (null !== $namePrefix) {
                 $subCollection->addNamePrefix($namePrefix);
             }
+
             $subCollection->addDefaults($defaults);
             $subCollection->addRequirements($requirements);
             $subCollection->addOptions($options);
@@ -226,55 +245,71 @@ trait ContentLoaderTrait
         if (!\is_array($config)) {
             throw new \InvalidArgumentException(\sprintf('The definition of "%s" in "%s" must be an array.', $name, $path));
         }
+
         if (isset($config['alias'])) {
             $this->validateAlias($config, $name, $path);
 
             return;
         }
+
         if ($extraKeys = array_diff(array_keys($config), self::AVAILABLE_KEYS)) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" contains unsupported keys for "%s": "%s". Expected one of: "%s".', $path, $name, implode('", "', $extraKeys), implode('", "', self::AVAILABLE_KEYS)));
         }
+
         if (isset($config['resource']) && isset($config['path'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "resource" key and the "path" key for "%s". Choose between an import and a route definition.', $path, $name));
         }
+
         if (!isset($config['resource']) && isset($config['type'])) {
             throw new \InvalidArgumentException(\sprintf('The "type" key for the route definition "%s" in "%s" is unsupported. It is only available for imports in combination with the "resource" key.', $name, $path));
         }
+
         if (!isset($config['resource']) && !isset($config['path'])) {
             throw new \InvalidArgumentException(\sprintf('You must define a "path" for the route "%s" in file "%s".', $name, $path));
         }
+
         if (isset($config['controller']) && isset($config['defaults']['_controller'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "controller" key and the defaults key "_controller" for "%s".', $path, $name));
         }
+
         if ($shortcutKeys = array_values(array_filter(self::CONTROLLER_SHORTCUT_KEYS, static fn ($key) => isset($config[$key])))) {
             if (isset($config['resource'])) {
                 throw new \InvalidArgumentException(\sprintf('The "%s" key for the import "%s" in "%s" is unsupported. It is only available for route definitions.', $shortcutKeys[0], $name, $path));
             }
+
             if (1 < \count($shortcutKeys)) {
                 throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify more than one of the "%s" keys for "%s".', $path, implode('", "', $shortcutKeys), $name));
             }
+
             if (isset($config['controller']) || isset($config['defaults']['_controller'])) {
                 throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "%s" key and a controller for "%s".', $path, $shortcutKeys[0], $name));
             }
         }
+
         if (isset($config['template']) && isset($config['defaults']['_template'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "template" key and the defaults key "_template" for "%s".', $path, $name));
         }
+
         if (isset($config['redirect_to_route']) && isset($config['defaults']['route'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "redirect_to_route" key and the defaults key "route" for "%s".', $path, $name));
         }
+
         if (isset($config['redirect_to']) && isset($config['defaults']['path'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "redirect_to" key and the defaults key "path" for "%s".', $path, $name));
         }
+
         if (isset($config['redirect_to_route']) && $this->hasPlaceholder($config, 'route')) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "redirect_to_route" key and a "{route}" placeholder for "%s".', $path, $name));
         }
+
         if (isset($config['redirect_to']) && $this->hasPlaceholder($config, 'path')) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "redirect_to" key and a "{path}" placeholder for "%s".', $path, $name));
         }
+
         if (isset($config['stateless']) && isset($config['defaults']['_stateless'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "stateless" key and the defaults key "_stateless" for "%s".', $path, $name));
         }
+
         if (isset($config['firewall']) && isset($config['defaults']['_firewall'])) {
             throw new \InvalidArgumentException(\sprintf('The routing file "%s" must not specify both the "firewall" key and the defaults key "_firewall" for "%s".', $path, $name));
         }

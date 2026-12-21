@@ -40,6 +40,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         if (!$pool instanceof AdapterInterface) {
             return;
         }
+
         $cacheItemPrototype = &$this->cacheItemPrototype;
         $createCacheItem = \Closure::bind(
             static function ($key, $value, $allowInt = false) use (&$cacheItemPrototype) {
@@ -51,6 +52,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
                     \assert('' !== CacheItem::validateKey($key));
                     $item->key = $key;
                 }
+
                 $item->value = $value;
                 $item->isHit = false;
 
@@ -63,6 +65,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
             if (null === $this->cacheItemPrototype) {
                 $this->get($allowInt && \is_int($key) ? (string) $key : $key);
             }
+
             $this->createCacheItem = $createCacheItem;
 
             return $createCacheItem($key, null, $allowInt)->set($value);
@@ -91,6 +94,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         } catch (Psr6CacheException $e) {
             throw new InvalidArgumentException($e->getMessage(), $e->getCode(), $e);
         }
+
         if (null === $this->cacheItemPrototype) {
             $this->cacheItemPrototype = clone $item;
             $this->cacheItemPrototype->set(null);
@@ -112,6 +116,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         } catch (Psr6CacheException $e) {
             throw new InvalidArgumentException($e->getMessage(), $e->getCode(), $e);
         }
+
         if (null !== $ttl) {
             $item->expiresAfter($ttl);
         }
@@ -150,6 +155,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         } catch (Psr6CacheException $e) {
             throw new InvalidArgumentException($e->getMessage(), $e->getCode(), $e);
         }
+
         $values = [];
 
         if (!$this->pool instanceof AdapterInterface) {
@@ -173,6 +179,7 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         if (!$valuesIsArray && !$values instanceof \Traversable) {
             throw new InvalidArgumentException(\sprintf('Cache values must be array or Traversable, "%s" given.', get_debug_type($values)));
         }
+
         $items = [];
 
         try {
@@ -186,12 +193,14 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
                 foreach ($values as $key => $value) {
                     $items[] = (string) $key;
                 }
+
                 $items = $this->pool->getItems($items);
             } else {
                 foreach ($values as $key => $value) {
                     if (\is_int($key)) {
                         $key = (string) $key;
                     }
+
                     $items[$key] = $this->pool->getItem($key)->set($value);
                 }
             }
@@ -200,15 +209,18 @@ class Psr16Cache implements CacheInterface, PruneableInterface, ResettableInterf
         } catch (Psr6CacheException $e) {
             throw new InvalidArgumentException($e->getMessage(), $e->getCode(), $e);
         }
+
         $ok = true;
 
         foreach ($items as $key => $item) {
             if ($valuesIsArray) {
                 $item->set($values[$key]);
             }
+
             if (null !== $ttl) {
                 $item->expiresAfter($ttl);
             }
+
             $ok = $this->pool->saveDeferred($item) && $ok;
         }
 

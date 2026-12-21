@@ -179,6 +179,7 @@ final class DebugRolesCommand extends Command
             foreach ($roles as $r) {
                 $output->writeln(\sprintf('  - %s', $r));
             }
+
             $output->writeln('');
         }
     }

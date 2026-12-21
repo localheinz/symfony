@@ -215,10 +215,12 @@ final class StateDiff
                         if ('' !== $step['input']) {
                             $html .= '<span class="tab-input">'.htmlspecialchars($step['input']).'</span>';
                         }
+
                         $html .= '</span>';
                         $html .= '<span class="tab-action">'.htmlspecialchars($step['action']).'</span>';
                         $html .= '</button>';
                     }
+
                     $html .= '</div>';
 
                     // Tab contents
@@ -276,6 +278,7 @@ final class StateDiff
                             } else {
                                 $expectedHtml = '(no output recorded)';
                             }
+
                             $html .= '<h4 class="output-label">Expected output after this step:</h4>';
                             $html .= '<div class="terminal-output">'.$expectedHtml.'</div>';
                         }
@@ -343,10 +346,12 @@ final class StateDiff
                     if ('' !== $step['input']) {
                         $html .= '<span class="tab-input">'.htmlspecialchars($step['input']).'</span>';
                     }
+
                     $html .= '</span>';
                     $html .= '<span class="tab-action">'.htmlspecialchars($step['action']).'</span>';
                     $html .= '</button>';
                 }
+
                 $html .= '</div>';
 
                 // Tab contents
@@ -361,6 +366,7 @@ final class StateDiff
                     } else {
                         $expectedHtml = '(no output recorded)';
                     }
+
                     $html .= '<h4 class="output-label">Output after this step:</h4>';
                     $html .= '<div class="terminal-output">'.$expectedHtml.'</div>';
 
@@ -530,6 +536,7 @@ final class StateDiff
                     if (isset($entry['new_content'])) {
                         $lines[] = '+'.$entry['new_content'];
                     }
+
                     break;
             }
         }

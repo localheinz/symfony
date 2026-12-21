@@ -106,6 +106,7 @@ class DumpDataCollector extends DataCollector implements DataDumperInterface
         if (!$this->dataCount) {
             $this->data = [];
         }
+
         $this->data[] = compact('data', 'name', 'file', 'line', 'fileExcerpt', 'label');
         ++$this->dataCount;
 
@@ -222,6 +223,7 @@ class DumpDataCollector extends DataCollector implements DataDumperInterface
         } else {
             throw new \InvalidArgumentException(\sprintf('Invalid dump format: "%s".', $format));
         }
+
         $dumps = [];
 
         if (!$this->dataCount) {
@@ -262,6 +264,7 @@ class DumpDataCollector extends DataCollector implements DataDumperInterface
         } else {
             $dumper = new CliDumper('php://output', $this->charset);
         }
+
         $dumper->setDisplayOptions(['fileLinkFormat' => $this->fileLinkFormat]);
 
         foreach ($this->data as $i => $dump) {
@@ -303,10 +306,12 @@ class DumpDataCollector extends DataCollector implements DataDumperInterface
                     } else {
                         $name = $this->style('meta', $name);
                     }
+
                     $this->line .= $name.' on line '.$this->style('meta', $line).':';
                 } else {
                     $this->line .= $this->style('meta', $name).' on line '.$this->style('meta', $line).':';
                 }
+
                 $this->dumpLine(0);
             };
             $contextDumper = $contextDumper->bindTo($dumper, $dumper);
@@ -315,6 +320,7 @@ class DumpDataCollector extends DataCollector implements DataDumperInterface
             $cloner = new VarCloner();
             $dumper->dump($cloner->cloneVar(('' !== $label ? $label.' in ' : '').$name.' on line '.$line.':'));
         }
+
         $dumper->dump($data);
     }
 }

@@ -59,6 +59,7 @@ class YamlFileLoader extends FileLoader
         } finally {
             --$this->importing;
         }
+
         $this->loadExtensionConfigs();
 
         return null;

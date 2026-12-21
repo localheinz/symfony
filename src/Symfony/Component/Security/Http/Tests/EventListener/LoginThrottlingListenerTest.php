@@ -427,6 +427,7 @@ class LoginThrottlingListenerTest extends TestCase
             for ($i = 0; $i < 3; ++$i) {
                 $this->listener->checkPassport($this->createCheckPassportEvent($passport));
             }
+
             $this->requestStack->pop();
         }
 

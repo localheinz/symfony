@@ -143,9 +143,11 @@ class DeprecationErrorHandler
         if ($deprecation->isMuted()) {
             return null;
         }
+
         if ($this->getConfiguration()->isIgnoredDeprecation($deprecation)) {
             return null;
         }
+
         if ($this->getConfiguration()->isBaselineDeprecation($deprecation)) {
             return null;
         }
@@ -198,6 +200,7 @@ class DeprecationErrorHandler
         if (class_exists(DebugClassLoader::class, false)) {
             DebugClassLoader::checkClasses();
         }
+
         $currErrorHandler = set_error_handler('is_int');
         restore_error_handler();
 
@@ -252,18 +255,23 @@ class DeprecationErrorHandler
         if (null !== $this->configuration) {
             return $this->configuration;
         }
+
         if (false === $mode = $this->mode) {
             $mode = $_SERVER['SYMFONY_DEPRECATIONS_HELPER'] ?? $_ENV['SYMFONY_DEPRECATIONS_HELPER'] ?? getenv('SYMFONY_DEPRECATIONS_HELPER');
         }
+
         if ('strict' === $mode) {
             return $this->configuration = Configuration::inStrictMode();
         }
+
         if (self::MODE_DISABLED === $mode) {
             return $this->configuration = Configuration::inDisabledMode();
         }
+
         if ('weak' === $mode) {
             return $this->configuration = Configuration::inWeakMode();
         }
+
         if (isset($mode[0]) && '/' === $mode[0]) {
             return $this->configuration = Configuration::fromRegex($mode);
         }
@@ -322,6 +330,7 @@ class DeprecationErrorHandler
                 if ('legacy' !== $group && !$configuration->verboseOutput($group) && $configuration->toleratesForGroup($group, $this->deprecationGroups)) {
                     continue;
                 }
+
                 $notices = $this->deprecationGroups[$group]->notices();
                 uasort($notices, $cmp);
 
@@ -338,6 +347,7 @@ class DeprecationErrorHandler
                                 fwrite($handle, "    ...\n");
                                 break;
                             }
+
                             fwrite($handle, \sprintf("    %dx in %s\n", $count, preg_replace('/(.*)\\\\(.*?::.*?)$/', '$2 from $1', $method)));
                         }
                     }

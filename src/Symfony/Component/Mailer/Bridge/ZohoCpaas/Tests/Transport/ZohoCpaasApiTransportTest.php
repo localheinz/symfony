@@ -259,6 +259,7 @@ class ZohoCpaasApiTransportTest extends TestCase
             foreach ($expectedKeys as $key) {
                 $this->assertArrayHasKey($key, $body);
             }
+
             foreach ($absentKeys as $key) {
                 $this->assertArrayNotHasKey($key, $body);
             }

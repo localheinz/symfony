@@ -64,6 +64,7 @@ class MakeFirewallsEventDispatcherTraceablePass implements CompilerPassInterface
                     if ($dispatcherId = $tag['dispatcher'] ?? null) {
                         $tag['dispatcher'] = $dispatchersId[$dispatcherId] ?? $dispatcherId;
                     }
+
                     $taggedServiceDefinition->addTag($tagName, $tag);
                 }
             }

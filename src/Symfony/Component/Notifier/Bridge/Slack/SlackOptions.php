@@ -41,6 +41,7 @@ class SlackOptions implements MessageOptionsInterface
         if ($notification->getContent()) {
             $options->block((new SlackSectionBlock())->text($notification->getContent()));
         }
+
         if ($exception = $notification->getExceptionAsString()) {
             $options->block(new SlackDividerBlock());
             $options->block((new SlackSectionBlock())->text($exception));

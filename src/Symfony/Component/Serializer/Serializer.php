@@ -124,9 +124,11 @@ class Serializer implements SerializerInterface, NormalizerInterface, Denormaliz
             if ($encoder instanceof SerializerAwareInterface) {
                 $encoder->setSerializer($this);
             }
+
             if ($encoder instanceof DecoderInterface) {
                 $decoders[] = $encoder;
             }
+
             if ($encoder instanceof EncoderInterface) {
                 $realEncoders[] = $encoder;
             }
@@ -135,6 +137,7 @@ class Serializer implements SerializerInterface, NormalizerInterface, Denormaliz
                 throw new InvalidArgumentException(\sprintf('The class "%s" neither implements "%s" nor "%s".', get_debug_type($encoder), EncoderInterface::class, DecoderInterface::class));
             }
         }
+
         $this->encoder = new ChainEncoder($realEncoders);
         $this->decoder = new ChainDecoder($decoders);
     }

@@ -761,6 +761,7 @@ abstract class CompleteConfigurationTestCase extends TestCase
         if ('xml' === $this->getFileExtension()) {
             $this->markTestSkipped('OIDC user info discovery is not supported by the XML schema.');
         }
+
         $container = $this->getContainer('access_token_oidc_user_info_discovery');
 
         $this->assertTrue($container->hasDefinition('security.authenticator.access_token.firewall1'));

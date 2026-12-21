@@ -82,6 +82,7 @@ class DoctrineDbalStore implements PersistingStoreInterface
             if (!class_exists(DriverManager::class)) {
                 throw new InvalidArgumentException('Failed to parse the DSN. Try running "composer require doctrine/dbal".');
             }
+
             $params = (new DsnParser([
                 'db2' => 'ibm_db2',
                 'mssql' => 'pdo_sqlsrv',

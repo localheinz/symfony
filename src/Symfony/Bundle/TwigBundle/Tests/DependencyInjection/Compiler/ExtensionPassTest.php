@@ -142,6 +142,7 @@ class ExtensionPassTest extends TestCase
             $container->register('form_collector', '%form_collector.class%');
             $container->setAlias('data_collector.form', 'form_collector');
         }
+
         $container->register('twig.form.engine');
         $container->register('debug.twig.form.engine');
 

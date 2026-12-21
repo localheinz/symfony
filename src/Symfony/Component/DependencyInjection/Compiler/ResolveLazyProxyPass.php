@@ -47,6 +47,7 @@ class ResolveLazyProxyPass extends AbstractRecursivePass
         if ($definition->getClass() !== $id || $definition->getTag('proxy')) {
             $id .= '.'.$this->container->hash([$definition->getClass(), $definition->getTag('proxy')]);
         }
+
         $this->container->setDefinition($id = '.lazy.'.$id, $definition);
 
         $value->setValues([$reference, $interfaces, new Reference($id)]);
@@ -81,6 +82,7 @@ class ResolveLazyProxyPass extends AbstractRecursivePass
             if (str_contains($type, '|')) {
                 throw new RuntimeException(\sprintf('Cannot lazily proxy union type "%s" for service "%s"; configure the interface(s) that should be proxied instead.', $type, $currentId));
             }
+
             $interfaces = str_contains($type, '&') ? explode('&', trim($type, '()')) : [];
         }
 
@@ -98,6 +100,7 @@ class ResolveLazyProxyPass extends AbstractRecursivePass
             if (!$container->getReflectionClass($proxyType, false)) {
                 $definition->setClass('object');
             }
+
             foreach ($interfaces as $v) {
                 $definition->addTag('proxy', ['interface' => $v]);
             }

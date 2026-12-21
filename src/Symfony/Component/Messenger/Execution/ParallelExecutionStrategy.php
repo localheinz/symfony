@@ -284,6 +284,7 @@ final class ParallelExecutionStrategy implements MessageExecutionStrategyInterfa
                 }
             });
         }
+
         await($shutdowns);
 
         $this->workers = [];

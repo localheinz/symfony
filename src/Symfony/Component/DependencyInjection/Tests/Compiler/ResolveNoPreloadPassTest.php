@@ -73,6 +73,7 @@ class ResolveNoPreloadPassTest extends TestCase
             $container->register('dep_'.$i)
                 ->addArgument(new Reference('dep_'.($i + 1)));
         }
+
         $container->register('dep_1000');
 
         (new ResolveNoPreloadPass())->process($container);

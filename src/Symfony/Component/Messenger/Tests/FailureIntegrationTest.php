@@ -785,6 +785,7 @@ class FailureIntegrationTest extends TestCase
                 new HandleMessageMiddleware(new HandlersLocator([DummyMessage::class => [static function () use (&$calls, $busName) { $calls[] = $busName; }]])),
             ]);
         }
+
         $bus = new RoutableMessageBus(new ServiceLocator(['command.bus' => static fn () => $buses['command.bus'], 'event.bus' => static fn () => $buses['event.bus']]), $buses['event.bus']);
 
         $throwables = [];

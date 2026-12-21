@@ -103,6 +103,7 @@ class UnicodeString extends AbstractUnicodeString
             $rx .= '\X{65535}';
             $length -= 65535;
         }
+
         $rx .= '\X{'.$length.'})/u';
 
         $str = clone $this;
@@ -213,6 +214,7 @@ class UnicodeString extends AbstractUnicodeString
             if (0 > $offset += grapheme_strlen($needle)) {
                 $string = grapheme_substr($string, 0, max(-2147483648, $offset));
             }
+
             $offset = 0;
         }
 

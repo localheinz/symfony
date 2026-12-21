@@ -171,6 +171,7 @@ class TwigDataCollector extends DataCollector implements LateDataCollectorInterf
                 }
             }
         }
+
         $data['templates'] = $templates;
 
         return $data;

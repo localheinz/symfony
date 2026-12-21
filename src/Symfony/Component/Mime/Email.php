@@ -483,6 +483,7 @@ class Email extends Message
                 preg_match_all('/'.$regex.'/i', $html, $tmpMatches);
                 $names = array_merge($names, $tmpMatches[2], $tmpMatches[3]);
             }
+
             $names = array_filter(array_unique($names), 'strlen');
         }
 
@@ -493,6 +494,7 @@ class Email extends Message
                 if ($name !== $part->getName() && (!$part->hasContentId() || $name !== $part->getContentId())) {
                     continue;
                 }
+
                 if (isset($relatedParts[$name])) {
                     continue 2;
                 }
@@ -506,11 +508,13 @@ class Email extends Message
 
             $otherParts[] = $part;
         }
+
         if ($cidReplacements) {
             // all references are replaced at once as strtr() matches the longest name first and
             // never replaces inside already substituted text, unlike successive str_replace() calls
             $html = strtr($html, $cidReplacements);
         }
+
         if (null !== $htmlPart) {
             $htmlPart = new TextPart($html, $this->htmlCharset, 'html');
         }
@@ -536,6 +540,7 @@ class Email extends Message
         if (!$header = $this->getHeaders()->get($name)) {
             return $this->setListAddressHeaderBody($name, $addresses);
         }
+
         $header->addAddresses(Address::createArray($addresses));
 
         return $this;

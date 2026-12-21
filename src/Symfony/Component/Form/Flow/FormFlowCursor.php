@@ -171,6 +171,7 @@ class FormFlowCursor
             if (!$next->isGroup()) {
                 return false;
             }
+
             $node = $next;
         }
 
@@ -184,6 +185,7 @@ class FormFlowCursor
             if ($this->isNavigable($prev)) {
                 return true;
             }
+
             $node = $prev;
         }
 
@@ -197,6 +199,7 @@ class FormFlowCursor
             if (!$next->isGroup()) {
                 return true;
             }
+
             $node = $next;
         }
 

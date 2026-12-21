@@ -56,6 +56,7 @@ class DoctrinePostgreSqlFilterIntegrationTest extends TestCase
         if (!isset($this->driverConnection)) {
             return;
         }
+
         $this->removeAssets();
         $this->driverConnection->close();
     }

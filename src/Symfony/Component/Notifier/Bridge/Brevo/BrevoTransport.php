@@ -70,9 +70,11 @@ final class BrevoTransport extends AbstractTransport
         if (isset($options['webUrl'])) {
             $body['webUrl'] = $options['webUrl'];
         }
+
         if (isset($options['type'])) {
             $body['type'] = $options['type'];
         }
+
         if (isset($options['tag'])) {
             $body['tag'] = $options['tag'];
         }

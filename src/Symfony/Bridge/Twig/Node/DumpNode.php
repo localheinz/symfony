@@ -80,10 +80,12 @@ final class DumpNode extends Node
                         ->string($node->getAttribute('name'))
                         ->raw(' => ');
                 }
+
                 $compiler
                     ->subcompile($node)
                     ->raw(",\n");
             }
+
             $compiler
                 ->outdent()
                 ->write("]);\n");

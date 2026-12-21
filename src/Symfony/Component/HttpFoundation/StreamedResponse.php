@@ -44,6 +44,7 @@ class StreamedResponse extends Response
         } elseif ($callbackOrChunks) {
             $this->setChunks($callbackOrChunks);
         }
+
         $this->streamed = false;
         $this->headersSent = false;
     }

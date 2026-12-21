@@ -159,6 +159,7 @@ class ProfilerControllerTest extends WebTestCase
         if ($isLinked) {
             $this->assertCount(1, $links);
         }
+
         foreach ($links as $link) {
             $this->assertSame(1, preg_match('{^(https?://|/)}i', $link->getAttribute('href')));
         }

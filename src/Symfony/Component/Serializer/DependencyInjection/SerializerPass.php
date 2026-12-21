@@ -127,6 +127,7 @@ class SerializerPass implements CompilerPassInterface
                 if (null !== $circularReferenceHandler) {
                     $context += ['circular_reference_handler' => new Reference($circularReferenceHandler)];
                 }
+
                 if (null !== $maxDepthHandler) {
                     $context += ['max_depth_handler' => new Reference($maxDepthHandler)];
                 }

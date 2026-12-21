@@ -171,12 +171,14 @@ class FormPass implements CompilerPassInterface
         if (!$attributes = $reflector->getAttributes(AsFormType::class, \ReflectionAttribute::IS_INSTANCEOF)) {
             throw new InvalidArgumentException(\sprintf('The class "%s" is tagged "form.data_class" but has no #[AsFormType] attribute.', $class));
         }
+
         $asFormData = $attributes[0]->newInstance();
         $options = $asFormData->options;
 
         if (\array_key_exists('data_class', $options)) {
             throw new InvalidArgumentException(\sprintf('The "data_class" option cannot be set on the #[AsFormType] attribute of class "%s", the class itself is the data class.', $class));
         }
+
         $options = $this->compileOptionValues($options, \sprintf('the #[AsFormType] attribute of class "%s"', $class), $class, null);
 
         // the closest parent class with #[AsFormType] adds its fields through its own type, so only the classes below it are read
@@ -187,6 +189,7 @@ class FormPass implements CompilerPassInterface
                 $parent = $parentReflector->name;
                 break;
             }
+
             $declaringClasses[] = $parentReflector;
         }
 
@@ -196,10 +199,12 @@ class FormPass implements CompilerPassInterface
                 if ($property->class !== $declaringClass->name || !$fieldAttributes = $property->getAttributes(FormField::class, \ReflectionAttribute::IS_INSTANCEOF)) {
                     continue;
                 }
+
                 // a property redeclared by a child class is read from that child class
                 if (!$property->isPrivate() && $reflector->getProperty($property->name)->class !== $property->class) {
                     continue;
                 }
+
                 $field = $fieldAttributes[0]->newInstance();
                 $context = \sprintf('the #[FormField] attribute of property "%s::$%s"', $property->class, $property->name);
 
@@ -213,9 +218,11 @@ class FormPass implements CompilerPassInterface
                     if (isset($fieldOptions['property_path'])) {
                         throw new InvalidArgumentException(\sprintf('The "name" argument of %s cannot be combined with the "property_path" option.', $context));
                     }
+
                     $fieldOptions['property_path'] = $name;
                     $name = $field->name;
                 }
+
                 if (isset($fields[$name])) {
                     throw new InvalidArgumentException(\sprintf('Duplicate field "%s" declared on %s.', $name, $context));
                 }

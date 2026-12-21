@@ -48,6 +48,7 @@ class ResolveParameterPlaceHoldersPass extends AbstractRecursivePass
                 $this->currentId = $name;
                 $aliases[$this->bag->resolveValue($name)] = $target;
             }
+
             $container->setAliases($aliases);
         } catch (ParameterNotFoundException $e) {
             $e->setSourceId($this->currentId);
@@ -75,15 +76,18 @@ class ResolveParameterPlaceHoldersPass extends AbstractRecursivePass
 
             return $this->resolveArrays || !$v || !\is_array($v) ? $v : $value;
         }
+
         if ($value instanceof Definition) {
             $value->setBindings($this->processValue($value->getBindings()));
             $changes = $value->getChanges();
             if (isset($changes['class'])) {
                 $value->setClass($this->bag->resolveValue($value->getClass()));
             }
+
             if (isset($changes['file'])) {
                 $value->setFile($this->bag->resolveValue($value->getFile()));
             }
+
             $tags = $value->getTags();
             if (isset($tags['proxy'])) {
                 $tags['proxy'] = $this->bag->resolveValue($tags['proxy']);

@@ -145,6 +145,7 @@ class FigletRendererTest extends TestCase
             if ('' === $line) {
                 continue;
             }
+
             $this->assertStringStartsWith("\x1b[", $line);
             $this->assertStringEndsWith("\x1b[0m", $line);
         }
@@ -162,6 +163,7 @@ class FigletRendererTest extends TestCase
             if ('' === $line) {
                 continue;
             }
+
             $this->assertStringContainsString('38;2;255;85;0', $line);
         }
     }

@@ -111,6 +111,7 @@ class CompiledAssetMapperConfigReaderTest extends TestCase
             touch($this->writableRoot.'/foo.json', time());
             $this->assertSame(['foo' => $value], $reader->loadConfig('foo.json'));
         }
+
         $this->assertSame([], $cache->getValues());
 
         sleep(1);

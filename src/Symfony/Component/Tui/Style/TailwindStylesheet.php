@@ -258,25 +258,31 @@ class TailwindStylesheet extends StyleSheet
 
             return ['pt' => $v, 'pr' => $v, 'pb' => $v, 'pl' => $v];
         }
+
         if (preg_match('/^px-(\d+)$/', $class, $m)) {
             $v = (int) $m[1];
 
             return ['pr' => $v, 'pl' => $v];
         }
+
         if (preg_match('/^py-(\d+)$/', $class, $m)) {
             $v = (int) $m[1];
 
             return ['pt' => $v, 'pb' => $v];
         }
+
         if (preg_match('/^pt-(\d+)$/', $class, $m)) {
             return ['pt' => (int) $m[1]];
         }
+
         if (preg_match('/^pr-(\d+)$/', $class, $m)) {
             return ['pr' => (int) $m[1]];
         }
+
         if (preg_match('/^pb-(\d+)$/', $class, $m)) {
             return ['pb' => (int) $m[1]];
         }
+
         if (preg_match('/^pl-(\d+)$/', $class, $m)) {
             return ['pl' => (int) $m[1]];
         }
@@ -285,23 +291,29 @@ class TailwindStylesheet extends StyleSheet
         if ('border' === $class) {
             return ['bt' => 1, 'br' => 1, 'bb' => 1, 'bl' => 1];
         }
+
         if ('border-none' === $class) {
             return ['bt' => 0, 'br' => 0, 'bb' => 0, 'bl' => 0, 'border-pattern' => 'none'];
         }
+
         if (preg_match('/^border-(\d+)$/', $class, $m)) {
             $v = (int) $m[1];
 
             return ['bt' => $v, 'br' => $v, 'bb' => $v, 'bl' => $v];
         }
+
         if (preg_match('/^border-(t|r|b|l)$/', $class, $m)) {
             return ['b'.$m[1] => 1];
         }
+
         if (preg_match('/^border-(t|r|b|l)-(\d+)$/', $class, $m)) {
             return ['b'.$m[1] => (int) $m[2]];
         }
+
         if (preg_match('/^border-(normal|rounded|double|tall|wide|tall-medium|wide-medium|tall-large|wide-large)$/', $class, $m)) {
             return ['border-pattern' => $m[1]];
         }
+
         if (preg_match('/^border-(.+)$/', $class, $m)) {
             $color = $this->parseColorValue($m[1]);
             if (null !== $color) {

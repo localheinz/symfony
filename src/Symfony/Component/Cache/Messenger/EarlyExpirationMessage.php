@@ -99,6 +99,7 @@ final class EarlyExpirationMessage
         if (\is_string($callback = $this->callback)) {
             return '@' === $callback[0] ? $reverseContainer->getService(substr($callback, 1)) : $callback;
         }
+
         if ('@' === $callback[0][0]) {
             $callback[0] = $reverseContainer->getService(substr($callback[0], 1));
         }

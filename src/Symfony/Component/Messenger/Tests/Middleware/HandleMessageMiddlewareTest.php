@@ -251,6 +251,7 @@ class HandleMessageMiddlewareTest extends MiddlewareTestCase
             if (null !== $e) {
                 throw $e;
             }
+
             $ackedMessages[] = $envelope->last(HandledStamp::class)->getResult();
         };
 

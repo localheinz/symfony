@@ -71,12 +71,15 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
                 if ((!$v || \is_scalar($v)) && $this->skipScalars) {
                     continue;
                 }
+
                 if ($isRoot) {
                     if ($v instanceof Definition && $v->hasTag('container.excluded')) {
                         continue;
                     }
+
                     $this->currentId = $k;
                 }
+
                 if ($v !== $processedValue = $this->processValue($v, $isRoot)) {
                     $value[$k] = $processedValue;
                 }
@@ -96,13 +99,17 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
                     if (!class_exists(Expression::class)) {
                         throw new LogicException('Expressions cannot be used in service factories without the ExpressionLanguage component. Try running "composer require symfony/expression-language".');
                     }
+
                     $factory = new Expression(substr($factory, 2));
                 }
+
                 if (($factory = $this->processValue($factory)) instanceof Expression) {
                     $factory = '@='.$factory;
                 }
+
                 $value->setFactory($factory);
             }
+
             if (isset($changes['configurator'])) {
                 $value->setConfigurator($this->processValue($value->getConfigurator()));
             }
@@ -128,6 +135,7 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
             if (!\function_exists($factory)) {
                 throw new RuntimeException(\sprintf('Invalid service "%s": function "%s" does not exist.', $this->currentId, $factory));
             }
+
             $r = new \ReflectionFunction($factory);
             if (false !== $r->getFileName() && file_exists($r->getFileName())) {
                 $this->container->fileExists($r->getFileName());
@@ -176,6 +184,7 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
         } catch (\ReflectionException $e) {
             throw new RuntimeException(\sprintf('Invalid service "%s": ', $this->currentId).lcfirst($e->getMessage()));
         }
+
         if (!$r = $r->getConstructor()) {
             if ($required) {
                 throw new RuntimeException(\sprintf('Invalid service "%s": class%s has no constructor.', $this->currentId, \sprintf($class !== $this->currentId ? ' "%s"' : '', $class)));
@@ -245,6 +254,7 @@ abstract class AbstractRecursivePass implements CompilerPassInterface
                     if (!$arg instanceof Reference) {
                         throw new RuntimeException(\sprintf('"%s::processValue()" must return a Reference when processing an expression, "%s" returned for service("%s").', static::class, get_debug_type($arg), $id));
                     }
+
                     $arg = \sprintf('"%s"', $arg);
                 }
 

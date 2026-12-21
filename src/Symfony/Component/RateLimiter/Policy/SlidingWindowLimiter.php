@@ -95,6 +95,7 @@ final class SlidingWindowLimiter implements LimiterInterface
 
                 return new Reservation($now, new RateLimit($availableTokens, $resetTime, true, $this->limit, $this->resetAt($window, $now)));
             }
+
             if ($availableTokens >= $tokens) {
                 $window->add($tokens);
 

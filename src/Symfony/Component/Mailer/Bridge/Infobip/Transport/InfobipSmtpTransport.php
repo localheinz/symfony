@@ -50,9 +50,11 @@ final class InfobipSmtpTransport extends EsmtpTransport
             if (null !== $tracking->getOpens() && !$headers->has('X-Infobip-TrackOpens')) {
                 $headers->addTextHeader('X-Infobip-TrackOpens', $tracking->getOpens() ? 'true' : 'false');
             }
+
             if (null !== $tracking->getClicks() && !$headers->has('X-Infobip-TrackClicks')) {
                 $headers->addTextHeader('X-Infobip-TrackClicks', $tracking->getClicks() ? 'true' : 'false');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
     }

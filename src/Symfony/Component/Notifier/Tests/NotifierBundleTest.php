@@ -75,6 +75,7 @@ class NotifierBundleTest extends TestCase
             foreach ($headers as $name => $value) {
                 $definition->addMethodCall('addHeader', [$name, $value]);
             }
+
             $container->register('mailer.message_listener')->setArguments([$definition]);
         }
 

@@ -383,6 +383,7 @@ class UnsupportedSchemeException extends LogicException
         if (false !== $pos = strpos($provider, '+')) {
             $provider = substr($provider, 0, $pos);
         }
+
         $package = self::SCHEME_TO_PACKAGE_MAP[$provider] ?? null;
         if ($package && !class_exists($package['class'])) {
             parent::__construct(\sprintf('Unable to send notification via "%s" as the bridge is not installed. Try running "composer require %s".', $provider, $package['package']));

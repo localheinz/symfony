@@ -32,6 +32,7 @@ class StringNode extends ScalarNode
             if ($hint = $this->getInfo()) {
                 $ex->addHint($hint);
             }
+
             $ex->setPath($this->getPath());
 
             throw $ex;

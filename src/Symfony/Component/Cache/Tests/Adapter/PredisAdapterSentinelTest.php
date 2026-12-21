@@ -22,9 +22,11 @@ class PredisAdapterSentinelTest extends AbstractRedisAdapterTestCase
         if (!class_exists(\Predis\Client::class)) {
             self::markTestSkipped('The Predis\Client class is required.');
         }
+
         if (!$hosts = getenv('REDIS_SENTINEL_HOSTS')) {
             self::markTestSkipped('REDIS_SENTINEL_HOSTS env var is not defined.');
         }
+
         if (!$service = getenv('REDIS_SENTINEL_SERVICE')) {
             self::markTestSkipped('REDIS_SENTINEL_SERVICE env var is not defined.');
         }

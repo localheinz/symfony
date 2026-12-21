@@ -703,12 +703,14 @@ class OidcLoginFactory extends AbstractFactory implements FirewallListenerFactor
         if ('/' === $config['check_path'][0]) {
             $callbackUris[$firewallName] = $config['check_path'];
         }
+
         $container->setParameter('security.oidc_login.callback_uris', $callbackUris);
 
         $startPaths = $container->hasParameter('security.oidc_login.start_paths') ? (array) $container->getParameter('security.oidc_login.start_paths') : [];
         if ('/' === $config['start_path'][0]) {
             $startPaths[$firewallName] = $config['start_path'];
         }
+
         $container->setParameter('security.oidc_login.start_paths', $startPaths);
 
         $startControllerLocator = $container->getDefinition('security.authenticator.oidc_login.start_controller')->getArgument(0);

@@ -22,9 +22,11 @@ class AddDebugLogProcessorPass implements CompilerPassInterface
         if (!$container->hasDefinition('profiler')) {
             return;
         }
+
         if (!$container->hasDefinition('monolog.logger_prototype')) {
             return;
         }
+
         if (!$container->hasDefinition('debug.log_processor')) {
             return;
         }

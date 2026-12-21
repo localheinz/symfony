@@ -360,6 +360,7 @@ class RedisStore implements SharedLockStoreInterface
                 ) {
                     throw $e;
                 }
+
                 $this->supportTime = false;
             }
         }

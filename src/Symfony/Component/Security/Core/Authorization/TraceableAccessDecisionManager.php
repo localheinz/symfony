@@ -66,6 +66,7 @@ class TraceableAccessDecisionManager implements AccessDecisionManagerInterface, 
             if (isset($accessDecision->isGranted)) {
                 $currentLog['result'] = $accessDecision->isGranted;
             }
+
             $this->decisionLog[] = $currentLog;
         }
     }

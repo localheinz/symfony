@@ -442,6 +442,7 @@ class ImportMapRendererTest extends TestCase
             $importMapData = $base;
             $assertSameHtml();
         }
+
         $assertSameHtml('app', ['defer' => true]);
         $assertSameHtml();
         $assertSameHtml('other');

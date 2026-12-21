@@ -138,6 +138,7 @@ class MermaidDumper implements DumperInterface
         if (\array_key_exists('label', $meta)) {
             $placeLabel = $meta['label'];
         }
+
         if (1 < $tokenCount) {
             $placeLabel .= ' ('.$tokenCount.')';
         }

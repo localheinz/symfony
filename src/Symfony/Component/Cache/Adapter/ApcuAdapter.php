@@ -32,9 +32,11 @@ class ApcuAdapter extends AbstractAdapter
         if (!static::isSupported()) {
             throw new CacheException('APCu is not enabled.');
         }
+
         if ('cli' === \PHP_SAPI) {
             ini_set('apc.use_request_time', 0);
         }
+
         parent::__construct($namespace, $defaultLifetime);
 
         if (null !== $version) {

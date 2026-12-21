@@ -96,6 +96,7 @@ class XmlUtils
                 if (!$messages) {
                     throw new InvalidXmlException('The XML is not valid.', 0, $e);
                 }
+
                 throw new XmlParsingException(implode("\n", $messages), 0, $e);
             }
         }
@@ -166,6 +167,7 @@ class XmlUtils
             if ($checkPrefix && !\in_array((string) $node->prefix, ['', $prefix], true)) {
                 continue;
             }
+
             $config[$name] = static::phpize($node->value);
             $empty = false;
         }
@@ -187,6 +189,7 @@ class XmlUtils
                     if (!\is_array($config[$key]) || !\is_int(key($config[$key]))) {
                         $config[$key] = [$config[$key]];
                     }
+
                     $config[$key][] = $value;
                 } else {
                     $config[$key] = $value;
@@ -291,6 +294,7 @@ class XmlUtils
             if (!preg_match('/^<\?xml[ \t\r\n]++version[ \t\r\n]*+=[ \t\r\n]*+(["\'])1\.\d++\1(?:[ \t\r\n]++encoding[ \t\r\n]*+=[ \t\r\n]*+(["\'])([A-Za-z][A-Za-z0-9._-]*+)\2)?(?:[ \t\r\n]*+standalone[ \t\r\n]*+=[ \t\r\n]*+(["\'])(?:yes|no)\4)?[ \t\r\n]*+\?>/', $text, $m)) {
                 return true;
             }
+
             $offset = \strlen($m[0]);
 
             if ('' !== ($m[3] ?? '') && !preg_match('/^(?:utf-?(?:8|16(?:[bl]e)?)|(?:us-)?ascii|iso-8859-\d++|windows-125\d)$/i', $m[3])) {
@@ -298,6 +302,7 @@ class XmlUtils
                 if ($wide || !\function_exists('iconv') || false === $decoded = @iconv($m[3], 'UTF-8', $text)) {
                     return true;
                 }
+
                 $text .= "\n".$decoded;
                 $wide = true;
             }

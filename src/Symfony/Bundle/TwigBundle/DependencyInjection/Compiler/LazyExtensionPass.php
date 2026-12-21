@@ -118,9 +118,11 @@ final class LazyExtensionPass implements CompilerPassInterface
             if (AbstractExtension::class === $r->getMethod($method->name)->class) {
                 continue;
             }
+
             if (!\in_array($method->name, ['getFunctions', 'getFilters', 'getTests'], true)) {
                 return false;
             }
+
             $declaresCallables = true;
         }
 

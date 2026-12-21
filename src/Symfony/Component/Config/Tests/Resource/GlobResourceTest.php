@@ -286,6 +286,7 @@ class GlobResourceTest extends TestCase
             unset($data['directories']);
             $expected['directories'] = null;
         }
+
         $data = array_combine($keys, array_values($data));
         if ($withDirectories) {
             $data['extra'] = 'ignored';
@@ -527,6 +528,7 @@ class GlobResourceTest extends TestCase
         if (!@symlink($dir.'-target/T.php', $dir.'/Foo/T.php')) {
             $this->markTestSkipped('Symlinks are not supported.');
         }
+
         touch($dir.'/Foo', time() - 10);
         $resource = $this->unserializedResource($dir);
 
@@ -542,6 +544,7 @@ class GlobResourceTest extends TestCase
         if (!@symlink($dir.'-target', $dir.'/Foo/Target')) {
             $this->markTestSkipped('Symlinks are not supported.');
         }
+
         touch($dir.'/Foo', time() - 10);
         touch($dir.'-target', time() - 10);
         $resource = $this->unserializedResource($dir);
@@ -578,6 +581,7 @@ class GlobResourceTest extends TestCase
             foreach (['', '/Foo', '/Foo/Bar', '/Excluded', '/Empty'] as $path) {
                 touch($dir.$path, time() - 20);
             }
+
             clearstatcache();
 
             $this->assertSame($serialized, serialize(new GlobResource($dir, '', true)));

@@ -72,6 +72,7 @@ final class JsDelivrEsmResolver implements PackageResolverInterface, PackageUrlR
             if (null !== $options->versionConstraint) {
                 $versionUrl .= '?specifier='.urlencode($options->versionConstraint);
             }
+
             $response = $this->httpClient->request('GET', $versionUrl);
             $requiredPackages[] = [$options, $response, $packageName, $filePath, /* resolved version */ null];
         }
@@ -255,6 +256,7 @@ final class JsDelivrEsmResolver implements PackageResolverInterface, PackageUrlR
                 } elseif (str_ends_with($extraFile, '.js') || str_ends_with($extraFile, '.mjs')) {
                     $content = $this->makeImportsBare($content, $dependencies, $extraFiles, ImportMapType::JS, $extraFile, false);
                 }
+
                 $contents[$package]['extraFiles'][$extraFile] = $content;
 
                 if ($extraFiles) {

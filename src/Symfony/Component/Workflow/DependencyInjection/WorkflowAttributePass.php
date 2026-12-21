@@ -62,6 +62,7 @@ final class WorkflowAttributePass implements CompilerPassInterface
             if (1 < \count($attributes)) {
                 throw new LogicException(\sprintf('"%s" cannot have several "#[%s]" attributes, including the ones extending it.', $class, AsWorkflow::class));
             }
+
             if (!$attribute = ($attributes[0] ?? null)?->newInstance()) {
                 throw new LogicException(\sprintf('The "%s" service is tagged ".workflow.attribute" but its class "%s" does not use the "#[%s]" attribute.', $id, $class, AsWorkflow::class));
             }
@@ -72,11 +73,13 @@ final class WorkflowAttributePass implements CompilerPassInterface
             } catch (InvalidConfigurationException $e) {
                 throw new LogicException(\sprintf('The workflow defined by "%s" is invalid: ', $class).$e->getMessage(), 0, $e);
             }
+
             $name = array_key_first($workflows);
 
             if (isset($workflowIds[$name])) {
                 throw new LogicException(\sprintf('The workflow "%s" defined by "%s" is already defined by the "%s" service.', $name, $class, $workflowIds[$name]));
             }
+
             $workflowIds[$name] = $id;
             $workflowId = $registrar->register($container, $name, $workflows[$name], $class);
 
@@ -120,6 +123,7 @@ final class WorkflowAttributePass implements CompilerPassInterface
                 if (!\in_array(BuildEventNameTrait::class, class_uses($attribute->getName()), true)) {
                     continue;
                 }
+
                 $listener = $attribute->newInstance();
                 if (1 === substr_count($listener->event, '.')) {
                     $unscopedListeners[$listener->event][$listener->method ?? ($reflector instanceof \ReflectionMethod ? $reflector->name : '')] = true;

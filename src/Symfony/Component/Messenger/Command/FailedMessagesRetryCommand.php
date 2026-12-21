@@ -146,9 +146,11 @@ class FailedMessagesRetryCommand extends AbstractFailedMessagesCommand implement
         if (self::DEFAULT_TRANSPORT_OPTION === $failureTransportName) {
             $this->printWarningAvailableFailureTransports($errorIo, $this->getGlobalFailureReceiverName());
         }
+
         if ('' === $failureTransportName || null === $failureTransportName) {
             $failureTransportName = $this->interactiveChooseFailureTransport($errorIo);
         }
+
         $failureTransportName = self::DEFAULT_TRANSPORT_OPTION === $failureTransportName ? $this->getGlobalFailureReceiverName() : $failureTransportName;
 
         $this->printPendingMessagesMessage($failureTransportName, $io);

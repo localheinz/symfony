@@ -34,6 +34,7 @@ class CollectionType extends AbstractType
             if ($options['inherit_required']) {
                 $prototypeDefaults['required'] = $options['required'];
             }
+
             $prototypeOptions = array_replace($prototypeDefaults, $resizePrototypeOptions);
 
             if (null !== $options['prototype_data']) {

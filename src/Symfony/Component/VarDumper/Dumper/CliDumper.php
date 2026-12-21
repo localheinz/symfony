@@ -193,11 +193,13 @@ class CliDumper extends AbstractDumper
         if ($bin) {
             $str = $this->utf8Encode($str);
         }
+
         if ('' === $str) {
             $this->line .= '""';
             if ($cut) {
                 $this->line .= '…'.$cut;
             }
+
             $this->endValue($cursor);
         } else {
             $attr += [
@@ -209,12 +211,14 @@ class CliDumper extends AbstractDumper
                 unset($str[1]);
                 $str[0] .= "\n";
             }
+
             $m = \count($str) - 1;
             $i = $lineCut = 0;
 
             if (self::DUMP_STRING_LENGTH & $this->flags) {
                 $this->line .= '('.$attr['length'].') ';
             }
+
             if ($bin) {
                 $this->line .= 'b';
             }
@@ -230,16 +234,20 @@ class CliDumper extends AbstractDumper
                 if ($i < $m) {
                     $str .= "\n";
                 }
+
                 if (0 < $this->maxStringWidth && $this->maxStringWidth < $len = mb_strlen($str, 'UTF-8')) {
                     $str = mb_substr($str, 0, $this->maxStringWidth, 'UTF-8');
                     $lineCut = $len - $this->maxStringWidth;
                 }
+
                 if ($m && 0 < $cursor->depth) {
                     $this->line .= $this->indentPad;
                 }
+
                 if ('' !== $str) {
                     $this->line .= $this->style('str', $str, $attr);
                 }
+
                 if ($i++ == $m) {
                     if ($m) {
                         if ('' !== $str) {
@@ -248,10 +256,12 @@ class CliDumper extends AbstractDumper
                                 $this->line .= $this->indentPad;
                             }
                         }
+
                         $this->line .= '"""';
                     } else {
                         $this->line .= '"';
                     }
+
                     if ($cut < 0) {
                         $this->line .= '…';
                         $lineCut = 0;
@@ -259,6 +269,7 @@ class CliDumper extends AbstractDumper
                         $lineCut += $cut;
                     }
                 }
+
                 if ($lineCut) {
                     $this->line .= '…'.$lineCut;
                     $lineCut = 0;
@@ -333,6 +344,7 @@ class CliDumper extends AbstractDumper
             if (0 < $cut) {
                 $this->line .= $cut;
             }
+
             if ($hasChild) {
                 $this->dumpLine($cursor->depth + 1);
             }
@@ -348,6 +360,7 @@ class CliDumper extends AbstractDumper
             if ($cursor->hashKeyIsBinary) {
                 $key = $this->utf8Encode($key);
             }
+
             $attr = [
                 'binary' => $cursor->hashKeyIsBinary,
                 'virtual' => $cursor->attr['virtual'] ?? false,
@@ -360,6 +373,7 @@ class CliDumper extends AbstractDumper
                     if (self::DUMP_LIGHT_ARRAY & $this->flags) {
                         break;
                     }
+
                     $style = 'index';
                     // no break
                 case Cursor::HASH_ASSOC:
@@ -368,6 +382,7 @@ class CliDumper extends AbstractDumper
                     } else {
                         $this->line .= $bin.'"'.$this->style($style, $key).'" => ';
                     }
+
                     break;
 
                 case Cursor::HASH_RESOURCE:
@@ -390,6 +405,7 @@ class CliDumper extends AbstractDumper
                                     parse_str(substr($key[0], 1), $attr);
                                     $attr += ['binary' => $cursor->hashKeyIsBinary];
                                 }
+
                                 break;
                             case '*':
                                 $style = 'protected';
@@ -416,6 +432,7 @@ class CliDumper extends AbstractDumper
                         // This case should not happen
                         $this->line .= '-'.$bin.'"'.$this->style('private', $key, ['class' => '']).'": ';
                     }
+
                     break;
             }
 
@@ -445,6 +462,7 @@ class CliDumper extends AbstractDumper
             if ('cli' === \PHP_SAPI && 'path' === $attr['ellipsis-type'] && isset($_SERVER[$pwd = '\\' === \DIRECTORY_SEPARATOR ? 'CD' : 'PWD']) && str_starts_with($prefix, $_SERVER[$pwd])) {
                 $prefix = '.'.substr($prefix, \strlen($_SERVER[$pwd]));
             }
+
             if (!empty($attr['ellipsis-tail'])) {
                 $prefix .= substr($value, -$attr['ellipsis'], $attr['ellipsis-tail']);
                 $value = substr($value, -$attr['ellipsis'] + $attr['ellipsis-tail']);
@@ -484,6 +502,7 @@ class CliDumper extends AbstractDumper
             } else {
                 $value = "\033[{$this->styles[$style]}m".$value;
             }
+
             if ($cchrCount && str_ends_with($value, $endCchr)) {
                 $value = substr($value, 0, -\strlen($endCchr));
             } else {
@@ -500,10 +519,12 @@ class CliDumper extends AbstractDumper
                     $attr['href'] = $href;
                 }
             }
+
             if (isset($attr['href'])) {
                 if ('label' === $style) {
                     $value .= '^';
                 }
+
                 $value = "\033]8;;{$attr['href']}\033\\{$value}\033]8;;\033\\";
             }
         }
@@ -511,6 +532,7 @@ class CliDumper extends AbstractDumper
         if ('label' === $style && '' !== $value) {
             $value .= ' ';
         }
+
         if ($this->colors && ($attr['virtual'] ?? false)) {
             $value = "\033[{$this->styles['virtual']}m".$value;
         }
@@ -523,9 +545,11 @@ class CliDumper extends AbstractDumper
         if ($this->outputStream !== static::$defaultOutput) {
             return $this->hasColorSupport($this->getColorSupportStream());
         }
+
         if (isset(static::$defaultColors)) {
             return static::$defaultColors;
         }
+
         if (isset($_SERVER['argv'][1])) {
             $colors = $_SERVER['argv'];
             $i = \count($colors);
@@ -559,6 +583,7 @@ class CliDumper extends AbstractDumper
         if ($this->colors ??= $this->supportsColors()) {
             $this->line = \sprintf("\033[%sm%s\033[m", $this->styles['default'], $this->line);
         }
+
         parent::dumpLine($depth);
     }
 

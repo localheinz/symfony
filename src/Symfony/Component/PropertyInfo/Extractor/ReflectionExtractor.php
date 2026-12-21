@@ -276,6 +276,7 @@ class ReflectionExtractor implements PropertyListExtractorInterface, PropertyNam
         if (!$reflectionConstructor = $reflection->getConstructor()) {
             return null;
         }
+
         if (!$reflectionParameter = $this->getReflectionParameterFromConstructor($property, $reflectionConstructor)) {
             return null;
         }
@@ -508,6 +509,7 @@ class ReflectionExtractor implements PropertyListExtractorInterface, PropertyNam
 
                     $staticGetsetter ??= [$getsetterNonCamelized, $method];
                 }
+
                 $errors[] = $methodAccessibleErrors;
             }
         }
@@ -601,6 +603,7 @@ class ReflectionExtractor implements PropertyListExtractorInterface, PropertyNam
         if ('self' === $lcName = strtolower($name)) {
             return $declaringClass->name;
         }
+
         if ('parent' === $lcName && $parent = $declaringClass->getParentClass()) {
             return $parent->name;
         }

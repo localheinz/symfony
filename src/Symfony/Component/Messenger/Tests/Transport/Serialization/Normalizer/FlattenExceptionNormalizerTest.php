@@ -50,6 +50,7 @@ class FlattenExceptionNormalizerTest extends TestCase
         } else {
             $this->assertArrayNotHasKey('status', $normalized);
         }
+
         $this->assertSame($exception->getHeaders(), $normalized['headers']);
         $this->assertSame($exception->getClass(), $normalized['class']);
         $this->assertSame($exception->getFile(), $normalized['file']);

@@ -256,6 +256,7 @@ class SecurityDataCollector extends DataCollector implements LateDataCollectorIn
 
             $voters[] = $this->hasVarDumper ? new ClassStub($voter::class) : $voter::class;
         }
+
         $this->data['voters'] = $voters;
 
         foreach ($this->data['access_decision_log'] ?? [] as $key => $log) {
@@ -270,6 +271,7 @@ class SecurityDataCollector extends DataCollector implements LateDataCollectorIn
                     'reasons' => $voterDetail['reasons'] ?? [],
                 ];
             }
+
             unset($this->data['access_decision_log'][$key]['voterDetails']);
         }
 

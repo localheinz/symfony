@@ -213,9 +213,11 @@ class UniqueEntityValidator extends ConstraintValidator
                 if ($fieldValues[$identifierFieldName] instanceof \Stringable) {
                     $fieldValues[$identifierFieldName] = (string) $fieldValues[$identifierFieldName];
                 }
+
                 if ($propertyValue instanceof \Stringable) {
                     $propertyValue = (string) $propertyValue;
                 }
+
                 if ($fieldValues[$identifierFieldName] !== $propertyValue) {
                     $entityMatched = false;
                     break;

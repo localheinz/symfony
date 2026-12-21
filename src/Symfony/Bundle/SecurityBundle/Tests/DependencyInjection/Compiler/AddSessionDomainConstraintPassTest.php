@@ -147,6 +147,7 @@ class AddSessionDomainConstraintPassTest extends TestCase
         if (null !== $sessionStorageOptions) {
             $container->setParameter('session.storage.options', $sessionStorageOptions);
         }
+
         $container->setParameter('request_listener.http_port', 80);
         $container->setParameter('request_listener.https_port', 443);
 

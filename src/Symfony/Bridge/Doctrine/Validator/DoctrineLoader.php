@@ -74,6 +74,7 @@ final class DoctrineLoader implements LoaderInterface
                 if (AutoMappingStrategy::DISABLED === $propertyMetadata->getAutoMappingStrategy()) {
                     continue 2;
                 }
+
                 if (AutoMappingStrategy::ENABLED === $propertyMetadata->getAutoMappingStrategy()) {
                     $enabledForProperty = true;
                 }

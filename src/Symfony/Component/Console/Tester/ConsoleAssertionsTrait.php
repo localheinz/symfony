@@ -46,14 +46,17 @@ trait ConsoleAssertionsTrait
             $expected['statusCode'] = $expectedStatusCode;
             $actual['statusCode'] = $result->statusCode;
         }
+
         if (null !== $expectedOutput) {
             $expected['output'] = $expectedOutput;
             $actual['output'] = $result->getOutput();
         }
+
         if (null !== $expectedErrorOutput) {
             $expected['errorOutput'] = $expectedErrorOutput;
             $actual['errorOutput'] = $result->getErrorOutput();
         }
+
         if (null !== $expectedDisplay) {
             $expected['display'] = $expectedDisplay;
             $actual['display'] = $result->getDisplay();

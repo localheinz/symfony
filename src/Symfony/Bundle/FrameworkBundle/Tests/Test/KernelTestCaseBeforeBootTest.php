@@ -98,6 +98,7 @@ class BeforeBootKernel extends Kernel
             $this->container->set('cache_warmer', new \stdClass());
             $this->container->get('boot_service');
         }
+
         $this->container->set('test.client', new KernelBrowser($this));
         $this->container->set('test.private_services_locator', new ServiceLocator([]));
         $this->container->set('test.service_container', new TestContainer($this, 'test.private_services_locator'));

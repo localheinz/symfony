@@ -107,6 +107,7 @@ class ProcessTest extends TestCase
                 if (false === $file = @fopen('/dev/null', 'r')) {
                     $this->markTestSkipped('The open file limit is too low to allocate high file descriptors.');
                 }
+
                 $files[] = $file;
             }
 
@@ -208,6 +209,7 @@ class ProcessTest extends TestCase
         while (!is_file($marker) && microtime(true) < $limit) {
             usleep(10000);
         }
+
         $this->assertFileExists($marker);
 
         $this->assertTrue($p->waitUntil(static fn (string $type, string $output): bool => str_contains($output, 'ready')));
@@ -327,6 +329,7 @@ class ProcessTest extends TestCase
         while (!is_file($marker) && microtime(true) < $limit) {
             usleep(10000);
         }
+
         $this->assertFileExists($marker);
 
         $calls = 0;
@@ -503,6 +506,7 @@ class ProcessTest extends TestCase
             $this->fail('A LogicException should have been raised.');
         } catch (LogicException $e) {
         }
+
         $process->stop();
 
         throw $e;
@@ -1213,6 +1217,7 @@ class ProcessTest extends TestCase
             $process->start();
             foreach ($process as $buffer) {
             }
+
             $this->fail('A RuntimeException should have been raised');
         } catch (RuntimeException $e) {
         }
@@ -1250,6 +1255,7 @@ class ProcessTest extends TestCase
                 $process->checkTimeout();
                 usleep(100000);
             }
+
             $this->fail('A ProcessTimedOutException should have been raised');
         } catch (ProcessTimedOutException $e) {
         }
@@ -1310,6 +1316,7 @@ class ProcessTest extends TestCase
             $this->fail('A ProcessTimedOutException should have been raised.');
         } catch (ProcessTimedOutException $e) {
         }
+
         $this->assertFalse($process->isRunning());
         $process->start();
         $this->assertTrue($process->isRunning());
@@ -1348,6 +1355,7 @@ class ProcessTest extends TestCase
         while (!str_contains($process->getOutput(), 'Caught')) {
             usleep(1000);
         }
+
         $process->signal(\SIGUSR1);
         $process->wait();
 
@@ -1416,6 +1424,7 @@ class ProcessTest extends TestCase
             $this->fail('A LogicException must have been thrown');
         } catch (\Exception $e) {
         }
+
         $process->stop(0);
 
         throw $e;
@@ -1679,6 +1688,7 @@ class ProcessTest extends TestCase
                 ++$waits;
             }
         }
+
         $this->assertLessThan(4, $waits);
     }
 
@@ -1862,6 +1872,7 @@ class ProcessTest extends TestCase
             $output[] = [$type, $data];
             break;
         }
+
         $this->assertCount(1, $output);
 
         $input->write(345);
@@ -1879,6 +1890,7 @@ class ProcessTest extends TestCase
             foreach ($output as [$type, $data]) {
                 $streams[$type] .= $data;
             }
+
             $this->assertSame([$process::OUT => '123345', $process::ERR => '234456'], $streams);
 
             return;
@@ -1926,6 +1938,7 @@ class ProcessTest extends TestCase
             $output[] = [$type, $data];
             break;
         }
+
         $expectedOutput = [
             [$process::OUT, ''],
         ];
@@ -2251,6 +2264,7 @@ class ProcessTest extends TestCase
         while ($process->isRunning()) {
             usleep(1000);
         }
+
         $this->assertSame(0, $process->getExitCode());
     }
 
@@ -2261,6 +2275,7 @@ class ProcessTest extends TestCase
         while ($process->isRunning()) {
             usleep(1000);
         }
+
         $this->assertSame(123, $process->getExitCode());
     }
 
@@ -2272,6 +2287,7 @@ class ProcessTest extends TestCase
         while ($process->isRunning()) {
             usleep(1000);
         }
+
         $this->assertSame(0, $process->getExitCode());
     }
 
@@ -2283,6 +2299,7 @@ class ProcessTest extends TestCase
         while ($process->isRunning()) {
             usleep(1000);
         }
+
         $this->assertSame(123, $process->getExitCode());
     }
 

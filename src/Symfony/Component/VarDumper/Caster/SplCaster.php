@@ -177,6 +177,7 @@ class SplCaster
                     $flagsArray[] = $name;
                 }
             }
+
             $a[$prefix.'flags'] = new ConstStub(implode('|', $flagsArray), $a[$prefix.'flags']);
         }
 

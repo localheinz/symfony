@@ -75,10 +75,12 @@ final class MailPaceApiTransport extends AbstractApiTransport
                 foreach ($result['errors'] as $key => $val) {
                     $errors[] = $key.': '.implode(' & ', $val);
                 }
+
                 $errorMessage .= implode('; ', $errors);
             } else {
                 $errorMessage .= 'unknown error';
             }
+
             $errorMessage .= \sprintf(' (code %d).', $statusCode);
             throw new HttpTransportException($errorMessage, $response);
         }

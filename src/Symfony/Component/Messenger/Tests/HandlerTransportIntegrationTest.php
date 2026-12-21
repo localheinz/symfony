@@ -53,13 +53,16 @@ class HandlerTransportIntegrationTest extends TestCase
                 if (isset($tagAttributes['method'])) {
                     throw new LogicException(\sprintf('AsMessageHandler attribute cannot declare a method on "%s::%s()".', $reflector->class, $reflector->name));
                 }
+
                 $tagAttributes['method'] = $reflector->getName();
             }
+
             $definition->addTag('messenger.message_handler', $tagAttributes);
         });
         foreach ([HandlerBoundToTransportA::class, HandlerBoundToTransportB::class, UnboundHandler::class] as $handlerClass) {
             $container->register($handlerClass, $handlerClass)->setAutoconfigured(true);
         }
+
         $container->addCompilerPass(new MessengerPass());
         $container->compile();
 

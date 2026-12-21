@@ -43,6 +43,7 @@ abstract class DataCollector implements DataCollectorInterface
         if ($var instanceof Data) {
             return $var;
         }
+
         if (!isset($this->cloner)) {
             $this->cloner = new VarCloner();
             $this->cloner->setMaxItems(-1);

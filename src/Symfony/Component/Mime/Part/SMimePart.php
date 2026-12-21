@@ -47,6 +47,7 @@ class SMimePart extends AbstractPart
         foreach ($this->body as $chunk) {
             $body .= $chunk;
         }
+
         $this->body = $body;
 
         return $body;
@@ -65,6 +66,7 @@ class SMimePart extends AbstractPart
             $body .= $chunk;
             yield $chunk;
         }
+
         $this->body = $body;
     }
 

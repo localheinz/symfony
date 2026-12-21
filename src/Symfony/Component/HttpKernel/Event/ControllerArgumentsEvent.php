@@ -107,6 +107,7 @@ final class ControllerArgumentsEvent extends KernelEvent
                 $namedArguments[$param->name] = \array_slice($arguments, $i);
                 break;
             }
+
             if (\array_key_exists($i, $arguments)) {
                 $namedArguments[$param->name] = $arguments[$i];
             } elseif ($param->isDefaultvalueAvailable()) {

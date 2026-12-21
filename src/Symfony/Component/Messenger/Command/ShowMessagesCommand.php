@@ -233,6 +233,7 @@ class ShowMessagesCommand extends Command
         } finally {
             $this->phpSerializer?->rejectPhpIncompleteClass();
         }
+
         if (null === $envelope) {
             throw new RuntimeException(\sprintf('The message "%s" was not found.', $id));
         }
@@ -257,12 +258,14 @@ class ShowMessagesCommand extends Command
             if ($lastMessageDecodingFailed) {
                 $errorIo->error('The message could not be decoded. See below an APPROXIMATIVE representation of the class.');
             }
+
             $dump = new Dumper($io);
             $io->writeln($dump($envelope->getMessage()));
         } else {
             if ($lastMessageDecodingFailed) {
                 $errorIo->error('The message could not be decoded.');
             }
+
             $io->writeln(' Re-run command with <info>-vv</info> to see more message details.');
         }
     }

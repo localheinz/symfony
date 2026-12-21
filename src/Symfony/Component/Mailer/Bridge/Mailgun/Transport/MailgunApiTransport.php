@@ -95,8 +95,10 @@ class MailgunApiTransport extends AbstractApiTransport implements RemoteTemplate
             if (stream_get_meta_data($html)['seekable'] ?? false) {
                 rewind($html);
             }
+
             $html = stream_get_contents($html);
         }
+
         [$attachments, $inlines, $html] = $this->prepareAttachments($email, $html);
         $template = $email instanceof RemoteTemplateEmail ? $email->getRemoteTemplate() : null;
 
@@ -107,17 +109,21 @@ class MailgunApiTransport extends AbstractApiTransport implements RemoteTemplate
         if (null === $template || null !== $email->getSubject()) {
             $payload['subject'] = $email->getSubject();
         }
+
         $payload['attachment'] = $attachments;
         $payload['inline'] = $inlines;
         if ($emails = $email->getCc()) {
             $payload['cc'] = implode(',', $this->stringifyAddresses($emails));
         }
+
         if ($emails = $email->getBcc()) {
             $payload['bcc'] = implode(',', $this->stringifyAddresses($emails));
         }
+
         if ($email->getTextBody()) {
             $payload['text'] = $email->getTextBody();
         }
+
         if ($html) {
             $payload['html'] = $html;
         }
@@ -127,6 +133,7 @@ class MailgunApiTransport extends AbstractApiTransport implements RemoteTemplate
             if (null !== $tracking->getOpens()) {
                 $payload['o:tracking-opens'] = $tracking->getOpens() ? 'yes' : 'no';
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['o:tracking-clicks'] = $tracking->getClicks() ? 'yes' : 'no';
             }
@@ -155,6 +162,7 @@ class MailgunApiTransport extends AbstractApiTransport implements RemoteTemplate
                 if ('template' === $name) {
                     trigger_deprecation('symfony/mailgun-mailer', '8.2', 'Using the "template" email header to select a Mailgun template is deprecated, use a "%s" instead.', RemoteTemplateEmail::class);
                 }
+
                 $headerName = $header->getName();
             } else {
                 $headerName = 'h:'.$header->getName();
@@ -189,12 +197,15 @@ class MailgunApiTransport extends AbstractApiTransport implements RemoteTemplate
                     } elseif ($attachment->hasContentId()) {
                         $replacements['cid:'.$attachment->getContentId()] = 'cid:'.$new;
                     }
+
                     if (!$useContentId || !preg_match('/["\'<>`]/', $filename)) {
                         $replacements['cid:'.$filename] = 'cid:'.$new;
                     }
+
                     $p = new \ReflectionProperty($attachment, 'filename');
                     $p->setValue($attachment, $new);
                 }
+
                 $inlines[] = $attachment;
             } else {
                 $attachments[] = $attachment;

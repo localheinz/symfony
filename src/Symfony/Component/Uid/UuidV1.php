@@ -101,6 +101,7 @@ class UuidV1 extends Uuid implements TimeBasedUidInterface
                 if (0 >= strcmp($time, self::$time)) {
                     $time = bin2hex(BinaryUtil::add(hex2bin(self::$time), "\0\0\0\0\0\0\0\1"));
                 }
+
                 self::$time = $time;
             }
         }

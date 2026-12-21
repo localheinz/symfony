@@ -95,12 +95,15 @@ final class AwsKmsFactory implements KmsFactoryInterface
         if (null !== $dsn->user) {
             $options['accessKeyId'] = $dsn->user;
         }
+
         if (null !== $dsn->password) {
             $options['accessKeySecret'] = $dsn->password;
         }
+
         if (null !== $sessionToken = $dsn->getOption('session_token')) {
             $options['sessionToken'] = $sessionToken;
         }
+
         $scheme = $dsn->getOption('scheme');
         if ('default' === $dsn->host) {
             if (null !== $scheme) {
@@ -111,6 +114,7 @@ final class AwsKmsFactory implements KmsFactoryInterface
             if ('http' !== $scheme && 'https' !== $scheme) {
                 throw new InvalidArgumentException(\sprintf('The "aws-kms://" DSN "scheme" option must be either "http" or "https", "%s" given.', $scheme));
             }
+
             $options['endpoint'] = $scheme.'://'.$dsn->host.(null !== $dsn->port ? ':'.$dsn->port : '');
         }
 
@@ -126,6 +130,7 @@ final class AwsKmsFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }
@@ -142,9 +147,11 @@ final class AwsKmsFactory implements KmsFactoryInterface
             if (null === $value = $dsn->getOption($option)) {
                 continue;
             }
+
             if (!is_numeric($value) || !is_finite((float) $value) || (float) $value <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be positive.', $option, $dsn->scheme));
             }
+
             $options[$option] = (float) $value;
         }
 

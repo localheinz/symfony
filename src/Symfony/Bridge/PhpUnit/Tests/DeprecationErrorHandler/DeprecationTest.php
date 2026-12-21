@@ -282,6 +282,7 @@ class DeprecationTest extends TestCase
                 self::removeDir($file);
             }
         }
+
         rmdir($dir);
     }
 

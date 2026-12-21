@@ -198,6 +198,7 @@ class TimeType extends AbstractType
                 } elseif (isset($emptyData['minute'])) {
                     $minuteOptions['empty_data'] = $emptyData['minute'];
                 }
+
                 $builder->add('minute', self::WIDGETS[$options['widget']], $minuteOptions);
             }
 
@@ -207,6 +208,7 @@ class TimeType extends AbstractType
                 } elseif (isset($emptyData['second'])) {
                     $secondOptions['empty_data'] = $emptyData['second'];
                 }
+
                 $builder->add('second', self::WIDGETS[$options['widget']], $secondOptions);
             }
 
@@ -217,6 +219,7 @@ class TimeType extends AbstractType
             if (!class_exists(DatePoint::class)) {
                 throw new LogicException(\sprintf('The "symfony/clock" component is required to use "%s" with option "input=date_point". Try running "composer require symfony/clock".', self::class));
             }
+
             $builder->addModelTransformer(new DatePointToDateTimeTransformer());
         } elseif ('datetime_immutable' === $options['input']) {
             $builder->addModelTransformer(new DateTimeImmutableToDateTimeTransformer());

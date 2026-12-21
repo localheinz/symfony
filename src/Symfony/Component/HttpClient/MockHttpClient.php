@@ -88,6 +88,7 @@ class MockHttpClient implements HttpClientInterface, ResetInterface
             $response = \is_callable($responseFactory) ? $responseFactory($method, $url, $options) : $responseFactory;
             $this->responseFactory->next();
         }
+
         ++$this->requestsCount;
 
         if (!$response instanceof ResponseInterface) {

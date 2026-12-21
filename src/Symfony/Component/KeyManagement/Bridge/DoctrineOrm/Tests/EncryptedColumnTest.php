@@ -69,6 +69,7 @@ class EncryptedColumnTest extends TestCase
         if (method_exists($this->config, 'setUseSchemaEditorApi') && method_exists(Schema::class, 'edit')) {
             $this->config->setUseSchemaEditorApi(true);
         }
+
         $this->config->enableNativeLazyObjects(true);
 
         $manager = $this->manager();

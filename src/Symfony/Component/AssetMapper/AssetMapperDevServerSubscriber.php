@@ -145,6 +145,7 @@ final class AssetMapperDevServerSubscriber implements EventSubscriberInterface
         } else {
             $response = new BinaryFileResponse($asset->sourcePath, autoLastModified: false);
         }
+
         $response
             ->setPublic()
             ->setMaxAge(604800) // 1 week
@@ -154,6 +155,7 @@ final class AssetMapperDevServerSubscriber implements EventSubscriberInterface
         if ($mediaType = $this->getMediaType($asset->publicPath)) {
             $response->headers->set('Content-Type', $mediaType);
         }
+
         $response->headers->set('X-Assets-Dev', '1');
 
         $event->setResponse($response);

@@ -38,6 +38,7 @@ class SMimePartTest extends TestCase
         foreach ($template as $k => $v) {
             $payload .= serialize($k).serialize($v);
         }
+
         $payload .= '}';
         SMimePartTestToStringGadget::$fired = false;
 

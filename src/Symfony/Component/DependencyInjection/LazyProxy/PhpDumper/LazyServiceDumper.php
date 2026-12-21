@@ -114,6 +114,7 @@ final class LazyServiceDumper implements DumperInterface
         if (!$this->isProxyCandidate($definition, $asGhostObject, $id)) {
             throw new InvalidArgumentException(\sprintf('Cannot instantiate lazy proxy for service "%s".', $id ?? $definition->getClass()));
         }
+
         $proxyClass = $this->getProxyClass($definition, $asGhostObject, $class);
 
         if ($asGhostObject) {
@@ -133,17 +134,21 @@ final class LazyServiceDumper implements DumperInterface
                 if (!isset($tag['interface'])) {
                     throw new InvalidArgumentException(\sprintf('Invalid definition for service "%s": the "interface" attribute is missing on a "proxy" tag.', $id ?? $definition->getClass()));
                 }
+
                 if (!interface_exists($tag['interface'])) {
                     if (!class_exists($tag['interface'], false)) {
                         throw new InvalidArgumentException(\sprintf('Invalid "proxy" tag for service "%s": "%s" is neither a class nor an interface.', $id ?? $definition->getClass(), $tag['interface']));
                     }
+
                     if (1 < \count($tags)) {
                         throw new InvalidArgumentException(\sprintf('Invalid "proxy" tag for service "%s": several "proxy" tags found but "%s" is not an interface.', $id ?? $definition->getClass(), $tag['interface']));
                     }
                 }
+
                 if ('object' !== $definition->getClass() && !is_a($class->name, $tag['interface'], true)) {
                     throw new InvalidArgumentException(\sprintf('Invalid "proxy" tag for service "%s": class "%s" doesn\'t implement "%s".', $id ?? $definition->getClass(), $definition->getClass(), $tag['interface']));
                 }
+
                 $interfaces[] = new \ReflectionClass($tag['interface']);
             }
 

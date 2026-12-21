@@ -74,12 +74,15 @@ final class SmsProximaTransport extends AbstractTransport
             if (isset($opts['stop'])) {
                 $body['stop'] = $opts['stop'];
             }
+
             if (isset($opts['sandbox'])) {
                 $body['sandbox'] = $opts['sandbox'];
             }
+
             if (isset($opts['timeToSend'])) {
                 $body['timeToSend'] = $opts['timeToSend'];
             }
+
             if (isset($opts['idempotencyKey'])) {
                 $headers['Idempotency-Key'] = $opts['idempotencyKey'];
             }

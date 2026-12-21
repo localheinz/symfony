@@ -141,6 +141,7 @@ final class InfobipApiTransport extends AbstractApiTransport
             if (null !== $tracking->getOpens()) {
                 $fields['trackOpens'] = $tracking->getOpens() ? 'true' : 'false';
             }
+
             if (null !== $tracking->getClicks()) {
                 $fields['trackClicks'] = $tracking->getClicks() ? 'true' : 'false';
             }

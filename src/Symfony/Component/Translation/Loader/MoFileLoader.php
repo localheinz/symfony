@@ -48,6 +48,7 @@ class MoFileLoader extends FileLoader
         if ($stat['size'] < self::MO_HEADER_SIZE) {
             throw new InvalidResourceException('MO stream content has an invalid format.');
         }
+
         $magic = unpack('V1', fread($stream, 4));
         $magic = hexdec(substr(dechex(current($magic)), -8));
 
@@ -114,6 +115,7 @@ class MoFileLoader extends FileLoader
                 if (isset($item['ids']['plural'])) {
                     $id .= '|'.$item['ids']['plural'];
                 }
+
                 $messages[$id] = implode('|', (array) $item['translated']);
             }
         }

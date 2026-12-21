@@ -64,9 +64,11 @@ class ExcludeDirectoryFilterIterator extends \FilterIterator implements \Recursi
                 $this->excludedDirs[$directory] = true;
             }
         }
+
         if ($patterns) {
             $this->excludedPattern = '#(?:^|/)(?:'.implode('|', $patterns).')(?:/|$)#';
         }
+
         if ($rootPatterns) {
             $this->excludedRootPattern = '#^(?:'.implode('|', $rootPatterns).')(?:/|$)#';
         }

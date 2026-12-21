@@ -49,6 +49,7 @@ class HostnameValidator extends ConstraintValidator
         if ('' === $value) {
             return;
         }
+
         if (!$this->isValid($value) || ($constraint->requireTld && !$this->hasValidTld($value))) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ value }}', $this->formatValue($value))

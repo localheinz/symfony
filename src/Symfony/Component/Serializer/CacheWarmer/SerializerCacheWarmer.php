@@ -49,12 +49,14 @@ final class SerializerCacheWarmer extends AbstractPhpFileCacheWarmer
         if (!$buildDir) {
             return false;
         }
+
         $metadataFactory = new CacheClassMetadataFactory(new ClassMetadataFactory(new LoaderChain($this->loaders)), $arrayAdapter);
 
         $classes = [];
         foreach ($this->extractSupportedLoaders($this->loaders) as $loader) {
             array_push($classes, ...$loader->getMappedClasses());
         }
+
         foreach ($this->classProviders as $provider) {
             if (!is_iterable($provider)) {
                 throw new \LogicException(\sprintf('Serializer warmup class providers must be iterable, "%s" given.', get_debug_type($provider)));
@@ -64,6 +66,7 @@ final class SerializerCacheWarmer extends AbstractPhpFileCacheWarmer
                 $classes[] = $class;
             }
         }
+
         $classes = array_unique($classes);
         sort($classes);
 

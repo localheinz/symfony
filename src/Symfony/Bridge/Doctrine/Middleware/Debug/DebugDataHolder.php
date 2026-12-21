@@ -37,6 +37,7 @@ class DebugDataHolder
                 if (\is_callable($data['executionMS'])) {
                     $this->data[$connectionName][$idx]['executionMS'] = $data['executionMS']();
                 }
+
                 if (\is_callable($data['ranOnPrimary'])) {
                     $this->data[$connectionName][$idx]['ranOnPrimary'] = $data['ranOnPrimary']();
                 }

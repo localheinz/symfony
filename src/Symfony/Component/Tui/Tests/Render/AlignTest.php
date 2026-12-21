@@ -162,6 +162,7 @@ final class AlignTest extends TestCase
         for ($i = 0; $i < 4; ++$i) {
             $this->assertSame('', $lines[$i], "Line $i should be empty (top padding)");
         }
+
         $this->assertStringContainsString('Hello', $lines[4]);
         for ($i = 5; $i < 10; ++$i) {
             $this->assertSame('', $lines[$i], "Line $i should be empty (bottom padding)");
@@ -203,6 +204,7 @@ final class AlignTest extends TestCase
         for ($i = 0; $i < 4; ++$i) {
             $this->assertSame('', $lines[$i], "Line $i should be empty (top padding)");
         }
+
         $this->assertStringContainsString('Hi', $lines[4]);
     }
 
@@ -224,6 +226,7 @@ final class AlignTest extends TestCase
         for ($i = 0; $i < 4; ++$i) {
             $this->assertSame('', $lines[$i], "Line $i should be empty (top padding)");
         }
+
         $this->assertStringContainsString('Line1', $lines[4]);
         $this->assertStringContainsString('Line2', $lines[5]);
     }
@@ -255,6 +258,7 @@ final class AlignTest extends TestCase
             if (4 === $i) {
                 continue;
             }
+
             $this->assertStringNotContainsString('Hi', AnsiUtils::stripAnsiCodes($lines[$i]));
         }
     }

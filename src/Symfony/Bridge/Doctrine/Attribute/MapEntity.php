@@ -80,12 +80,15 @@ class MapEntity extends ValueResolver
         if (!$this->id) {
             return;
         }
+
         if ($this->mapping) {
             throw new \LogicException('The "id" and "mapping" options cannot be used together on #[MapEntity] attributes.');
         }
+
         if ($this->exclude) {
             throw new \LogicException('The "id" and "exclude" options cannot be used together on #[MapEntity] attributes.');
         }
+
         $this->mapping = [];
     }
 }

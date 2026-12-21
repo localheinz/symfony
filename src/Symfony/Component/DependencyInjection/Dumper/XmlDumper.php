@@ -49,6 +49,7 @@ class XmlDumper extends Dumper
         foreach ($this->addParameters() as $line) {
             $xml .= "\n  ".$line;
         }
+
         foreach ($this->addServices() as $line) {
             $xml .= "\n  ".$line;
         }
@@ -72,6 +73,7 @@ class XmlDumper extends Dumper
         foreach ($this->convertParameters($data, 'parameter') as $line) {
             yield '  '.$line;
         }
+
         yield '</parameters>';
     }
 
@@ -85,6 +87,7 @@ class XmlDumper extends Dumper
                 foreach ($this->convertParameters($methodcall[1], 'argument') as $line) {
                     yield '  '.$line;
                 }
+
                 yield '</call>';
             } else {
                 yield \sprintf('<call%s/>', $xmlAttr);
@@ -98,6 +101,7 @@ class XmlDumper extends Dumper
         if (null !== $id) {
             $xmlAttr .= \sprintf(' id="%s"', $this->encode($id));
         }
+
         if ($class = $definition->getClass()) {
             if (str_starts_with($class, '\\')) {
                 $class = substr($class, 1);
@@ -105,18 +109,23 @@ class XmlDumper extends Dumper
 
             $xmlAttr .= \sprintf(' class="%s"', $this->encode($class));
         }
+
         if (!$definition->isShared()) {
             $xmlAttr .= ' shared="false"';
         }
+
         if ($definition->isPublic()) {
             $xmlAttr .= ' public="true"';
         }
+
         if ($definition->isSynthetic()) {
             $xmlAttr .= ' synthetic="true"';
         }
+
         if ($definition->isLazy()) {
             $xmlAttr .= ' lazy="true"';
         }
+
         if (null !== $decoratedService = $definition->getDecoratedService()) {
             [$decorated, $renamedId, $priority] = $decoratedService;
             $xmlAttr .= \sprintf(' decorates="%s"', $this->encode($decorated));
@@ -126,9 +135,11 @@ class XmlDumper extends Dumper
                 $invalidBehavior = ContainerInterface::NULL_ON_INVALID_REFERENCE === $decorationOnInvalid ? 'null' : 'ignore';
                 $xmlAttr .= \sprintf(' decoration-on-invalid="%s"', $invalidBehavior);
             }
+
             if (null !== $renamedId) {
                 $xmlAttr .= \sprintf(' decoration-inner-name="%s"', $this->encode($renamedId));
             }
+
             if (0 !== $priority) {
                 $xmlAttr .= \sprintf(' decoration-priority="%d"', $priority);
             }
@@ -146,6 +157,7 @@ class XmlDumper extends Dumper
                     foreach ($this->addTagRecursiveAttributes($attributes) as $line) {
                         $xml[] = '    '.$line;
                     }
+
                     $xml[] = '  </tag>';
                 } else {
                     $hasNameAttr = \array_key_exists('name', $attributes);
@@ -155,6 +167,7 @@ class XmlDumper extends Dumper
                             $attr .= \sprintf(' %s="%s"', $this->encode($key), $this->encode(self::phpToXml($value ?? '')));
                         }
                     }
+
                     if ($hasNameAttr) {
                         $xml[] = \sprintf('  <tag%s>%s</tag>', $attr, $this->encode($name, 0));
                     } else {
@@ -189,6 +202,7 @@ class XmlDumper extends Dumper
                     foreach ($this->addService($callable[0], null) as $line) {
                         $xml[] = '    '.$line;
                     }
+
                     $xml[] = '  </factory>';
                 } elseif (\is_array($callable)) {
                     if (null !== $callable[0]) {
@@ -225,6 +239,7 @@ class XmlDumper extends Dumper
                 foreach ($this->addService($callable[0], null) as $line) {
                     $xml[] = '    '.$line;
                 }
+
                 $xml[] = '  </configurator>';
             } elseif (\is_array($callable)) {
                 $xml[] = \sprintf('  <configurator %s="%s" method="%s"/>', $callable[0] instanceof Reference ? 'service' : 'class', $this->encode($callable[0]), $this->encode($callable[1]));
@@ -274,10 +289,12 @@ class XmlDumper extends Dumper
             while (isset($aliases[(string) $id])) {
                 $id = $aliases[(string) $id];
             }
+
             foreach ($this->addServiceAlias($alias, $id) as $line) {
                 yield '  '.$line;
             }
         }
+
         yield '</services>';
     }
 
@@ -289,6 +306,7 @@ class XmlDumper extends Dumper
                 foreach ($this->addTagRecursiveAttributes($value) as $line) {
                     yield '  '.$line;
                 }
+
                 yield '</attribute>';
             } elseif ('' !== $value = self::phpToXml($value ?? '')) {
                 yield \sprintf('<attribute name="%s">%s</attribute>', $this->encode($name), $this->encode($value, 0));
@@ -307,9 +325,11 @@ class XmlDumper extends Dumper
                 if ($value->isStringable()) {
                     $xmlAttr .= ' stringable="true"';
                 }
+
                 if (null !== $default = $value->getDefault()) {
                     $xmlAttr .= \sprintf(' default="%s"', $this->encode(self::phpToXml($default)));
                 }
+
                 $envExpr = $this->container->resolveEnvPlaceholders($value->getValue());
                 yield \sprintf('<%s%s>%s</%1$s>', $type, $xmlAttr, $this->encode($envExpr, 0));
 
@@ -335,6 +355,7 @@ class XmlDumper extends Dumper
                     foreach ($interfaces as $interface) {
                         yield \sprintf('  <interface>%s</interface>', $this->encode($interface, 0));
                     }
+
                     yield \sprintf('</%s>', $type);
                 } else {
                     yield \sprintf('<%s%s/>', $type, $xmlAttr);
@@ -357,13 +378,16 @@ class XmlDumper extends Dumper
                     if ($tag->getDefaultIndexMethod(false) !== $defaultPrefix.'Name') {
                         $xmlAttr .= \sprintf(' default-index-method="%s"', $this->encode($tag->getDefaultIndexMethod(false)));
                     }
+
                     if ($tag->getDefaultPriorityMethod(false) !== $defaultPrefix.'Priority') {
                         $xmlAttr .= \sprintf(' default-priority-method="%s"', $this->encode($tag->getDefaultPriorityMethod(false)));
                     }
                 }
+
                 if (1 === \count($excludes = $tag->getExclude())) {
                     $xmlAttr .= \sprintf(' exclude="%s"', $this->encode($excludes[0]));
                 }
+
                 if (!$tag->excludeSelf()) {
                     $xmlAttr .= ' exclude-self="false"';
                 }
@@ -373,6 +397,7 @@ class XmlDumper extends Dumper
                     foreach ($excludes as $exclude) {
                         yield \sprintf('  <exclude>%s</exclude>', $this->encode($exclude, 0));
                     }
+
                     yield \sprintf('</%s>', $type);
                 } else {
                     yield \sprintf('<%s%s/>', $type, $xmlAttr);
@@ -384,6 +409,7 @@ class XmlDumper extends Dumper
                 if ($defaultIndexAttribute !== $value->getIndexAttribute()) {
                     $xmlAttr .= \sprintf(' index-by="%s"', $this->encode($value->getIndexAttribute()));
                 }
+
                 if (1 === \count($excludes = $value->getExclude())) {
                     $xmlAttr .= \sprintf(' exclude="%s"', $this->encode($excludes[0]));
                 }
@@ -393,6 +419,7 @@ class XmlDumper extends Dumper
                     foreach ($excludes as $exclude) {
                         yield \sprintf('  <exclude>%s</exclude>', $this->encode($exclude, 0));
                     }
+
                     yield \sprintf('</%s>', $type);
                 } else {
                     yield \sprintf('<%s%s/>', $type, $xmlAttr);
@@ -407,11 +434,13 @@ class XmlDumper extends Dumper
                 if ($value instanceof ArgumentInterface) {
                     $value = $value->getValues();
                 }
+
                 if ($value) {
                     yield \sprintf('<%s%s>', $type, $xmlAttr);
                     foreach ($this->convertParameters($value, $type, 'key') as $line) {
                         yield '  '.$line;
                     }
+
                     yield \sprintf('</%s>', $type);
                 } else {
                     yield \sprintf('<%s%s/>', $type, $xmlAttr);
@@ -423,6 +452,7 @@ class XmlDumper extends Dumper
                 } else {
                     $xmlAttr .= ' type="service"';
                 }
+
                 $xmlAttr .= \sprintf(' id="%s"', $this->encode((string) $value));
                 $xmlAttr .= match ($value->getInvalidBehavior()) {
                     ContainerInterface::NULL_ON_INVALID_REFERENCE => ' on-invalid="null"',
@@ -439,6 +469,7 @@ class XmlDumper extends Dumper
                 foreach ($this->addService($value, null) as $line) {
                     yield '  '.$line;
                 }
+
                 yield \sprintf('</%s>', $type);
             } else {
                 if ($value instanceof Expression) {

@@ -30,6 +30,7 @@ final class PropertyInfoConstructorPass implements CompilerPassInterface
         if (!$container->hasDefinition('property_info.constructor_extractor')) {
             return;
         }
+
         $definition = $container->getDefinition('property_info.constructor_extractor');
 
         $listExtractors = $this->findAndSortTaggedServices('property_info.constructor_extractor', $container);

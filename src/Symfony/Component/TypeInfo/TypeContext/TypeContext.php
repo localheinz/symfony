@@ -62,6 +62,7 @@ final class TypeContext
             if (1 === \count($nameParts)) {
                 return $this->uses[$firstNamePart];
             }
+
             array_shift($nameParts);
 
             return \sprintf('%s\\%s', $this->uses[$firstNamePart], implode('\\', $nameParts));

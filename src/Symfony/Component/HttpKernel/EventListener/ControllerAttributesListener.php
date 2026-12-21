@@ -103,6 +103,7 @@ class ControllerAttributesListener implements EventSubscriberInterface
                 if (--$swapBudget < 0) {
                     throw new \LogicException(\sprintf('Controller swap loop detected while dispatching attributes for event "%s"; a listener keeps changing the controller.', $eventName));
                 }
+
                 $controller = $c;
                 $attributes = $this->getAttributes($event, $c);
                 goto dispatch_attributes;
@@ -275,6 +276,7 @@ class ControllerAttributesListener implements EventSubscriberInterface
         foreach (self::$attributesCache[$key] ??= $event->getAttributes('*') as $attribute) {
             $attributes[] = clone $attribute;
         }
+
         $request->attributes->set('_controller_attributes', $attributes);
 
         return $attributes;

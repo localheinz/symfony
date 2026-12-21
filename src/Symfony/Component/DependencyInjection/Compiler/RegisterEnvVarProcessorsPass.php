@@ -38,6 +38,7 @@ class RegisterEnvVarProcessorsPass implements CompilerPassInterface
             } elseif (!$r->isSubclassOf(EnvVarProcessorInterface::class)) {
                 throw new InvalidArgumentException(\sprintf('Service "%s" must implement interface "%s".', $id, EnvVarProcessorInterface::class));
             }
+
             foreach ($class::getProvidedTypes() as $prefix => $type) {
                 $processors[$prefix] = new Reference($id);
                 $types[$prefix] = self::validateProvidedTypes($type, $class);
@@ -50,6 +51,7 @@ class RegisterEnvVarProcessorsPass implements CompilerPassInterface
                     $types[$prefix] = self::validateProvidedTypes($type, EnvVarProcessor::class);
                 }
             }
+
             $bag->setProvidedTypes($types);
         }
 

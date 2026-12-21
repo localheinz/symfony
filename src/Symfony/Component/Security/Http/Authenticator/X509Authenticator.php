@@ -135,6 +135,7 @@ class X509Authenticator extends AbstractPreAuthenticatedAuthenticator
                 $rdn .= $char;
             }
         }
+
         $rdns[] = $rdn;
 
         return $rdns;

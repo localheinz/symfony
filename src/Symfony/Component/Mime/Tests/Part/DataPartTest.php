@@ -171,6 +171,7 @@ class DataPartTest extends TestCase
             do {
                 usleep(50000);
             } while (!@fopen('http://localhost:8856', 'r'));
+
             $p = DataPart::fromPath($file = 'http://localhost:8856/logo_symfony_header.png');
             $content = file_get_contents($file);
             $this->assertEquals($content, $p->getBody());
@@ -307,6 +308,7 @@ class DataPartTest extends TestCase
         foreach ($template as $k => $v) {
             $payload .= serialize($k).serialize($v);
         }
+
         $payload .= '}';
         DataPartTestToStringGadget::$fired = false;
 

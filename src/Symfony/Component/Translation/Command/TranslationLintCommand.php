@@ -116,9 +116,11 @@ class TranslationLintCommand extends Command
                     foreach ($errors[$locale][$domain] ?? [] as $id => $error) {
                         $messages[] = ['id' => (string) $id, 'message' => $error->getMessage()];
                     }
+
                     $catalogues[] = ['locale' => $locale, 'domain' => $domain, 'valid' => !$messages, 'messages' => $messages];
                 }
             }
+
             $output->writeln(json_encode($catalogues, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_INVALID_UTF8_SUBSTITUTE), OutputInterface::OUTPUT_RAW);
 
             return $errors ? Command::FAILURE : Command::SUCCESS;

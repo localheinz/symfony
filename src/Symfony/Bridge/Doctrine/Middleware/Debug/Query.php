@@ -122,6 +122,7 @@ class Query
         foreach ($this->params as $param => $valueOrVariable) {
             $copy[$param] = $valueOrVariable;
         }
+
         $this->params = $copy;
     }
 }

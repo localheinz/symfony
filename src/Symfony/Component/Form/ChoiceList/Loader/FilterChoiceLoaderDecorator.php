@@ -40,6 +40,7 @@ class FilterChoiceLoaderDecorator extends AbstractChoiceLoader
                 if ($values && $filtered = array_filter($list->getChoicesForValues($values), $this->filter)) {
                     $choices[$group] = $filtered;
                 }
+
                 continue;
                 // filter empty groups
             }

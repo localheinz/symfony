@@ -237,6 +237,7 @@ final class DebugFirewallCommand extends Command
             if ($r->isAnonymous()) {
                 return 'Closure()';
             }
+
             if ($class = $r->getClosureCalledClass()) {
                 return \sprintf('%s::%s()', $class->name, $r->name);
             }

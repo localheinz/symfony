@@ -122,6 +122,7 @@ class ServiceLocator implements ServiceCollectionInterface
                 }
             }
         }
+
         if ($externalId) {
             $msg[] = \sprintf('the container inside "%s" is a smaller service locator that %s', $externalId, $this->formatAlternatives());
         } else {
@@ -151,8 +152,10 @@ class ServiceLocator implements ServiceCollectionInterface
             if (!$alternatives = array_keys($this->factories)) {
                 return 'is empty...';
             }
+
             $format = \sprintf('only knows about the %s service%s.', $format, 1 < \count($alternatives) ? 's' : '');
         }
+
         $last = array_pop($alternatives);
 
         return \sprintf($format, $alternatives ? implode('", "', $alternatives) : $last, $alternatives ? \sprintf(' %s "%s"', $separator, $last) : '');

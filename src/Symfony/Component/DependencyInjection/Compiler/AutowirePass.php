@@ -123,9 +123,11 @@ class AutowirePass extends AbstractRecursivePass
                 if ($attribute === $v = $this->processValue($attribute)) {
                     continue;
                 }
+
                 if ($v instanceof ServiceClosureArgument && ($r = $v->getValues()[0]) instanceof Reference && $target = array_values(array_filter($value->getAttributes(), static fn ($a) => $a instanceof Target))) {
                     return new ServiceClosureArgument($this->getAutowiredReference(new TypedReference($r, $r, $r->getInvalidBehavior(), $value->getName(), $target), true) ?? $r);
                 }
+
                 if (!$attribute instanceof Autowire || !$v instanceof Reference) {
                     return $v;
                 }
@@ -136,12 +138,15 @@ class AutowirePass extends AbstractRecursivePass
                     : new TypedReference($v, $value->getType(), $invalidBehavior, $value->getName(), $value->getAttributes());
                 break;
             }
+
             if ($ref = $this->getAutowiredReference($value, true)) {
                 return $ref;
             }
+
             if (ContainerBuilder::EXCEPTION_ON_INVALID_REFERENCE === $value->getInvalidBehavior()) {
                 return new AutowiringFailedReference($value, (fn () => $this->container->getReflectionClass($value->getType(), false) ? $this->createTypeAlternatives($this->container, $value) : '')->bindTo($this->getTypesClone()));
             }
+
             if (ContainerBuilder::RUNTIME_EXCEPTION_ON_INVALID_REFERENCE === $value->getInvalidBehavior()) {
                 $message = $this->createTypeNotFoundMessageCallback($value, 'it');
 
@@ -152,11 +157,13 @@ class AutowirePass extends AbstractRecursivePass
                 return new TypedReference($id, $value->getType(), $value->getInvalidBehavior(), $value->getName());
             }
         }
+
         $value = parent::processValue($value, $isRoot);
 
         if (!$value instanceof Definition || !$value->isAutowired() || $value->isAbstract() || !$value->getClass()) {
             return $value;
         }
+
         if (!$reflectionClass = $this->container->getReflectionClass($value->getClass(), false)) {
             $this->container->log($this, \sprintf('Skipping service "%s": Class or interface "%s" cannot be loaded.', $this->currentId, $value->getClass()));
 
@@ -220,6 +227,7 @@ class AutowirePass extends AbstractRecursivePass
                     if ($definition->getFactory()) {
                         continue;
                     }
+
                     throw $e;
                 }
             }
@@ -242,6 +250,7 @@ class AutowirePass extends AbstractRecursivePass
                     unset($arguments[$j]);
                     $arguments[$namedArguments[$j]] = $value;
                 }
+
                 if (!$value instanceof $this->defaultArgument) {
                     continue;
                 }
@@ -277,6 +286,7 @@ class AutowirePass extends AbstractRecursivePass
         if ($reflectionMethod->isVariadic()) {
             array_pop($parameters);
         }
+
         $defaultArgument = clone $this->defaultArgument;
         $defaultArgument->names = new \ArrayObject();
 
@@ -287,6 +297,7 @@ class AutowirePass extends AbstractRecursivePass
                 $arguments[$index] = $arguments[$parameter->name];
                 unset($arguments[$parameter->name]);
             }
+
             if (\array_key_exists($index, $arguments) && '' !== $arguments[$index]) {
                 continue;
             }
@@ -301,6 +312,7 @@ class AutowirePass extends AbstractRecursivePass
                 if (!$target && null !== ($namedAlias = $this->getCombinedAlias($type, $name)) && $this->canDefinitionBeAutowired($namedAlias)) {
                     trigger_deprecation('symfony/dependency-injection', '8.1', 'Relying solely on the name of parameter "$%s" of "%s()" to match a named autowiring alias is deprecated; use the "#[Target]" attribute.', $parameter->name, $class !== $currentId ? $class.'::'.$method : $method);
                 }
+
                 if (!$value = $this->getAutowiredReference($ref = new TypedReference($type, $type, ContainerBuilder::EXCEPTION_ON_INVALID_REFERENCE, $name, $target), false)) {
                     $failureMessage = $this->createTypeNotFoundMessageCallback($ref, \sprintf('argument "$%s" of method "%s()"', $parameter->name, $class !== $currentId ? $class.'::'.$method : $method));
 
@@ -333,6 +345,7 @@ class AutowirePass extends AbstractRecursivePass
                             $value = substr_replace($value, 'default::', 5, 0);
                             $attribute = new Autowire($value);
                         }
+
                         if ($isPureEnv && $parameter->getType() instanceof \ReflectionNamedType && 'bool' === $parameter->getType()->getName() && !str_starts_with($value, '%env(bool:')) {
                             $value = substr_replace($value, 'bool:', 5, 0);
                             $attribute = new Autowire($value);
@@ -349,6 +362,7 @@ class AutowirePass extends AbstractRecursivePass
                                 if (!\in_array($t, ['Closure', 'Stringable'], true)) {
                                     continue;
                                 }
+
                                 $arguments[$index] = new EnvClosureArgument($resolved, $default, 'Stringable' === $t);
                                 continue 3;
                             }
@@ -363,6 +377,7 @@ class AutowirePass extends AbstractRecursivePass
                         if (!$parameter->isDefaultValueAvailable()) {
                             throw new AutowiringFailedException($this->currentId, $e->getMessage(), 0, $e);
                         }
+
                         $arguments[$index] = clone $defaultArgument;
                         $arguments[$index]->value = $parameter->getDefaultValue();
 
@@ -391,6 +406,7 @@ class AutowirePass extends AbstractRecursivePass
 
                         $value = new LazyProxyArgument($type ? new TypedReference((string) $value, $type, $value->getInvalidBehavior()) : $value, true === $lazy || \is_string($lazy) && str_contains($type, '&') && !str_contains($type, '|') ? [] : $lazy);
                     }
+
                     $arguments[$index] = $value;
 
                     continue 2;
@@ -417,6 +433,7 @@ class AutowirePass extends AbstractRecursivePass
                         --$index;
                         break;
                     }
+
                     $type = ProxyHelper::exportType($parameter);
                     $type = $type ? \sprintf('is type-hinted "%s"', preg_replace('/(^|[(|&])\\\\|^\?\\\\?/', '\1', $type)) : 'has no type-hint';
 
@@ -455,6 +472,7 @@ class AutowirePass extends AbstractRecursivePass
                 if (!$arguments[$index] instanceof $defaultArgument) {
                     break;
                 }
+
                 unset($arguments[$index]);
             }
         }
@@ -591,6 +609,7 @@ class AutowirePass extends AbstractRecursivePass
             $this->ambiguousServiceTypes[$type] = [$this->types[$type]];
             unset($this->types[$type]);
         }
+
         $this->ambiguousServiceTypes[$type][] = $id;
     }
 
@@ -675,6 +694,7 @@ class AutowirePass extends AbstractRecursivePass
         if ($message = $this->getAliasesSuggestionForType($container, $type = $reference->getType())) {
             return ' '.$message;
         }
+
         if (!isset($this->ambiguousServiceTypes)) {
             $this->populateAvailableTypes($container);
         }

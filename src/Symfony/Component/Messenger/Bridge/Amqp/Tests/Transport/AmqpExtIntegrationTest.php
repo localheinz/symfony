@@ -659,6 +659,7 @@ class AmqpExtIntegrationTest extends TestCase
         for ($i = 0; 2 !== $observer->countMessagesInQueues() && $i < 100; ++$i) {
             usleep(10000);
         }
+
         $this->assertSame(2, $observer->countMessagesInQueues());
         $this->assertTrue($connection->channel()->isConnected());
 
@@ -759,6 +760,7 @@ class AmqpExtIntegrationTest extends TestCase
         } else {
             $connection->setup();
         }
+
         $connection->purgeQueues();
 
         return new AmqpTransport($connection, new PhpSerializer());

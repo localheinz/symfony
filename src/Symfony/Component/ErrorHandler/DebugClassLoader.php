@@ -373,12 +373,14 @@ class DebugClassLoader
             if (isset(self::$checkedClasses[$class])) {
                 return;
             }
+
             self::$checkedClasses[$class] = true;
 
             $refl = new \ReflectionClass($class);
             if (null === $file && $refl->isInternal()) {
                 return;
             }
+
             $name = $refl->getName();
 
             if ($name !== $class && 0 === strcasecmp($name, $class)) {
@@ -417,6 +419,7 @@ class DebugClassLoader
         ) {
             return [];
         }
+
         $deprecations = [];
 
         // $className is a human-readable name used in deprecation messages: for anonymous classes
@@ -448,11 +451,13 @@ class DebugClassLoader
                         // (missing notices) in the case that such interfaces are later amended with actual (real) methods.
                         continue;
                     }
+
                     if ($refl->hasMethod($name)) {
                         // The abstract class already declares the method (abstract or with a default implementation),
                         // so the @method annotation is just documentation; no deprecation should be triggered for subclasses.
                         continue;
                     }
+
                     self::$method[$class][] = [$class, $static, $returnType, $name.$signature, $description];
 
                     if ('' !== $returnType) {
@@ -489,15 +494,18 @@ class DebugClassLoader
             if (!isset(self::$checkedClasses[$use])) {
                 $this->checkClass($use);
             }
+
             if (isset(self::$deprecated[$use]) && !isset(self::$deprecated[$class]) && !$this->areFromTheSameVendor($class, $use)) {
                 $type = class_exists($class, false) ? 'class' : (interface_exists($class, false) ? 'interface' : 'trait');
                 $verb = class_exists($use, false) || interface_exists($class, false) ? 'extends' : (interface_exists($use, false) ? 'implements' : 'uses');
 
                 $deprecations[] = \sprintf('The "%s" %s %s "%s" that is deprecated%s', $className, $type, $verb, $use, self::$deprecated[$use]);
             }
+
             if (isset(self::$internal[$use]) && !$this->areFromTheSameVendor($class, $use)) {
                 $deprecations[] = \sprintf('The "%s" %s is considered internal%s It may change without further notice. You should not use it from "%s".', $use, class_exists($use, false) ? 'class' : (interface_exists($use, false) ? 'interface' : 'trait'), self::$internal[$use], $className);
             }
+
             if (isset(self::$method[$use])) {
                 if ($refl->isAbstract() || $refl->isInterface()) {
                     // Abstract classes and interfaces inherit @method from interfaces they
@@ -516,12 +524,14 @@ class DebugClassLoader
                         // skip "same vendor" @method deprecations for Symfony\* classes unless symfony/symfony is being tested
                         continue;
                     }
+
                     foreach (self::$method[$use] as [$interface, $static, $returnType, $name, $description]) {
                         if (isset($parentInterfaces[$interface])) {
                             // The @method annotation comes from an interface that has already been implemented by a concrete parent class,
                             // so we can ignore it here.
                             continue;
                         }
+
                         $realName = substr($name, 0, strpos($name, '('));
                         if (!$refl->hasMethod($realName) || !($methodRefl = $refl->getMethod($realName))->isPublic() || ($static xor $methodRefl->isStatic())) {
                             $deprecations[] = \sprintf('Class "%s" should implement method "%s::%s%s"%s', $className, ($static ? 'static ' : '').$interface, $name, $returnType ? ': '.$returnType : '', null === $description ? '.' : ': '.$description);
@@ -566,6 +576,7 @@ class DebugClassLoader
                             $returnType[$i] = '\\'.$t;
                         }
                     }
+
                     $returnType = implode('|', $returnType);
 
                     self::$returnTypes[$class] += [$method => [$returnType, str_starts_with($returnType, '?') ? substr($returnType, 1).'|null' : $returnType, $use, '']];
@@ -642,6 +653,7 @@ class DebugClassLoader
                 if ($canAddReturnType && 'docblock' !== $this->patchTypes['force']) {
                     $this->patchMethod($method, $returnType, $declaringFile, $normalizedType);
                 }
+
                 if (!isset($doc['deprecated']) && !$this->areFromTheSameVendor($traitClass ?? $class, $declaringClass)) {
                     if ('docblock' === $this->patchTypes['force']) {
                         $this->patchMethod($method, $returnType, $declaringFile, $normalizedType);
@@ -687,12 +699,14 @@ class DebugClassLoader
             if ($finalOrInternal || $method->isConstructor() || !isset($doc['param']) || StatelessInvocation::class === $class) {
                 continue;
             }
+
             if (!isset(self::$annotatedParameters[$class][$method->name])) {
                 $definedParameters = [];
                 foreach ($method->getParameters() as $parameter) {
                     $definedParameters[$parameter->name] = true;
                 }
             }
+
             foreach ($doc['param'] as $parameterName => $parameterType) {
                 if (!isset($definedParameters[$parameterName])) {
                     self::$annotatedParameters[$class][$method->name][$parameterName] = \sprintf('The "%%s::%s()" method will require a new "%s$%s" argument in the next major version of its %s "%s", not defining it is deprecated.', $method->name, $parameterType ? $parameterType.' ' : '', $parameterName, interface_exists($className) ? 'interface' : 'parent class', $className);
@@ -801,6 +815,7 @@ class DebugClassLoader
 
                     while ('/' !== $dir[--$i]) {
                     }
+
                     $k = substr($k, 0, ++$i);
                     $dir = substr($dir, 0, $i--);
                 }
@@ -831,6 +846,7 @@ class DebugClassLoader
                     }
                 }
             }
+
             self::$darwinCache[$kDir][1] = $dirFiles;
         }
 
@@ -901,6 +917,7 @@ class DebugClassLoader
             while (!isset(self::$namespaceRemappings[$mappedNamespace]) && false !== $pos = strrpos($mappedNamespace, '\\')) {
                 $mappedNamespace = substr($mappedNamespace, 0, $pos);
             }
+
             if (isset(self::$namespaceRemappings[$mappedNamespace])) {
                 return self::$vendorPrefixCache[$class] = self::$namespaceRemappings[$mappedNamespace];
             }
@@ -932,6 +949,7 @@ class DebugClassLoader
         } elseif ($nullable = str_ends_with($types, '|null')) {
             $types = substr($types, 0, -5);
         }
+
         $arrayType = ['array' => 'array'];
         $typesMap = [];
         $glue = str_contains($types, '&') ? '&' : '|';
@@ -965,6 +983,7 @@ class DebugClassLoader
             if ($arrayType !== $typesMap['array']) {
                 $typesMap['iterable'] = $typesMap['array'];
             }
+
             unset($typesMap['array']);
         }
 
@@ -1036,6 +1055,7 @@ class DebugClassLoader
                 $phpTypes[] = $n;
             }
         }
+
         $docTypes = array_merge([], ...$docTypes);
 
         if (!$phpTypes) {
@@ -1135,6 +1155,7 @@ class DebugClassLoader
         if ($nullable = str_ends_with($returnType, '|null')) {
             $returnType = substr($returnType, 0, -5);
         }
+
         $glue = str_contains($returnType, '&') ? '&' : '|';
         $returnType = explode($glue, $returnType);
         $code = file($file);
@@ -1395,6 +1416,7 @@ class DebugClassLoader
                 if ('' !== $tagName) {
                     $tags[$tagName][] = $tagContent;
                 }
+
                 $tagName = $tagContent = '';
                 continue;
             }
@@ -1483,6 +1505,7 @@ class DebugClassLoader
             if (null === $v = $tags[$k][0] ?? null) {
                 continue;
             }
+
             if (\strlen($v) !== strcspn($v, '<{(')) {
                 $v = preg_replace('{\(([^()]*+|(?R))*\)(?: *: *[^ ]++)?|<([^<>]*+|(?R))*>|\{([^{}]*+|(?R))*\}}', '', $v);
             }
@@ -1517,6 +1540,7 @@ class DebugClassLoader
                     $fromTraits[$constant->name][$attribute->getName()] = true;
                 }
             }
+
             foreach ($trait->getProperties() as $property) {
                 foreach ($property->getAttributes() as $attribute) {
                     $fromTraits['$'.$property->name][$attribute->getName()] = true;

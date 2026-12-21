@@ -48,8 +48,10 @@ final class EsmtpTransportFactory extends AbstractTransportFactory
             if (!is_numeric($timeout) || (float) $timeout <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "timeout" option is not valid: it must be a positive number of seconds, "%s" given.', $timeout));
             }
+
             $stream->setTimeout((float) $timeout);
         }
+
         $streamOptions = $stream->getStreamOptions();
 
         if ('' !== $dsn->getOption('verify_peer') && !$dsn->getBooleanOption('verify_peer', true)) {

@@ -55,6 +55,7 @@ abstract class IteratorTestCase extends TestCase
             while (\count($values) && \count($temp) < \count($subarray)) {
                 $temp[] = array_shift($values);
             }
+
             sort($temp);
             sort($subarray);
             $this->assertEquals($subarray, $temp);

@@ -72,6 +72,7 @@ class XmlValidator extends ConstraintValidator
                 if (@$dom->schemaValidate($schemaPath, $constraint->schemaFlags | \LIBXML_NONET)) {
                     return;
                 }
+
                 $errors = libxml_get_errors();
                 libxml_clear_errors();
                 $schemaPathNormalized = str_replace(\DIRECTORY_SEPARATOR, '/', $schemaPath);
@@ -80,6 +81,7 @@ class XmlValidator extends ConstraintValidator
                     if ($schemaPathNormalized && str_ends_with($error->file, $schemaPathNormalized)) {
                         throw new InvalidArgumentException(\sprintf('The XSD schema file "%s" is not valid.', $schemaPath));
                     }
+
                     $schemaPathNormalized = false;
                     $this->context->buildViolation($constraint->schemaMessage)
                         ->setParameter('{{ error }}', $error->message)
@@ -136,6 +138,7 @@ class XmlValidator extends ConstraintValidator
                 if (null === ($text = self::decode($value, $name)) || !str_starts_with($text, $declaration[0])) {
                     return true;
                 }
+
                 $texts[] = $text;
             }
         }

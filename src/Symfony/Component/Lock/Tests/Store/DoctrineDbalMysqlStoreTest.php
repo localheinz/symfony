@@ -124,6 +124,7 @@ class DoctrineDbalMysqlStoreTest extends AbstractStoreTestCase
             $store2->waitAndSave(new Key(__METHOD__));
         } catch (DBALException $waitSaveError) {
         }
+
         $this->assertInstanceOf(DBALException::class, $waitSaveError, 'waitAndSave should have thrown');
         self::setStatementTimeout($conn, 0);
 
@@ -375,6 +376,7 @@ class DoctrineDbalMysqlStoreTest extends AbstractStoreTestCase
         if ($driverOptions) {
             $params['driverOptions'] = $driverOptions;
         }
+
         $config = new Configuration();
         $config->setSchemaManagerFactory(new DefaultSchemaManagerFactory());
 

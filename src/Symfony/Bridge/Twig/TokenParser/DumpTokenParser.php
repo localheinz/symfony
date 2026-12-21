@@ -37,6 +37,7 @@ final class DumpTokenParser extends AbstractTokenParser
         if (!$this->parser->getStream()->test(Token::BLOCK_END_TYPE)) {
             $values = $this->parseMultitargetExpression();
         }
+
         $this->parser->getStream()->expect(Token::BLOCK_END_TYPE);
 
         return new DumpNode(new LocalVariable(null, $token->getLine()), $values, $token->getLine());

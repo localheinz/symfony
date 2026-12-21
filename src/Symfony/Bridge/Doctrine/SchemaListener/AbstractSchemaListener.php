@@ -112,6 +112,7 @@ abstract class AbstractSchemaListener
                     foreach ($tablesToFilter as $table) {
                         $editor->dropTable($table->getObjectName());
                     }
+
                     foreach ($sequencesToFilter as $sequence) {
                         $editor->dropSequence($sequence->getObjectName());
                     }
@@ -121,6 +122,7 @@ abstract class AbstractSchemaListener
                     foreach ($tablesToFilter as $table) {
                         $newSchema->dropTable($getName($table));
                     }
+
                     foreach ($sequencesToFilter as $sequence) {
                         $newSchema->dropSequence($getName($sequence));
                     }
@@ -144,6 +146,7 @@ abstract class AbstractSchemaListener
                         $schema->_addTable($table);
                     }
                 }
+
                 foreach ($newSchema->getSequences() as $sequence) {
                     if (!$schema->hasSequence($getName($sequence))) {
                         $schema->_addSequence($sequence);

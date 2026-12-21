@@ -67,11 +67,14 @@ class AhaSendSmtpTransport extends EsmtpTransport
             if (null !== $tracking->getOpens() && !$headers->has('AhaSend-Track-Opens')) {
                 $headers->addTextHeader('AhaSend-Track-Opens', $tracking->getOpens() ? 'true' : 'false');
             }
+
             if (null !== $tracking->getClicks() && !$headers->has('AhaSend-Track-Clicks')) {
                 $headers->addTextHeader('AhaSend-Track-Clicks', $tracking->getClicks() ? 'true' : 'false');
             }
+
             $headers->remove(TrackingHeader::NAME);
         }
+
         if (!empty($tags)) {
             $headers->addTextHeader('AhaSend-Tags', implode(',', $tags));
         }

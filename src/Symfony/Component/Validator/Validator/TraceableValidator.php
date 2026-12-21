@@ -82,6 +82,7 @@ class TraceableValidator implements ValidatorInterface, ResetInterface
                         break;
                     }
                 }
+
                 break;
             }
         }

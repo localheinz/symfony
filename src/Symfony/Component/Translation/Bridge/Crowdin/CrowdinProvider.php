@@ -106,11 +106,13 @@ final class CrowdinProvider implements ProviderInterface
             if ($locale === $this->defaultLocale) {
                 continue;
             }
+
             if (!isset($languageIds[$locale])) {
                 $this->logger->warning(\sprintf('Ignored "%s" locale because it is not configured or mapped in the project.', $locale));
 
                 continue;
             }
+
             if ($sourceLanguageId === $languageIds[$locale]) {
                 continue;
             }

@@ -67,14 +67,17 @@ class VarCloner extends AbstractCloner
                         if ($v->value instanceof Stub && (Stub::TYPE_OBJECT === $v->value->type || Stub::TYPE_RESOURCE === $v->value->type)) {
                             ++$v->value->refCount;
                         }
+
                         ++$v->refCount;
                         continue;
                     }
+
                     $vals[$k] = new Stub();
                     $vals[$k]->value = $v;
                     $vals[$k]->handle = ++$refsCounter;
                     $hardRefs[$zvalRef] = $vals[$k];
                 }
+
                 // Create $stub when the original value $v cannot be used directly
                 // If $v is a nested structure, put that structure in array $a
                 switch (true) {
@@ -87,12 +90,14 @@ class VarCloner extends AbstractCloner
                         if ('' === $v) {
                             continue 2;
                         }
+
                         if (0 === $i && class_exists($v, false) && new \ReflectionClass($v)->isUserDefined()) {
                             $stub = new ClassDumpStub($v);
                             $a = $stub->value;
                             $stub->value = null;
                             break;
                         }
+
                         if (!preg_match('//u', $v)) {
                             $stub = new Stub();
                             $stub->type = Stub::TYPE_STRING;
@@ -112,6 +117,7 @@ class VarCloner extends AbstractCloner
                         } else {
                             continue 2;
                         }
+
                         $a = null;
                         break;
 
@@ -119,6 +125,7 @@ class VarCloner extends AbstractCloner
                         if (!$v) {
                             continue 2;
                         }
+
                         $stub = $arrayStub;
 
                         $stub->class = array_is_list($v) ? Stub::ARRAY_INDEXED : Stub::ARRAY_ASSOC;
@@ -137,14 +144,17 @@ class VarCloner extends AbstractCloner
                                 if (Stub::TYPE_OBJECT !== $stub->type || null === $stub->value) {
                                     break;
                                 }
+
                                 $stub->handle = $h = spl_object_id($stub->value);
                             }
+
                             $stub->value = null;
                             if (0 <= $maxItems && $maxItems <= $pos && $minimumDepthReached) {
                                 $stub->cut = \count($a);
                                 $a = null;
                             }
                         }
+
                         if (empty($objRefs[$h])) {
                             $objRefs[$h] = $stub;
                             $objects[] = $v;
@@ -153,6 +163,7 @@ class VarCloner extends AbstractCloner
                             ++$stub->refCount;
                             $a = null;
                         }
+
                         break;
 
                     default: // resource
@@ -162,6 +173,7 @@ class VarCloner extends AbstractCloner
                             if ('Unknown' === $stub->class = @get_resource_type($v)) {
                                 $stub->class = 'Closed';
                             }
+
                             $stub->value = $v;
                             $stub->handle = $h;
                             $a = $this->castResource($stub, 0 < $i);
@@ -171,6 +183,7 @@ class VarCloner extends AbstractCloner
                                 $a = null;
                             }
                         }
+
                         if (empty($resRefs[$h])) {
                             $resRefs[$h] = $stub;
                         } else {
@@ -178,6 +191,7 @@ class VarCloner extends AbstractCloner
                             ++$stub->refCount;
                             $a = null;
                         }
+
                         break;
                 }
 
@@ -192,6 +206,7 @@ class VarCloner extends AbstractCloner
                                 $stub->cut += $pos - $maxItems;
                             }
                         }
+
                         $queue[$len] = $a;
                         $stub->position = $len++;
                     } elseif ($stub->cut >= 0) {

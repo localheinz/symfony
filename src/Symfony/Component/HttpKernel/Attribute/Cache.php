@@ -156,6 +156,7 @@ final class Cache
             if (!\is_string($t) || '' === $t) {
                 throw new \InvalidArgumentException(\sprintf('The "$target" argument of "%s" must be a non-empty string or a list of non-empty strings.', self::class));
             }
+
             $targets[strtolower($t)] ??= $t;
         }
 

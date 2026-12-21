@@ -60,6 +60,7 @@ class KeyTest extends TestCase
         foreach ($data as $k => $v) {
             $payload .= serialize($k).serialize($v);
         }
+
         $payload .= '}';
 
         KeyTestToStringGadget::$fired = false;

@@ -55,6 +55,7 @@ class Uuid47Transformer
         if (!\extension_loaded('sodium')) {
             throw new LogicException('The "sodium" PHP extension is required to use Uuid47.');
         }
+
         if (16 > \strlen($secret)) {
             throw new InvalidArgumentException('The secret must be at least 16 bytes.');
         }

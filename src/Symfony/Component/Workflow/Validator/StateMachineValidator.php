@@ -27,6 +27,7 @@ class StateMachineValidator implements DefinitionValidatorInterface
             if (1 !== \count($transition->getTos(true))) {
                 throw new InvalidDefinitionException(\sprintf('A transition in StateMachine can only have one output. But the transition "%s" in StateMachine "%s" has %d outputs.', $transition->getName(), $name, \count($transition->getTos(true))));
             }
+
             foreach ($transition->getFroms(true) as $arc) {
                 if (1 < $arc->weight) {
                     throw new InvalidDefinitionException(\sprintf('A transition in StateMachine can only have arc with weight equals to one. But the transition "%s" in StateMachine "%s" has an arc from "%s" to the transition with a weight equals to %d.', $transition->getName(), $name, $arc->place, $arc->weight));
@@ -38,6 +39,7 @@ class StateMachineValidator implements DefinitionValidatorInterface
             if (1 !== \count($fromArcs)) {
                 throw new InvalidDefinitionException(\sprintf('A transition in StateMachine can only have one input. But the transition "%s" in StateMachine "%s" has %d inputs.', $transition->getName(), $name, \count($fromArcs)));
             }
+
             foreach ($transition->getTos(true) as $arc) {
                 if (1 !== $arc->weight) {
                     throw new InvalidDefinitionException(\sprintf('A transition in StateMachine can only have arc with weight equals to one. But the transition "%s" in StateMachine "%s" has an arc from the transition to "%s" with a weight equals to %d.', $transition->getName(), $name, $arc->place, $arc->weight));

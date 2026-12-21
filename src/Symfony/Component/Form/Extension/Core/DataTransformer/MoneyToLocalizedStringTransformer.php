@@ -42,6 +42,7 @@ class MoneyToLocalizedStringTransformer extends NumberToLocalizedStringTransform
             if (!is_numeric($value)) {
                 throw new TransformationFailedException('Expected a numeric.');
             }
+
             $value /= $this->divisor;
         }
 

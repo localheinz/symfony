@@ -174,6 +174,7 @@ class TagAwareAdapterTest extends AdapterTestCase
             $pool->save($pool->getItem('bar'.TagAwareAdapter::TAGS_PREFIX)->set('other'));
         } catch (InvalidArgumentException $e) {
         }
+
         $this->assertTrue($pool->getItem('foo')->isHit());
 
         $pool->invalidateTags(['bar']);
@@ -182,6 +183,7 @@ class TagAwareAdapterTest extends AdapterTestCase
             $pool->save($pool->getItem('bar'.TagAwareAdapter::TAGS_PREFIX)->set($version));
         } catch (InvalidArgumentException $e) {
         }
+
         $this->assertFalse($pool->getItem('foo')->isHit());
     }
 

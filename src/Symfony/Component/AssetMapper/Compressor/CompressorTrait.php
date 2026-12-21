@@ -70,6 +70,7 @@ trait CompressorTrait
         if (null === $this->method && null === $this->unsupportedReason) {
             $this->initialize();
         }
+
         if (null !== $this->unsupportedReason) {
             throw new \RuntimeException($this->unsupportedReason);
         }

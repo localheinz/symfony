@@ -55,9 +55,11 @@ class ChainCompressorTest extends TestCase
         if (null === (new GzipCompressor())->getUnsupportedReason()) {
             $extensions[] = 'gz';
         }
+
         if (null === (new BrotliCompressor())->getUnsupportedReason()) {
             $extensions[] = 'br';
         }
+
         if (null === (new ZstandardCompressor())->getUnsupportedReason()) {
             $extensions[] = 'zst';
         }

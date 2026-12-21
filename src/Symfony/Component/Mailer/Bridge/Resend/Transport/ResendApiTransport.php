@@ -105,30 +105,38 @@ final class ResendApiTransport extends AbstractApiTransport implements RemoteTem
         if (null === $template || null !== $email->getSubject()) {
             $payload['subject'] = $email->getSubject();
         }
+
         if (null !== $template) {
             $payload['template'] = ['id' => $template->getReference()];
             if ($template->getVariables()) {
                 $payload['template']['variables'] = $template->getVariables();
             }
         }
+
         if ($attachments = $this->prepareAttachments($email)) {
             $payload['attachments'] = $attachments;
         }
+
         if ($emails = $email->getReplyTo()) {
             $payload['reply_to'] = $this->formatAddresses($emails);
         }
+
         if ($emails = $email->getCc()) {
             $payload['cc'] = $this->formatAddresses($emails);
         }
+
         if ($emails = $email->getBcc()) {
             $payload['bcc'] = $this->formatAddresses($emails);
         }
+
         if ($email->getTextBody()) {
             $payload['text'] = $email->getTextBody();
         }
+
         if ($email->getHtmlBody()) {
             $payload['html'] = $email->getHtmlBody();
         }
+
         if ($headersAndTags = $this->prepareHeadersAndTags($email->getHeaders())) {
             $payload = array_merge($payload, $headersAndTags);
         }

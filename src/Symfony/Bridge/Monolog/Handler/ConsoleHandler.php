@@ -194,6 +194,7 @@ final class ConsoleHandler extends AbstractProcessingHandler implements EventSub
         if (!class_exists(CliDumper::class)) {
             return new LineFormatter();
         }
+
         if (!$this->output) {
             return new ConsoleFormatter($this->consoleFormatterOptions);
         }

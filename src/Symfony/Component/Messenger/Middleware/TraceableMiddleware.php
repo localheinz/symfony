@@ -66,6 +66,7 @@ class TraceableStack implements StackInterface
         } else {
             $this->currentEvent = \sprintf('"%s"', get_debug_type($nextMiddleware));
         }
+
         $this->currentEvent .= \sprintf(' on "%s"', $this->busName);
 
         $this->stopwatch->start($this->currentEvent, $this->eventCategory);
@@ -78,6 +79,7 @@ class TraceableStack implements StackInterface
         if (null !== $this->currentEvent && $this->stopwatch->isStarted($this->currentEvent)) {
             $this->stopwatch->stop($this->currentEvent);
         }
+
         $this->currentEvent = null;
     }
 

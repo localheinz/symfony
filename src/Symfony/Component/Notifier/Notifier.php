@@ -65,6 +65,7 @@ final class Notifier implements NotifierInterface, AdminRecipientsProviderInterf
             if (null === $this->policy) {
                 throw new LogicException(\sprintf('Unable to determine which channels to use to send the "%s" notification; you should either pass channels in the constructor, override its "getChannels()" method, or configure a "%s".', $notification::class, ChannelPolicy::class));
             }
+
             throw new LogicException(\sprintf('Unable to determine which channels to use to send the "%s" notification; the "%s" returns no channels for importance "%s"; you should either pass channels in the constructor, override its "getChannels()" method.', $notification::class, ChannelPolicy::class, $notification->getImportance()));
         }
 

@@ -45,6 +45,7 @@ final class TagDecoratorPass implements CompilerPassInterface
                         throw new ServiceNotFoundException($decoratesTag, $id);
                     }
                 }
+
                 $definitionCloner ??= new DeepCloner($definition);
 
                 foreach ($taggedServices as $taggedServiceId => $_) {

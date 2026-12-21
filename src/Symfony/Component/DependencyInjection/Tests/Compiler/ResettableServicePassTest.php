@@ -81,6 +81,7 @@ class ResettableServicePassTest extends TestCase
         if (null !== $onShutdown) {
             $attributes['on_shutdown'] = $onShutdown;
         }
+
         $container->register('service', ShutdownAwareService::class)
             ->setPublic(true)
             ->setShared($shared)

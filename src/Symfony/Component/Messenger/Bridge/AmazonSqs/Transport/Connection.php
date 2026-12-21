@@ -168,9 +168,11 @@ class Connection
         if (null !== $options['session_token']) {
             $clientConfiguration['sessionToken'] = $options['session_token'];
         }
+
         if (isset($options['debug'])) {
             $clientConfiguration['debug'] = $options['debug'];
         }
+
         unset($query['region']);
 
         $isAwsHost = false;
@@ -189,6 +191,7 @@ class Connection
         if ($queueName = end($parsedPath)) {
             $configuration['queue_name'] = $queueName;
         }
+
         $configuration['account'] = 2 === \count($parsedPath) ? $parsedPath[0] : $options['account'] ?? self::DEFAULT_OPTIONS['account'];
 
         // When the DSN looks like a QueueUrl, we can directly inject it in the connection
@@ -279,6 +282,7 @@ class Connection
                 $headers = \is_array($headers) ? $headers : [];
                 unset($attributes[self::MESSAGE_ATTRIBUTE_NAME]);
             }
+
             foreach ($attributes as $name => $attribute) {
                 if ('String' !== $attribute->getDataType()) {
                     continue;
@@ -338,6 +342,7 @@ class Connection
             if (!$exists->isSuccess()) {
                 throw new TransportException(\sprintf('Failed to create the Amazon SQS queue "%s".', $this->configuration['queue_name']));
             }
+
             $this->queueUrl = null;
         });
     }

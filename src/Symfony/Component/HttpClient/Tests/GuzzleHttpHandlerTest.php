@@ -408,6 +408,7 @@ class GuzzleHttpHandlerTest extends TestCase
         } catch (RequestException $e) {
             $this->assertSame('The scheme "http" is not allowed by the "protocols" or "curl" request options.', $e->getMessage());
         }
+
         $this->assertNull($spy->url);
 
         try {
@@ -416,6 +417,7 @@ class GuzzleHttpHandlerTest extends TestCase
         } catch (RequestException $e) {
             $this->assertSame('The scheme "http" is not allowed by the "protocols" or "curl" request options.', $e->getMessage());
         }
+
         $this->assertSame('https://example.com/', $spy->url);
         $this->assertSame(0, $spy->options['max_redirects']);
     }
@@ -441,6 +443,7 @@ class GuzzleHttpHandlerTest extends TestCase
             } catch (RequestException $e) {
                 $this->assertSame('The scheme "http" is not allowed by the "protocols" or "curl" request options.', $e->getMessage());
             }
+
             $this->assertNull($spy->url);
 
             try {
@@ -449,6 +452,7 @@ class GuzzleHttpHandlerTest extends TestCase
             } catch (RequestException $e) {
                 $this->assertSame('The scheme "http" is not allowed by the "protocols" or "curl" request options.', $e->getMessage());
             }
+
             $this->assertSame('https://example.com/', $spy->url);
             $this->assertSame(0, $spy->options['max_redirects']);
             $this->assertNull($spy->options['extra']['curl'] ?? null);
@@ -482,6 +486,7 @@ class GuzzleHttpHandlerTest extends TestCase
             } catch (RequestException $e) {
                 $this->assertSame('The scheme "http" is not allowed by the "protocols" or "curl" request options.', $e->getMessage());
             }
+
             $this->assertSame('https://example.com/', $spy->url);
             $this->assertSame(0, $spy->options['max_redirects']);
             $this->assertNull($spy->options['extra']['curl'] ?? null);

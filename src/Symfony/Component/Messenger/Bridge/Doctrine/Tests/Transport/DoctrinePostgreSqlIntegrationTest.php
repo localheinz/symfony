@@ -61,6 +61,7 @@ class DoctrinePostgreSqlIntegrationTest extends TestCase
         if (!isset($this->driverConnection)) {
             return;
         }
+
         $this->driverConnection->createSchemaManager()->dropTable('queue_table');
         $this->driverConnection->close();
     }
@@ -112,6 +113,7 @@ class DoctrinePostgreSqlIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $this->connection->send('{"message": "'.$message.'"}', ['type' => DummyMessage::class]);
         }
+
         $encoded = $this->connection->get(3);
 
         $this->connection->release($encoded[1]['id']);
@@ -174,6 +176,7 @@ class DoctrinePostgreSqlIntegrationTest extends TestCase
         foreach (['first', 'second', 'third'] as $message) {
             $this->connection->send($serializer->encode(new Envelope(new DummyMessage($message)))['body'], []);
         }
+
         $dispatcher = new EventDispatcher();
         $dispatcher->addSubscriber(new StopWorkerOnMessageLimitListener(1));
 

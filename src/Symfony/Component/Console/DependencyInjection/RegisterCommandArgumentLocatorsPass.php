@@ -57,6 +57,7 @@ final class RegisterCommandArgumentLocatorsPass implements CompilerPassInterface
                 $class = $class ?: $def->getClass();
                 $bindings += $def->getBindings();
             }
+
             $class = $parameterBag->resolveValue($class);
 
             if (!$r = $container->getReflectionClass($class)) {
@@ -75,6 +76,7 @@ final class RegisterCommandArgumentLocatorsPass implements CompilerPassInterface
                     break;
                 }
             }
+
             $prefix ??= ($r->getAttributes(AsCommand::class)[0] ?? null)?->newInstance()->name;
             $prefix = explode('|', ltrim($prefix ?? '', '|'))[0];
 
@@ -84,6 +86,7 @@ final class RegisterCommandArgumentLocatorsPass implements CompilerPassInterface
                     $autowire = true;
                     continue;
                 }
+
                 foreach (['argument', 'id'] as $k) {
                     if (!isset($attributes[$k][0])) {
                         throw new InvalidArgumentException(\sprintf('Missing "%s" attribute on tag "console.command.service_arguments" %s for service "%s".', $k, json_encode($attributes, \JSON_UNESCAPED_UNICODE), $id));

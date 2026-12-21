@@ -73,6 +73,7 @@ class HIncludeFragmentRenderer extends RoutableFragmentRenderer
         if (isset($options['id']) && $options['id']) {
             $attributes['id'] = $options['id'];
         }
+
         $renderedAttributes = '';
         if ($attributes) {
             $flags = \ENT_QUOTES | \ENT_SUBSTITUTE;

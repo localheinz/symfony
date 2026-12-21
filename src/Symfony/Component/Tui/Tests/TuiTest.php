@@ -258,6 +258,7 @@ class TuiTest extends TestCase
             if (0 === $ticks) {
                 $text->setText('1');
             }
+
             ++$ticks;
         });
 
@@ -555,6 +556,7 @@ class TuiTest extends TestCase
             $previous[$name] = getenv($name);
             putenv($name);
         }
+
         putenv('TERMUX_VERSION=0.118');
 
         try {
@@ -1111,9 +1113,11 @@ class TuiTest extends TestCase
             $previous[$name] = getenv($name);
             putenv($name);
         }
+
         if (null !== $termuxVersion) {
             putenv('TERMUX_VERSION='.$termuxVersion);
         }
+
         if (null !== $multiplexer) {
             putenv($multiplexer);
         }
@@ -1181,6 +1185,7 @@ class TuiTest extends TestCase
         if ($status['running']) {
             proc_terminate($process);
         }
+
         fclose($pipes[1]);
         stream_set_blocking($pipes[2], false);
         $errors = stream_get_contents($pipes[2]);

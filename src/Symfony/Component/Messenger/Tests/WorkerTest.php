@@ -2616,6 +2616,7 @@ class WorkerTest extends TestCase
             if (!$dispatchFails && ($firstSize > 1 || $secondSize > 1)) {
                 $this->assertSame([0, 0], $whilePending, $case);
             }
+
             if ($fails) {
                 $this->assertInstanceOf(HandlerFailedException::class, $failed[0], $case);
                 $this->assertCount((int) $firstFails + (int) $secondFails, $failed[0]->getWrappedExceptions(), $case);
@@ -2623,6 +2624,7 @@ class WorkerTest extends TestCase
             } else {
                 $envelope = $handled[0];
             }
+
             $results = array_map(static fn (HandledStamp $stamp) => $stamp->getHandlerName(), $envelope->all(HandledStamp::class));
             $this->assertSame(!$firstFails, \in_array((new HandlerDescriptor($first, ['alias' => 'first']))->getName(), $results, true), $case);
             $this->assertSame(!$secondFails, \in_array((new HandlerDescriptor($second, ['alias' => 'second']))->getName(), $results, true), $case);
@@ -3346,6 +3348,7 @@ class WorkerTest extends TestCase
             if (2 < ++$i) {
                 $event->getWorker()->stop();
             }
+
             $this->assertSame(0, $receiver->getAcknowledgeCount());
             $clock->sleep(1);
         });
@@ -3453,6 +3456,7 @@ class WorkerTest extends TestCase
         for ($i = 0; $i < 34; ++$i) {
             $envelopes[] = [new Envelope(new SecondHandlerDummyMessage('regular'.$i))];
         }
+
         $receiver = new DummyReceiver($envelopes);
 
         $loopCount = 0;
@@ -3658,6 +3662,7 @@ class WorkerTest extends TestCase
                 foreach ($this->acks as $ack) {
                     $ack->ack();
                 }
+
                 $this->acks = [];
             }
         };
@@ -3670,6 +3675,7 @@ class WorkerTest extends TestCase
             $sender->expects($this->once())->method('send')->willReturnArgument(0);
             $dispatcher->addSubscriber(new SendFailedMessageForRetryListener(new ServiceLocator(['a' => static fn () => $sender]), new ServiceLocator(['a' => static fn () => new MultiplierRetryStrategy()])));
         }
+
         $keepalives = [];
         $dispatcher->addListener(WorkerRunningEvent::class, static function (WorkerRunningEvent $event) use ($receiver1, $receiver2, &$keepalives) {
             $event->getWorker()->keepalive(2);
@@ -4484,6 +4490,7 @@ class PausingExecutionStrategy implements MessageExecutionStrategyInterface
             $acked = false;
             $onHandled($envelope, $transportName, $acked, null);
         }
+
         $this->inFlight = [];
 
         return true;

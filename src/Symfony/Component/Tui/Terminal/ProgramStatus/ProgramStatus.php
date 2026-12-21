@@ -106,18 +106,23 @@ final class ProgramStatus
         if (null !== $this->id) {
             $pairs[] = 'id='.$this->id;
         }
+
         if (null !== $this->kind) {
             $pairs[] = 'kind='.$this->kind->value;
         }
+
         if (null !== $this->progress) {
             $pairs[] = 'progress='.$this->progress;
         }
+
         if (null !== $this->app) {
             $pairs[] = 'app='.$this->app;
         }
+
         if (null !== $this->title) {
             $pairs[] = 'title='.base64_encode($this->title);
         }
+
         if (null !== $this->message) {
             $pairs[] = 'msg='.base64_encode($this->message);
         }
@@ -148,6 +153,7 @@ final class ProgramStatus
             while (!preg_match('//u', $text)) {
                 $text = substr($text, 0, -1);
             }
+
             $text = rtrim($text);
         }
 

@@ -49,6 +49,7 @@ final class SessionBagProxy implements SessionBagInterface
         if (!isset($this->data[$this->bag->getStorageKey()])) {
             return true;
         }
+
         ++$this->usageIndex;
         if ($this->usageReporter && 0 <= $this->usageIndex) {
             ($this->usageReporter)();

@@ -287,6 +287,7 @@ class IpUtils
             $mask = str_repeat('ff', 16 - $v6Bytes).str_repeat('00', $v6Bytes);
             $mask = implode(':', str_split($mask, 4));
         }
+
         $ip = inet_ntop($packedAddress & inet_pton($mask));
 
         if ($wrappedIPv6) {

@@ -61,6 +61,7 @@ final class SemaphoreKeyNormalizer implements NormalizerInterface, DenormalizerI
             if (!\array_key_exists($field, $data)) {
                 throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Missing required field "%s" to denormalize "%s".', $field, Key::class), $data, [$expectedType]);
             }
+
             if ('string' === $expectedType ? !\is_string($data[$field]) : !\is_int($data[$field])) {
                 throw NotNormalizableValueException::createForUnexpectedDataType(\sprintf('Field "%s" must be of type "%s" to denormalize "%s".', $field, $expectedType, Key::class), $data[$field], [$expectedType]);
             }

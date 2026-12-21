@@ -450,6 +450,7 @@ final class MetadataAwareNameConverterTest extends TestCase
         for ($i = 0; $i < 2000; ++$i) {
             $this->assertSame('unknown'.$i, $nameConverter->normalize('unknown'.$i, OtherSerializedNameDummy::class));
         }
+
         $this->assertSame('quux', $nameConverter->normalize('qux', OtherSerializedNameDummy::class));
 
         $normalizeCache = (new \ReflectionProperty(MetadataAwareNameConverter::class, 'normalizeCache'))->getValue($nameConverter);
@@ -538,6 +539,7 @@ final class MetadataAwareNameConverterTest extends TestCase
         for ($i = 0; $i < 2000; ++$i) {
             $this->assertSame('unknown'.$i, $nameConverter->denormalize('unknown'.$i, Dummy::class));
         }
+
         $this->assertSame('foo', $nameConverter->denormalize('yaml_foo', Dummy::class));
         $this->assertSame('foo', $nameConverter->denormalize('yaml_foo', Dummy::class));
 

@@ -120,6 +120,7 @@ trait TransportResponseTrait
                     $debug .= "< \r\n";
                     $headers = [];
                 }
+
                 $info['http_code'] = (int) $m[1];
             } elseif (2 === \count($m = explode(':', $h, 2))) {
                 $headers[strtolower($m[0])][] = ltrim($m[1]);
@@ -300,6 +301,7 @@ trait TransportResponseTrait
                             } elseif (\is_resource($response->shouldBuffer)) {
                                 $response->content = $response->shouldBuffer;
                             }
+
                             $response->shouldBuffer = null;
 
                             yield $response => $chunk;

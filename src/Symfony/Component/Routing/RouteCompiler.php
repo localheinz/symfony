@@ -81,9 +81,11 @@ class RouteCompiler implements RouteCompilerInterface
                 if (\in_array($hostParam, self::RESERVED_ATTRIBUTES, true)) {
                     throw new \InvalidArgumentException(\sprintf('Route host "%s" cannot contain "%s" as a host parameter.', $host, $hostParam));
                 }
+
                 if (null !== $attribute = self::getMappedReservedAttribute($route, $hostParam)) {
                     throw new \InvalidArgumentException(\sprintf('Route host "%s" cannot map the "%s" host parameter to "%s".', $host, $hostParam, $attribute));
                 }
+
                 // a matched parameter replaces the default of the same name; as a host parameter it would let the Host header choose where the route redirects to
                 if ($redirectTarget === $hostParam) {
                     throw new \InvalidArgumentException(\sprintf('Route host "%s" cannot contain "%s" as a host parameter: it would override the target of the redirection.', $host, $hostParam));
@@ -115,9 +117,11 @@ class RouteCompiler implements RouteCompilerInterface
             if ('_fragment' === $pathParam || \in_array($pathParam, self::RESERVED_ATTRIBUTES, true)) {
                 throw new \InvalidArgumentException(\sprintf('Route pattern "%s" cannot contain "%s" as a path parameter.', $route->getPath(), $pathParam));
             }
+
             if (null !== $attribute = self::getMappedReservedAttribute($route, $pathParam)) {
                 throw new \InvalidArgumentException(\sprintf('Route pattern "%s" cannot map the "%s" path parameter to "%s".', $route->getPath(), $pathParam, $attribute));
             }
+
             // a matched parameter replaces the default of the same name; as a path parameter it would let the URL choose where the route redirects to
             if ($redirectTarget === $pathParam) {
                 throw new \InvalidArgumentException(\sprintf('Route pattern "%s" cannot contain "%s" as a path parameter: it would override the target of the redirection.', $route->getPath(), $pathParam));
@@ -192,6 +196,7 @@ class RouteCompiler implements RouteCompilerInterface
         if (!$needsUtf8 && $useUtf8 && preg_match('/[\x80-\xFF]/', $pattern)) {
             throw new \LogicException(\sprintf('Cannot use UTF-8 route patterns without setting the "utf8" option for route "%s".', $route->getPath()));
         }
+
         if (!$useUtf8 && $needsUtf8) {
             throw new \LogicException(\sprintf('Cannot mix UTF-8 requirements with non-UTF-8 pattern "%s".', $pattern));
         }
@@ -214,6 +219,7 @@ class RouteCompiler implements RouteCompilerInterface
             } else {
                 $precedingChar = substr($precedingText, -1);
             }
+
             $isSeparator = '' !== $precedingChar && str_contains(static::SEPARATORS, $precedingChar);
 
             // A PCRE subpattern name must start with a non-digit. Also a PHP variable cannot start with a digit so the
@@ -221,6 +227,7 @@ class RouteCompiler implements RouteCompilerInterface
             if (preg_match('/^\d/', $varName)) {
                 throw new \DomainException(\sprintf('Variable name "%s" cannot start with a digit in route pattern "%s". Please use a different name.', $varName, $pattern));
             }
+
             if (\in_array($varName, $variables)) {
                 throw new \LogicException(\sprintf('Route pattern "%s" cannot reference variable name "%s" more than once.', $pattern, $varName));
             }
@@ -265,9 +272,11 @@ class RouteCompiler implements RouteCompilerInterface
                 } elseif (!$needsUtf8 && preg_match('/[\x80-\xFF]|(?<!\\\\)\\\\(?:\\\\\\\\)*+(?-i:X|[pP][\{CLMNPSZ]|x\{[A-Fa-f0-9]{3})/', $regexp)) {
                     throw new \LogicException(\sprintf('Cannot use UTF-8 route requirements without setting the "utf8" option for variable "%s" in pattern "%s".', $varName, $pattern));
                 }
+
                 if (!$useUtf8 && $needsUtf8) {
                     throw new \LogicException(\sprintf('Cannot mix UTF-8 requirement with non-UTF-8 charset for variable "%s" in pattern "%s".', $varName, $pattern));
                 }
+
                 $regexp = self::transformCapturingGroupsToNonCapturings($regexp);
             }
 
@@ -304,6 +313,7 @@ class RouteCompiler implements RouteCompilerInterface
         for ($i = 0, $nbToken = \count($tokens); $i < $nbToken; ++$i) {
             $regexp .= self::computeRegexp($tokens, $i, $firstOptional);
         }
+
         $regexp = '{^'.$regexp.'$}sD'.($isHost ? 'i' : '');
 
         // enable Utf8 matching if really required
@@ -351,10 +361,12 @@ class RouteCompiler implements RouteCompilerInterface
             // return empty string if pattern is empty or false (false which can be returned by substr)
             return '';
         }
+
         // first remove all placeholders from the pattern so we can find the next real static character
         if ('' === $pattern = preg_replace('#\{[\w\x80-\xFF]+\}#', '', $pattern)) {
             return '';
         }
+
         if ($useUtf8) {
             preg_match('/^./u', $pattern, $pattern);
         }
@@ -409,16 +421,20 @@ class RouteCompiler implements RouteCompilerInterface
                 ++$i;
                 continue;
             }
+
             if ('(' !== $regexp[$i] || !isset($regexp[$i + 2])) {
                 continue;
             }
+
             if ('*' === $regexp[++$i] || '?' === $regexp[$i]) {
                 if (preg_match('/\G\?(?:P?<(?![=!])[^>]++>|\'[^\']++\')/', $regexp, $m, 0, $i)) {
                     $regexp = substr_replace($regexp, '?:', $i, \strlen($m[0]));
                 }
+
                 ++$i;
                 continue;
             }
+
             $regexp = substr_replace($regexp, '?:', $i, 0);
             ++$i;
         }

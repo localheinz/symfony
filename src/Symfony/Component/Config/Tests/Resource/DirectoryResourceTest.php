@@ -24,6 +24,7 @@ class DirectoryResourceTest extends TestCase
         if (!file_exists($this->directory)) {
             mkdir($this->directory);
         }
+
         touch($this->directory.'/tmp.xml');
     }
 
@@ -32,6 +33,7 @@ class DirectoryResourceTest extends TestCase
         if (!is_dir($this->directory)) {
             return;
         }
+
         $this->removeDirectory($this->directory);
     }
 
@@ -42,12 +44,14 @@ class DirectoryResourceTest extends TestCase
             if (preg_match('#[/\\\\]\.\.?$#', $path->__toString())) {
                 continue;
             }
+
             if ($path->isDir()) {
                 rmdir($path->__toString());
             } else {
                 unlink($path->__toString());
             }
         }
+
         rmdir($directory);
     }
 

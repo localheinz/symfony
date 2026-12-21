@@ -81,13 +81,16 @@ class Caster
                 } elseif ($debugClass !== $class && 1 === strpos($k, $class)) {
                     $prefixedKeys[$i] = "\0".$debugClass.strrchr($k, "\0");
                 }
+
                 ++$i;
             }
+
             if ($prefixedKeys) {
                 $keys = array_keys($a);
                 foreach ($prefixedKeys as $i => $k) {
                     $keys[$i] = $k;
                 }
+
                 $a = array_combine($keys, $a);
             }
         }
@@ -98,6 +101,7 @@ class Caster
                     if (\array_key_exists(self::PREFIX_DYNAMIC.$k, $a)) {
                         continue;
                     }
+
                     $k = self::PREFIX_VIRTUAL.$k;
                 }
 
@@ -135,9 +139,11 @@ class Caster
             } elseif ($v instanceof UninitializedStub) {
                 $type |= self::EXCLUDE_UNINITIALIZED & $filter;
             }
+
             if ((self::EXCLUDE_NOT_IMPORTANT & $filter) && !\in_array($k, $listedProperties, true)) {
                 $type |= self::EXCLUDE_NOT_IMPORTANT;
             }
+
             if ((self::EXCLUDE_VERBOSE & $filter) && \in_array($k, $listedProperties, true)) {
                 $type |= self::EXCLUDE_VERBOSE;
             }

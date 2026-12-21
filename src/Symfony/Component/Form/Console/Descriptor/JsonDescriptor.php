@@ -80,6 +80,7 @@ class JsonDescriptor extends Descriptor
                 $map['deprecation_message'] = 'deprecationMessage';
             }
         }
+
         $map += [
             'info' => 'info',
             'required' => 'required',
@@ -96,6 +97,7 @@ class JsonDescriptor extends Descriptor
                 }
             }
         }
+
         $data['has_normalizer'] = isset($definition['normalizers']);
 
         if ($data['has_nested_options'] = isset($definition['nestedOptions'])) {
@@ -103,6 +105,7 @@ class JsonDescriptor extends Descriptor
             foreach ($definition['nestedOptions'] as $nestedOption) {
                 $nestedOption($nestedResolver, $optionsResolver);
             }
+
             foreach ($nestedResolver->getDefinedOptions() as $option) {
                 $data['nested_options'][$option] = $this->getOptionDescription($nestedResolver, ['option' => $option]);
             }
@@ -128,6 +131,7 @@ class JsonDescriptor extends Descriptor
                     $sorted = true;
                 }
             }
+
             if (!$sorted) {
                 sort($opts);
             }

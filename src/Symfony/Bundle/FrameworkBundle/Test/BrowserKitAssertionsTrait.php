@@ -61,6 +61,7 @@ trait BrowserKitAssertionsTrait
         if ($expectedLocation) {
             $constraints[] = new ResponseConstraint\ResponseHeaderLocationSame(self::getRequest(), $expectedLocation);
         }
+
         if ($expectedCode) {
             $constraints[] = new ResponseConstraint\ResponseStatusCodeSame($expectedCode, $verbose);
         }
@@ -132,6 +133,7 @@ trait BrowserKitAssertionsTrait
         if (!method_exists(History::class, 'isFirstPage')) {
             throw new \LogicException('The `assertBrowserHistoryIsOnFirstPage` method requires symfony/browser-kit >= 7.4.');
         }
+
         self::assertThatForClient(new BrowserKitConstraint\BrowserHistoryIsOnFirstPage(), $message);
     }
 
@@ -140,6 +142,7 @@ trait BrowserKitAssertionsTrait
         if (!method_exists(History::class, 'isFirstPage')) {
             throw new \LogicException('The `assertBrowserHistoryIsNotOnFirstPage` method requires symfony/browser-kit >= 7.4.');
         }
+
         self::assertThatForClient(new LogicalNot(new BrowserKitConstraint\BrowserHistoryIsOnFirstPage()), $message);
     }
 
@@ -148,6 +151,7 @@ trait BrowserKitAssertionsTrait
         if (!method_exists(History::class, 'isLastPage')) {
             throw new \LogicException('The `assertBrowserHistoryIsOnLastPage` method requires symfony/browser-kit >= 7.4.');
         }
+
         self::assertThatForClient(new BrowserKitConstraint\BrowserHistoryIsOnLastPage(), $message);
     }
 
@@ -156,6 +160,7 @@ trait BrowserKitAssertionsTrait
         if (!method_exists(History::class, 'isLastPage')) {
             throw new \LogicException('The `assertBrowserHistoryIsNotOnLastPage` method requires symfony/browser-kit >= 7.4.');
         }
+
         self::assertThatForClient(new LogicalNot(new BrowserKitConstraint\BrowserHistoryIsOnLastPage()), $message);
     }
 

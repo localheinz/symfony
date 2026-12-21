@@ -57,6 +57,7 @@ class AutowireInline extends Autowire
             $value['factory'][0] ??= $type;
             $value['factory'][1] ??= '__invoke';
         }
+
         $class = $parameter->getDeclaringClass();
 
         return $parseDefinition->invoke($yamlLoader, $class->name, $value, $class->getFileName(), ['autowire' => true], true);

@@ -53,6 +53,7 @@ class PgpSignaturePartTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         PgpSignaturePartTestToStringGadget::$fired = false;
 
         try {

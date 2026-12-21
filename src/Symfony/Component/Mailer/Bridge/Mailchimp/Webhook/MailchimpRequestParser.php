@@ -86,6 +86,7 @@ final class MailchimpRequestParser extends AbstractRequestParser
         if (null === $mandrillHeaderSignature || !isset($content['mandrill_events'])) {
             throw new RejectWebhookException(400, 'Signature is wrong.');
         }
+
         // First add url to signedData.
         $signedData = $webhookUrl;
 

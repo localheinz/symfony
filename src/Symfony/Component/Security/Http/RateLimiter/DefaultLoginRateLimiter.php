@@ -81,6 +81,7 @@ final class DefaultLoginRateLimiter extends AbstractRequestRateLimiter
             if (class_exists(\Normalizer::class)) {
                 $username = \Normalizer::normalize($username, \Normalizer::FORM_KD) ?: $username;
             }
+
             $username = \defined('MB_CASE_FOLD') ? mb_convert_case($username, \MB_CASE_FOLD, 'UTF-8') : mb_strtolower($username, 'UTF-8');
             $username = trim(preg_replace('/[\p{Mn}\p{Me}\p{Cf}\p{Cc}]++/u', '', $username));
         } else {

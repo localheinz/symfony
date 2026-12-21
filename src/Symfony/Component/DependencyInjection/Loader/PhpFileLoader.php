@@ -80,14 +80,17 @@ class PhpFileLoader extends FileLoader
                         if (\in_array($namespace, ['imports', 'parameters', 'services'], true)) {
                             continue;
                         }
+
                         if (str_starts_with($namespace, 'when@')) {
                             if (!\is_array($config)) {
                                 throw new InvalidArgumentException(\sprintf('The "%s" key should contain an array in "%s".', $namespace, $path));
                             }
+
                             $knownEnvs = $this->container->hasParameter('.container.known_envs') ? array_flip($this->container->getParameter('.container.known_envs')) : [];
                             $this->container->setParameter('.container.known_envs', array_keys($knownEnvs + [substr($namespace, 5) => true]));
                             continue;
                         }
+
                         $this->loadExtensionConfig($namespace, ContainerConfigurator::processValue($config));
                     }
 
@@ -181,6 +184,7 @@ class PhpFileLoader extends FileLoader
             if (!$reflectionType instanceof \ReflectionNamedType) {
                 throw new \InvalidArgumentException(\sprintf('Could not resolve argument "$%s" for "%s". You must typehint it (for example with "%s" or "%s").', $parameter->getName(), $path, ContainerConfigurator::class, ContainerBuilder::class));
             }
+
             $type = $reflectionType->getName();
 
             switch ($type) {
@@ -199,6 +203,7 @@ class PhpFileLoader extends FileLoader
                         $arguments[] = $this->env;
                         break;
                     }
+
                     // no break
                 default:
                     throw new \InvalidArgumentException(\sprintf('Could not resolve argument "%s" for "%s".', $type.' $'.$parameter->getName(), $path));

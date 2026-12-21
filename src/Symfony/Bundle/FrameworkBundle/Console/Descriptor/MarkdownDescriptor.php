@@ -38,11 +38,13 @@ class MarkdownDescriptor extends Descriptor
             } else {
                 $this->write("\n\n");
             }
+
             $this->describeRoute($route, ['name' => $name]);
             if (($showAliases ??= $options['show_aliases'] ?? false) && $aliases = ($reverseAliases ??= $this->getReverseAliases($routes))[$name] ?? []) {
                 $this->write(\sprintf("- Aliases: \n%s", implode("\n", array_map(static fn (string $alias): string => \sprintf('    - %s', $alias), $aliases))));
             }
         }
+
         $this->write("\n");
     }
 
@@ -150,6 +152,7 @@ class MarkdownDescriptor extends Descriptor
         if (isset($options['tag'])) {
             $title .= ' with tag `'.$options['tag'].'`';
         }
+
         $this->write($title."\n".str_repeat('=', \strlen($title)));
 
         $serviceIds = isset($options['tag']) && $options['tag']
@@ -174,6 +177,7 @@ class MarkdownDescriptor extends Descriptor
                 if ($service->hasTag('container.excluded')) {
                     continue;
                 }
+
                 $services['definitions'][$serviceId] = $service;
             } else {
                 $services['services'][$serviceId] = $service;
@@ -245,6 +249,7 @@ class MarkdownDescriptor extends Descriptor
                 } else {
                     $output .= "\n".'- Factory Class: `'.$factory[0].'`';
                 }
+
                 $output .= "\n".'- Factory Method: `'.$factory[1].'`';
             } else {
                 $output .= "\n".'- Factory Function: `'.$factory.'`';
@@ -415,6 +420,7 @@ class MarkdownDescriptor extends Descriptor
 
                 return;
             }
+
             $string .= "\n".\sprintf('- Name: `%s`', $r->name);
 
             if ($class = $r->getClosureCalledClass()) {

@@ -73,6 +73,7 @@ class LazyClosureTest extends TestCase
                 ->setArguments([[new Reference('target'), 'create']])
                 ->setLazy(true);
         }
+
         $container->compile();
 
         eval('?>'.(new PhpDumper($container))->dump(['class' => 'Symfony_DI_LazyClosure_StaticMethod']));
@@ -99,6 +100,7 @@ class LazyClosureTest extends TestCase
                 ->setArguments([[new Reference('target'), $method]])
                 ->setLazy(true);
         }
+
         $container->compile();
 
         eval('?>'.(new PhpDumper($container))->dump(['class' => 'Symfony_DI_LazyClosure_StaticInNullableOrUnion']));
@@ -120,6 +122,7 @@ class LazyClosureTest extends TestCase
                 ->setArguments([[new Reference('target'), '__invoke']])
                 ->setLazy(true);
         }
+
         $container->compile();
 
         eval('?>'.(new PhpDumper($container))->dump(['class' => 'Symfony_DI_LazyClosure_NeverReturnType']));

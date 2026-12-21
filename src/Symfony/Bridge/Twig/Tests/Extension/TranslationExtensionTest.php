@@ -902,6 +902,7 @@ class TranslationExtensionTest extends TestCase
         } else {
             $loader = new TwigArrayLoader(['index' => $template]);
         }
+
         $twig = new Environment($loader, ['debug' => true, 'cache' => false]);
         $twig->addExtension(new TranslationExtension($translator));
 

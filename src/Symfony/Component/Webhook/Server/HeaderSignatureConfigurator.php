@@ -41,12 +41,14 @@ final class HeaderSignatureConfigurator implements RequestConfiguratorInterface
         if (!isset($opts['body'])) {
             throw new LogicException('The body must be set.');
         }
+
         $body = $opts['body'];
 
         $signatures = [];
         if (SignatureFormat::Standard !== $this->format) {
             $signatures[] = $this->algo.'='.hash_hmac($this->algo, $event->getName().$event->getId().$body, $secret);
         }
+
         if (SignatureFormat::Legacy !== $this->format) {
             if (!isset($headers[$this->timestampHeaderName])) {
                 throw new LogicException(\sprintf('The "%s" header must be set when emitting a Standard Webhooks signature; ensure "HeadersConfigurator" runs before this configurator.', $this->timestampHeaderName));

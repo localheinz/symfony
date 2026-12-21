@@ -333,6 +333,7 @@ class HttpClientBundle extends AbstractBundle
             } else {
                 $transportId = 'http_client.mock_transport';
             }
+
             unset($scopeConfig['mock_response_factory']);
 
             // This "transport" service is decorated in the following order:

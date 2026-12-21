@@ -45,18 +45,22 @@ abstract class AbstractAdapter implements AdapterInterface, CacheInterface, Name
                 if (str_contains($namespace, static::NS_SEPARATOR.static::NS_SEPARATOR)) {
                     throw new InvalidArgumentException(\sprintf('Cache namespace "%s" contains empty sub-namespace.', $namespace));
                 }
+
                 CacheItem::validateKey(str_replace(static::NS_SEPARATOR, '', $namespace));
             } else {
                 CacheItem::validateKey($namespace);
             }
+
             $this->namespace = $namespace.static::NS_SEPARATOR;
         }
+
         $this->rootNamespace = $this->namespace;
 
         $this->defaultLifetime = $defaultLifetime;
         if (null !== $this->maxIdLength && \strlen($namespace) > $this->maxIdLength - 24) {
             throw new InvalidArgumentException(\sprintf('Namespace must be %d chars max, %d given ("%s").', $this->maxIdLength - 24, \strlen($namespace), $namespace));
         }
+
         self::$createCacheItem ??= \Closure::bind(
             static function ($key, $value, $isHit) {
                 $item = new CacheItem();
@@ -86,6 +90,7 @@ abstract class AbstractAdapter implements AdapterInterface, CacheInterface, Name
                         $expiredIds[] = $getId($key);
                         continue;
                     }
+
                     $byLifetime[$ttl][$getId($key)] = $item->pack();
                 }
 
@@ -134,15 +139,19 @@ abstract class AbstractAdapter implements AdapterInterface, CacheInterface, Name
         if (str_starts_with($dsn, 'redis:') || str_starts_with($dsn, 'rediss:') || str_starts_with($dsn, 'valkey:') || str_starts_with($dsn, 'valkeys:')) {
             return RedisAdapter::createConnection($dsn, $options);
         }
+
         if (str_starts_with($dsn, 'memcached:')) {
             return MemcachedAdapter::createConnection($dsn, $options);
         }
+
         if (str_starts_with($dsn, 'couchbase:')) {
             return CouchbaseCollectionAdapter::createConnection($dsn, $options);
         }
+
         if (preg_match('/^(mysql|oci|pgsql|sqlsrv|sqlite):/', $dsn)) {
             return PdoAdapter::createConnection($dsn, $options);
         }
+
         if (str_starts_with($dsn, 'mongodb:') || str_starts_with($dsn, 'mongodb+srv:')) {
             return MongoDbAdapter::createConnection($dsn, $options);
         }
@@ -186,14 +195,17 @@ abstract class AbstractAdapter implements AdapterInterface, CacheInterface, Name
                 CacheItem::log($this->logger, 'Failed to delete expired items: '.$e->getMessage(), ['exception' => $e, 'cache-adapter' => get_debug_type($this)]);
             }
         }
+
         foreach ($byLifetime as $lifetime => $values) {
             try {
                 $e = $this->doSave($values, $lifetime);
             } catch (\Exception $e) {
             }
+
             if (true === $e || [] === $e) {
                 continue;
             }
+
             if (\is_array($e) || 1 === \count($values)) {
                 foreach (\is_array($e) ? $e : array_keys($values) as $id) {
                     $ok = false;
@@ -217,9 +229,11 @@ abstract class AbstractAdapter implements AdapterInterface, CacheInterface, Name
                     $e = $this->doSave([$id => $v], $lifetime);
                 } catch (\Exception $e) {
                 }
+
                 if (true === $e || [] === $e) {
                     continue;
                 }
+
                 $ok = false;
                 $type = get_debug_type($v);
                 $message = \sprintf('Failed to save key "{key}" of type %s%s', $type, $e instanceof \Exception ? ': '.$e->getMessage() : '.');

@@ -893,6 +893,7 @@ class ConnectionTest extends TestCase
                 break;
             }
         }
+
         $this->assertTrue($hasCoveringIndex, 'Expected covering index on [queue_name, available_at, delivered_at, id] not found');
     }
 
@@ -1118,6 +1119,7 @@ class ConnectionTest extends TestCase
             // DBAL < 4.4
             $sequenceName = $sequence->getName();
         }
+
         $sequenceNameSuffix = substr($sequenceName, -\strlen($expectedSuffix));
         $this->assertSame($expectedSuffix, $sequenceNameSuffix);
     }

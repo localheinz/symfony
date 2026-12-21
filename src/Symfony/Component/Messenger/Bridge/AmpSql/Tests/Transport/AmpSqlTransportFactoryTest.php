@@ -61,6 +61,7 @@ final class AmpSqlTransportFactoryTest extends TestCase
                         if (self::class === ($frame['class'] ?? null)) {
                             break;
                         }
+
                         $traces[] = $frame;
                     }
                 } while ($e = $e->getPrevious());
@@ -192,20 +193,25 @@ final class AmpSqlTransportFactoryTest extends TestCase
         if (\is_string($value)) {
             return str_contains($value, $needle);
         }
+
         if ($value instanceof \SensitiveParameterValue) {
             return false;
         }
+
         if (\is_object($value)) {
             $seen ??= new \SplObjectStorage();
             if ($seen->offsetExists($value)) {
                 return false;
             }
+
             $seen[$value] = true;
             $value = (array) $value;
         }
+
         if (!\is_array($value)) {
             return false;
         }
+
         foreach ($value as $item) {
             if (self::containsString($item, $needle, $seen)) {
                 return true;

@@ -32,6 +32,7 @@ class IntegerNode extends NumericNode
             if ($hint = $this->getInfo()) {
                 $ex->addHint($hint);
             }
+
             $ex->setPath($this->getPath());
 
             throw $ex;

@@ -149,8 +149,10 @@ final class AmpSqlDatabaseIntegrationTest extends TestCase
             if ($required) {
                 self::fail($message);
             }
+
             self::markTestSkipped($message);
         }
+
         fclose($socket);
 
         return $dsn;

@@ -78,27 +78,33 @@ class Configuration
             if (!\in_array($group, $groups, true)) {
                 throw new \InvalidArgumentException(\sprintf('Unrecognized threshold "%s", expected one of "%s".', $group, implode('", "', $groups)));
             }
+
             if (!is_numeric($threshold)) {
                 throw new \InvalidArgumentException(\sprintf('Threshold for group "%s" has invalid value "%s".', $group, $threshold));
             }
+
             $this->thresholds[$group] = (int) $threshold;
         }
+
         if (isset($this->thresholds['direct'])) {
             $this->thresholds += [
                 'self' => $this->thresholds['direct'],
             ];
         }
+
         if (isset($this->thresholds['indirect'])) {
             $this->thresholds += [
                 'direct' => $this->thresholds['indirect'],
                 'self' => $this->thresholds['indirect'],
             ];
         }
+
         foreach ($groups as $group) {
             if (!isset($this->thresholds[$group])) {
                 $this->thresholds[$group] = $this->thresholds['total'] ?? 999999;
             }
         }
+
         $this->regex = $regex;
 
         $this->verboseOutput = [
@@ -113,6 +119,7 @@ class Configuration
             if (!isset($this->verboseOutput[$group])) {
                 throw new \InvalidArgumentException(\sprintf('Unsupported verbosity group "%s", expected one of "%s".', $group, implode('", "', array_keys($this->verboseOutput))));
             }
+
             $this->verboseOutput[$group] = $status;
         }
 
@@ -120,6 +127,7 @@ class Configuration
             if (!is_file($ignoreFile)) {
                 throw new \InvalidArgumentException(\sprintf('The ignoreFile "%s" does not exist.', $ignoreFile));
             }
+
             set_error_handler(static function ($t, $m) use ($ignoreFile, &$line) {
                 throw new \RuntimeException(\sprintf('Invalid pattern found in "%s" on line "%d"', $ignoreFile, 1 + $line).substr($m, 12));
             });
@@ -138,6 +146,7 @@ class Configuration
         if ($generateBaseline && !$baselineFile) {
             throw new \InvalidArgumentException('You cannot use the "generateBaseline" configuration option without providing a "baselineFile" configuration option.');
         }
+
         $this->generateBaseline = $generateBaseline;
         $this->baselineFile = $baselineFile;
         if ($this->baselineFile && !$this->generateBaseline) {
@@ -190,6 +199,7 @@ class Configuration
         if (!$this->ignoreDeprecationPatterns) {
             return false;
         }
+
         $result = @preg_filter($this->ignoreDeprecationPatterns, '$0', $deprecation->getMessage());
         if (\PREG_NO_ERROR !== preg_last_error()) {
             throw new \RuntimeException(preg_last_error_msg());
@@ -276,6 +286,7 @@ class Configuration
                 ];
             }
         }
+
         file_put_contents($this->baselineFile, json_encode($map, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES));
     }
 

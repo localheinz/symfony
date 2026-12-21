@@ -495,6 +495,7 @@ class ContainerDebugCommandTest extends AbstractWebTestCase
         foreach ($expectedSuggestions as $expectedSuggestion) {
             $this->assertContains($expectedSuggestion, $suggestions);
         }
+
         foreach ($notExpectedSuggestions as $notExpectedSuggestion) {
             $this->assertNotContains($notExpectedSuggestion, $suggestions);
         }

@@ -132,6 +132,7 @@ class EventDataCollectorTest extends TestCase
         if ($var instanceof ClassStub) {
             $var = (new VarCloner())->cloneVar([$var])->seek(0);
         }
+
         $dumper = new CliDumper();
         $dumper->setColors(false);
 

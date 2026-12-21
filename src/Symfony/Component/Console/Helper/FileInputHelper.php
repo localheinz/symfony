@@ -194,6 +194,7 @@ final class FileInputHelper
                 if ('' === $buffer && '' === $pasteBuffer) {
                     throw new MissingInputException('Aborted.');
                 }
+
                 break;
             }
 
@@ -348,6 +349,7 @@ final class FileInputHelper
                 if ($char === $quote) {
                     $quote = null;
                 }
+
                 continue;
             }
 
@@ -370,6 +372,7 @@ final class FileInputHelper
                     $current = '';
                     $inToken = false;
                 }
+
                 continue;
             }
 

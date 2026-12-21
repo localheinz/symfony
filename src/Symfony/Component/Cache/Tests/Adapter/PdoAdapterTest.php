@@ -223,6 +223,7 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -260,6 +261,7 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $root->exec('DROP DATABASE IF EXISTS symfony_cache_test');
         }
     }
@@ -317,6 +319,7 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -353,9 +356,11 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             if ($other->inTransaction()) {
                 $other->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -387,6 +392,7 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -430,6 +436,7 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }
@@ -466,9 +473,11 @@ class PdoAdapterTest extends AbstractPdoAdapterTestCase
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+
             if ($other->inTransaction()) {
                 $other->rollBack();
             }
+
             $pdo->exec('DROP TABLE IF EXISTS cache_items');
         }
     }

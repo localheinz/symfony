@@ -698,6 +698,7 @@ class Command implements SignalableCommandInterface
             if ($option->isNegatable()) {
                 $names[] = '--no-'.$option->getName();
             }
+
             if (null !== $option->getShortcut()) {
                 foreach (explode('|', $option->getShortcut()) as $shortcut) {
                     $names[] = '-'.$shortcut;
@@ -770,10 +771,12 @@ class Command implements SignalableCommandInterface
                     // the method commands of a hidden class-level command are hidden too
                     array_unshift($names, '');
                 }
+
                 $attribute->name = implode('|', array_map(static function (string $name) use ($prefix, $class, $reflection) {
                     if ('' === $name) {
                         return $name;
                     }
+
                     if (str_starts_with($name, $prefix.':')) {
                         throw new LogicException(\sprintf('The name "%s" of the command "%s::%s()" repeats the class-level name "%s": method-level names are relative to it, use "%s" instead.', $name, $class->getName(), $reflection->getName(), $prefix, substr($name, \strlen($prefix) + 1)));
                     }

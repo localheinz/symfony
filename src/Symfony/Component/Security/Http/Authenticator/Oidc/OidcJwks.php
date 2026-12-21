@@ -136,6 +136,7 @@ final class OidcJwks
             if (!isset($jwk['kty']) || !\is_string($jwk['kty']) || '' === $jwk['kty']) {
                 return false;
             }
+
             if (isset($jwk['kid']) && !\is_string($jwk['kid'])) {
                 return false;
             }
@@ -144,6 +145,7 @@ final class OidcJwks
                 if (isset($jwk['use']) && 'sig' === $jwk['use']) {
                     return true;
                 }
+
                 if (isset($jwk['key_ops']) && \is_array($jwk['key_ops'])) {
                     return (bool) array_intersect($jwk['key_ops'], ['sign', 'verify']);
                 }
@@ -154,6 +156,7 @@ final class OidcJwks
             if (isset($jwk['use']) && 'enc' === $jwk['use']) {
                 return false;
             }
+
             if (isset($jwk['key_ops']) && \is_array($jwk['key_ops'])) {
                 $hasEnc = (bool) array_intersect($jwk['key_ops'], ['encrypt', 'decrypt', 'wrapKey', 'unwrapKey', 'deriveKey', 'deriveBits']);
                 $hasSig = (bool) array_intersect($jwk['key_ops'], ['sign', 'verify']);

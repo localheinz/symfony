@@ -86,6 +86,7 @@ class CacheClearCommandTest extends TestCase
                 break;
             }
         }
+
         $this->assertTrue($found, 'Kernel file should present as resource');
 
         $containerRef = new \ReflectionClass(require $containerFile);
@@ -162,6 +163,7 @@ class CacheClearCommandTest extends TestCase
         if ($command instanceof LazyCommand) {
             $command = $command->getCommand();
         }
+
         (new \ReflectionProperty(CacheClearCommand::class, 'filesystem'))->setValue($command, $fs);
 
         // Force the rebuild+publish path (the container looks stale) instead of the

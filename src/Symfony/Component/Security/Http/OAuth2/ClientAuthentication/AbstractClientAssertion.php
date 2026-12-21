@@ -155,6 +155,7 @@ abstract class AbstractClientAssertion implements ClientAuthenticationInterface
         if (null !== $this->discovery) {
             $header['typ'] = self::EXPLICIT_TYPE;
         }
+
         if ($this->signingKey->has('kid') && \is_string($kid = $this->signingKey->get('kid'))) {
             $header['kid'] = $kid;
         }

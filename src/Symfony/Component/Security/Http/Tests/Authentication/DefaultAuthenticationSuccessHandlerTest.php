@@ -35,6 +35,7 @@ class DefaultAuthenticationSuccessHandlerTest extends TestCase
         if ($request->hasSession()) {
             $handler->setFirewallName('admin');
         }
+
         $this->assertSame('http://localhost'.$redirectedUrl, $handler->onAuthenticationSuccess($request, new NullToken())->getTargetUrl());
     }
 

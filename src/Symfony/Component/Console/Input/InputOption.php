@@ -97,6 +97,7 @@ class InputOption
             if (\is_array($shortcut)) {
                 $shortcut = implode('|', $shortcut);
             }
+
             $shortcuts = preg_split('{(\|)-?}', ltrim($shortcut, '-'));
             $shortcuts = array_filter($shortcuts, 'strlen');
             $shortcut = implode('|', $shortcuts);
@@ -123,9 +124,11 @@ class InputOption
         if ($suggestedValues && !$this->acceptValue()) {
             throw new LogicException('Cannot set suggested values if the option does not accept a value.');
         }
+
         if ($this->isArray() && !$this->acceptValue()) {
             throw new InvalidArgumentException('Impossible to have an option mode VALUE_IS_ARRAY if the option does not accept a value.');
         }
+
         if ($this->isNegatable() && $this->acceptValue()) {
             throw new InvalidArgumentException('Impossible to have an option mode VALUE_NEGATABLE if the option also accepts a value.');
         }
@@ -278,6 +281,7 @@ class InputOption
         if ($values instanceof \Closure && !\is_array($values = $values($input, $suggestions))) {
             throw new LogicException(\sprintf('Closure for option "%s" must return an array. Got "%s".', $this->name, get_debug_type($values)));
         }
+
         if ($values) {
             $suggestions->suggestValues($values);
         }

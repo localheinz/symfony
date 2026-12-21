@@ -66,9 +66,11 @@ final class ScalewayKmsFactory implements KmsFactoryInterface
         if (null === $dsn->host || '' === $dsn->host) {
             throw new InvalidArgumentException('The "scaleway-kms://" DSN must include a host (use "default" for the public Scaleway API).');
         }
+
         if (null === $dsn->user || '' === $dsn->user) {
             throw new InvalidArgumentException('The "scaleway-kms://" DSN must include the Scaleway secret key in the user component.');
         }
+
         if (null !== $dsn->password) {
             throw new InvalidArgumentException('The "scaleway-kms://" DSN must not include a password: put the Scaleway secret key in the user component (e.g. "scaleway-kms://<secret_key>@default?region=fr-par"); the project id is not needed.');
         }
@@ -93,6 +95,7 @@ final class ScalewayKmsFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }
@@ -109,9 +112,11 @@ final class ScalewayKmsFactory implements KmsFactoryInterface
             if (null === $value = $dsn->getOption($option)) {
                 continue;
             }
+
             if (!is_numeric($value) || !is_finite((float) $value) || (float) $value <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be positive.', $option, $dsn->scheme));
             }
+
             $options[$option] = (float) $value;
         }
 

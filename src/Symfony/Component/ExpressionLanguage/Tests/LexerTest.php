@@ -148,6 +148,7 @@ class LexerTest extends TestCase
         } catch (SyntaxError) {
             // expected
         }
+
         $elapsed = microtime(true) - $start;
 
         $this->assertLessThan(0.5, $elapsed, \sprintf('Tokenizing an unterminated string took %.3fs, suggesting a ReDoS regression.', $elapsed));

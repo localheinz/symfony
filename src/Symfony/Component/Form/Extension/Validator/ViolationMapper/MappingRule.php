@@ -66,6 +66,7 @@ class MappingRule
             if (!$target->has($childName)) {
                 throw new ErrorMappingException(\sprintf('The child "%s" of "%s" mapped by the rule "%s" in "%s" does not exist.', $childName, $target->getName(), $this->targetPath, $this->origin->getName()));
             }
+
             $target = $target->get($childName);
         }
 

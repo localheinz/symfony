@@ -70,6 +70,7 @@ class EncryptedColumnListenerTest extends TestCase
         if (method_exists($this->config, 'setUseSchemaEditorApi') && method_exists(Schema::class, 'edit')) {
             $this->config->setUseSchemaEditorApi(true);
         }
+
         $this->config->enableNativeLazyObjects(true);
     }
 
@@ -103,6 +104,7 @@ class EncryptedColumnListenerTest extends TestCase
         foreach (['phone', 'notes', 'birthday', 'email', 'address_street'] as $column) {
             $this->assertInstanceOf(Envelope::class, Envelope::fromBytes($row[$column]), \sprintf('the "%s" column holds an envelope.', $column));
         }
+
         $this->assertSame('Ada', $row['name']);
 
         $person = $entityManager->find(EncryptedColumnsEntity::class, $person->id);

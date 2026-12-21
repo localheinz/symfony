@@ -36,6 +36,7 @@ class AttributesRequestMatcher implements RequestMatcherInterface
             if (!\is_string($attribute)) {
                 return false;
             }
+
             // "s" and "D" make "." and "$" read newlines the same way as the router
             if (!$match = preg_match('{'.$regexp.'}sD', $attribute)) {
                 // PCRE gives up on a subject that exhausts its limits, e.g. a long value: reading this as "no match" would skip the rule

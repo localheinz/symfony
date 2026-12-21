@@ -816,6 +816,7 @@ class ParallelExecutionStrategyTest extends TestCase
         foreach (\is_array($channels) ? $channels : [$channels] as $channel) {
             $indexedChannels[spl_object_id($channel)] = $channel;
         }
+
         $this->setPrivateProperty($strategy, 'channels', $indexedChannels);
 
         return $strategy;
@@ -866,6 +867,7 @@ class ParallelExecutionStrategyTest extends TestCase
                     foreach ($this->flushResponses as $response) {
                         $this->push($response);
                     }
+
                     $this->flushResponses = [];
                 }
             }

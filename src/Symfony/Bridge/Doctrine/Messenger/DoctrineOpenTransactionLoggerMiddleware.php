@@ -55,6 +55,7 @@ class DoctrineOpenTransactionLoggerMiddleware extends AbstractDoctrineMiddleware
                     'message' => $envelope->getMessage(),
                 ]);
             }
+
             $this->isHandling = false;
         }
     }

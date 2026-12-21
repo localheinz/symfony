@@ -89,6 +89,7 @@ final class FigletFont
             if (null === $charLines) {
                 break;
             }
+
             $font->characters[$codepoint] = $charLines;
         }
 
@@ -98,6 +99,7 @@ final class FigletFont
             if (null === $charLines) {
                 break;
             }
+
             $font->characters[$codepoint] = $charLines;
         }
 
@@ -117,6 +119,7 @@ final class FigletFont
             if (null === $charLines) {
                 break;
             }
+
             $font->characters[$codepoint] = $charLines;
         }
 

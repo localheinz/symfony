@@ -54,9 +54,11 @@ trait LazyTagAttributesTrait
             if (!is_a($class, $declaringClass, true)) {
                 throw new InvalidArgumentException(\sprintf('Cannot tag "%s" through "%s::%s()" because it is not a subtype of "%s".', $class, $declaringClass, $method, $declaringClass));
             }
+
             if (!method_exists($class, $method)) {
                 throw new InvalidArgumentException(\sprintf('Cannot tag "%s" through "%s::%s()" because that method does not exist.', $class, $declaringClass, $method));
             }
+
             $resolved = $class::$method();
             $source = \sprintf('The "%s::%s()" method computing the "%s" tag attributes', $declaringClass, $method, $tag);
         }

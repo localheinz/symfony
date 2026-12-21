@@ -345,6 +345,7 @@ class ViolationMapper implements ViolationMapperInterface
                         $candidates = [];
                         $foundAtIndex = $index;
                     }
+
                     $candidates[] = $children[$i];
                 } elseif (str_starts_with($childPath, $chunk)) {
                     continue;

@@ -57,9 +57,11 @@ class Adapter implements AdapterInterface
             if ($value && ' ' === $value[0]) {
                 $value = '\\20'.substr($value, 1);
             }
+
             if ($value && ' ' === $value[\strlen($value) - 1]) {
                 $value = substr($value, 0, -1).'\\20';
             }
+
             $value = str_replace("\r", '\0d', $value);
         }
 

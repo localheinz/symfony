@@ -68,6 +68,7 @@ final class EncryptedColumnListener
                 if (isset($seen[$property->name])) {
                     continue;
                 }
+
                 $seen[$property->name] = true;
 
                 if (!$attribute = $property->getAttributes(Encrypted::class)[0] ?? null) {

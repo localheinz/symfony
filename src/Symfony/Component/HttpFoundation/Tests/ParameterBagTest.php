@@ -451,6 +451,7 @@ class ParameterBagTest extends TestCase
         if (!\is_array($options)) {
             $options = ['flags' => $options];
         }
+
         $options['flags'] |= \FILTER_NULL_ON_FAILURE;
         $bag = new ParameterBag(['foo' => $value]);
 

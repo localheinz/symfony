@@ -136,13 +136,16 @@ class HttpBrowser extends AbstractBrowser
                 $headers[$key] = $value;
             }
         }
+
         if ($this->isCrossOriginRedirect()) {
             unset($headers['authorization'], $headers['cookie']);
         }
+
         $cookies = [];
         foreach ($this->getCookieJar()->allRawValues($request->getUri()) as $name => $value) {
             $cookies[] = $name.'='.$value;
         }
+
         if ($cookies) {
             $headers['cookie'] = implode('; ', $cookies);
         }
@@ -162,9 +165,11 @@ class HttpBrowser extends AbstractBrowser
                 $uploadedFiles[$name] = '' === $file->getPathname() ? new DataPart('', '') : DataPart::fromPath($file->getPathname(), $file->getClientOriginalName(), $file->getClientMimeType());
                 continue;
             }
+
             if (!\is_array($file)) {
                 continue;
             }
+
             if (!isset($file['tmp_name'])) {
                 $uploadedFiles[$name] = $this->getUploadedFiles($file);
                 continue;

@@ -43,6 +43,7 @@ class DatePointMappingTest extends TestCase
         } else {
             $config = ORMSetup::createAttributeMetadataConfiguration(paths: [__DIR__], isDevMode: true);
         }
+
         $config->enableNativeLazyObjects(true);
 
         $container = new ContainerBuilder();

@@ -409,6 +409,7 @@ final class JsonCrawler implements JsonCrawlerInterface
                 if ($index < 0) {
                     $index = \count($value) + $index;
                 }
+
                 if (\array_key_exists($index, $value)) {
                     $result[] = $value[$index];
                 }
@@ -475,6 +476,7 @@ final class JsonCrawler implements JsonCrawlerInterface
                 if ($end < 0) {
                     $end = $length + $end;
                 }
+
                 if ($step > 0) {
                     $end = max(0, min($end, $length));
                 } else {
@@ -1427,6 +1429,7 @@ final class JsonCrawler implements JsonCrawlerInterface
         foreach ($this->uncountedData as $data) {
             $this->nodeBudget += self::NODE_BUDGET_PER_VALUE * ($this->isArrayOrObject($data) ? $this->countNestedValues($data) : 1);
         }
+
         $this->uncountedData = [];
 
         if (0 > $this->nodeBudget) {

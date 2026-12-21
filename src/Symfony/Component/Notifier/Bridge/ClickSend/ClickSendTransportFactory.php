@@ -28,6 +28,7 @@ final class ClickSendTransportFactory extends AbstractTransportFactory
         if (self::TRANSPORT_SCHEME !== $scheme) {
             throw new UnsupportedSchemeException($dsn, self::TRANSPORT_SCHEME, $this->getSupportedSchemes());
         }
+
         $apiUsername = $this->getUser($dsn);
         $apiKey = $this->getPassword($dsn);
         $from = $dsn->getOption('from');

@@ -59,6 +59,7 @@ final class Dsn
         if ('__no_host__' === $host) {
             $host = null;
         }
+
         $user = '' !== ($parts['user'] ?? '') ? rawurldecode($parts['user']) : null;
         $password = '' !== ($parts['pass'] ?? '') ? rawurldecode($parts['pass']) : null;
         parse_str($parts['query'] ?? '', $options);

@@ -29,6 +29,7 @@ final class DayPointTypeTest extends TestCase
         if (!class_exists(DatePoint::class)) {
             self::markTestSkipped('The DatePoint class is not available.');
         }
+
         $this->type = new DayPointType();
     }
 

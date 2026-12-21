@@ -64,6 +64,7 @@ class ApplicationTester
         if (\function_exists('putenv')) {
             @putenv('SHELL_VERBOSITY');
         }
+
         unset($_ENV['SHELL_VERBOSITY'], $_SERVER['SHELL_VERBOSITY']);
 
         try {
@@ -74,9 +75,11 @@ class ApplicationTester
                     @putenv('SHELL_VERBOSITY='.$prevShellVerbosity[0]);
                 }
             }
+
             if (false !== $prevShellVerbosity[1]) {
                 $_ENV['SHELL_VERBOSITY'] = $prevShellVerbosity[1];
             }
+
             if (false !== $prevShellVerbosity[2]) {
                 $_SERVER['SHELL_VERBOSITY'] = $prevShellVerbosity[2];
             }

@@ -55,6 +55,7 @@ final class TemplateCacheWarmer implements CacheWarmerInterface, ServiceSubscrib
                  */
                 return [];
             }
+
             // Swap the cache for the warmup as the Twig Environment has the ChainCache injected
             $this->twig->setCache($this->cache);
         }

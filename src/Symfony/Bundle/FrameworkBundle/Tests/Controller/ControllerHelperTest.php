@@ -49,14 +49,18 @@ class ControllerHelperTest extends AbstractControllerTest
             if ($m->getDocComment()) {
                 $code[] = '    '.$m->getDocComment();
             }
+
             $code[] = substr_replace(implode('', \array_slice($abstractSrc, $m->getStartLine() - 1, $m->getEndLine() - $m->getStartLine() + 1)), 'public', 4, 9);
         }
+
         foreach ($r->getMethods(\ReflectionMethod::IS_PRIVATE) as $m) {
             if ($m->getDocComment()) {
                 $code[] = '    '.$m->getDocComment();
             }
+
             $code[] = implode('', \array_slice($abstractSrc, $m->getStartLine() - 1, $m->getEndLine() - $m->getStartLine() + 1));
         }
+
         $code = implode("\n", $code);
 
         $this->assertSame($code, $helperSrc, 'Methods from AbstractController are not properly synced in ControllerHelper');

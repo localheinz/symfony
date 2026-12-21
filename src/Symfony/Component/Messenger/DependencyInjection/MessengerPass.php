@@ -269,6 +269,7 @@ class MessengerPass implements CompilerPassInterface
                 $handlersLocatorMappingByBus[$bus][$message] = new IteratorArgument($handlerDescriptors);
             }
         }
+
         $container->addDefinitions($definitions);
 
         if ($container->hasDefinition('.messenger.signing_serializer.message_types')) {
@@ -288,6 +289,7 @@ class MessengerPass implements CompilerPassInterface
             if (!\is_array($sendersMap)) {
                 $sendersMap = [];
             }
+
             // debug:messenger tells the configured routing from the one handlers add
             $this->configuredSendersMap = $sendersMap;
             $this->handlerTransports = $handlerTransports;
@@ -339,6 +341,7 @@ class MessengerPass implements CompilerPassInterface
                     }
                 }
             }
+
             $container->getDefinition('console.command.messenger_debug')->replaceArgument(0, $debugCommandMapping);
         }
     }
@@ -516,6 +519,7 @@ class MessengerPass implements CompilerPassInterface
                         $failureTransportsMap[$tag['alias']] = $receiverMapping[$id];
                     }
                 }
+
                 if (!isset($tag['is_consumable']) || false !== $tag['is_consumable']) {
                     $consumableReceiverNames[] = $tag['alias'] ?? $id;
                 }
@@ -776,6 +780,7 @@ class MessengerPass implements CompilerPassInterface
                 if (isset($middlewareReferences[$messengerMiddlewareId = $busId.'.middleware.'.$id])) {
                     $messengerMiddlewareId .= '.'.ContainerBuilder::hash($arguments);
                 }
+
                 $container->setDefinition($messengerMiddlewareId, $childDefinition);
             } elseif ($arguments) {
                 throw new RuntimeException(\sprintf('Invalid middleware factory "%s": a middleware factory must be an abstract definition.', $id));
@@ -952,6 +957,7 @@ class MessengerPass implements CompilerPassInterface
             } elseif ($middleware instanceof IteratorArgument) {
                 $middleware = $middleware->getValues();
             }
+
             if (!\is_array($middleware)) {
                 continue;
             }

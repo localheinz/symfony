@@ -264,6 +264,7 @@ final class AmpSqlTransportTest extends TestCase
             if (!\is_array($firstClaims) || !\is_array($secondClaims)) {
                 self::fail('Expected consumers to return arrays.');
             }
+
             $claims = [...$firstClaims, ...$secondClaims];
 
             self::assertCount(1, $claims);
@@ -454,10 +455,12 @@ final class AmpSqlTransportTest extends TestCase
             foreach ($transport->get(150) as $envelope) {
                 $received[self::messageValue($envelope)] = $envelope;
             }
+
             foreach (['3', '2', '1'] as $value) {
                 delay(0.01);
                 $transport->keepalive($received[$value]);
             }
+
             delay(0.1);
 
             /** @var list<Envelope> $messages */

@@ -1757,6 +1757,7 @@ class CachingHttpClientTest extends TestCase
         foreach ($client->stream($response) as $chunk) {
             $content .= $chunk->getContent();
         }
+
         $this->assertSame('chunk1chunk2chunk3', $content);
 
         $response = $client->request('GET', 'http://example.com/multi-chunk');
@@ -1764,6 +1765,7 @@ class CachingHttpClientTest extends TestCase
         foreach ($client->stream($response) as $chunk) {
             $content .= $chunk->getContent();
         }
+
         $this->assertSame('chunk1chunk2chunk3', $content);
     }
 
@@ -1804,6 +1806,7 @@ class CachingHttpClientTest extends TestCase
         foreach (str_split($body) as $i => $byte) {
             $cache->saveDeferred($cache->getItem('chunk'.$i)->set(['content' => $byte, 'next_chunk' => 19999 > $i ? 'chunk'.($i + 1) : null]));
         }
+
         $cache->commit();
 
         $response = $client->request('GET', 'http://example.com/');

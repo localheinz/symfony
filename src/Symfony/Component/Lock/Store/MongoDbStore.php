@@ -127,9 +127,11 @@ class MongoDbStore implements PersistingStoreInterface
         if (null === $this->options['database']) {
             throw new InvalidArgumentException(\sprintf('"%s()" requires the "database" in the URI path or option.', __METHOD__));
         }
+
         if (null === $this->options['collection']) {
             throw new InvalidArgumentException(\sprintf('"%s()" requires the "collection" in the URI querystring or option.', __METHOD__));
         }
+
         $this->namespace = $this->options['database'].'.'.$this->options['collection'];
 
         if ($this->options['gcProbability'] < 0.0 || $this->options['gcProbability'] > 1.0) {
@@ -157,6 +159,7 @@ class MongoDbStore implements PersistingStoreInterface
         if (false === $params = parse_url($uri)) {
             throw new InvalidArgumentException('The given MongoDB Connection URI is invalid.');
         }
+
         $pathDb = rawurldecode(ltrim($params['path'] ?? '', '/'));
         if ('' !== $pathDb) {
             $this->options['database'] = $pathDb;
@@ -169,6 +172,7 @@ class MongoDbStore implements PersistingStoreInterface
             if (empty($matches[4])) {
                 $prefix = substr($prefix, 0, -1);
             }
+
             $uri = $prefix.$matches[3];
         }
 
@@ -233,6 +237,7 @@ class MongoDbStore implements PersistingStoreInterface
             if ($this->isDuplicateKeyException($e)) {
                 throw new LockConflictedException('Lock was acquired by someone else.', 0, $e);
             }
+
             throw new LockAcquiringException('Failed to acquire lock.', 0, $e);
         }
 
@@ -261,6 +266,7 @@ class MongoDbStore implements PersistingStoreInterface
             if ($this->isDuplicateKeyException($e)) {
                 throw new LockConflictedException('Failed to put off the expiration of the lock.', 0, $e);
             }
+
             throw new LockStorageException($e->getMessage(), 0, $e);
         }
 
@@ -395,6 +401,7 @@ class MongoDbStore implements PersistingStoreInterface
         if (isset($driver['name'])) {
             $name .= '/'.$driver['name'];
         }
+
         if (isset($driver['version'])) {
             $version .= '/'.$driver['version'];
         }

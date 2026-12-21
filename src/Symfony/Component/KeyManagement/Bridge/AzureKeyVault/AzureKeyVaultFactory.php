@@ -82,9 +82,11 @@ final class AzureKeyVaultFactory implements KmsFactoryInterface
         if (null === $dsn->host || '' === $dsn->host) {
             throw new InvalidArgumentException('The "azure-keyvault://" DSN must include the vault host (e.g. "azure-keyvault://<id>:<secret>@<name>.vault.azure.net?tenant=<tenant>").');
         }
+
         if (null === $dsn->user || '' === $dsn->user) {
             throw new InvalidArgumentException('The "azure-keyvault://" DSN must include the Azure AD client id in the user component.');
         }
+
         if (null === $dsn->password || '' === $dsn->password) {
             throw new InvalidArgumentException('The "azure-keyvault://" DSN must include the Azure AD client secret in the password component.');
         }
@@ -138,6 +140,7 @@ final class AzureKeyVaultFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }
@@ -154,9 +157,11 @@ final class AzureKeyVaultFactory implements KmsFactoryInterface
             if (null === $value = $dsn->getOption($option)) {
                 continue;
             }
+
             if (!is_numeric($value) || !is_finite((float) $value) || (float) $value <= 0) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be positive.', $option, $dsn->scheme));
             }
+
             $options[$option] = (float) $value;
         }
 

@@ -145,6 +145,7 @@ class Notification
         if (class_exists(FlattenException::class)) {
             $this->exception = $exception instanceof FlattenException ? $exception : FlattenException::createFromThrowable($exception);
         }
+
         $this->exceptionAsString = $this->computeExceptionAsString($exception);
 
         return $this;

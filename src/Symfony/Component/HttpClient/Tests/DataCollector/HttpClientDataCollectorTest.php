@@ -552,6 +552,7 @@ class HttpClientDataCollectorTest extends TestCase
             ]);
         } catch (TransportException) {
         }
+
         $sut = new HttpClientDataCollector();
         $sut->registerClient('http_client', $httpClient);
         $sut->lateCollect();

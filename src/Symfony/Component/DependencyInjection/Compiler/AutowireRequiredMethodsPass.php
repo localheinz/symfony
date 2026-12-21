@@ -30,6 +30,7 @@ class AutowireRequiredMethodsPass extends AbstractRecursivePass
         if (!$value instanceof Definition || !$value->isAutowired() || $value->isAbstract() || !$value->getClass()) {
             return $value;
         }
+
         if (!$reflectionClass = $this->container->getReflectionClass($value->getClass(), false)) {
             return $value;
         }
@@ -58,11 +59,14 @@ class AutowireRequiredMethodsPass extends AbstractRecursivePass
                     } else {
                         $setters[] = [$r->name, [], $priority];
                     }
+
                     break;
                 }
+
                 if (!$r->hasPrototype()) {
                     break;
                 }
+
                 $r = $r->getPrototype();
             }
         }
@@ -80,6 +84,7 @@ class AutowireRequiredMethodsPass extends AbstractRecursivePass
             foreach ($withers as $call) {
                 $value->addMethodCall($call[0], $call[1], $call[3]);
             }
+
             foreach ($calls as $call) {
                 $value->addMethodCall($call[0], $call[1], $call[2] ?? false);
             }

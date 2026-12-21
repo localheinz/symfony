@@ -34,6 +34,7 @@ class RemoveBuildParametersPass implements CompilerPassInterface
             if ('.' !== ($name[0] ?? '')) {
                 continue;
             }
+
             if (!$this->preserveArrays || !\is_array($value)) {
                 $this->removedParameters[$name] = $value;
                 $parameterBag->remove($name);

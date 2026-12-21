@@ -28,6 +28,7 @@ class TraceableTagAwareAdapter extends TraceableAdapter implements TagAwareAdapt
         if ($this->disabled?->__invoke()) {
             return $this->pool->invalidateTags($tags);
         }
+
         $event = $this->start(__FUNCTION__);
         try {
             return $event->result = $this->pool->invalidateTags($tags);

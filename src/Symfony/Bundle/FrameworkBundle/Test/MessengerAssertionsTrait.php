@@ -131,6 +131,7 @@ trait MessengerAssertionsTrait
         foreach ($subscribers as $subscriber) {
             $dispatcher->addSubscriber($subscriber);
         }
+
         $dispatcher->addListener(WorkerMessageHandledEvent::class, $countHandled);
         $dispatcher->addListener(WorkerMessageFailedEvent::class, $recordFailure);
 

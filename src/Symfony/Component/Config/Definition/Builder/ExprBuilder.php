@@ -248,6 +248,7 @@ class ExprBuilder
         if (null === $this->ifPart) {
             throw new \RuntimeException('You must specify an if part.');
         }
+
         if (null === $this->thenPart) {
             throw new \RuntimeException('You must specify a then part.');
         }

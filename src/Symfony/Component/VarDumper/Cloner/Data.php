@@ -42,18 +42,23 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
         if ($item instanceof Stub && Stub::TYPE_REF === $item->type && !$item->position) {
             $item = $item->value;
         }
+
         if (!$item instanceof Stub) {
             return \gettype($item);
         }
+
         if (Stub::TYPE_STRING === $item->type) {
             return 'string';
         }
+
         if (Stub::TYPE_ARRAY === $item->type) {
             return 'array';
         }
+
         if (Stub::TYPE_OBJECT === $item->type) {
             return $item->class;
         }
+
         if (Stub::TYPE_RESOURCE === $item->type) {
             return $item->class.' resource';
         }
@@ -75,9 +80,11 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
         if ($item instanceof Stub && Stub::TYPE_REF === $item->type && !$item->position) {
             $item = $item->value;
         }
+
         if (!($item = $this->getStub($item)) instanceof Stub) {
             return $item;
         }
+
         if (Stub::TYPE_STRING === $item->type) {
             return $item->value;
         }
@@ -88,6 +95,7 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
             if ($recursive && !($v = $this->getStub($v)) instanceof Stub) {
                 continue;
             }
+
             $children[$k] = clone $this;
             $children[$k]->key = $k;
             $children[$k]->position = $item->position;
@@ -98,8 +106,10 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
                     if (isset($recursive[$v->position])) {
                         continue;
                     }
+
                     $recursive[$v->position] = true;
                 }
+
                 $children[$k] = $children[$k]->getValue($recursive);
             }
         }
@@ -226,9 +236,11 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
         if ($item instanceof Stub && Stub::TYPE_REF === $item->type && !$item->position) {
             $item = $item->value;
         }
+
         if (!($item = $this->getStub($item)) instanceof Stub || !$item->position) {
             return null;
         }
+
         $keys = [$key];
 
         switch ($item->type) {
@@ -274,6 +286,7 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
         if ($cursor->attr || '' !== $label) {
             $dumper->dumpScalar($cursor, 'label', $label);
         }
+
         $cursor->hashType = 0;
         $this->dumpItem($dumper, $cursor, $refs, $this->data[$this->position][$this->key]);
     }
@@ -303,14 +316,17 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
                 } else {
                     $firstSeen = false;
                 }
+
                 $cursor->hardRefTo = $refs[$r];
                 $cursor->hardRefHandle = $this->useRefHandles & $item->handle;
                 $cursor->hardRefCount = 0 < $item->handle ? $item->refCount : 0;
             }
+
             $cursor->attr = $item->attr;
             $type = $item->class ?: \gettype($item->value);
             $item = $this->getStub($item->value);
         }
+
         if ($item instanceof Stub) {
             if ($item->refCount) {
                 if (!isset($refs[$r = $item->handle])) {
@@ -318,8 +334,10 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
                 } else {
                     $firstSeen = false;
                 }
+
                 $cursor->softRefTo = $refs[$r];
             }
+
             $cursor->softRefHandle = $this->useRefHandles & $item->handle;
             $cursor->softRefCount = $item->refCount;
             $cursor->attr = $item->attr;
@@ -332,11 +350,13 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
                     if ($cut >= 0) {
                         $cut += \count($children);
                     }
+
                     $children = [];
                 }
             } else {
                 $children = [];
             }
+
             switch ($item->type) {
                 case Stub::TYPE_STRING:
                     $dumper->dumpString($cursor, $item->value, Stub::STRING_BINARY === $item->class, $cut);
@@ -361,6 +381,7 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
                     } elseif ($children && 0 <= $cut) {
                         $cut += \count($children);
                     }
+
                     $cursor->skipChildren = false;
                     $dumper->leaveHash($cursor, $item->type, $item->class, $withChildren, $cut);
                     break;
@@ -419,9 +440,11 @@ class Data implements \ArrayAccess, \Countable, \IteratorAggregate, \Stringable
         $stub->type = Stub::TYPE_ARRAY;
         foreach ($item as $stub->class => $stub->position) {
         }
+
         if (isset($item[0])) {
             $stub->cut = $item[0];
         }
+
         $stub->value = $stub->cut + ($stub->position ? \count($this->data[$stub->position]) : 0);
 
         return $stub;

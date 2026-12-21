@@ -100,6 +100,7 @@ final class FlysystemKmsFactory implements KmsFactoryInterface
         if (null === $serviceId || '' === $serviceId) {
             throw new InvalidArgumentException(\sprintf('The "%s://" DSN must include the Flysystem service id as host (e.g. "%s://app.flysystem.s3/keys").', $dsn->scheme, $dsn->scheme));
         }
+
         if (!$this->flysystems->has($serviceId)) {
             throw new InvalidArgumentException(\sprintf('Flysystem service "%s" is not registered.', $serviceId));
         }
@@ -120,6 +121,7 @@ final class FlysystemKmsFactory implements KmsFactoryInterface
             if (!\in_array($option, $supported, true)) {
                 throw new InvalidArgumentException(\sprintf('Unknown option "%s" in the "%s://" DSN; supported options are "%s".', $option, $dsn->scheme, implode('", "', $supported)));
             }
+
             if (!\is_scalar($value)) {
                 throw new InvalidArgumentException(\sprintf('The "%s" option of the "%s://" DSN must be a scalar value.', $option, $dsn->scheme));
             }

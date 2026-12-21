@@ -69,6 +69,7 @@ class UserPasswordHashCommandTest extends TestCase
         if (!($sodium = SodiumPasswordHasher::isSupported() && !\defined('SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13')) && !\defined('PASSWORD_ARGON2I')) {
             $this->markTestSkipped('Argon2i algorithm not available.');
         }
+
         $this->setupArgon2i();
         $this->passwordHasherCommandTester->execute([
             'password' => 'password',
@@ -89,6 +90,7 @@ class UserPasswordHashCommandTest extends TestCase
         if (!($sodium = (SodiumPasswordHasher::isSupported() && \defined('SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13'))) && !\defined('PASSWORD_ARGON2ID')) {
             $this->markTestSkipped('Argon2id algorithm not available.');
         }
+
         $this->setupArgon2id();
         $this->passwordHasherCommandTester->execute([
             'password' => 'password',
@@ -125,6 +127,7 @@ class UserPasswordHashCommandTest extends TestCase
         if (!SodiumPasswordHasher::isSupported()) {
             $this->markTestSkipped('Libsodium is not available.');
         }
+
         $this->setupSodium();
         $this->passwordHasherCommandTester->execute([
             'password' => 'password',

@@ -52,6 +52,7 @@ class WebProfilerExtensionTest extends TestCase
             $twig->render('error');
         } catch (LoaderError) {
         }
+
         $twig->render('dump', ['data' => $data]);
         $extension->reset();
 

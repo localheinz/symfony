@@ -51,6 +51,7 @@ class UnserializeTrampolineTest extends TestCase
         foreach ($data as $key => $value) {
             $payload .= serialize($key).serialize($value);
         }
+
         $payload .= '}';
 
         UnserializeTrampolineGadget::$fired = false;

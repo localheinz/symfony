@@ -45,9 +45,11 @@ class InputStream implements \IteratorAggregate
         if (null === $input) {
             return;
         }
+
         if ($this->isClosed()) {
             throw new RuntimeException(\sprintf('"%s" is closed.', static::class));
         }
+
         $this->input[] = ProcessUtils::validateInput(__METHOD__, $input);
     }
 
@@ -76,6 +78,7 @@ class InputStream implements \IteratorAggregate
                 yield '';
                 continue;
             }
+
             // Keys are consecutive, so the first key is computed from the last one without scanning the consumed slots
             $key = array_key_last($this->input) - \count($this->input) + 1;
             $current = $this->input[$key];
@@ -99,6 +102,7 @@ class InputStream implements \IteratorAggregate
             } else {
                 yield $current;
             }
+
             if (!$this->input && $this->open && null !== $onEmpty = $this->onEmpty) {
                 $this->write($onEmpty($this));
             }

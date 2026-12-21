@@ -108,6 +108,7 @@ final class TerminalInputHelper
         foreach ($this->signalHandlers as $signal => $originalHandler) {
             pcntl_signal($signal, $originalHandler);
         }
+
         $this->signalHandlers = [];
     }
 

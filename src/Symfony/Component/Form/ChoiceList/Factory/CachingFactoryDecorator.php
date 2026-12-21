@@ -86,6 +86,7 @@ class CachingFactoryDecorator implements ChoiceListFactoryInterface, ResetInterf
         } elseif ($value) {
             $cache = false;
         }
+
         if ($filter instanceof Cache\ChoiceFilter) {
             $filter = $filter->getOption();
         } elseif ($filter) {

@@ -81,9 +81,11 @@ trait CommandTrait
             if (1 === \count($names)) {
                 return $clients->get($names[0]);
             }
+
             if (\in_array('default', $names, true)) {
                 return $clients->get('default');
             }
+
             $errorIo->error(\sprintf('Several KMS clients are registered (%s), pick one with --client.', implode(', ', $names)));
 
             return Command::INVALID;

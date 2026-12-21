@@ -102,6 +102,7 @@ final class MailerSendApiTransport extends AbstractApiTransport implements Remot
         if (null === $template || null !== $email->getSubject()) {
             $payload['subject'] = $email->getSubject();
         }
+
         if (null !== $template) {
             $payload['template_id'] = $template->getReference();
             if ($variables = $template->getVariables()) {
@@ -137,6 +138,7 @@ final class MailerSendApiTransport extends AbstractApiTransport implements Remot
             if (null !== $tracking->getOpens()) {
                 $payload['settings']['track_opens'] = $tracking->getOpens();
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['settings']['track_clicks'] = $tracking->getClicks();
             }

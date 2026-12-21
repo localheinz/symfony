@@ -340,6 +340,7 @@ class DefaultChoiceListFactory implements ChoiceListFactoryInterface
                 $preferredViews[$groupKey] = new ChoiceGroupView($groupLabel);
                 $otherViews[$groupKey] = new ChoiceGroupView($groupLabel);
             }
+
             if (!isset($preferredViewsOrder[$groupKey])) {
                 $preferredViewsOrder[$groupKey] = [];
             }

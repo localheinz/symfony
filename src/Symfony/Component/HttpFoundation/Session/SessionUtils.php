@@ -35,6 +35,7 @@ final class SessionUtils
             if (0 !== stripos($h, 'Set-Cookie:')) {
                 continue;
             }
+
             if (11 === strpos($h, $sessionCookiePrefix, 11)) {
                 $sessionCookie = $h;
 
@@ -45,6 +46,7 @@ final class SessionUtils
                 $otherCookies[] = $h;
             }
         }
+
         if (null === $sessionCookie) {
             return null;
         }

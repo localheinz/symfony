@@ -144,6 +144,7 @@ final class ZohoCpaasApiTransport extends AbstractApiTransport
             if (null !== $tracking->getOpens()) {
                 $payload['track_opens'] = $tracking->getOpens();
             }
+
             if (null !== $tracking->getClicks()) {
                 $payload['track_clicks'] = $tracking->getClicks();
             }

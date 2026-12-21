@@ -41,14 +41,18 @@ class DecoratorServicePass extends AbstractRecursivePass
                 $orderTags[$id] = $definition->getTag('container.decoration_order');
                 $definition->clearTag('container.decoration_order');
             }
+
             if (!$decorated = $definition->getDecoratedService()) {
                 continue;
             }
+
             $definitions->insert([$id, $definition], [$decorated[2], --$order]);
         }
+
         if ($orderTags) {
             [$definitions, $priorities] = self::sortByOrderConstraints($container, $definitions, $orderTags);
         }
+
         $decoratingDefinitions = [];
         $decoratedIds = [];
 
@@ -277,6 +281,7 @@ class DecoratorServicePass extends AbstractRecursivePass
             foreach ($ids as $i => $id) {
                 $entries[$id] = $definitions[$i];
             }
+
             $slots = array_keys($ids);
             foreach (array_keys($sorted) as $n => $id) {
                 $definitions[$slots[$n]] = $entries[$id];

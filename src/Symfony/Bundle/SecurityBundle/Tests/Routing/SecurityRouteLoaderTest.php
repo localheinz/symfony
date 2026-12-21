@@ -39,6 +39,7 @@ class SecurityRouteLoaderTest extends TestCase
             self::assertInstanceOf(ContainerParametersResource::class, $resource);
             array_push($parameterNames, ...array_keys($resource->getParameters()));
         }
+
         self::assertSame(['security.logout_uris', 'security.oidc_login.callback_uris', 'security.oidc_login.start_paths', 'security.oidc_login.backchannel_logout_paths', 'security.access_token.resource_metadata_paths'], $parameterNames);
     }
 }

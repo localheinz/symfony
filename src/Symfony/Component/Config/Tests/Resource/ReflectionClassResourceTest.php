@@ -138,6 +138,7 @@ class ReflectionClassResourceTest extends TestCase
         if (null !== $changedCode) {
             $code[$changedLine] = $changedCode;
         }
+
         eval(\sprintf(implode("\n", $code), $class = 'Bar'.(string) $resourceClassNameSuffix, Base::class));
         $signature = implode("\n", iterator_to_array($signatureGenerator(new \ReflectionClass($class))));
 

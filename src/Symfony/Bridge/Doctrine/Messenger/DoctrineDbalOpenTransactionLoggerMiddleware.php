@@ -70,6 +70,7 @@ class DoctrineDbalOpenTransactionLoggerMiddleware extends AbstractDoctrineDbalMi
                     'message' => $envelope->getMessage(),
                 ]);
             }
+
             $this->isHandling = false;
         }
     }

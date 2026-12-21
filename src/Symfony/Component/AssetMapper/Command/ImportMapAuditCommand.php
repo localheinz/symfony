@@ -87,6 +87,7 @@ class ImportMapAuditCommand extends Command
             if (!$packageAudit->version) {
                 $packagesWithoutVersion[] = $packageAudit->package;
             }
+
             foreach ($packageAudit->vulnerabilities as $vulnerability) {
                 $rows[] = [
                     \sprintf('<fg=%s>%s</>', self::SEVERITY_COLORS[$vulnerability->severity] ?? 'default', ucfirst($vulnerability->severity)),
@@ -99,6 +100,7 @@ class ImportMapAuditCommand extends Command
                 ++$vulnerabilitiesCount[$vulnerability->severity];
             }
         }
+
         $packagesCount = \count($audit);
         $packagesWithoutVersionCount = \count($packagesWithoutVersion);
 
@@ -144,9 +146,11 @@ class ImportMapAuditCommand extends Command
                 if (!$count) {
                     continue;
                 }
+
                 $vulnerabilitySummary[] = \sprintf('%d %s', $count, ucfirst($severity));
                 $vulnerabilityCount += $count;
             }
+
             $this->io->text(\sprintf('%d vulnerabilit%s found: %s',
                 $vulnerabilityCount,
                 1 === $vulnerabilityCount ? 'y' : 'ies',

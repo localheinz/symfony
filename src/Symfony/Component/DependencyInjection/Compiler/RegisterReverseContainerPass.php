@@ -43,15 +43,18 @@ class RegisterReverseContainerPass implements CompilerPassInterface
             // prevent inlining of the reverse container
             $services['reverse_container'] = new Reference('reverse_container', $refType);
         }
+
         $locator = $container->getDefinition('reverse_container')->getArgument(1);
 
         if ($locator instanceof Reference) {
             $locator = $container->getDefinition((string) $locator);
         }
+
         if ($locator instanceof Definition) {
             foreach ($services as $id => $ref) {
                 $services[$id] = new ServiceClosureArgument($ref);
             }
+
             $locator->replaceArgument(0, $services);
         } else {
             $locator->setValues($services);

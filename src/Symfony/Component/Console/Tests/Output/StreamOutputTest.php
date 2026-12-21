@@ -103,9 +103,11 @@ class StreamOutputTest extends TestCase
         while (($status = proc_get_status($process))['running'] && hrtime(true) < $deadline) {
             usleep(10_000);
         }
+
         if ($status['running']) {
             proc_terminate($process, 9);
         }
+
         $errors = stream_get_contents($pipes[2]);
         fclose($pipes[2]);
         proc_close($process);

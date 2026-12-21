@@ -99,6 +99,7 @@ class JsonDecode implements DecoderInterface
         if (\JSON_ERROR_NONE === json_last_error()) {
             return $decodedData;
         }
+
         $errorMessage = json_last_error_msg();
 
         if (!($context[self::DETAILED_ERROR_MESSAGES] ?? $this->defaultContext[self::DETAILED_ERROR_MESSAGES])) {

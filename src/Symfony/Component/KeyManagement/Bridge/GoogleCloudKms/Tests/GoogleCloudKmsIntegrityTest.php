@@ -52,6 +52,7 @@ class GoogleCloudKmsIntegrityTest extends TestCase
         } else {
             $this->assertArrayNotHasKey('additionalAuthenticatedDataCrc32c', $request);
         }
+
         $this->assertSame(self::CIPHERTEXT, $ciphertext->blob);
         $this->assertSame(self::KEY, $ciphertext->keyId);
     }
@@ -288,6 +289,7 @@ class GoogleCloudKmsIntegrityTest extends TestCase
             $this->assertStringNotContainsString('SENSITIVE-CHECKSUM', (string) $e);
             $this->assertNull($e->getPrevious());
         }
+
         $this->assertCount($persistent ? 3 : 2, $requests);
         $this->assertCount(1, array_unique($requests));
     }

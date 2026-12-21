@@ -155,6 +155,7 @@ class AuthenticatorManagerTest extends TestCase
                 $matchingAuthenticator,
             ];
         }
+
         $this->request->attributes->set('_security_authenticators', $authenticators);
 
         $matchingAuthenticator->method('authenticate')->willReturn(new SelfValidatingPassport(new UserBadge('wouter', fn () => $this->user)));

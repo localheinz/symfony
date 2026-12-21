@@ -88,9 +88,11 @@ final class SmsFactorTransport extends AbstractTransport
         if (1 !== $responseData['status'] ?? null || 200 !== $statusCode) {
             throw new TransportException('Unable to send the SMS: '.$responseData['details'] ?? $responseData['message'] ?? 'Unknown error', $response);
         }
+
         if (0 < $responseData['invalid'] ?? 0) {
             throw new TransportException('Unable to send the SMS: Invalid phone number', $response);
         }
+
         if (1 !== $responseData['sent'] ?? 0) {
             throw new TransportException('Unable to send the SMS: Unknown error', $response);
         }

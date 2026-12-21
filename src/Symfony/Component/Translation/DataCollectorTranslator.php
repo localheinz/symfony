@@ -120,6 +120,7 @@ final class DataCollectorTranslator implements TranslatorInterface, TranslatorBa
                     $fallbackLocale = $fallbackCatalogue->getLocale();
                     break;
                 }
+
                 $fallbackCatalogue = $fallbackCatalogue->getFallbackCatalogue();
             }
         } else {

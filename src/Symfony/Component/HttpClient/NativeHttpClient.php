@@ -81,9 +81,11 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             if (file_exists($options['bindto'])) {
                 throw new TransportException(__CLASS__.' cannot bind to local Unix sockets, use e.g. CurlHttpClient instead.');
             }
+
             if (str_starts_with($options['bindto'], 'if!')) {
                 throw new TransportException(__CLASS__.' cannot bind to network interfaces, use e.g. CurlHttpClient instead.');
             }
+
             if (str_starts_with($options['bindto'], 'host!')) {
                 $options['bindto'] = substr($options['bindto'], 5);
             }
@@ -99,9 +101,11 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
             $options['headers'] = array_merge(...array_values($options['normalized_headers']));
             $options['body'] = self::dechunk($options['body']);
         }
+
         if ('' === $options['body'] && $hasBody && !$hasContentLength) {
             $options['headers'][] = 'Content-Length: 0';
         }
+
         if ($hasBody && !isset($options['normalized_headers']['content-type'])) {
             $options['headers'][] = 'Content-Type: application/x-www-form-urlencoded';
         }
@@ -208,6 +212,7 @@ final class NativeHttpClient implements HttpClientInterface, LoggerAwareInterfac
         if (0 < $options['max_duration']) {
             $options['timeout'] = min($options['max_duration'], $options['timeout']);
         }
+
         if (\PHP_INT_SIZE === 4 && 2147 < $options['timeout']) {
             $options['timeout'] = 2147; // fopen() on x86 doesn't support longer timeouts
         }

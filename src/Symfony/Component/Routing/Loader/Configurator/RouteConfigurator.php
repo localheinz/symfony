@@ -51,6 +51,7 @@ class RouteConfigurator
                 $this->collection->remove($name);
             }
         }
+
         $this->collection->addCollection($this->route);
 
         return $this;

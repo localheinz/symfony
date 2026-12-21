@@ -81,9 +81,11 @@ abstract class BaseType extends AbstractType
         for ($type = $form->getConfig()->getType(); null !== $type; $type = $type->getParent()) {
             array_unshift($blockPrefixes, $type->getBlockPrefix());
         }
+
         if (null !== $options['block_prefix']) {
             $blockPrefixes[] = $options['block_prefix'];
         }
+
         $blockPrefixes[] = $uniqueBlockPrefix;
 
         $view->vars = array_replace($view->vars, [

@@ -29,6 +29,7 @@ final class AddFifoStampMiddleware implements MiddlewareInterface
         if ($message instanceof MessageGroupAwareInterface) {
             $messageGroupId = $message->getMessageGroupId();
         }
+
         if ($message instanceof MessageDeduplicationAwareInterface) {
             $messageDeduplicationId = $message->getMessageDeduplicationId();
         }

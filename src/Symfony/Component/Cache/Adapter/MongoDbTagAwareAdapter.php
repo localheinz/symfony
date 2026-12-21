@@ -74,6 +74,7 @@ class MongoDbTagAwareAdapter extends AbstractTagAwareAdapter implements Pruneabl
             } else {
                 $update['$unset'] = ['expires_at' => ''];
             }
+
             $update['$set'] = $set;
 
             if ($addedTags[$id] ?? false) {
@@ -91,6 +92,7 @@ class MongoDbTagAwareAdapter extends AbstractTagAwareAdapter implements Pruneabl
             if ($failed) {
                 $ids = array_diff($ids, $failed);
             }
+
             if ($ids) {
                 $operations[] = ['updateMany' => [
                     ['_id' => ['$in' => array_values($ids)]],

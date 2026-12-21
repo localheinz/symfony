@@ -150,6 +150,7 @@ final class WordNavigator
                     if (AnsiUtils::isWhitespace($segment) || AnsiUtils::isPunctuation($segment) || $cjk !== self::isCjk($segment)) {
                         break;
                     }
+
                     $newCursor += \strlen($segment);
                     ++$index;
                 }

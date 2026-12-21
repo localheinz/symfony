@@ -167,6 +167,7 @@ class EnvVarProcessor implements EnvVarProcessorInterface, ResetInterface
             if (!\is_scalar($file = $getEnv($name))) {
                 throw new RuntimeException(\sprintf('Invalid file name: env var "%s" is non-scalar.', $name));
             }
+
             if (!is_file($file)) {
                 throw new EnvNotFoundException(\sprintf('File "%s" not found (resolved from "%s").', $file, $name));
             }
@@ -183,6 +184,7 @@ class EnvVarProcessor implements EnvVarProcessorInterface, ResetInterface
             if ('' === $name) {
                 return null;
             }
+
             $returnNull = true;
             $prefix = 'string';
         }
@@ -199,9 +201,11 @@ class EnvVarProcessor implements EnvVarProcessorInterface, ResetInterface
                 if (false === $env = $vars[$name] ?? $env) {
                     continue;
                 }
+
                 if ($env instanceof \Stringable) {
                     $this->loadedVars[$i][$name] = $env = (string) $env;
                 }
+
                 if ('' !== ($env ?? '')) {
                     break;
                 }
@@ -219,18 +223,22 @@ class EnvVarProcessor implements EnvVarProcessorInterface, ResetInterface
                         if (\count($this->loadedVars) > $i++) {
                             continue;
                         }
+
                         $this->loadedVars[] = $vars = $loader->loadEnvVars();
                         if (false === $env = $vars[$name] ?? $env) {
                             continue;
                         }
+
                         if ($env instanceof \Stringable) {
                             $this->loadedVars[array_key_last($this->loadedVars)][$name] = $env = (string) $env;
                         }
+
                         if ('' !== ($env ?? '')) {
                             $ended = false;
                             break;
                         }
                     }
+
                     if ($ended || $count === $i) {
                         $loaders = $this->loaders;
                     }
@@ -344,15 +352,19 @@ class EnvVarProcessor implements EnvVarProcessorInterface, ResetInterface
             if (false === $params) {
                 throw new RuntimeException(\sprintf('Invalid URL in env var "%s".', $name));
             }
+
             if (!isset($params['scheme'], $params['host'])) {
                 throw new RuntimeException(\sprintf('Invalid URL in env var "%s": scheme and host expected.', $name));
             }
+
             if (('\\' !== \DIRECTORY_SEPARATOR || 'file' !== $params['scheme']) && false !== ($i = strpos($env, '\\')) && $i < strcspn($env, '?#')) {
                 throw new RuntimeException(\sprintf('Invalid URL in env var "%s": backslashes are not allowed.', $name));
             }
+
             if (\ord($env[0]) <= 32 || \ord($env[-1]) <= 32 || \strlen($env) !== strcspn($env, "\r\n\t")) {
                 throw new RuntimeException(\sprintf('Invalid URL in env var "%s": leading/trailing ASCII control characters or whitespaces are not allowed.', $name));
             }
+
             $params += [
                 'port' => null,
                 'user' => null,

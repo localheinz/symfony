@@ -61,6 +61,7 @@ class PhpSubprocessTest extends TestCase
         if (-1 === $pid) {
             $this->fail('Unable to fork.');
         }
+
         if (0 === $pid) {
             exit(0);
         }

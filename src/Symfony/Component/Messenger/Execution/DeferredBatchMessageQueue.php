@@ -94,6 +94,7 @@ final class DeferredBatchMessageQueue
         foreach ($envelope->all(HandledStamp::class) as $stamp) {
             $handledStamps[$stamp->getHandlerName()] = $stamp;
         }
+
         foreach ($envelope->all(NoAutoAckStamp::class) as $stamp) {
             $name = $stamp->getHandlerDescriptor()->getName();
             $pending[$name] = true;

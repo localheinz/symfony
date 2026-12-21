@@ -45,6 +45,7 @@ class StepNodeTest extends TestCase
                 foreach (self::buildBuilders($value) as $child) {
                     $builder->addStep($child);
                 }
+
                 $builders[$key] = $builder;
             }
         }

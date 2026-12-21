@@ -346,6 +346,7 @@ class XmlDescriptor extends Descriptor
                 } else {
                     $factoryXML->setAttribute('class', $factory[0]);
                 }
+
                 $factoryXML->setAttribute('method', $factory[1]);
             } else {
                 $factoryXML->setAttribute('function', $factory);
@@ -365,6 +366,7 @@ class XmlDescriptor extends Descriptor
         } else {
             $serviceXML->setAttribute('deprecated', 'false');
         }
+
         $serviceXML->setAttribute('file', $definition->getFile() ?? '');
 
         $calls = $definition->getMethodCalls();
@@ -475,9 +477,11 @@ class XmlDescriptor extends Descriptor
                 if ($argument->isStringable()) {
                     $argumentXML->setAttribute('stringable', 'true');
                 }
+
                 if (null !== $default = $argument->getDefault()) {
                     $argumentXML->setAttribute('default', $this->formatParameter($default));
                 }
+
                 $argumentXML->appendChild(new \DOMText($argument->getValue()));
             } elseif ($argument instanceof Definition) {
                 $argumentXML->appendChild($dom->importNode($this->getContainerDefinitionDocument($argument, null, false, $container)->childNodes->item(0), true));
@@ -621,6 +625,7 @@ class XmlDescriptor extends Descriptor
             if ($r->isAnonymous()) {
                 return $dom;
             }
+
             $callableXML->setAttribute('name', $r->name);
 
             if ($class = $r->getClosureCalledClass()) {

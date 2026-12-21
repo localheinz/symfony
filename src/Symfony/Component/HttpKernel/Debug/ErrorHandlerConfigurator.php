@@ -67,6 +67,7 @@ class ErrorHandlerConfigurator
                     trigger_deprecation('symfony/http-kernel', '8.3', 'Setting the "debug.error_handler.throw_at" parameter to a bit field that throws only some PHP errors is deprecated, use the "framework.php_errors.throw" option instead.');
                 }
             }
+
             $previousScream = ($this->logger || $this->deprecationLogger) && $this->scope && !$this->scream ? $handler->screamAt(0) : null;
             $handler->configure($this->logger, $this->deprecationLogger, $this->scope, $throwErrors, $this->levels);
             if ($this->logger || $this->deprecationLogger) {
@@ -80,10 +81,13 @@ class ErrorHandlerConfigurator
                             $levels |= $type;
                         }
                     }
+
                     $handler->screamAt($levels);
                 }
+
                 $this->logger = $this->deprecationLogger = $this->levels = null;
             }
+
             if (null !== $this->throwAt && null === $throwErrors) {
                 $handler->throwAt($this->throwAt, true);
             }
@@ -105,13 +109,16 @@ class ErrorHandlerConfigurator
             if ($this->scream) {
                 $handler->screamAt($levels);
             }
+
             if ($this->scope) {
                 $handler->scopeAt($levels & ~\E_USER_DEPRECATED & ~\E_DEPRECATED);
             } else {
                 $handler->scopeAt(0, true);
             }
+
             $this->logger = $this->deprecationLogger = $this->levels = null;
         }
+
         if (null !== $this->throwAt) {
             $handler->throwAt($this->throwAt, true);
         }
@@ -127,6 +134,7 @@ class ErrorHandlerConfigurator
                 $releasedLoggers[$type] = [null];
             }
         }
+
         if ($releasedLoggers) {
             $handler->setLoggers($releasedLoggers);
         }
@@ -162,6 +170,7 @@ class ErrorHandlerConfigurator
                 $installedLoggers[$type] = $logger;
             }
         }
+
         self::$installedLoggers[$handler] = $installedLoggers;
     }
 }

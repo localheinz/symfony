@@ -41,16 +41,19 @@ final class MysqlBackend implements BackendInterface
         if (!\is_string($version)) {
             throw new TransportException('Could not determine the MySQL server version.');
         }
+
         if (str_contains($version, 'MariaDB')) {
             if (!preg_match('/(\d+\.\d+\.\d+)-MariaDB/', $version, $matches)) {
                 throw new TransportException('Could not determine the MariaDB server version.');
             }
+
             if (version_compare($matches[1], '10.6.0', '<')) {
                 throw new TransportException('AMPHP SQL requires MariaDB 10.6 or newer.');
             }
 
             return;
         }
+
         if (version_compare($version, '8.0.1', '<')) {
             throw new TransportException('AMPHP SQL requires MySQL 8.0.1 or newer.');
         }
@@ -88,6 +91,7 @@ final class MysqlBackend implements BackendInterface
         foreach ($messages as [$body, $headers, $delay]) {
             array_push($params, $body, $headers, $queueName, $delay);
         }
+
         $transaction->execute(\sprintf('INSERT INTO %s (body, headers, queue_name, created_at, available_at) VALUES %s', $table, $values), $params);
 
         // MySQL tells the ID of the first row only
